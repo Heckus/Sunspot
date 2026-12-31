@@ -41,10 +41,23 @@
 *.tar.xz
 #CV Virtual Environment
 # pip install tensorflow opencv-python ultralytics matplotlib scikit-learn is ignored
-ComputerVisionResearch/version1/venv/
+GEN1/ComputerVisionResearch/version1/venv/
 # pip install ultralytics opencv-python numpy pyyaml
-ComputerVisionResearch/version2/venv/
-ComputerVisionResearch/version2/yolo_dataset_manager/node_modules
+GEN1/ComputerVisionResearch/version2/venv/
+GEN1/ComputerVisionResearch/version2/yolo_dataset_manager/node_modules
 
-ExtriniscIntrinsicResearch/calibration_images
-ExtriniscIntrinsicResearch/camera_calibration_data.npz
+GEN1/ExtriniscIntrinsicResearch/calibration_images
+GEN1/ExtriniscIntrinsicResearch/camera_calibration_data.npz
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
