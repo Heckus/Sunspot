@@ -1,0 +1,65 @@
+\section{Synthesis, Topology Trade Study, and GEN\,2 Architectural Roadmap}
+\label{sec:roadmap}
+
+This review has contrasted every layer of Project Sunspot GEN\,1 against 230+ verified academic and open-source engineering references (2019--2026). Together, the evidence points to an unambiguous conclusion: \textbf{GEN\,1 failed to scale because of compounding architectural bottlenecks, not merely insufficient training data}. Fixing any single module (e.g., upgrading YOLOv8 to YOLO11) while retaining apparent-radius monocular depth, unsynchronized rolling-shutter cameras, and 1.3\,Hz HTTP polling would still fail indoor volleyball match-analytics requirements.
+
+\subsection{Master Trade Study: Topology A vs.\ Topology B}
+
+Table~\ref{tab:topology_trade} directly evaluates the two candidate hardware/sensing topologies defined in \code{README.md} across all six GEN\,2 objectives (\textbf{O1--O6}) and practical field-deployment constraints.
+
+\noindent\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evaluation Criterion} & \textbf{Topology A: Multi-Camera Distributed Edge Array (2--4 Cams)} & \textbf{Topology B: Single-Camera High-Res Edge Pipeline (1 Cam)} \\
+\midrule
+\textbf{O1: 3D Ball Accuracy} & \textbf{High ($\pm$2--5\,cm)} across full $18 \times 9$\,m via cross-court triangulation ($B \approx 6$--$12$\,m)~\cite{xiao2024camera}. & \textbf{Moderate ($\pm$15--45\,cm)} via drag/Magnus ODE + \code{Volley3D}-style priors; degrades on floats/occlusions~\cite{huang2026monocular,boussouf2026volley3d}. \\
+\textbf{O2: Player Localization} & \textbf{Robust:} Multi-view/VoxelPose resists net and triple-block occlusion~\cite{ye2022faster}. & \textbf{Good for ground plane} (foot-point homography); struggles behind blockers~\cite{rez2024pnlcalib}. \\
+\textbf{O3/O4: Rally \& Serve} & Very high reliability; clear view of baseline serve tosses and floor bounces from both sides. & Good from elevated endline/corner view; vulnerable to back-court/net blind spots. \\
+\textbf{O5: Landing Heatmap} & \textbf{Line-call capable} ($\le$1 ball radius precision on sidelines/endlines). & Suitable for broad tactical zone heatmaps (Zones 1--6), \emph{not} contested in/out calls. \\
+\textbf{O6: Live \& 3D Replay} & Native support for 4-cam 4DGS (\code{4C4D}) and sparse-view \code{HumanGS}~\cite{zhou20264c4d,chatterjee2026human}. & Limited to tactical 3D digital twin or monocular replay~\cite{wang20264d}. \\
+\textbf{Hardware \& Sync Cost} & \$550--\$1{,}500 (2--4 IMX296 + XVS/PTP + hub + cabling)~\cite{raspberrypi2024gscam}. & \$250--\$450 (1 high-res global-shutter cam + edge node). \\
+\textbf{Setup \& Portability} & 15--25\,min mount + ChArUco/court calibration~\cite{anipose2021docs,rez2024pnlcalib}. & $<5$\,min single-tripod setup with automatic court registration. \\
+\textbf{Network / Bandwidth} & 32--80\,Mbps compressed (4 cams) + 0.2\,Mbps telemetry (Table~\ref{tab:bitrate_budget}). & Local CSI/DMA only; 0.05\,Mbps telemetry egress. \\
+\bottomrule
+\end{tabularx}
+\caption{Quantitative trade study comparing Project Sunspot GEN\,2 candidate topologies against Objectives O1--O6.}
+\label{tab:topology_trade}
+\end{table}
+
+\subsection{Three Actionable Open-Source Reference Stacks}
+
+To avoid re-inventing fragile custom tooling, Table~\ref{tab:reference_stacks} synthesizes three concrete, immediately buildable GEN\,2 stacks anchored strictly in open-source, actively maintained ecosystems documented throughout this review.
+
+\noindent\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.65cm}@{}}
+\toprule
+\textbf{Tier / Stack} & \textbf{Hardware} & \textbf{Perception \& Geometry} & \textbf{Middleware, Transport \& 3D UI} & \textbf{Est. BOM} \\
+\midrule
+\textbf{Tier 1: Portable Single-Cam} \textit{(Topology B)} & 1$\times$ IMX296 GS cam (or 1080p120 USB3) + Pi\,5 + Hailo-8 AI HAT+~\cite{raspberrypi2024aihatplus} & RF-DETR-N / YOLO11n + WASB ball + PnLCalib + aero-ODE fit~\cite{robinson2025rfdetr,tarashima2023widely,rez2024pnlcalib,huang2026monocular} & HailoRT HEF $\rightarrow$ Zenoh / WebTransport $\rightarrow$ Three.js WebGPU + KDE heatmap~\cite{eclipse2025zenoh,threejs2025webgpu} & \textbf{$\sim$\$320--\$420} \\
+\addlinespace[3pt]
+\textbf{Tier 2: Recommended Match Array} \textit{(Topology A)} & 2--4$\times$ IMX296 GS + Pico \code{XTR} sync + Jetson Orin Nano Super / NX~\cite{raspberrypi2024gscam,nvidia2024jetsonorinnanosuper} & RF-DETR-S/M + WASB/TOTNet + ByteTrack/BoT-SORT + RTMPose + PARSeq + DLT~\cite{xu2025totnet,roboflow2025trackers,jiang2023rtmpose,bautista2022scene} & DeepStream NVMM / iceoryx2 $\rightarrow$ MediaMTX (SRT+WebRTC) + WebTransport $\rightarrow$ WebGPU + Rerun/MCAP~\cite{nvidia2025deepstream,mediamtx2025docs,rerun2025docs,foxglove2024mcap} & \textbf{$\sim$\$700--\$1{,}300} \\
+\addlinespace[3pt]
+\textbf{Tier 3: Pro Replay Studio} \textit{(Topology A+)} & 4$\times$ PoE GigE GS (PTP) + Edge Hub + Workstation GPU (RTX 4090/5090)~\cite{ghosh2026ptp} & Tier 2 live + Faster VoxelPose 3D + offline \code{4C4D} / \code{Instant4D} + \code{HumanGS}~\cite{ye2022faster,zhou20264c4d,chatterjee2026human} & Zenoh + MCAP archive + SPZ/SOG compressed WebGPU free-viewpoint replay~\cite{niantic2024spz,playcanvas2025sog} & \textbf{\$3{,}500+} \\
+\bottomrule
+\end{tabularx}
+\caption{Actionable open-source reference stacks for Project Sunspot GEN\,2 implementation.}
+\label{tab:reference_stacks}
+\end{table}
+
+\subsection{Recommended Phased Implementation Plan (Aligned to \code{README.md})}
+
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+    \item \textbf{Phase 2 --- Auto-Labeling \& Dataset v3 (Weeks 1--3):} Do \emph{not} hand-label new full-court footage in GEN\,1's Fabric.js GUI. Deploy \code{Autodistill} (\code{Grounding DINO} + \code{SAM\,2})~\cite{roboflow2024autodistill,ravi2024sam} on recorded full-court matches to auto-generate ball, player, net, and court-line masks. Fine-tune (a) an Apache~2.0 \textbf{RF-DETR-Nano/Small} detector~\cite{robinson2025rfdetr} for players and court landmarks, and (b) a temporal \textbf{WASB / TOTNet} ball tracker~\cite{tarashima2023widely,xu2025totnet}, retaining GEN\,1's workstation dataset as a regression benchmark.
+    \item \textbf{Phase 3 --- Synchronized Edge Prototyping \& Calibration (Weeks 4--8):} Start with \textbf{Tier 2 (2 synchronized IMX296 global-shutter cameras wired via \code{XTR})}~\cite{raspberrypi2024gscam} to validate $<100\,\mu$s shutter lock and cross-court DLT triangulation, keeping the pipeline cleanly usable as a single-camera fallback (Topology~B) via \code{PnLCalib} + aerodynamic ODE fitting~\cite{rez2024pnlcalib,huang2026monocular}. Eliminate raw RGB24 Python piping and Docker DDS overhead immediately in favor of hardware-accelerated GStreamer/DeepStream NVMM (or HailoRT)~\cite{nvidia2025deepstream,raspberrypi2024aihatplus} and \textbf{Eclipse Zenoh} / \textbf{iceoryx2}~\cite{eclipse2025zenoh,eclipse2025iceoryx2}. Use \textbf{Rerun.io + MCAP}~\cite{rerun2025docs,foxglove2024mcap} for all developer debugging.
+    \item \textbf{Phase 4 --- Match Analytics, Scoring \& Live 3D Replay (Weeks 9--14):} Integrate \code{roboflow/trackers} (ByteTrack/BoT-SORT)~\cite{roboflow2025trackers}, \textbf{RTMPose}~\cite{jiang2023rtmpose}, and \textbf{PARSeq} jersey voting~\cite{bautista2022scene}. Layer a deterministic FIVB rally/scoring state machine fed by temporal ball-contact spotting, bounce height crossing ($Z_w \le R_{\text{ball}}$), and optional audio whistle detection. Stream 60\,Hz coordinates over \textbf{WebTransport + FlatBuffers}~\cite{w3c2025webtransport} into a \textbf{Three.js WebGPU} dashboard~\cite{threejs2025webgpu} featuring live ball-speed arcs, court-zone landing heatmaps (\textbf{O5}), and post-match \code{4C4D}/\code{SPZ} replay experiments~\cite{zhou20264c4d,niantic2024spz}.
+\end{enumerate}
+
+\begin{takeawaybox}[Bottom-Line Recommendation]
+Adopt \textbf{Tier~2 (2--4 synchronized global-shutter cameras + Jetson Orin Nano Super/NX, Apache~2.0 RF-DETR + WASB/TOTNet + ByteTrack + RTMPose, DeepStream/Zenoh, Three.js WebGPU + WebTransport)} as Project Sunspot GEN\,2's primary engineering baseline. Validate the core \emph{automated court registration + temporal ball tracker + WebGPU viewer} software stack first on a single camera (Topology~B) so the software delivers immediate portable value before expanding to full cross-court triangulation (Topology~A).
+\end{takeawaybox}

@@ -1,0 +1,473 @@
+{
+  "status": "success",
+  "results_count": 30,
+  "papers": [
+    {
+      "id": "2508.09650v1",
+      "title": "TOTNet: Occlusion-Aware Temporal Tracking for Robust Ball Detection in Sports Videos",
+      "pdf_url": "https://arxiv.org/pdf/2508.09650v1",
+      "summary": "Robust ball tracking under occlusion remains a key challenge in sports video analysis, affecting tasks like event detection and officiating. We present TOTNet, a Temporal Occlusion Tracking Network that leverages 3D convolutions, visibility-weighted loss, and occlusion augmentation to improve performance under partial and full occlusions. Developed in collaboration with Paralympics Australia, TOTNet is designed for real-world sports analytics. We introduce TTA, a new occlusion-rich table tennis dataset collected from professional-level Paralympic matches, comprising 9,159 samples with 1,996 occlusion cases. Evaluated on four datasets across tennis, badminton, and table tennis, TOTNet significantly outperforms prior state-of-the-art methods, reducing RMSE from 37.30 to 7.19 and improving accuracy on fully occluded frames from 0.63 to 0.80. These results demonstrate TOTNets effectiveness for offline sports analytics in fast-paced scenarios. Code and data access:\\href{https://github.com/AugustRushG/TOTNet}{AugustRushG/TOTNet}.",
+      "published": "2025-08-13T09:33:23Z",
+      "comment": "8 pages, 6 figures,",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hao Xu",
+        "Arbind Agrahari Baniya",
+        "Sam Wells",
+        "Mohamed Reda Bouadjenek",
+        "Richard Dazely",
+        "Sunil Aryal"
+      ]
+    },
+    {
+      "id": "2511.17045v3",
+      "title": "RacketVision: A Multiple Racket Sports Benchmark for Unified Ball and Racket Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2511.17045v3",
+      "summary": "We introduce RacketVision, a novel dataset and benchmark for advancing computer vision in sports analytics, covering table tennis, tennis, and badminton. The dataset is the first to provide large-scale, fine-grained annotations for racket pose alongside traditional ball positions, enabling research into complex human-object interactions. It is designed to tackle three interconnected tasks: fine-grained ball tracking, articulated racket pose estimation, and predictive ball trajectory forecasting. Our evaluation of established baselines reveals a critical insight for multi-modal fusion: while naively concatenating racket pose features degrades performance, a CrossAttention mechanism is essential to unlock their value, leading to trajectory prediction results that surpass strong unimodal baselines. RacketVision provides a versatile resource and a strong starting point for future research in dynamic object tracking, conditional motion forecasting, and multimodal analysis in sports. Project page at https://github.com/OrcustD/RacketVision",
+      "published": "2025-11-21T08:44:33Z",
+      "comment": "Accepted to AAAI 2026 (Oral)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Linfeng Dong",
+        "Yuchen Yang",
+        "Hao Wu",
+        "Wei Wang",
+        "Yuenan Hou",
+        "Zhihang Zhong",
+        "Xiao Sun"
+      ]
+    },
+    {
+      "id": "2509.18387v3",
+      "title": "BlurBall: Joint Ball and Motion Blur Estimation for Table Tennis Ball Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2509.18387v3",
+      "summary": "Motion blur reduces the clarity of fast-moving objects, posing challenges for detection systems, especially in racket sports, where balls often appear as streaks rather than distinct points. Existing labeling conventions mark the ball at the leading edge of the blur, introducing asymmetry and ignoring valuable motion cues correlated with velocity. This paper introduces a new labeling strategy that places the ball at the center of the blur streak and explicitly annotates blur attributes. Using this convention, we release a new table tennis ball detection dataset. We demonstrate that this labeling approach consistently enhances detection performance across various models. Furthermore, we introduce BlurBall, a model that jointly estimates ball position and motion blur attributes. By incorporating attention mechanisms such as Squeeze-and-Excitation over multi-frame inputs, we achieve state-of-the-art results in ball detection. Leveraging blur not only improves detection accuracy but also enables more reliable trajectory prediction, benefiting real-time sports analytics.",
+      "published": "2025-09-22T20:16:50Z",
+      "comment": "Accepted to CVPRW 2026 (CVsports)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Filip Radovic",
+        "Andreas Ziegler",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2504.10035v2",
+      "title": "TT3D: Table Tennis 3D Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2504.10035v2",
+      "summary": "Sports analysis requires processing large amounts of data, which is time-consuming and costly. Advancements in neural networks have significantly alleviated this burden, enabling highly accurate ball tracking in sports broadcasts. However, relying solely on 2D ball tracking is limiting, as it depends on the camera's viewpoint and falls short of supporting comprehensive game analysis. To address this limitation, we propose a novel approach for reconstructing precise 3D ball trajectories from online table tennis match recordings. Our method leverages the underlying physics of the ball's motion to identify the bounce state that minimizes the reprojection error of the ball's flying trajectory, hence ensuring an accurate and reliable 3D reconstruction. A key advantage of our approach is its ability to infer ball spin without relying on human pose estimation or racket tracking, which are often unreliable or unavailable in broadcast footage. We developed an automated camera calibration method capable of reliably tracking camera movements. Additionally, we adapted an existing 3D pose estimation model, which lacks depth motion capture, to accurately track player movements. Together, these contributions enable the full 3D reconstruction of a table tennis rally.",
+      "published": "2025-04-14T09:37:47Z",
+      "comment": "Accepted to CVSport 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Andreas Ziegler",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2310.19062v2",
+      "title": "A multi-modal table tennis robot system",
+      "pdf_url": "https://arxiv.org/pdf/2310.19062v2",
+      "summary": "In recent years, robotic table tennis has become a popular research challenge for perception and robot control. Here, we present an improved table tennis robot system with high accuracy vision detection and fast robot reaction. Based on previous work, our system contains a KUKA robot arm with 6 DOF, with four frame-based cameras and two additional event-based cameras. We developed a novel calibration approach to calibrate this multimodal perception system. For table tennis, spin estimation is crucial. Therefore, we introduced a novel, and more accurate spin estimation approach. Finally, we show how combining the output of an event-based camera and a Spiking Neural Network (SNN) can be used for accurate ball detection.",
+      "published": "2023-10-29T16:35:29Z",
+      "comment": "Accepted for RoboLetics: Workshop on Robot Learning in Athletics @CoRL 2023",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Andreas Ziegler",
+        "Thomas Gossard",
+        "Karl Vetter",
+        "Jonas Tebbe",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2302.09657v1",
+      "title": "Table Tennis Stroke Detection and Recognition Using Ball Trajectory Data",
+      "pdf_url": "https://arxiv.org/pdf/2302.09657v1",
+      "summary": "In this work, the novel task of detecting and classifying table tennis strokes solely using the ball trajectory has been explored. A single camera setup positioned in the umpire's view has been employed to procure a dataset consisting of six stroke classes executed by four professional table tennis players. Ball tracking using YOLOv4, a traditional object detection model, and TrackNetv2, a temporal heatmap based model, have been implemented on our dataset and their performances have been benchmarked. A mathematical approach developed to extract temporal boundaries of strokes using the ball trajectory data yielded a total of 2023 valid strokes in our dataset, while also detecting services and missed strokes successfully. The temporal convolutional network developed performed stroke recognition on completely unseen data with an accuracy of 87.155%. Several machine learning and deep learning based model architectures have been trained for stroke recognition using ball trajectory input and benchmarked based on their performances. While stroke recognition in the field of table tennis has been extensively explored based on human action recognition using video data focused on the player's actions, the use of ball trajectory data for the same is an unexplored characteristic of the sport. Hence, the motivation behind the work is to demonstrate that meaningful inferences such as stroke detection and recognition can be drawn using minimal input information.",
+      "published": "2023-02-19T19:13:24Z",
+      "comment": "9 pages, 5 figures, 6 tables",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Kaustubh Milind Kulkarni",
+        "Rohan S Jamadagni",
+        "Jeffrey Aaron Paul",
+        "Sucheth Shenoy"
+      ]
+    },
+    {
+      "id": "2004.09927v1",
+      "title": "TTNet: Real-time temporal and spatial video analysis of table tennis",
+      "pdf_url": "https://arxiv.org/pdf/2004.09927v1",
+      "summary": "We present a neural network TTNet aimed at real-time processing of high-resolution table tennis videos, providing both temporal (events spotting) and spatial (ball detection and semantic segmentation) data. This approach gives core information for reasoning score updates by an auto-referee system.   We also publish a multi-task dataset OpenTTGames with videos of table tennis games in 120 fps labeled with events, semantic segmentation masks, and ball coordinates for evaluation of multi-task approaches, primarily oriented on spotting of quick events and small objects tracking. TTNet demonstrated 97.0% accuracy in game events spotting along with 2 pixels RMSE in ball detection with 97.5% accuracy on the test part of the presented dataset.   The proposed network allows the processing of downscaled full HD videos with inference time below 6 ms per input tensor on a machine with a single consumer-grade GPU. Thus, we are contributing to the development of real-time multi-task deep learning applications and presenting approach, which is potentially capable of substituting manual data collection by sports scouts, providing support for referees' decision-making, and gathering extra information about the game process.",
+      "published": "2020-04-21T11:57:51Z",
+      "comment": "6th International Workshop on Computer Vision in Sports (CVsports) at CVPR 2020",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Roman Voeikov",
+        "Nikolay Falaleev",
+        "Ruslan Baikulov"
+      ]
+    },
+    {
+      "id": "2605.01234v3",
+      "title": "TT4D: A Pipeline and Dataset for Table Tennis 4D Reconstruction From Monocular Videos",
+      "pdf_url": "https://arxiv.org/pdf/2605.01234v3",
+      "summary": "We present TT4D, a large-scale, high-fidelity table tennis dataset. It provides $140+$ hours of reconstructed singles and doubles gameplay from monocular broadcast videos, featuring multimodal annotations like high-quality camera calibrations, precise 3D ball positions, ball spin, time segmentation, and 3D human meshes over time. This rich data provides a new foundation for virtual replay, in-depth player analysis, and robot learning. The dataset's combination of scale and precision is achieved through a novel reconstruction pipeline. Prior methods first partition a game sequence into individual shot segments based on the 2D ball track, and only then attempt reconstruction. However, 2D-based time segmentation collapses under occlusion and varied camera viewpoints, preventing reliable reconstruction. We invert this paradigm by first lifting the entire unsegmented 2D ball track to 3D through a learned lifting network. This 3D trajectory then allows us to reliably perform time segmentation. The learned lifting network also infers the ball's spin, handles unreliable ball detections, and successfully reconstructs the ball trajectory in cases of high occlusion. This lift-first design is necessary, as our pipeline is the only method capable of reconstructing table tennis gameplay from general-view broadcast monocular videos. We demonstrate the dataset's fidelity through two downstream tasks: estimating the racket's pose \\& velocity at impact, and training a generative model of competitive rallies.",
+      "published": "2026-05-02T04:14:40Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nima Rahmanian",
+        "Daniel Kienzle",
+        "Thomas Gossard",
+        "Dvij Kalaria",
+        "Rainer Lienhart",
+        "Shankar Sastry"
+      ]
+    },
+    {
+      "id": "2502.00749v1",
+      "title": "An Event-Based Perception Pipeline for a Table Tennis Robot",
+      "pdf_url": "https://arxiv.org/pdf/2502.00749v1",
+      "summary": "Table tennis robots gained traction over the last years and have become a popular research challenge for control and perception algorithms. Fast and accurate ball detection is crucial for enabling a robotic arm to rally the ball back successfully. So far, most table tennis robots use conventional, frame-based cameras for the perception pipeline. However, frame-based cameras suffer from motion blur if the frame rate is not high enough for fast-moving objects. Event-based cameras, on the other hand, do not have this drawback since pixels report changes in intensity asynchronously and independently, leading to an event stream with a temporal resolution on the order of us. To the best of our knowledge, we present the first real-time perception pipeline for a table tennis robot that uses only event-based cameras. We show that compared to a frame-based pipeline, event-based perception pipelines have an update rate which is an order of magnitude higher. This is beneficial for the estimation and prediction of the ball's position, velocity, and spin, resulting in lower mean errors and uncertainties. These improvements are an advantage for the robot control, which has to be fast, given the short time a table tennis ball is flying until the robot has to hit back.",
+      "published": "2025-02-02T10:56:37Z",
+      "comment": "This work has been submitted to the IEEE for possible publication",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Andreas Ziegler",
+        "Thomas Gossard",
+        "Arren Glover",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2204.01899v2",
+      "title": "MonoTrack: Shuttle trajectory reconstruction from monocular badminton video",
+      "pdf_url": "https://arxiv.org/pdf/2204.01899v2",
+      "summary": "Trajectory estimation is a fundamental component of racket sport analytics, as the trajectory contains information not only about the winning and losing of each point, but also how it was won or lost. In sports such as badminton, players benefit from knowing the full 3D trajectory, as the height of shuttlecock or ball provides valuable tactical information. Unfortunately, 3D reconstruction is a notoriously hard problem, and standard trajectory estimators can only track 2D pixel coordinates. In this work, we present the first complete end-to-end system for the extraction and segmentation of 3D shuttle trajectories from monocular badminton videos. Our system integrates badminton domain knowledge such as court dimension, shot placement, physical laws of motion, along with vision-based features such as player poses and shuttle tracking. We find that significant engineering efforts and model improvements are needed to make the overall system robust, and as a by-product of our work, improve state-of-the-art results on court recognition, 2D trajectory estimation, and hit recognition.",
+      "published": "2022-04-04T23:57:57Z",
+      "comment": "To appear in CVSports@CVPR 2022",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Paul Liu",
+        "Jui-Hsien Wang"
+      ]
+    },
+    {
+      "id": "2506.07860v1",
+      "title": "Egocentric Event-Based Vision for Ping Pong Ball Trajectory Prediction",
+      "pdf_url": "https://arxiv.org/pdf/2506.07860v1",
+      "summary": "In this paper, we present a real-time egocentric trajectory prediction system for table tennis using event cameras. Unlike standard cameras, which suffer from high latency and motion blur at fast ball speeds, event cameras provide higher temporal resolution, allowing more frequent state updates, greater robustness to outliers, and accurate trajectory predictions using just a short time window after the opponent's impact. We collect a dataset of ping-pong game sequences, including 3D ground-truth trajectories of the ball, synchronized with sensor data from the Meta Project Aria glasses and event streams. Our system leverages foveated vision, using eye-gaze data from the glasses to process only events in the viewer's fovea. This biologically inspired approach improves ball detection performance and significantly reduces computational latency, as it efficiently allocates resources to the most perceptually relevant regions, achieving a reduction factor of 10.81 on the collected trajectories. Our detection pipeline has a worst-case total latency of 4.5 ms, including computation and perception - significantly lower than a frame-based 30 FPS system, which, in the worst case, takes 66 ms solely for perception. Finally, we fit a trajectory prediction model to the estimated states of the ball, enabling 3D trajectory forecasting in the future. To the best of our knowledge, this is the first approach to predict table tennis trajectories from an egocentric perspective using event cameras.",
+      "published": "2025-06-09T15:22:55Z",
+      "comment": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), Nashville (TN), USA, 2025; 5th International Workshop on Event-Based Vision",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ivan Alberico",
+        "Marco Cannici",
+        "Giovanni Cioffi",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2604.04618v1",
+      "title": "Biologically Inspired Event-Based Perception and Sample-Efficient Learning for High-Speed Table Tennis Robots",
+      "pdf_url": "https://arxiv.org/pdf/2604.04618v1",
+      "summary": "Perception and decision-making in high-speed dynamic scenarios remain challenging for current robots. In contrast, humans and animals can rapidly perceive and make decisions in such environments. Taking table tennis as a typical example, conventional frame-based vision sensors suffer from motion blur, high latency and data redundancy, which can hardly meet real-time, accurate perception requirements. Inspired by the human visual system, event-based perception methods address these limitations through asynchronous sensing, high temporal resolution, and inherently sparse data representations. However, current event-based methods are still restricted to simplified, unrealistic ball-only scenarios. Meanwhile, existing decision-making approaches typically require thousands of interactions with the environment to converge, resulting in significant computational costs. In this work, we present a biologically inspired approach for high-speed table tennis robots, combining event-based perception with sample-efficient learning. On the perception side, we propose an event-based ball detection method that leverages motion cues and geometric consistency, operating directly on asynchronous event streams without frame reconstruction, to achieve robust and efficient detection in real-world rallies. On the decision-making side, we introduce a human-inspired, sample-efficient training strategy that first trains policies in low-speed scenarios, progressively acquiring skills from basic to advanced, and then adapts them to high-speed scenarios, guided by a case-dependent temporally adaptive reward and a reward-threshold mechanism. With the same training episodes, our method improves return-to-target accuracy by 35.8%. These results demonstrate the effectiveness of biologically inspired perception and decision-making for high-speed robotic systems.",
+      "published": "2026-04-06T12:10:34Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Ziqi Wang",
+        "Jingyue Zhao",
+        "Xun Xiao",
+        "Jichao Yang",
+        "Yaohua Wang",
+        "Shi Xu",
+        "Lei Wang",
+        "Huadong Dai"
+      ]
+    },
+    {
+      "id": "2506.06690v2",
+      "title": "SpikePingpong: Spike Vision-based Fast-Slow Pingpong Robot System",
+      "pdf_url": "https://arxiv.org/pdf/2506.06690v2",
+      "summary": "Learning to control high-speed objects in dynamic environments represents a fundamental challenge in robotics. Table tennis serves as an ideal testbed for advancing robotic capabilities in dynamic environments. This task presents two fundamental challenges: it requires a high-precision vision system capable of accurately predicting ball trajectories under complex dynamics, and it necessitates intelligent control strategies to ensure precise ball striking to target regions. High-speed object manipulation typically demands advanced visual perception hardware capable of capturing rapid motion with exceptional temporal resolution. Drawing inspiration from Kahneman's dual-system theory, where fast intuitive processing complements slower deliberate reasoning, there exists an opportunity to develop more robust perception architectures that can handle high-speed dynamics while maintaining accuracy. To this end, we present \\textit{\\textbf{SpikePingpong}}, a novel system that integrates spike-based vision with imitation learning for high-precision robotic table tennis. We develop a Fast-Slow system architecture where System 1 provides rapid ball detection and preliminary trajectory prediction with millisecond-level responses, while System 2 employs spike-oriented neural calibration for precise hittable position corrections. For strategic ball striking, we introduce Imitation-based Motion Planning And Control Technology, which learns optimal robotic arm striking policies through demonstration-based learning. Experimental results demonstrate that \\textit{\\textbf{SpikePingpong}} achieves a remarkable 92\\% success rate for 30 cm accuracy zones and 70\\% in the more challenging 20 cm precision targeting. This work demonstrates the potential of Fast-Slow architectures for advancing robotic capabilities in time-critical manipulation tasks.",
+      "published": "2025-06-07T07:04:48Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Hao Wang",
+        "Chengkai Hou",
+        "Xianglong Li",
+        "Yankai Fu",
+        "Chenxuan Li",
+        "Ning Chen",
+        "Gaole Dai",
+        "Jiaming Liu",
+        "Tiejun Huang",
+        "Shanghang Zhang"
+      ]
+    },
+    {
+      "id": "1907.03698v1",
+      "title": "TrackNet: A Deep Learning Network for Tracking High-speed and Tiny Objects in Sports Applications",
+      "pdf_url": "https://arxiv.org/pdf/1907.03698v1",
+      "summary": "Ball trajectory data are one of the most fundamental and useful information in the evaluation of players' performance and analysis of game strategies. Although vision-based object tracking techniques have been developed to analyze sport competition videos, it is still challenging to recognize and position a high-speed and tiny ball accurately. In this paper, we develop a deep learning network, called TrackNet, to track the tennis ball from broadcast videos in which the ball images are small, blurry, and sometimes with afterimage tracks or even invisible. The proposed heatmap-based deep learning network is trained to not only recognize the ball image from a single frame but also learn flying patterns from consecutive frames. TrackNet takes images with a size of $640\\times360$ to generate a detection heatmap from either a single frame or several consecutive frames to position the ball and can achieve high precision even on public domain videos. The network is evaluated on the video of the men's singles final at the 2017 Summer Universiade, which is available on YouTube. The precision, recall, and F1-measure of TrackNet reach $99.7\\%$, $97.3\\%$, and $98.5\\%$, respectively. To prevent overfitting, 9 additional videos are partially labeled together with a subset from the previous dataset to implement 10-fold cross-validation, and the precision, recall, and F1-measure are $95.3\\%$, $75.7\\%$, and $84.3\\%$, respectively. A conventional image processing algorithm is also implemented to compare with TrackNet. Our experiments indicate that TrackNet outperforms conventional method by a big margin and achieves exceptional ball tracking performance. The dataset and demo video are available at https://nol.cs.nctu.edu.tw/ndo3je6av9/.",
+      "published": "2019-07-08T16:08:43Z",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Yu-Chuan Huang",
+        "I-No Liao",
+        "Ching-Hsuan Chen",
+        "Ts\u00ec-U\u00ed \u0130k",
+        "Wen-Chih Peng"
+      ]
+    },
+    {
+      "id": "2306.14492v1",
+      "title": "A Badminton Recognition and Tracking System Based on Context Multi-feature Fusion",
+      "pdf_url": "https://arxiv.org/pdf/2306.14492v1",
+      "summary": "Ball recognition and tracking have traditionally been the main focus of computer vision researchers as a crucial component of sports video analysis. The difficulties, such as the small ball size, blurry appearance, quick movements, and so on, prevent many classic methods from performing well on ball detection and tracking. In this paper, we present a method for detecting and tracking badminton balls. According to the characteristics of different ball speeds, two trajectory clip trackers are designed based on different rules to capture the correct trajectory of the ball. Meanwhile, combining contextual information, two rounds of detection from coarse-grained to fine-grained are used to solve the challenges encountered in badminton detection. The experimental results show that the precision, recall, and F1-measure of our method, reach 100%, 72.6% and 84.1% with the data without occlusion, respectively.",
+      "published": "2023-06-26T08:07:56Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xinyu Wang",
+        "Jianwei Li"
+      ]
+    },
+    {
+      "id": "2403.12977v3",
+      "title": "SportsNGEN: Sustained Generation of Realistic Multi-player Sports Gameplay",
+      "pdf_url": "https://arxiv.org/pdf/2403.12977v3",
+      "summary": "We present a transformer decoder based sports simulation engine, SportsNGEN, trained on sports player and ball tracking sequences, that is capable of generating sustained gameplay and accurately mimicking the decision making of real players. By training on a large database of professional tennis tracking data, we demonstrate that simulations produced by SportsNGEN can be used to predict the outcomes of rallies, determine the best shot choices at any point, and evaluate counterfactual or what if scenarios to inform coaching decisions and elevate broadcast coverage. By combining the generated simulations with a shot classifier and logic to start and end rallies, the system is capable of simulating an entire tennis match. We evaluate SportsNGEN by comparing statistics of the simulations with those of real matches between the same players. We show that the model output sampling parameters are crucial to simulation realism and that SportsNGEN is probabilistically well-calibrated to real data. In addition, a generic version of SportsNGEN can be customized to a specific player by fine-tuning on the subset of match data that includes that player. Finally, we show qualitative results indicating the same approach works for football.",
+      "published": "2024-02-10T01:16:21Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "Proceedings of the 12th International Conference on Sport Sciences Research and Technology Support (icSPORTS 2024)",
+      "doi": "10.5220/0012892000003828",
+      "authors": [
+        "Lachlan Thorpe",
+        "Lewis Bawden",
+        "Karanjot Vendal",
+        "John Bronskill",
+        "Richard E. Turner"
+      ]
+    },
+    {
+      "id": "2306.08206v1",
+      "title": "Ball Trajectory Inference from Multi-Agent Sports Contexts Using Set Transformer and Hierarchical Bi-LSTM",
+      "pdf_url": "https://arxiv.org/pdf/2306.08206v1",
+      "summary": "As artificial intelligence spreads out to numerous fields, the application of AI to sports analytics is also in the spotlight. However, one of the major challenges is the difficulty of automated acquisition of continuous movement data during sports matches. In particular, it is a conundrum to reliably track a tiny ball on a wide soccer pitch with obstacles such as occlusion and imitations. Tackling the problem, this paper proposes an inference framework of ball trajectory from player trajectories as a cost-efficient alternative to ball tracking. We combine Set Transformers to get permutation-invariant and equivariant representations of the multi-agent contexts with a hierarchical architecture that intermediately predicts the player ball possession to support the final trajectory inference. Also, we introduce the reality loss term and postprocessing to secure the estimated trajectories to be physically realistic. The experimental results show that our model provides natural and accurate trajectories as well as admissible player ball possession at the same time. Lastly, we suggest several practical applications of our framework including missing trajectory imputation, semi-automated pass annotation, automated zoom-in for match broadcasting, and calculating possession-wise running performance metrics.",
+      "published": "2023-06-14T02:19:59Z",
+      "primary_category": "cs.MA",
+      "journal_ref": "Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2023)",
+      "doi": "10.1145/3580305.3599779",
+      "authors": [
+        "Hyunsung Kim",
+        "Han-Jun Choi",
+        "Chang Jo Kim",
+        "Jinsung Yoon",
+        "Sang-Ki Ko"
+      ]
+    },
+    {
+      "id": "2609.39300v1",
+      "title": "BMASH: Ball-Motion-Aware Soccer Header Spotting",
+      "pdf_url": "https://arxiv.org/pdf/2609.39300v1",
+      "summary": "Recent advances in computer vision have made broadcast sports videos increasingly useful for event analysis, performance assessment, and player-safety applications. In soccer, however, header spotting remains a challenging problem due to the subtle and short-lived nature of header events. This paper focuses on soccer header spotting: identifying moments in broadcast videos where the ball contacts a player's head. We first adapt and evaluate Video Swin as a strong action-recognition baseline for this task, and then introduce BMASH, a ball-motion-aware fusion framework that integrates detector-derived ball features. BMASH combines Video Swin action representations with ball-presence and motion features from frame-level soccer-ball detection, integrating player-action context with ball dynamics to distinguish headers from visually similar events. We evaluate BMASH using game-level splits with separate test matches and rotating validation folds, considering both centered-window classification and continuous full-video spotting. Results show that Video Swin provides a strong baseline for header spotting, while BMASH improves clip-level AP and ROC-AUC over the corresponding Video Swin baseline. In continuous full-video spotting, BMASH achieves a comparable event-level F1-performance with a different precision--recall trade-off.",
+      "published": "2026-09-30T08:43:50Z",
+      "comment": "9 pages, 4 figures, MMsports",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ahmed Endris Hasen",
+        "Muhammad Shahzad Khan",
+        "Nikolaos Passalis",
+        "Jenni Raitoharju"
+      ]
+    },
+    {
+      "id": "2404.06977v1",
+      "title": "Accurate Tennis Court Line Detection on Amateur Recorded Matches",
+      "pdf_url": "https://arxiv.org/pdf/2404.06977v1",
+      "summary": "Typically, tennis court line detection is done by running Hough-Line-Detection to find straight lines in the image, and then computing a transformation matrix from the detected lines to create the final court structure. We propose numerous improvements and enhancements to this algorithm, including using pretrained State-of-the-Art shadow-removal and object-detection ML models to make our line-detection more robust. Compared to the original algorithm, our method can accurately detect lines on amateur, dirty courts. When combined with a robust ball-tracking system, our method will enable accurate, automatic refereeing for amateur and professional tennis matches alike.",
+      "published": "2024-04-10T12:45:27Z",
+      "comment": "Accepted to 5th International conference on Image, Video Processing and Artificial Intelligence",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sameer Agrawal",
+        "Ragoth Sundararajan",
+        "Vishak Sagar"
+      ]
+    },
+    {
+      "id": "2511.04126v1",
+      "title": "Automated Tennis Player and Ball Tracking with Court Keypoints Detection (Hawk Eye System)",
+      "pdf_url": "https://arxiv.org/pdf/2511.04126v1",
+      "summary": "This study presents a complete pipeline for automated tennis match analysis. Our framework integrates multiple deep learning models to detect and track players and the tennis ball in real time, while also identifying court keypoints for spatial reference. Using YOLOv8 for player detection, a custom-trained YOLOv5 model for ball tracking, and a ResNet50-based architecture for court keypoint detection, our system provides detailed analytics including player movement patterns, ball speed, shot accuracy, and player reaction times. The experimental results demonstrate robust performance in varying court conditions and match scenarios. The model outputs an annotated video along with detailed performance metrics, enabling coaches, broadcasters, and players to gain actionable insights into the dynamics of the game.",
+      "published": "2025-11-06T07:18:54Z",
+      "comment": "14 pages, 11 figures, planning to submit for a coneference",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Venkata Manikanta Desu",
+        "Syed Fawaz Ali"
+      ]
+    },
+    {
+      "id": "2612.32768v1",
+      "title": "PhysLift: Monocular 3D Tennis Trajectory Reconstruction with Event-Conditioned Physical Constraints",
+      "pdf_url": "https://arxiv.org/pdf/2612.32768v1",
+      "summary": "Reconstructing the 3D tennis ball trajectory from monocular broadcast video can support coaching, analytics, and assistive officiating. However, monocular reconstruction is fundamentally challenged by depth ambiguity along the camera's viewing direction: the same 2D trajectory may correspond to substantially different 3D trajectories. Bounce and racket-hit events provide physical anchors that help constrain this ambiguity. Building on this insight, we propose PhysLift, which integrates constraints from bounce and racket-hit events with ball-flight physics to refine the 3D trajectory predicted by the 2D-to-3D lifting network. Progress on this task, however, is further limited by the lack of 3D ground truth: existing tennis ball datasets provide only 2D annotations and thus do not support direct evaluation of 3D reconstruction accuracy. To address this limitation, we collect the first public tennis dataset with per-frame 3D ball ground truth: 156 real ball tracks triangulated by a multi-camera motion-capture system. We further construct a simulated dataset of 30,000 rallies from the physical parameters of these real ball tracks. PhysLift attains mean 3D position errors of 0.641 m on real and 0.137 m on synthetic rallies, achieving state-of-the-art accuracy among existing methods.",
+      "published": "2026-12-17T09:54:14Z",
+      "comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 19 pages, 6 figures, 15 tables. Includes technical appendices A-G",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hongkang Cui",
+        "Kaiyan Zhang",
+        "Jianwei Liu"
+      ]
+    },
+    {
+      "id": "2204.06918v2",
+      "title": "SoccerNet-Tracking: Multiple Object Tracking Dataset and Benchmark in Soccer Videos",
+      "pdf_url": "https://arxiv.org/pdf/2204.06918v2",
+      "summary": "Tracking objects in soccer videos is extremely important to gather both player and team statistics, whether it is to estimate the total distance run, the ball possession or the team formation. Video processing can help automating the extraction of those information, without the need of any invasive sensor, hence applicable to any team on any stadium. Yet, the availability of datasets to train learnable models and benchmarks to evaluate methods on a common testbed is very limited. In this work, we propose a novel dataset for multiple object tracking composed of 200 sequences of 30s each, representative of challenging soccer scenarios, and a complete 45-minutes half-time for long-term tracking. The dataset is fully annotated with bounding boxes and tracklet IDs, enabling the training of MOT baselines in the soccer domain and a full benchmarking of those methods on our segregated challenge sets. Our analysis shows that multiple player, referee and ball tracking in soccer videos is far from being solved, with several improvement required in case of fast motion or in scenarios of severe occlusion.",
+      "published": "2022-04-14T12:22:12Z",
+      "comment": "Paper accepted for the CVsports workshop at CVPR2022. This document contains 8 pages + references",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/cvprw56347.2022.00393",
+      "authors": [
+        "Anthony Cioppa",
+        "Silvio Giancola",
+        "Adrien Deliege",
+        "Le Kang",
+        "Xin Zhou",
+        "Zhiyu Cheng",
+        "Bernard Ghanem",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2611.36413v1",
+      "title": "POINT: Robust Humanoid Tennis on Real-World Courts with Single-View Perception",
+      "pdf_url": "https://arxiv.org/pdf/2611.36413v1",
+      "summary": "Humanoid tennis requires accurate 3D perception and coordinated whole-body control, yet existing systems rely heavily on motion-capture infrastructure, limiting their deployment on ordinary courts. We present POINT, a unified perception-to-action framework that enables reactive humanoid tennis using a single external LiDAR and onboard proprioception. To recover continuous 3D world states from sparse, asynchronous observations, POINT combines multimodal humanoid localization with physics-guided ball tracking, integrating proprioceptive motion, contact constraints, and bounce-aware trajectory refinement. To address uncertain interception decisions, we further introduce an Outcome-Aware Interception Planner that learns contact-time preferences and employs a rollout-supervised Contact-Event World Model to predict racket-ball interactions and return outcomes. This enables execution-aware plan selection from online observations without privileged future information. Under simulated perception, POINT achieves a 79.0% task-return rate, compared with 53.9% for our LATENT reproduction. On a regulation-size outdoor tennis court, POINT achieves a 70% racket-contact rate and a 20% successful-return rate across 20 trials with unmodified balls traveling at approximately 13.1 m/s, despite restricted robot locomotion.",
+      "published": "2026-11-26T17:14:33Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yiming Ren",
+        "Yichuan Yu",
+        "Aoru Xue",
+        "Yujing Sun",
+        "Zhenxuan Wu",
+        "Gang Wang",
+        "Wenhan Liu",
+        "Feixiang Lu",
+        "Zhouye Chen",
+        "Yuexin Ma"
+      ]
+    },
+    {
+      "id": "2204.06859v1",
+      "title": "Semi-Supervised Training to Improve Player and Ball Detection in Soccer",
+      "pdf_url": "https://arxiv.org/pdf/2204.06859v1",
+      "summary": "Accurate player and ball detection has become increasingly important in recent years for sport analytics. As most state-of-the-art methods rely on training deep learning networks in a supervised fashion, they require huge amounts of annotated data, which are rarely available. In this paper, we present a novel generic semi-supervised method to train a network based on a labeled image dataset by leveraging a large unlabeled dataset of soccer broadcast videos. More precisely, we design a teacher-student approach in which the teacher produces surrogate annotations on the unlabeled data to be used later for training a student which has the same architecture as the teacher. Furthermore, we introduce three training loss parametrizations that allow the student to doubt the predictions of the teacher during training depending on the proposal confidence score. We show that including unlabeled data in the training process allows to substantially improve the performances of the detection network trained only on the labeled data. Finally, we provide a thorough performance study including different proportions of labeled and unlabeled data, and establish the first benchmark on the new SoccerNet-v3 detection task, with an mAP of 52.3%. Our code is available at https://github.com/rvandeghen/SST .",
+      "published": "2022-04-14T10:20:56Z",
+      "comment": "Paper accepted at the CVsports workshop at CVPR2022",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/cvprw56347.2022.00392",
+      "authors": [
+        "Renaud Vandeghen",
+        "Anthony Cioppa",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2602.12080v2",
+      "title": "PathCRF: Ball-Free Soccer Event Detection via Possession Path Inference from Player Trajectories",
+      "pdf_url": "https://arxiv.org/pdf/2602.12080v2",
+      "summary": "Despite recent advances in AI, event data collection in soccer still relies heavily on labor-intensive manual annotation. Although prior work has explored automatic event detection using player and ball trajectories, ball tracking also remains difficult to scale due to high infrastructural and operational costs. As a result, comprehensive data collection in soccer is largely confined to top-tier competitions, limiting the broader adoption of data-driven analysis in this domain. To address this challenge, this paper proposes PathCRF, a framework for detecting on-ball soccer events using only player tracking data. We model player trajectories as a fully connected dynamic graph and formulate event detection as the problem of selecting exactly one edge corresponding to the current possession state at each time step. To ensure logical consistency of the resulting edge sequence, we employ a Conditional Random Field (CRF) that forbids impossible transitions between consecutive edges, where emission and transition scores are dynamically computed from edge embeddings produced by a socio-temporal backbone architecture. During inference, the most probable edge sequence is obtained via Viterbi decoding, and events such as ball controls or passes are detected whenever the selected edge changes between adjacent time steps. Experiments show that PathCRF produces accurate, logically consistent possession paths, enabling reliable downstream analyses while substantially reducing the need for manual event annotation. The source code is available at https://github.com/hyunsungkim-ds/pathcrf.git.",
+      "published": "2026-02-12T15:37:31Z",
+      "primary_category": "cs.LG",
+      "journal_ref": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2026)",
+      "doi": "10.1145/3770855.3818152",
+      "authors": [
+        "Hyunsung Kim",
+        "Kunhee Lee",
+        "Sangwoo Seo",
+        "Sang-Ki Ko",
+        "Jinsung Yoon",
+        "Chanyoung Park"
+      ]
+    },
+    {
+      "id": "2204.04143v1",
+      "title": "Optical tracking in team sports",
+      "pdf_url": "https://arxiv.org/pdf/2204.04143v1",
+      "summary": "Sports analysis has gained paramount importance for coaches, scouts, and fans. Recently, computer vision researchers have taken on the challenge of collecting the necessary data by proposing several methods of automatic player and ball tracking. Building on the gathered tracking data, data miners are able to perform quantitative analysis on the performance of players and teams. With this survey, our goal is to provide a basic understanding for quantitative data analysts about the process of creating the input data and the characteristics thereof. Thus, we summarize the recent methods of optical tracking by providing a comprehensive taxonomy of conventional and deep learning methods, separately. Moreover, we discuss the preprocessing steps of tracking, the most common challenges in this domain, and the application of tracking data to sports teams. Finally, we compare the methods by their cost and limitations, and conclude the work by highlighting potential future research directions.",
+      "published": "2022-04-08T15:51:35Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "Journal of Quantitative Analysis in Sports 2022",
+      "doi": "10.1515/jqas-2020-0088",
+      "authors": [
+        "Pegah Rahimian",
+        "Laszlo Toka"
+      ]
+    },
+    {
+      "id": "2311.05237v2",
+      "title": "Widely Applicable Strong Baseline for Sports Ball Detection and Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2311.05237v2",
+      "summary": "In this work, we present a novel Sports Ball Detection and Tracking (SBDT) method that can be applied to various sports categories. Our approach is composed of (1) high-resolution feature extraction, (2) position-aware model training, and (3) inference considering temporal consistency, all of which are put together as a new SBDT baseline. Besides, to validate the wide-applicability of our approach, we compare our baseline with 6 state-of-the-art SBDT methods on 5 datasets from different sports categories. We achieve this by newly introducing two SBDT datasets, providing new ball annotations for two datasets, and re-implementing all the methods to ease extensive comparison. Experimental results demonstrate that our approach is substantially superior to existing methods on all the sports categories covered by the datasets. We believe our proposed method can play as a Widely Applicable Strong Baseline (WASB) of SBDT, and our datasets and codebase will promote future SBDT research. Datasets and codes are available at https://github.com/nttcom/WASB-SBDT .",
+      "published": "2023-11-09T09:39:12Z",
+      "comment": "BMVC2023. Code & dataset : https://github.com/nttcom/WASB-SBDT",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shuhei Tarashima",
+        "Muhammad Abdul Haq",
+        "Yushan Wang",
+        "Norio Tagawa"
+      ]
+    },
+    {
+      "id": "2308.16651v1",
+      "title": "SoccerNet 2023 Tracking Challenge -- 3rd place MOT4MOT Team Technical Report",
+      "pdf_url": "https://arxiv.org/pdf/2308.16651v1",
+      "summary": "The SoccerNet 2023 tracking challenge requires the detection and tracking of soccer players and the ball. In this work, we present our approach to tackle these tasks separately. We employ a state-of-the-art online multi-object tracker and a contemporary object detector for player tracking. To overcome the limitations of our online approach, we incorporate a post-processing stage using interpolation and appearance-free track merging. Additionally, an appearance-based track merging technique is used to handle the termination and creation of tracks far from the image boundaries. Ball tracking is formulated as single object detection, and a fine-tuned YOLOv8l detector with proprietary filtering improves the detection precision. Our method achieves 3rd place on the SoccerNet 2023 tracking challenge with a HOTA score of 66.27.",
+      "published": "2023-08-31T11:51:16Z",
+      "comment": "3 pages, 1 figure",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Gal Shitrit",
+        "Ishay Be'ery",
+        "Ido Yerhushalmy"
+      ]
+    },
+    {
+      "id": "1902.07304v1",
+      "title": "DeepBall: Deep Neural-Network Ball Detector",
+      "pdf_url": "https://arxiv.org/pdf/1902.07304v1",
+      "summary": "The paper describes a deep network based object detector specialized for ball detection in long shot videos. Due to its fully convolutional design, the method operates on images of any size and produces \\emph{ball confidence map} encoding the position of detected ball. The network uses hypercolumn concept, where feature maps from different hierarchy levels of the deep convolutional network are combined and jointly fed to the convolutional classification layer. This allows boosting the detection accuracy as larger visual context around the object of interest is taken into account. The method achieves state-of-the-art results when tested on publicly available ISSIA-CNR Soccer Dataset.",
+      "published": "2019-02-19T21:57:48Z",
+      "comment": "Conference: VISAPP 2019",
+      "primary_category": "cs.CV",
+      "journal_ref": "VISIGRAPP 2019 - Proceedings of the 14th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications, vol. 5, 2019, SciTePress, ISBN 978-989-758-354-4, p. 297-304",
+      "doi": "10.5220/0007348902970304",
+      "authors": [
+        "Jacek Komorowski",
+        "Grzegorz Kurzejamski",
+        "Grzegorz Sarwas"
+      ]
+    },
+    {
+      "id": "2512.15386v1",
+      "title": "See It Before You Grab It: Deep Learning-based Action Anticipation in Basketball",
+      "pdf_url": "https://arxiv.org/pdf/2512.15386v1",
+      "summary": "Computer vision and video understanding have transformed sports analytics by enabling large-scale, automated analysis of game dynamics from broadcast footage. Despite significant advances in player and ball tracking, pose estimation, action localization, and automatic foul recognition, anticipating actions before they occur in sports videos has received comparatively little attention. This work introduces the task of action anticipation in basketball broadcast videos, focusing on predicting which team will gain possession of the ball following a shot attempt. To benchmark this task, a new self-curated dataset comprising 100,000 basketball video clips, over 300 hours of footage, and more than 2,000 manually annotated rebound events is presented. Comprehensive baseline results are reported using state-of-the-art action anticipation methods, representing the first application of deep learning techniques to basketball rebound prediction. Additionally, two complementary tasks, rebound classification and rebound spotting, are explored, demonstrating that this dataset supports a wide range of video understanding applications in basketball, for which no comparable datasets currently exist. Experimental results highlight both the feasibility and inherent challenges of anticipating rebounds, providing valuable insights into predictive modeling for dynamic multi-agent sports scenarios. By forecasting team possession before rebounds occur, this work enables applications in real-time automated broadcasting and post-game analysis tools to support decision-making.",
+      "published": "2025-12-17T12:39:31Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Arnau Barrera Roy",
+        "Albert Clap\u00e9s Sintes"
+      ]
+    }
+  ]
+}

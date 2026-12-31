@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "results_count": 2,
+  "papers": [
+    {
+      "id": "2403.07598v2",
+      "title": "Mondrian: On-Device High-Performance Video Analytics with Compressive Packed Inference",
+      "pdf_url": "https://arxiv.org/pdf/2403.07598v2",
+      "summary": "In this paper, we present Mondrian, an edge system that enables high-performance object detection on high-resolution video streams. Many lightweight models and system optimization techniques have been proposed for resource-constrained devices, but they do not fully utilize the potential of the accelerators over dynamic, high-resolution videos. To enable such capability, we devise a novel Compressive Packed Inference to minimize per-pixel processing costs by selectively determining the necessary pixels to process and combining them to maximize processing parallelism. In particular, our system quickly extracts ROIs and dynamically shrinks them, reflecting the effect of the fast-changing characteristics of objects and scenes. It then intelligently combines such scaled ROIs into large canvases to maximize the utilization of inference accelerators such as GPU. Evaluation across various datasets, models, and devices shows Mondrian outperforms state-of-the-art baselines (e.g., input rescaling, ROI extractions, ROI extractions+batching) by 15.0-19.7% higher accuracy, leading to $\\times$6.65 higher throughput than frame-wise inference for processing various 1080p video streams. The code is available at https://github.com/snuhcs/mondrian.",
+      "published": "2024-03-12T12:35:12Z",
+      "comment": "Added code release URL",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Changmin Jeon",
+        "Seonjun Kim",
+        "Juheon Yi",
+        "Youngki Lee"
+      ]
+    },
+    {
+      "id": "2607.10098v1",
+      "title": "DynaFilter: Cloud-driven Dynamic Filtering for Satellite Edge Intelligence",
+      "pdf_url": "https://arxiv.org/pdf/2607.10098v1",
+      "summary": "Modern satellite edge systems, including those performing remote sensing tasks such object detection and tracking, are characterized by severely limited bandwidth and intermittent connections, making continuous data transmission to the cloud impractical. Existing edge-cloud systems, however, either require heavy pre-processing before analysis, for instance, full decompression of imagery data, or transmit all compressed data regardless of relevance. To address these challenges, we design DynaFilter, a dynamic filtering technique that enables satellite edge devices to perform selective region-of-interest (RoI) inference directly in the compressed-domain, without full decompression. Our key insight is that low-level compression syntax, specifically DC coefficients/AC energy in JPEG images and motion vectors in video streams, exhibits strong correlations with high-level semantic queries. By establishing a precise mapping between cloud query semantics and multimodal compressed-domain features, DynaFilter enables the edge to identify and transmit only relevant data associated to RoIs. Extensive evaluations show that DynaFilter reduces the total volume of pixel data for decoding and subsequent inference by 1.6x-7.1x for images, and achieves 92.0% bandwidth savings for video streams compared to state-of-the-art baselines. Furthermore, it decreases energy consumption by 43.1-88.6% on target devices and achieves a 1.6x-3.0x speedup in inference latency.",
+      "published": "2026-07-11T03:28:25Z",
+      "comment": "15 pages, 23 figures, accepted by ACM MobiCom 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ziyang Zhang",
+        "Jie Liu",
+        "Luca Mottola"
+      ]
+    }
+  ]
+}

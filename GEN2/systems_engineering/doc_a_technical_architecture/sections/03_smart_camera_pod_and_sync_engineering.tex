@@ -1,0 +1,107 @@
+\section{Hybrid Smart Camera Pod and Dual Synchronization Engineering}
+\label{sec:smart_pod}
+
+The Smart Camera Pod replaces GEN~1's unsynchronized rolling-shutter Raspberry Pi HQ assemblies with a rugged, dual-powered, hardware-triggered edge sensor node designed specifically for indoor sports lighting and rapid tripod or wall-rail mounting.
+
+\subsection{Optical Budget for Full-Court Indoor Volleyball}
+
+At a maximum attack velocity of $v = 35$\,m/s, a regulation volleyball ($21.0$\,cm diameter) moves 58\,cm per frame at 60\,FPS, or 29\,cm per frame at 120\,FPS. To avoid centroid bias caused by asymmetric motion-blur streaks and rolling-shutter skew~\cite{albl2020two}, the baseline pod specifies a Sony IMX296 global-shutter CMOS sensor ($1456 \times 1088$ active pixels, $3.45\,\mu$m pixel pitch, $1/2.9$\,in optical format, sensor active area $5.02 \times 3.75$\,mm)~\cite{raspberrypi2024gscam}, paired with a low-distortion C/CS-mount manual-iris lens.
+
+\subsubsection{Focal Length, Field of View, and Ball Pixel Diameter}
+
+For a pod mounted at an elevated court corner (3.0\,m outside the endline, 2.5\,m outside the sideline, 3.5\,m elevation), the slant range spans approximately $Z_{\min} = 3.8$\,m (nearest corner player) to $Z_{\max} = 22.8$\,m (diagonally opposite corner), with typical mid-court attack distance $Z_{\text{mid}} = 12.5$\,m. Using pinhole geometry $f_{\text{px}} = f_{\text{mm}} / p_{\mu\text{m}}$ (where $p = 3.45\,\mu$m), Table~\ref{tab:optical_budget} evaluates candidate CS-mount lenses.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm} c c c c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Lens ($f_{\text{mm}}$)} & \textbf{$f_{\text{px}}$} & \textbf{HFOV / VFOV} & \textbf{Ball @ 5\,m} & \textbf{Ball @ 12.5\,m} & \textbf{Ball @ 22.8\,m} & \textbf{Assessment} \\
+\midrule
+3.2\,mm & 928\,px & $76.2^\circ / 60.7^\circ$ & 39.0\,px & 15.6\,px & 8.5\,px & Captures full court + ceiling from tight gyms; small far ball \\
+4.0\,mm & 1159\,px & $64.2^\circ / 50.3^\circ$ & 48.7\,px & 19.5\,px & 10.7\,px & Best balance for 4-corner layout covering opposite half + net \\
+6.0\,mm & 1739\,px & $45.4^\circ / 35.0^\circ$ & 73.0\,px & 29.2\,px & 16.0\,px & Ideal for distant wall mounts ($>6$\,m behind baseline) \\
+\bottomrule
+\end{tabularx}
+\caption{IMX296 global-shutter optical budget across volleyball court slant ranges (ball diameter $D = 0.21$\,m).}
+\label{tab:optical_budget}
+\end{table}
+
+With a 4.0\,mm lens on each of four corners, the horizontal field of view ($64.2^\circ$) covers the full near half-court, net plane, and attack zone with generous overlap on the opposite side, keeping the ball between 11 and 49 pixels wide everywhere on the court—well above the 6--8\,px minimum detection floor required by multi-frame heatmap trackers like WASB and TOTNet~\cite{tarashima2023widely,xu2025totnet}. The IMX273 sensor ($1440 \times 1080$, up to 120\,FPS global shutter via GigE/USB3) is supported as an optical upgrade path for permanent venue installations targeting higher frame rates.
+
+\subsubsection{Exposure Time and Indoor LED Flicker Bounds}
+
+High-speed indoor gymnasium LED luminaires are typically driven by rectified 100\,Hz (Australia/Europe 50\,Hz mains) or 120\,Hz (North America 60\,Hz mains) PWM drivers. Using an ultra-short exposure ($<0.3$\,ms) risks inter-frame brightness strobing if asynchronous to mains frequency, whereas a long exposure ($>4$\,ms) creates excessive ball blur ($14$\,cm streak at 35\,m/s). The pod defaults to a $t_{\text{exp}} = 1.2$\,ms fixed global-shutter exposure with analog gain auto-bounded to $\le 18$\,dB using a wide-aperture $f/1.4$ lens. At $1.2$\,ms, a 35\,m/s spike streaks by 4.2\,cm (roughly 20\% of the ball diameter), preserving crisp heatmap localization while exposing the ball's instantaneous velocity direction as exploited by BlurBall~\cite{gossard2025blurball}. When severe LED banding is detected during startup, the operator can enable an optional 100\,Hz/120\,Hz flicker-safe preset ($t_{\text{exp}} = 2.0$\,ms, or exact 50/60\,Hz phase lock).
+
+\subsection{Pod Hardware Subsystem Architecture}
+
+Each baseline Smart Pod integrates the following components inside a compact machined-aluminum or vented PETG/ABS enclosure ($135 \times 95 \times 68$\,mm, mass $\sim 680$\,g without battery sled):
+\begin{itemize}
+    \item Image sensor: Official Raspberry Pi Global Shutter Camera (IMX296, CSI-2 2-lane ribbon, exposed \code{XTR}/\code{XVS}/\code{GND} solder pads)~\cite{raspberrypi2024gscam}. Note that CS-mount optics require removing the factory dust cap and setting back-focus cleanly via the focus-assist overlay inherited from GEN~1.
+    \item Host compute and AI accelerator: Raspberry Pi~5 (4\,GB or 8\,GB LPDDR4X) coupled to the Hailo-8 26\,INT8 TOPS M.2 module via PCIe Gen~3~\cite{raspberrypi2024aihatplus}. Because the Raspberry Pi~5 exposes a single PCIe lane externally, simultaneous Hailo-8 and NVMe operation uses either a dual-M.2 PCIe packet-switch HAT (split bandwidth remains ample for INT8 model DMA plus 5\,MB/s video writes) or a ruggedized USB 3.2 Gen~1 NVMe enclosure on one blue port (400\,MB/s sustained, $80\times$ headroom over a 40\,Mbps video shard). The USB 3.2 Gen~1 SSD path is adopted as the Phase~1 baseline because it keeps PCIe Gen~3 strictly dedicated to the Hailo-8 NPU and simplifies field SSD swapping.
+    \item Hardware video-encoding constraint (Pi~5 caveat): Unlike the Raspberry Pi~4 or NVIDIA Jetson Orin NX, the Raspberry Pi~5 omits a dedicated hardware H.264/H.265 encoder ASIC. Local shard recording uses multi-threaded NEON-accelerated \code{libx264}/\code{libx265} (or \code{ffmpeg} ultrafast preset, 1-second GOP with Intra-refresh) pinned to two isolated Cortex-A76 cores, targeting $720$p60 at 25\,Mbps or $1456\times 1088$ at 30\,Mbps when CPU headroom permits. Document~B Test Case \textbf{TC-03} quantitatively verifies CPU utilization and frame-drop counts under sustained 3.5-hour thermal load. If $1088$p60 encoding saturates the Pi~5 alongside pre/post-processing, the pod swaps seamlessly to the documented fallback: a Rockchip RK3588 co-processor with hardware 8K H.265 encoding~\cite{ultralytics2025rknn} or Jetson Orin NX 16\,GB pod for Tier~A+ permanent rigs.
+    \item Wireless link: Dual-band external RP-SMA antenna connected to an AX210-class or USB Wi-Fi 6E dongle (6\,GHz band, 80\,MHz channel), avoiding the crowded 2.4\,GHz and 5\,GHz bands saturated by spectator smartphones in indoor arenas.
+    \item Power-ORing and battery sled: An integrated IEEE 802.3at PoE+ splitter (delivering regulated 5.1\,V / 5\,A over USB-C) feeds an ideal-diode power-ORing board paired with a hot-swappable V-mount or rail-mounted 65\,W USB-C PD power bank (20{,}000\,mAh / 74\,Wh). At an expected pod power draw of 14--17\,W continuous (Pi~5 ~6\,W + Hailo-8 ~4\,W + SSD ~2\,W + Wi-Fi 6E/RF ~2\,W + converter loss ~2\,W), a single 74\,Wh pack sustains 4.3 to 5.2 hours of continuous operation—comfortably exceeding \textbf{SYS-REQ-13} ($\ge 3.5$\,hr). Plugging in PoE+ automatically takes load priority over the battery with zero reboot.
+    \item Status UI and mounting: Standard $1/4$\,in-20 and $3/8$\,in-16 stainless threaded tripod inserts on base and rear faces, an M8 safety-tether eyelet for overhead wall clamps, a recessed OLED mini-status display (IP, mode, FPS, battery \%, SSD free GB, sync jitter), and a high-visibility tricolor LED ring visible from the scorer's bench.
+\end{itemize}
+
+\subsection{Dual Hardware Synchronization Architecture (RF \code{XTR} + PoE PTP)}
+
+Triangulating a 35\,m/s spike to within 3.5\,cm mandates inter-camera exposure alignment better than 1.0\,ms, and ideally under 50\,$\mu$s (35\,m/s $\times$ 50\,$\mu$s = 1.75\,mm ball travel between views). Figure~\ref{fig:dual_sync_design} shows the dual synchronization engine embedded in every Smart Pod.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.95cm,
+    blk/.style={rectangle, rounded corners=2pt, draw=sunnavy, fill=sunlight, line width=0.65pt, text width=3.05cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    mux/.style={rectangle, rounded corners=2pt, draw=sunamber, fill=sunamber!10, line width=0.8pt, text width=2.45cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    hw/.style={rectangle, rounded corners=2pt, draw=sungreen!80!black, fill=sungreen!7, line width=0.7pt, text width=3.05cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, color=sunnavy},
+    sarr/.style={-{Stealth[length=1.8mm]}, dashed, semithick, color=sunamber}
+]
+    % Left inputs cleanly stacked
+    \node[blk] (rf) {\textbf{Wireless Sync Rx}\\Sub-GHz / 2.4\,GHz FSK\\Low-latency beacon +\\seq \# counter};
+    \node[blk, below=1.05cm of rf] (ptp) {\textbf{Wired PoE PTP}\\IEEE 1588 \code{linuxptp}\\HW timestamped PHY\\1PPS / timerfd alarm};
+
+    % MCU Discipline placed cleanly right of midpoint
+    \node[mux, right=1.35cm of $(rf.east)!0.5!(ptp.east)$] (mcu) {\textbf{RP2040 / Pico}\\Clock Discipline\\\& Mode Mux\\(auto-failover)};
+
+    % Exposure Generator
+    \node[blk, right=1.25cm of mcu] (gen) {\textbf{Trigger Shaper}\\60.000\,Hz pulse\\Low = $t_{\text{exp}}-14.26\,\mu$s\\Seq timestamp latch};
+
+    % Sensor
+    \node[hw, right=1.25cm of gen] (cam) {\textbf{IMX296 Sensor}\\\code{XTR} External Trig\\Global shutter reset\\Simultaneous frame};
+
+    % Frame Metadata
+    \node[hw, below=0.95cm of cam] (tag) {\textbf{Pi 5 Frame Tagger}\\Matches \code{seq\_id} +\\kernel monotonic ts\\to DMA-BUF handle};
+
+    % Arrows
+    \draw[sarr] (rf.east) -| (mcu.north) node[pos=0.35, above, font=\tiny\color{sunamber}] {$<50\,\mu$s};
+    \draw[arr] (ptp.east) -| (mcu.south) node[pos=0.35, below, font=\tiny\color{sunnavy}] {$<10\,\mu$s (priority)};
+    \draw[arr] (mcu.east) -- (gen.west) node[midway, above, font=\tiny] {locked tick};
+    \draw[arr] (gen.east) -- (cam.west) node[midway, above, font=\tiny] {\code{XTR} pin};
+    \draw[arr] (gen.south) |- (tag.west) node[pos=0.68, below, font=\tiny] {UART/SPI \code{seq\_id}};
+    \draw[arr] (cam.south) -- (tag.north) node[midway, right, font=\tiny] {CSI-2};
+
+    % Timing strip cleanly below lowest box (tag)
+    \node[rectangle, draw=sunborder, fill=white, below=1.15cm of ptp, anchor=north west, xshift=-0.1cm, text width=15.0cm, inner sep=5pt, font=\scriptsize, align=left] (timing) {
+        \textbf{Exposure Timing Law (Sony IMX296 External Trigger Mode):}\;
+        Each falling edge on \code{XTR} latches a new exposure; total exposure equals $(\text{low pulse width} + 14.26\,\mu\text{s})$. For $t_{\text{exp}} = 1{,}200\,\mu\text{s}$ at 60\,Hz ($16{,}666.7\,\mu\text{s}$ period), the Pico pulls \code{XTR} low for $1{,}185.7\,\mu\text{s}$ and holds high for $15{,}481.0\,\mu\text{s}$. The monotonic 32-bit \code{sync\_seq\_id} counter prevents off-by-one frame pairing across cameras.
+    };
+\end{tikzpicture}
+}
+\caption{Smart Camera Pod dual synchronization circuit supporting seamless transition between wired IEEE 1588 PTP and wireless RF \code{XTR} hardware triggering.}
+\label{fig:dual_sync_design}
+\end{figure}
+
+\begin{itemize}
+    \item Mode 1 — Wired IEEE 1588 PTP (Priority Default on PoE): When the Ethernet link comes up against the Hub's PoE+ switch, \code{ptp4l} and \code{phc2sys} lock each pod's hardware clock to the Hub grandmaster within $<10\,\mu$s~\cite{pedretti2018nanosecond,ghosh2026ptp}. The pod's RP2040 trigger controller phase-locks its 60.000\,Hz \code{XTR} pulse train to the disciplined UTC epoch (triggering simultaneously at $t \bmod \frac{1}{60} = 0$). Standard PTP security considerations against asymmetric path delays are mitigated by keeping cameras on a dedicated isolated Layer-2 VLAN inside the Hub switch~\cite{karthik2020robust,finkenzeller2024ptpsec}.
+    \item Mode 2 — Wireless RF Hardware Trigger (Battery Operation): When operating cable-free, the Central Hub broadcasts a deterministic fixed-length hardware sync beacon at 10\,Hz (plus a 1\,Hz epoch discipline frame) over a dedicated narrowband 915\,MHz (AU/US ISM band) or 2.4\,GHz FSK transceiver module (completely isolated from Wi-Fi 6E traffic). Using hardware packet-detect interrupt pins (no OS scheduler jitter), each pod's RP2040 runs a lightweight PLL to interpolate 60.000\,Hz \code{XTR} pulses between beacons with crystal drift under $\pm 2$\,ppm ($\le 2\,\mu$s over 1 second), maintaining $<50\,\mu$s inter-camera shutter skew even across a 25\,m gymnasium~\cite{raspberrypi2024gscam}.
+    \item Automatic Failover and Sequence Matching: Every pulse increments a 32-bit \code{sync\_seq\_id} latched via UART/SPI to the Pi~5 frame tagger. If a PoE cable is accidentally unplugged mid-match, the ideal-diode battery sled prevents reboot and the RP2040 holds phase via local crystal PLL while re-locking to the RF beacon within 200\,ms, keeping \code{sync\_seq\_id} continuous without dropping frame pairing.
+\end{itemize}
+
+\subsection{Thermal Management and Enclosure Design}
+
+Indoor gymnasiums frequently reach $30$--$35^\circ$C ambient during summer Queensland tournaments, and pods sit in direct air pockets near roof trusses. The aluminum front-plate heatsink conducts heat away from the Pi~5 SoC and Hailo-8 M.2 thermal pad directly into external fins, assisted by a temperature-curved PWM 40\,mm quiet blower keeping silicon junction temperatures below $72^\circ$C under continuous 3.5-hour load (throttling begins at $80$--$85^\circ$C). Air intakes include snap-in mesh dust filters and downward-angled rain/sweat-splash louvers. Total weight per mounted pod including battery sled stays under 1.05\,kg, keeping standard lightweight aluminum tripod stands stable without sandbagging.

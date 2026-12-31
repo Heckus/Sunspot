@@ -1,0 +1,104 @@
+\section{Central Portable Edge Hub, Audio Sensing, and Network Fabric}
+\label{sec:hub_network}
+
+The Central Portable Edge Hub sits next to the scorer's bench inside a padded, vented carrying case (roughly $340 \times 260 \times 130$\,mm, under 3.8\,kg). It serves five simultaneous roles: (1) network fabric and PoE+ power source, (2) precision time master (both PTP grandmaster and RF trigger transmitter), (3) court acoustic sensor node, (4) real-time multi-view 3D fusion and match-scoring computer, and (5) primary \code{.sunspot} archive vault and post-match shard collector.
+
+\subsection{Hub Hardware Configuration}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Subsystem} & \textbf{Baseline Selection (Topology A / A+)} & \textbf{Function \& Scaling Option} \\
+\midrule
+Main Compute Module & NVIDIA Jetson Orin Nano Super (8\,GB, 67\,INT8 TOPS*, 102\,GB/s LPDDR5)~\cite{nvidia2024jetsonorinnanosuper} & Runs DLT, EKF, ByteTrack, PARSeq, whistle DSP, FIVB FSM, Zenoh, WebTransport. Upgrade to Orin NX 16\,GB if hosting multi-cam Live Preview decode. \\
+Ethernet & 5-port GbE Managed PoE+ Switch (IEEE 802.3at, 120\,W budget) & Powers up to 4 Smart Pods over single Cat6 cables (up to 30\,W/port) + isolated VLAN for deterministic IEEE 1588 PTP. \\
+Wireless Fabric & Dedicated 6\,GHz Wi-Fi 6E AP (Tri-band, 2$\times$2 MIMO, bridge mode) & Hosts private SSID for wireless Smart Pods (50\,kbps live telemetry + fast post-match shard pull) and coach WebGPU tablets. \\
+Sync Master Board & RP2040 / STM32 + Sub-GHz/2.4\,GHz RF Tx + PTP clock interface & Broadcasts 10\,Hz hardware RF sync beacons when wireless; drives PTP grandmaster epoch alignment when wired. \\
+Court Acoustic Sensor & USB Class-Compliant ADC + weather-resistant boundary mic (or XLR mini) & Captures 48\,kHz mono PCM for referee whistle detection ($2.5$--$4.5$\,kHz) and spike/floor impact onset timestamps. \\
+Archive Vault Storage & 2\,TB PCIe Gen 4 NVMe SSD (removable tool-less carrier) & Stores live MCAP database + 4-pod pulled video shards (~45--72\,GB per 90-min match; holds 25+ matches). \\
+Power Supply & AC 100--240\,V mains + optional 148\,Wh LiFePO4 UPS pack & Keeps hub and PoE switch alive through brief venue power flickers; 3.5+\,hr runtime if running pure wireless + battery. \\
+\bottomrule
+\end{tabularx}
+\caption{Central Portable Edge Hub hardware bill of subsystems (*NVIDIA sparse INT8 TOPS).}
+\label{tab:hub_hw}
+\end{table}
+
+\subsection{Transport Middleware: Eclipse Zenoh and iceoryx2}
+
+GEN~1 wrapped single-camera nodes inside Dockerized ROS~2 Humble using CycloneDDS, which introduced heavy discovery overhead and socket serialization copies~\cite{kronauer2021latency,lee2025optimizing}. GEN~2 eliminates DDS entirely on the courtside network:
+\begin{itemize}
+    \item Pod-to-Hub network bus (Eclipse Zenoh): Selected for minimal discovery traffic, native loss-tolerant routing across Wi-Fi and Ethernet, and zero-broker peer-to-peer mode~\cite{eclipse2025zenoh,chovet2024performanc,lee2026three}. Each Smart Pod publishes serialized FlatBuffers payloads over a structured topic namespace:
+    \begin{itemize}
+        \item \code{sunspot/pod/\{id\}/obs60} — 60\,Hz \code{PodFrameObservation} (ball heatmap candidates, player boxes, 17-keypoint 2D poses, \code{sync\_seq\_id}, timestamp). Reliability: best-effort, drop-oldest (prevents TCP head-of-line stalling).
+        \item \code{sunspot/pod/\{id\}/calib} — On-demand/periodic camera intrinsics, \code{PnLCalib} extrinsics, and reprojection residual. Reliability: reliable.
+        \item \code{sunspot/pod/\{id\}/health} — 1\,Hz telemetry (battery \%, SSD free GB, CPU/NPU temp, sync mode, measured clock skew in $\mu$s, drop counter). Reliability: reliable.
+        \item \code{sunspot/pod/\{id\}/shard\_ctrl} — RPC control endpoint to start/stop match recording and stream \code{.mkv} shards post-match.
+    \end{itemize}
+    \item Intra-Hub zero-copy IPC (iceoryx2): On the Central Hub, separate OS processes (Zenoh ingest, audio whistle DSP, C++/Rust 3D fusion + FIVB state machine, MCAP recorder, WebTransport server) exchange fixed-size binary structs over lock-free shared-memory pools using Eclipse iceoryx2~\cite{eclipse2025iceoryx2}. Avoiding single-process Python threading eliminates the GIL contention measured in multi-camera vision pipelines~\cite{mandal2026mitigating}.
+    \item Optional diagnostic video preview (MediaMTX): Live video is never required for 60\,Hz tracking or WebGPU rendering. When positioning cameras during setup, the operator toggles a low-resolution preview stream (480p15, 0.5\,Mbps/pod H.264) routed via MediaMTX SRT ingest to WebRTC (WHEP) inside the setup tab~\cite{mediamtx2025docs}. Preview streams shut off automatically once Match Active is engaged, keeping Wi-Fi airtime spotless.
+\end{itemize}
+
+\subsection{Complete Multi-Camera Data-Rate and Bandwidth Budgets}
+
+Table~\ref{tab:topo_a_plus_bandwidth} separates live real-time bandwidth from post-match archival transfer rates, confirming why wireless live operation achieves complete immunity to gymnasium RF congestion while still delivering broadcast-grade video for the home 4DGS studio.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} r r >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stream Type} & \textbf{1 Pod} & \textbf{4 Pods} & \textbf{Medium} & \textbf{Operational Impact} \\
+\midrule
+Live 2D Observations (FlatBuffers) & 48\,kbps & 0.19\,Mbps & Wi-Fi 6E or PoE & $<0.1\%$ airtime; zero congestion stalls \\
+Live Health + Sync Heartbeat & 4\,kbps & 16\,kbps & Wi-Fi 6E or PoE & 1\,Hz dashboard status \& skew alert \\
+Setup Preview (toggle off in match) & 0.50\,Mbps & 2.00\,Mbps & Wi-Fi 6E / SRT & Camera aiming \& focus check only \\
+Court Audio (48\,kHz 16-bit mono) & -- & 0.77\,Mbps & Local Hub USB & Whistle DSP + saved into \code{.sunspot} \\
+WebGPU Live Telemetry (Hub $\to$ Tablet) & -- & 0.35\,Mbps & Wi-Fi 6E QUIC & Scales to 10+ coaches' tablets smoothly \\
+Local Video Shard (H.265 Intra-refresh) & 25--40\,Mbps & 100--160\,Mbps & Local Pod SSD & Zero wireless airtime during live play \\
+Post-Match 90-min Match Archive Size & 17--27\,GB & 68--108\,GB & Local SSD $\to$ Hub & Full match pulls in 6--10\,min over Wi-Fi 6E (~180\,MB/s agg.) or 11--17\,min over 1\,GbE \\
+\bottomrule
+\end{tabularx}
+\caption{SUNSPOT GEN 2 live vs.\ archival bandwidth budget (comparing against 12\,Gbps raw uncompressed 1080p60 RGB24 across 4 cameras).}
+\label{tab:topo_a_plus_bandwidth}
+\end{table}
+
+\subsection{End-to-End Glass-to-WebGPU Live Latency Budget}
+
+To satisfy \textbf{SYS-REQ-05} ($\le 35$\,ms P95 glass-to-WebGPU render), every millisecond across the synchronous 60\,Hz live path must be budgeted tightly with zero unnecessary buffering. Table~\ref{tab:live_latency} allocates the stage-by-stage latency budget contrasting against GEN~1's 850--900+\,ms loop.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Live Pipeline Stage} & \textbf{Target (ms)} & \textbf{P95 Cap (ms)} & \textbf{Engineering Enabler} \\
+\midrule
+1. Global Shutter Mid-Exposure $\to$ CSI Readout & 4.5 & 6.0 & IMX296 1.2\,ms exp + fast sensor readout \\
+2. Zero-Copy ISP / DMA-BUF Handoff & 0.6 & 1.0 & \code{libcamera} DMA-BUF straight to HailoRT / NVMM \\
+3. On-Pod 2D Inference (DETR + WASB + Pose) & 9.5 & 12.0 & Hailo-8 26\,TOPS INT8 parallel scheduling \\
+4. FlatBuffers Pack + Zenoh Wireless Hop & 2.2 & 4.0 & Dedicated 6\,GHz Wi-Fi 6E (0.05\,Mbps payload) \\
+5. Hub Sync Pairing ($\pm 1$ frame jitter buf.) & 1.5 & 3.0 & \code{sync\_seq\_id} hash map; drops stragglers $>4$\,ms \\
+6. DLT + Aero EKF + ByteTrack + FIVB FSM & 1.8 & 3.0 & Native Rust / C++ linear algebra, no GIL \\
+7. WebTransport QUIC Datagram to Tablet & 2.5 & 4.5 & HTTP/3 UDP datagram (no TCP head-of-line) \\
+8. Three.js WebGPU Frame Render (60\,Hz) & 3.5 & 5.5 & Pre-allocated GPU buffers; ballistic interp. \\
+\midrule
+\textbf{Total Glass-to-WebGPU (typical / capped)} & \textbf{26.1\,ms} & \textbf{35.0\,ms*} & \textbf{$\sim$30$\times$ faster than GEN~1 (850--900+\,ms)} \\
+\bottomrule
+\end{tabularx}
+\caption{Live 60\,Hz glass-to-WebGPU latency budget (*independent stage P95s do not sum linearly; RSS + measured end-to-end validation in \textbf{TC-09} targets $\le 35$\,ms P95).}
+\label{tab:live_latency}
+\end{table}
+
+\subsection{Court Acoustic Whistle and Impact Sub-System}
+
+Visual cues alone cannot immediately distinguish a referee calling a double-contact, four-hit, or centerline foot fault before the ball touches the floor. A weather-resistant boundary condenser microphone mounted at the Hub or clamped near the referee stand streams 48\,kHz 16-bit mono PCM over USB audio into a dedicated lightweight DSP worker on the Hub:
+\begin{itemize}
+    \item Whistle detector: Computes 10\,ms-hop STFT frames (512-point Hann window) monitoring narrowband tonal energy concentration in the standard referee pea/electronic whistle band ($2.5$--$4.5$\,kHz), combined with a high harmonic-to-noise ratio gate ($\ge 14$\,dB above local gym background spectrum across a 120\,ms minimum sustain). An optional lightweight 1D-CNN classifier (exported to ONNX, $<0.3$\,ms CPU) suppresses cheering, shoe squeaks, and PA buzzers.
+    \item Ball-impact onset transient: Tracks sharp broadband energy bursts (150\,Hz--2\,kHz) correlated in time ($\pm 30$\,ms) with detected 3D ball acceleration spikes to refine exact frame timing of serves and spikes, inspired by multimodal sports audio spotting~\cite{gautam2024soccernet}.
+\end{itemize}
+Every detected whistle emits an \code{AudioEvent} packet over iceoryx2 tagged with the hub's PTP-synchronized nanosecond clock, allowing the FIVB state machine to freeze live play immediately and queue a subtle amber prompt on the coach's tablet if the cause was non-visual.

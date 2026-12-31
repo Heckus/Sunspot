@@ -1,0 +1,58 @@
+{
+  "status": "success",
+  "results_count": 2,
+  "papers": [
+    {
+      "id": "2408.00714v2",
+      "title": "SAM 2: Segment Anything in Images and Videos",
+      "pdf_url": "https://arxiv.org/pdf/2408.00714v2",
+      "summary": "We present Segment Anything Model 2 (SAM 2), a foundation model towards solving promptable visual segmentation in images and videos. We build a data engine, which improves model and data via user interaction, to collect the largest video segmentation dataset to date. Our model is a simple transformer architecture with streaming memory for real-time video processing. SAM 2 trained on our data provides strong performance across a wide range of tasks. In video segmentation, we observe better accuracy, using 3x fewer interactions than prior approaches. In image segmentation, our model is more accurate and 6x faster than the Segment Anything Model (SAM). We believe that our data, model, and insights will serve as a significant milestone for video segmentation and related perception tasks. We are releasing our main model, dataset, as well as code for model training and our demo.",
+      "published": "2024-08-01T17:00:08Z",
+      "comment": "Website: https://ai.meta.com/sam2",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nikhila Ravi",
+        "Valentin Gabeur",
+        "Yuan-Ting Hu",
+        "Ronghang Hu",
+        "Chaitanya Ryali",
+        "Tengyu Ma",
+        "Haitham Khedr",
+        "Roman R\u00e4dle",
+        "Chloe Rolland",
+        "Laura Gustafson",
+        "Eric Mintun",
+        "Junting Pan",
+        "Kalyan Vasudev Alwala",
+        "Nicolas Carion",
+        "Chao-Yuan Wu",
+        "Ross Girshick",
+        "Piotr Doll\u00e1r",
+        "Christoph Feichtenhofer"
+      ]
+    },
+    {
+      "id": "2304.02643v1",
+      "title": "Segment Anything",
+      "pdf_url": "https://arxiv.org/pdf/2304.02643v1",
+      "summary": "We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation. Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting images. The model is designed and trained to be promptable, so it can transfer zero-shot to new image distributions and tasks. We evaluate its capabilities on numerous tasks and find that its zero-shot performance is impressive -- often competitive with or even superior to prior fully supervised results. We are releasing the Segment Anything Model (SAM) and corresponding dataset (SA-1B) of 1B masks and 11M images at https://segment-anything.com to foster research into foundation models for computer vision.",
+      "published": "2023-04-05T17:59:46Z",
+      "comment": "Project web-page: https://segment-anything.com",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Alexander Kirillov",
+        "Eric Mintun",
+        "Nikhila Ravi",
+        "Hanzi Mao",
+        "Chloe Rolland",
+        "Laura Gustafson",
+        "Tete Xiao",
+        "Spencer Whitehead",
+        "Alexander C. Berg",
+        "Wan-Yen Lo",
+        "Piotr Doll\u00e1r",
+        "Ross Girshick"
+      ]
+    }
+  ]
+}

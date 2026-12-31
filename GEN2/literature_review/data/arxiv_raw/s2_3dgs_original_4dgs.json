@@ -1,0 +1,255 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2308.04079v1",
+      "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+      "pdf_url": "https://arxiv.org/pdf/2308.04079v1",
+      "summary": "Radiance Field methods have recently revolutionized novel-view synthesis of scenes captured with multiple photos or videos. However, achieving high visual quality still requires neural networks that are costly to train and render, while recent faster methods inevitably trade off speed for quality. For unbounded and complete scenes (rather than isolated objects) and 1080p resolution rendering, no current method can achieve real-time display rates. We introduce three key elements that allow us to achieve state-of-the-art visual quality while maintaining competitive training times and importantly allow high-quality real-time (>= 30 fps) novel-view synthesis at 1080p resolution. First, starting from sparse points produced during camera calibration, we represent the scene with 3D Gaussians that preserve desirable properties of continuous volumetric radiance fields for scene optimization while avoiding unnecessary computation in empty space; Second, we perform interleaved optimization/density control of the 3D Gaussians, notably optimizing anisotropic covariance to achieve an accurate representation of the scene; Third, we develop a fast visibility-aware rendering algorithm that supports anisotropic splatting and both accelerates training and allows realtime rendering. We demonstrate state-of-the-art visual quality and real-time rendering on several established datasets.",
+      "published": "2023-08-08T06:37:06Z",
+      "comment": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+      "primary_category": "cs.GR",
+      "journal_ref": "ACM Transactions on Graphics, volume 42(4), July 2023",
+      "authors": [
+        "Bernhard Kerbl",
+        "Georgios Kopanas",
+        "Thomas Leimk\u00fchler",
+        "George Drettakis"
+      ]
+    },
+    {
+      "id": "2503.16710v1",
+      "title": "4D Gaussian Splatting SLAM",
+      "pdf_url": "https://arxiv.org/pdf/2503.16710v1",
+      "summary": "Simultaneously localizing camera poses and constructing Gaussian radiance fields in dynamic scenes establish a crucial bridge between 2D images and the 4D real world. Instead of removing dynamic objects as distractors and reconstructing only static environments, this paper proposes an efficient architecture that incrementally tracks camera poses and establishes the 4D Gaussian radiance fields in unknown scenarios by using a sequence of RGB-D images. First, by generating motion masks, we obtain static and dynamic priors for each pixel. To eliminate the influence of static scenes and improve the efficiency on learning the motion of dynamic objects, we classify the Gaussian primitives into static and dynamic Gaussian sets, while the sparse control points along with an MLP is utilized to model the transformation fields of the dynamic Gaussians. To more accurately learn the motion of dynamic Gaussians, a novel 2D optical flow map reconstruction algorithm is designed to render optical flows of dynamic objects between neighbor images, which are further used to supervise the 4D Gaussian radiance fields along with traditional photometric and geometric constraints. In experiments, qualitative and quantitative evaluation results show that the proposed method achieves robust tracking and high-quality view synthesis performance in real-world environments.",
+      "published": "2025-03-20T21:08:08Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yanyan Li",
+        "Youxu Fang",
+        "Zunjie Zhu",
+        "Kunyi Li",
+        "Yong Ding",
+        "Federico Tombari"
+      ]
+    },
+    {
+      "id": "2403.10147v2",
+      "title": "GGRt: Towards Pose-free Generalizable 3D Gaussian Splatting in Real-time",
+      "pdf_url": "https://arxiv.org/pdf/2403.10147v2",
+      "summary": "This paper presents GGRt, a novel approach to generalizable novel view synthesis that alleviates the need for real camera poses, complexity in processing high-resolution images, and lengthy optimization processes, thus facilitating stronger applicability of 3D Gaussian Splatting (3D-GS) in real-world scenarios. Specifically, we design a novel joint learning framework that consists of an Iterative Pose Optimization Network (IPO-Net) and a Generalizable 3D-Gaussians (G-3DG) model. With the joint learning mechanism, the proposed framework can inherently estimate robust relative pose information from the image observations and thus primarily alleviate the requirement of real camera poses. Moreover, we implement a deferred back-propagation mechanism that enables high-resolution training and inference, overcoming the resolution constraints of previous methods. To enhance the speed and efficiency, we further introduce a progressive Gaussian cache module that dynamically adjusts during training and inference. As the first pose-free generalizable 3D-GS framework, GGRt achieves inference at $\\ge$ 5 FPS and real-time rendering at $\\ge$ 100 FPS. Through extensive experimentation, we demonstrate that our method outperforms existing NeRF-based pose-free techniques in terms of inference speed and effectiveness. It can also approach the real pose-based 3D-GS methods. Our contributions provide a significant leap forward for the integration of computer vision and computer graphics into practical applications, offering state-of-the-art results on LLFF, KITTI, and Waymo Open datasets and enabling real-time rendering for immersive experiences.",
+      "published": "2024-03-15T09:47:35Z",
+      "comment": "Project page: https://3d-aigc.github.io/GGRt",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hao Li",
+        "Yuanyuan Gao",
+        "Chenming Wu",
+        "Dingwen Zhang",
+        "Yalun Dai",
+        "Chen Zhao",
+        "Haocheng Feng",
+        "Errui Ding",
+        "Jingdong Wang",
+        "Junwei Han"
+      ]
+    },
+    {
+      "id": "2502.03228v2",
+      "title": "GARAD-SLAM: 3D GAussian splatting for Real-time Anti Dynamic SLAM",
+      "pdf_url": "https://arxiv.org/pdf/2502.03228v2",
+      "summary": "The 3D Gaussian Splatting (3DGS)-based SLAM system has garnered widespread attention due to its excellent performance in real-time high-fidelity rendering. However, in real-world environments with dynamic objects, existing 3DGS-based SLAM systems often face mapping errors and tracking drift issues. To address these problems, we propose GARAD-SLAM, a real-time 3DGS-based SLAM system tailored for dynamic scenes. In terms of tracking, unlike traditional methods, we directly perform dynamic segmentation on Gaussians and map them back to the front-end to obtain dynamic point labels through a Gaussian pyramid network, achieving precise dynamic removal and robust tracking. For mapping, we impose rendering penalties on dynamically labeled Gaussians, which are updated through the network, to avoid irreversible erroneous removal caused by simple pruning. Our results on real-world datasets demonstrate that our method is competitive in tracking compared to baseline methods, generating fewer artifacts and higher-quality reconstructions in rendering.",
+      "published": "2025-02-05T14:44:17Z",
+      "comment": "The paper was accepted by ICRA 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Mingrui Li",
+        "Weijian Chen",
+        "Na Cheng",
+        "Jingyuan Xu",
+        "Dong Li",
+        "Hongyu Wang"
+      ]
+    },
+    {
+      "id": "2312.17142v3",
+      "title": "DreamGaussian4D: Generative 4D Gaussian Splatting",
+      "pdf_url": "https://arxiv.org/pdf/2312.17142v3",
+      "summary": "4D content generation has achieved remarkable progress recently. However, existing methods suffer from long optimization times, a lack of motion controllability, and a low quality of details. In this paper, we introduce DreamGaussian4D (DG4D), an efficient 4D generation framework that builds on Gaussian Splatting (GS). Our key insight is that combining explicit modeling of spatial transformations with static GS makes an efficient and powerful representation for 4D generation. Moreover, video generation methods have the potential to offer valuable spatial-temporal priors, enhancing the high-quality 4D generation. Specifically, we propose an integral framework with two major modules: 1) Image-to-4D GS - we initially generate static GS with DreamGaussianHD, followed by HexPlane-based dynamic generation with Gaussian deformation; and 2) Video-to-Video Texture Refinement - we refine the generated UV-space texture maps and meanwhile enhance their temporal consistency by utilizing a pre-trained image-to-video diffusion model. Notably, DG4D reduces the optimization time from several hours to just a few minutes, allows the generated 3D motion to be visually controlled, and produces animated meshes that can be realistically rendered in 3D engines.",
+      "published": "2023-12-28T17:16:44Z",
+      "comment": "Technical report. Project page is at https://jiawei-ren.github.io/projects/dreamgaussian4d Code is at https://github.com/jiawei-ren/dreamgaussian4d",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jiawei Ren",
+        "Liang Pan",
+        "Jiaxiang Tang",
+        "Chi Zhang",
+        "Ang Cao",
+        "Gang Zeng",
+        "Ziwei Liu"
+      ]
+    },
+    {
+      "id": "2511.18367v1",
+      "title": "Alias-free 4D Gaussian Splatting",
+      "pdf_url": "https://arxiv.org/pdf/2511.18367v1",
+      "summary": "Existing dynamic scene reconstruction methods based on Gaussian Splatting enable real-time rendering and generate realistic images. However, adjusting the camera's focal length or the distance between Gaussian primitives and the camera to modify rendering resolution often introduces strong artifacts, stemming from the frequency constraints of 4D Gaussians and Gaussian scale mismatch induced by the 2D dilated filter. To address this, we derive a maximum sampling frequency formulation for 4D Gaussian Splatting and introduce a 4D scale-adaptive filter and scale loss, which flexibly regulates the sampling frequency of 4D Gaussian Splatting. Our approach eliminates high-frequency artifacts under increased rendering frequencies while effectively reducing redundant Gaussians in multi-view video reconstruction. We validate the proposed method through monocular and multi-view video reconstruction experiments.Ours project page: https://4d-alias-free.github.io/4D-Alias-free/",
+      "published": "2025-11-23T09:26:01Z",
+      "comment": "Project page: https://4d-alias-free.github.io/4D-Alias-free/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zilong Chen",
+        "Huan-ang Gao",
+        "Delin Qu",
+        "Haohan Chi",
+        "Hao Tang",
+        "Kai Zhang",
+        "Hao Zhao"
+      ]
+    },
+    {
+      "id": "2606.30809v1",
+      "title": "GaussLite: Online Task-Conditioned 3D Gaussian Splatting for Real-Time Robotic Mapping",
+      "pdf_url": "https://arxiv.org/pdf/2606.30809v1",
+      "summary": "Existing 3D Gaussian Splatting (3DGS) systems distribute representation capacity uniformly across a scene, ignoring the fact that many downstream robotic tasks engage only a fraction of the reconstructed geometry. This causes valuable onboard compute to be allocated towards optimizing irrelevant parts of the scene, either limiting online capacity or under-optimizing the most relevant parts of the scene. We introduce GaussLite, a task-driven 3DGS mapping system that conditions its representation density on a natural-language task specification. Given a posed RGB-D stream and a task such as \"prepare to pick up the object on the desk,\" GaussLite uses a one-shot LLM parser to extract target and anchor objects, which are grounded per-frame by an open-vocabulary detector and segmented to produce per-pixel relevance masks in real time. The mapper allocates seeding density, gradient flow and scaling by task relevance. At matched Gaussian budget and real-time mapping at 4 Hz on resource-constrained hardware, GaussLite outperforms baselines on ROI PSNR on the Replica Dataset by an average +2.72 dB and on a real-hardware demonstration in indoor and outdoor settings by +2.23 dB. We further show that two task-specialized agents' maps can be fused into a single shared map via per-voxel voting on active-optimization counts in real time, outperforming concatenation by +3.42 dB while only sharing an average 7.08% of the map.",
+      "published": "2026-06-29T18:34:08Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Annika Thomas",
+        "Mason Peterson",
+        "Jonathan P. How"
+      ]
+    },
+    {
+      "id": "2510.01119v1",
+      "title": "Instant4D: 4D Gaussian Splatting in Minutes",
+      "pdf_url": "https://arxiv.org/pdf/2510.01119v1",
+      "summary": "Dynamic view synthesis has seen significant advances, yet reconstructing scenes from uncalibrated, casual video remains challenging due to slow optimization and complex parameter estimation. In this work, we present Instant4D, a monocular reconstruction system that leverages native 4D representation to efficiently process casual video sequences within minutes, without calibrated cameras or depth sensors. Our method begins with geometric recovery through deep visual SLAM, followed by grid pruning to optimize scene representation. Our design significantly reduces redundancy while maintaining geometric integrity, cutting model size to under 10% of its original footprint. To handle temporal dynamics efficiently, we introduce a streamlined 4D Gaussian representation, achieving a 30x speed-up and reducing training time to within two minutes, while maintaining competitive performance across several benchmarks. Our method reconstruct a single video within 10 minutes on the Dycheck dataset or for a typical 200-frame video. We further apply our model to in-the-wild videos, showcasing its generalizability. Our project website is published at https://instant4d.github.io/.",
+      "published": "2025-10-01T17:07:21Z",
+      "comment": "Accepted by NeurIPS 25",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhanpeng Luo",
+        "Haoxi Ran",
+        "Li Lu"
+      ]
+    },
+    {
+      "id": "2405.19321v1",
+      "title": "DGD: Dynamic 3D Gaussians Distillation",
+      "pdf_url": "https://arxiv.org/pdf/2405.19321v1",
+      "summary": "We tackle the task of learning dynamic 3D semantic radiance fields given a single monocular video as input. Our learned semantic radiance field captures per-point semantics as well as color and geometric properties for a dynamic 3D scene, enabling the generation of novel views and their corresponding semantics. This enables the segmentation and tracking of a diverse set of 3D semantic entities, specified using a simple and intuitive interface that includes a user click or a text prompt. To this end, we present DGD, a unified 3D representation for both the appearance and semantics of a dynamic 3D scene, building upon the recently proposed dynamic 3D Gaussians representation. Our representation is optimized over time with both color and semantic information. Key to our method is the joint optimization of the appearance and semantic attributes, which jointly affect the geometric properties of the scene. We evaluate our approach in its ability to enable dense semantic 3D object tracking and demonstrate high-quality results that are fast to render, for a diverse set of scenes. Our project webpage is available on https://isaaclabe.github.io/DGD-Website/",
+      "published": "2024-05-29T17:52:22Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Isaac Labe",
+        "Noam Issachar",
+        "Itai Lang",
+        "Sagie Benaim"
+      ]
+    },
+    {
+      "id": "2604.04063v1",
+      "title": "4C4D: 4 Camera 4D Gaussian Splatting",
+      "pdf_url": "https://arxiv.org/pdf/2604.04063v1",
+      "summary": "This paper tackles the challenge of recovering 4D dynamic scenes from videos captured by as few as four portable cameras. Learning to model scene dynamics for temporally consistent novel-view rendering is a foundational task in computer graphics, where previous works often require dense multi-view captures using camera arrays of dozens or even hundreds of views. We propose \\textbf{4C4D}, a novel framework that enables high-fidelity 4D Gaussian Splatting from video captures of extremely sparse cameras. Our key insight lies that the geometric learning under sparse settings is substantially more difficult than modeling appearance. Driven by this observation, we introduce a Neural Decaying Function on Gaussian opacities for enhancing the geometric modeling capability of 4D Gaussians. This design mitigates the inherent imbalance between geometry and appearance modeling in 4DGS by encouraging the 4DGS gradients to focus more on geometric learning. Extensive experiments across sparse-view datasets with varying camera overlaps show that 4C4D achieves superior performance over prior art. Project page at: https://junshengzhou.github.io/4C4D.",
+      "published": "2026-04-05T11:09:23Z",
+      "comment": "Accepted by CVPR 2026. Project page: https://junshengzhou.github.io/4C4D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Junsheng Zhou",
+        "Zhifan Yang",
+        "Liang Han",
+        "Wenyuan Zhang",
+        "Kanle Shi",
+        "Shenkun Xu",
+        "Yu-Shen Liu"
+      ]
+    },
+    {
+      "id": "2507.21572v2",
+      "title": "No Redundancy, No Stall: Lightweight Streaming 3D Gaussian Splatting for Real-time Rendering",
+      "pdf_url": "https://arxiv.org/pdf/2507.21572v2",
+      "summary": "3D Gaussian Splatting (3DGS) enables high-quality rendering of 3D scenes and is getting increasing adoption in domains like autonomous driving and embodied intelligence. However, 3DGS still faces major efficiency challenges when faced with high frame rate requirements and resource-constrained edge deployment. To enable efficient 3DGS, in this paper, we propose LS-Gaussian, an algorithm/hardware co-design framework for lightweight streaming 3D rendering. LS-Gaussian is motivated by the core observation that 3DGS suffers from substantial computation redundancy and stalls. On one hand, in practical scenarios, high-frame-rate 3DGS is often applied in settings where a camera observes and renders the same scene continuously but from slightly different viewpoints. Therefore, instead of rendering each frame separately, LS-Gaussian proposes a viewpoint transformation algorithm that leverages inter-frame continuity for efficient sparse rendering. On the other hand, as different tiles within an image are rendered in parallel but have imbalanced workloads, frequent hardware stalls also slow down the rendering process. LS-Gaussian predicts the workload for each tile based on viewpoint transformation to enable more balanced parallel computation and co-designs a customized 3DGS accelerator to support the workload-aware mapping in real-time. Experimental results demonstrate that LS-Gaussian achieves 5.41x speedup over the edge GPU baseline on average and up to 17.3x speedup with the customized accelerator, while incurring only minimal visual quality degradation.",
+      "published": "2025-07-29T08:01:37Z",
+      "comment": "Accepted by International Conference on Computer-Aided Design (ICCAD) 2025",
+      "primary_category": "cs.AR",
+      "authors": [
+        "Linye Wei",
+        "Jiajun Tang",
+        "Fan Fei",
+        "Boxin Shi",
+        "Runsheng Wang",
+        "Meng Li"
+      ]
+    },
+    {
+      "id": "2609.03897v1",
+      "title": "Reparametrizing 3D Gaussian Splatting for Real-Time Palette-based Color and Luminance Editing",
+      "pdf_url": "https://arxiv.org/pdf/2609.03897v1",
+      "summary": "Professional color editing requires precise control over both color (hue and saturation) and lightness, ideally through separate, independent controls. We present a real-time interactive color editing framework for 3D Gaussian Splatting that supports palette-based recoloring, per-palette tone curves for color-aware luminance adjustment, and pixel-level color constraints. Rather than training a new representation from scratch, we reparameterize the spherical harmonics of a pretrained vanilla 3DGS to encode view-dependent palette weights. We simultaneously solve for weights and palette colors via a loss based on image-space sparsity. Luminance editing is realized as a per-pixel weight shift along the achromatic axis, which we show is equivalent to a per-pixel palette-aware luminance edit. This view-space formulation addresses a core limitation of prior primitive-space methods, where alpha-blending breaks per-Gaussian sparsity and causes edits to bleed into unintended regions. Our edits run in tens of milliseconds via an iteratively reweighted least squares and damped block-coordinate descent that couples tone curves and palette shifts under view-space sparsity. Our representation can be efficiently baked back into a vanilla 3DGS, preserving compatibility with standard viewers. We demonstrate sparser, more localized edits than prior palette-based 3DGS methods, while enabling independent luminance control per palette color and view-consistent pixel-level constraints, capabilities previously unavailable for 3DGS.",
+      "published": "2026-09-03T14:17:55Z",
+      "comment": "11 pages, 9 figures",
+      "primary_category": "cs.GR",
+      "journal_ref": "SIGGRAPH Asia 2026 Conference Papers",
+      "doi": "10.1145/3829340.3842202",
+      "authors": [
+        "Cheng-Kang Ted Chao",
+        "Yotam Gingold"
+      ]
+    },
+    {
+      "id": "2609.24531v1",
+      "title": "Dynamic Thermal Gaussians: Multimodal 4D Gaussian Splatting",
+      "pdf_url": "https://arxiv.org/pdf/2609.24531v1",
+      "summary": "Thermography plays a vital role in military and broader thermal analysis applications. Recent progress in 3D thermal reconstruction has extended temperature analysis from 2D to 3D space, yet most existing works assume static temperature distributions, neglecting the temporal dynamics of heat transfer in real-world environments. To address this limitation, we propose the first dynamic RGB-Thermal reconstruction framework for complex scenes. Our method jointly models RGB appearance, thermal observations, and scene geometry as they change over time. Specifically, we introduce a multimodal dynamic scene representation that anchors both the color and thermal modalities to a shared geometric substrate, ensuring their consistency under spatiotemporal deformations. We further design multimodal embeddings to enhance the motion expressiveness for each modality, and propose a multimodal routing mechanism that retains a unified set of shared multimodal Gaussians as the geometric backbone while adaptively spawning modality-specific Gaussians to strengthen the representational capacity in detail-rich regions of each individual modality. In addition, we contribute a novel benchmark dataset featuring high-frequency temperature variations to facilitate the evaluation of 4D reconstruction. Extensive experiments demonstrate that our method achieves high-fidelity spatiotemporal reconstruction of both appearance and temperature. Our code and dataset are available at: https://github.com/LinLif1869/DTG.",
+      "published": "2026-09-21T13:03:17Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rongfeng Lu",
+        "Lifeng Lin",
+        "Xiaobao Wei",
+        "Quan Chen",
+        "Ming Lu",
+        "Yitian Xue",
+        "Yaoqi Sun",
+        "Yuhan Gao",
+        "Anke Xue",
+        "Chenggang Yan"
+      ]
+    },
+    {
+      "id": "2612.21437v2",
+      "title": "Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes",
+      "pdf_url": "https://arxiv.org/pdf/2612.21437v2",
+      "summary": "4D Gaussian Splatting (4DGS) enables high-quality dynamic novel-view synthesis with real-time rendering, yet reconstruction remains slow due to large-scale spatiotemporal optimization. Existing 4DGS methods largely rely on iteration-intensive first-order optimizers such as Adam. Although recent work has explored second-order optimization to accelerate static 3DGS, extending them to 4DGS is non-trivial: global solvers are prohibitively expensive, whereas attribute-wise local solvers ignore structured couplings induced by motion and temporal visibility. To this end, we present Fast4DGS, a structure-aware second-order optimization framework for efficient 4DGS reconstruction. Our observation is that the local Hessian of each dynamic Gaussian exhibits a clear block structure, with dominant second-order interactions concentrated within a few parameter groups and weaker interactions across groups. We therefore partition each Gaussian parameters into compact blocks and solve the resulting local Newton systems in parallel across Gaussians, preserving dominant couplings without forming the global Hessian. To stabilize stochastic local updates across views and time, we introduce spatiotemporal selected-tile supervision, which traces the Gaussians contributing to high-error tiles and leverages their projections in neighboring observations to provide complementary constraints. Finally, we reuse these error-weighted contribution statistics for contribution-aware density control, focusing densification on persistently under-reconstructed regions and pruning ineffective Gaussians. Experiments on multiple benchmarks demonstrate that Fast4DGS achieves a 5x optimization speedup over prior arts while maintaining competitive rendering quality.",
+      "published": "2026-12-14T03:47:39Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunqi Gao",
+        "Zhanfeng Liao",
+        "Jiajun Zhang",
+        "Guoqing Zheng",
+        "Wei Min",
+        "Leyuan Liu",
+        "Yebin Liu"
+      ]
+    },
+    {
+      "id": "2411.16180v2",
+      "title": "Event-boosted Deformable 3D Gaussians for Dynamic Scene Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2411.16180v2",
+      "summary": "Deformable 3D Gaussian Splatting (3D-GS) is limited by missing intermediate motion information due to the low temporal resolution of RGB cameras. To address this, we introduce the first approach combining event cameras, which capture high-temporal-resolution, continuous motion data, with deformable 3D-GS for dynamic scene reconstruction. We observe that threshold modeling for events plays a crucial role in achieving high-quality reconstruction. Therefore, we propose a GS-Threshold Joint Modeling strategy, creating a mutually reinforcing process that greatly improves both 3D reconstruction and threshold modeling. Moreover, we introduce a Dynamic-Static Decomposition strategy that first identifies dynamic areas by exploiting the inability of static Gaussians to represent motions, then applies a buffer-based soft decomposition to separate dynamic and static areas. This strategy accelerates rendering by avoiding unnecessary deformation in static areas, and focuses on dynamic areas to enhance fidelity. Additionally, we contribute the first event-inclusive 4D benchmark with synthetic and real-world dynamic scenes, on which our method achieves state-of-the-art performance.",
+      "published": "2024-11-25T08:23:38Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wenhao Xu",
+        "Wenming Weng",
+        "Yueyi Zhang",
+        "Ruikang Xu",
+        "Zhiwei Xiong"
+      ]
+    }
+  ]
+}

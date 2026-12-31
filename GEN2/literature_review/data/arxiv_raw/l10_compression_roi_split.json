@@ -1,0 +1,235 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2402.18927v1",
+      "title": "Edge Computing Enabled Real-Time Video Analysis via Adaptive Spatial-Temporal Semantic Filtering",
+      "pdf_url": "https://arxiv.org/pdf/2402.18927v1",
+      "summary": "This paper proposes a novel edge computing enabled real-time video analysis system for intelligent visual devices. The proposed system consists of a tracking-assisted object detection module (TAODM) and a region of interesting module (ROIM). TAODM adaptively determines the offloading decision to process each video frame locally with a tracking algorithm or to offload it to the edge server inferred by an object detection model. ROIM determines each offloading frame's resolution and detection model configuration to ensure that the analysis results can return in time. TAODM and ROIM interact jointly to filter the repetitive spatial-temporal semantic information to maximize the processing rate while ensuring high video analysis accuracy. Unlike most existing works, this paper investigates the real-time video analysis systems where the intelligent visual device connects to the edge server through a wireless network with fluctuating network conditions. We decompose the real-time video analysis problem into the offloading decision and configurations selection sub-problems. To solve these two sub-problems, we introduce a double deep Q network (DDQN) based offloading approach and a contextual multi-armed bandit (CMAB) based adaptive configurations selection approach, respectively. A DDQN-CMAB reinforcement learning (DCRL) training framework is further developed to integrate these two approaches to improve the overall video analyzing performance. Extensive simulations are conducted to evaluate the performance of the proposed solution, and demonstrate its superiority over counterparts.",
+      "published": "2024-02-29T07:42:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiang Chen",
+        "Wenjie Zhu",
+        "Jiayuan Chen",
+        "Tong Zhang",
+        "Changyan Yi",
+        "Jun Cai"
+      ]
+    },
+    {
+      "id": "2607.10098v1",
+      "title": "DynaFilter: Cloud-driven Dynamic Filtering for Satellite Edge Intelligence",
+      "pdf_url": "https://arxiv.org/pdf/2607.10098v1",
+      "summary": "Modern satellite edge systems, including those performing remote sensing tasks such object detection and tracking, are characterized by severely limited bandwidth and intermittent connections, making continuous data transmission to the cloud impractical. Existing edge-cloud systems, however, either require heavy pre-processing before analysis, for instance, full decompression of imagery data, or transmit all compressed data regardless of relevance. To address these challenges, we design DynaFilter, a dynamic filtering technique that enables satellite edge devices to perform selective region-of-interest (RoI) inference directly in the compressed-domain, without full decompression. Our key insight is that low-level compression syntax, specifically DC coefficients/AC energy in JPEG images and motion vectors in video streams, exhibits strong correlations with high-level semantic queries. By establishing a precise mapping between cloud query semantics and multimodal compressed-domain features, DynaFilter enables the edge to identify and transmit only relevant data associated to RoIs. Extensive evaluations show that DynaFilter reduces the total volume of pixel data for decoding and subsequent inference by 1.6x-7.1x for images, and achieves 92.0% bandwidth savings for video streams compared to state-of-the-art baselines. Furthermore, it decreases energy consumption by 43.1-88.6% on target devices and achieves a 1.6x-3.0x speedup in inference latency.",
+      "published": "2026-07-11T03:28:25Z",
+      "comment": "15 pages, 23 figures, accepted by ACM MobiCom 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ziyang Zhang",
+        "Jie Liu",
+        "Luca Mottola"
+      ]
+    },
+    {
+      "id": "1809.01701v5",
+      "title": "Pack and Detect: Fast Object Detection in Videos Using Region-of-Interest Packing",
+      "pdf_url": "https://arxiv.org/pdf/1809.01701v5",
+      "summary": "Object detection in videos is an important task in computer vision for various applications such as object tracking, video summarization and video search. Although great progress has been made in improving the accuracy of object detection in recent years due to the rise of deep neural networks, the state-of-the-art algorithms are highly computationally intensive. In order to address this challenge, we make two important observations in the context of videos: (i) Objects often occupy only a small fraction of the area in each video frame, and (ii) There is a high likelihood of strong temporal correlation between consecutive frames. Based on these observations, we propose Pack and Detect (PaD), an approach to reduce the computational requirements of object detection in videos. In PaD, only selected video frames called anchor frames are processed at full size. In the frames that lie between anchor frames (inter-anchor frames), regions of interest (ROIs) are identified based on the detections in the previous frame. We propose an algorithm to pack the ROIs of each inter-anchor frame together into a reduced-size frame. The computational requirements of the detector are reduced due to the lower size of the input. In order to maintain the accuracy of object detection, the proposed algorithm expands the ROIs greedily to provide additional background around each object to the detector. PaD can use any underlying neural network architecture to process the full-size and reduced-size frames. Experiments using the ImageNet video object detection dataset indicate that PaD can potentially reduce the number of FLOPS required for a frame by $4\\times$. This leads to an overall increase in throughput of $1.25\\times$ on a 2.1 GHz Intel Xeon server with a NVIDIA Titan X GPU at the cost of $1.1\\%$ drop in accuracy.",
+      "published": "2018-09-05T19:29:34Z",
+      "comment": "Proceedings of the ACM India Joint International Conference on Data Science and Management of Data. 2019",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3297001.3297020",
+      "authors": [
+        "Athindran Ramesh Kumar",
+        "Balaraman Ravindran",
+        "Anand Raghunathan"
+      ]
+    },
+    {
+      "id": "2302.11810v1",
+      "title": "A novel efficient Multi-view traffic-related object detection framework",
+      "pdf_url": "https://arxiv.org/pdf/2302.11810v1",
+      "summary": "With the rapid development of intelligent transportation system applications, a tremendous amount of multi-view video data has emerged to enhance vehicle perception. However, performing video analytics efficiently by exploiting the spatial-temporal redundancy from video data remains challenging. Accordingly, we propose a novel traffic-related framework named CEVAS to achieve efficient object detection using multi-view video data. Briefly, a fine-grained input filtering policy is introduced to produce a reasonable region of interest from the captured images. Also, we design a sharing object manager to manage the information of objects with spatial redundancy and share their results with other vehicles. We further derive a content-aware model selection policy to select detection methods adaptively. Experimental results show that our framework significantly reduces response latency while achieving the same detection accuracy as the state-of-the-art methods.",
+      "published": "2023-02-23T06:42:37Z",
+      "comment": "Accepted by ICASSP 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Kun Yang",
+        "Jing Liu",
+        "Dingkang Yang",
+        "Hanqi Wang",
+        "Peng Sun",
+        "Yanni Zhang",
+        "Yan Liu",
+        "Liang Song"
+      ]
+    },
+    {
+      "id": "2503.16775v1",
+      "title": "Region Masking to Accelerate Video Processing on Neuromorphic Hardware",
+      "pdf_url": "https://arxiv.org/pdf/2503.16775v1",
+      "summary": "The rapidly growing demand for on-chip edge intelligence on resource-constrained devices has motivated approaches to reduce energy and latency of deep learning models. Spiking neural networks (SNNs) have gained particular interest due to their promise to reduce energy consumption using event-based processing. We assert that while sigma-delta encoding in SNNs can take advantage of the temporal redundancy across video frames, they still involve a significant amount of redundant computations due to processing insignificant events. In this paper, we propose a region masking strategy that identifies regions of interest at the input of the SNN, thereby eliminating computation and data movement for events arising from unimportant regions. Our approach demonstrates that masking regions at the input not only significantly reduces the overall spiking activity of the network, but also provides significant improvement in throughput and latency. We apply region masking during video object detection on Loihi 2, demonstrating that masking approximately 60% of input regions can reduce energy-delay product by 1.65x over a baseline sigma-delta network, with a degradation in mAP@0.5 by 1.09%.",
+      "published": "2025-03-21T01:07:53Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sreetama Sarkar",
+        "Sumit Bam Shrestha",
+        "Yue Che",
+        "Leobardo Campos-Macias",
+        "Gourav Datta",
+        "Peter A. Beerel"
+      ]
+    },
+    {
+      "id": "1810.00434v2",
+      "title": "CaTDet: Cascaded Tracked Detector for Efficient Object Detection from Video",
+      "pdf_url": "https://arxiv.org/pdf/1810.00434v2",
+      "summary": "Detecting objects in a video is a compute-intensive task. In this paper we propose CaTDet, a system to speedup object detection by leveraging the temporal correlation in video. CaTDet consists of two DNN models that form a cascaded detector, and an additional tracker to predict regions of interests based on historic detections. We also propose a new metric, mean Delay(mD), which is designed for latency-critical video applications. Experiments on the KITTI dataset show that CaTDet reduces operation count by 5.1-8.7x with the same mean Average Precision(mAP) as the single-model Faster R-CNN detector and incurs additional delay of 0.3 frame. On CityPersons dataset, CaTDet achieves 13.0x reduction in operations with 0.8% mAP loss.",
+      "published": "2018-09-30T17:59:42Z",
+      "comment": "Accepted to SysML 2019",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Huizi Mao",
+        "Taeyoung Kong",
+        "William J. Dally"
+      ]
+    },
+    {
+      "id": "2502.04804v1",
+      "title": "DetVPCC: RoI-based Point Cloud Sequence Compression for 3D Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2502.04804v1",
+      "summary": "While MPEG-standardized video-based point cloud compression (VPCC) achieves high compression efficiency for human perception, it struggles with a poor trade-off between bitrate savings and detection accuracy when supporting 3D object detectors. This limitation stems from VPCC's inability to prioritize regions of different importance within point clouds. To address this issue, we propose DetVPCC, a novel method integrating region-of-interest (RoI) encoding with VPCC for efficient point cloud sequence compression while preserving the 3D object detection accuracy. Specifically, we augment VPCC to support RoI-based compression by assigning spatially non-uniform quality levels. Then, we introduce a lightweight RoI detector to identify crucial regions that potentially contain objects. Experiments on the nuScenes dataset demonstrate that our approach significantly improves the detection accuracy. The code and demo video are available in supplementary materials.",
+      "published": "2025-02-07T10:16:15Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mingxuan Yan",
+        "Ruijie Zhang",
+        "Xuedou Xiao",
+        "Wei Wang"
+      ]
+    },
+    {
+      "id": "2305.07783v1",
+      "title": "ROI-based Deep Image Compression with Swin Transformers",
+      "pdf_url": "https://arxiv.org/pdf/2305.07783v1",
+      "summary": "Encoding the Region Of Interest (ROI) with better quality than the background has many applications including video conferencing systems, video surveillance and object-oriented vision tasks. In this paper, we propose a ROI-based image compression framework with Swin transformers as main building blocks for the autoencoder network. The binary ROI mask is integrated into different layers of the network to provide spatial information guidance. Based on the ROI mask, we can control the relative importance of the ROI and non-ROI by modifying the corresponding Lagrange multiplier $ \u03bb$ for different regions. Experimental results show our model achieves higher ROI PSNR than other methods and modest average PSNR for human evaluation. When tested on models pre-trained with original images, it has superior object detection and instance segmentation performance on the COCO validation dataset.",
+      "published": "2023-05-12T22:05:44Z",
+      "comment": "This paper has been accepted by ICASSP 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Binglin Li",
+        "Jie Liang",
+        "Haisheng Fu",
+        "Jingning Han"
+      ]
+    },
+    {
+      "id": "1905.00742v1",
+      "title": "Egocentric Hand Track and Object-based Human Action Recognition",
+      "pdf_url": "https://arxiv.org/pdf/1905.00742v1",
+      "summary": "Egocentric vision is an emerging field of computer vision that is characterized by the acquisition of images and video from the first person perspective. In this paper we address the challenge of egocentric human action recognition by utilizing the presence and position of detected regions of interest in the scene explicitly, without further use of visual features.   Initially, we recognize that human hands are essential in the execution of actions and focus on obtaining their movements as the principal cues that define actions. We employ object detection and region tracking techniques to locate hands and capture their movements. Prior knowledge about egocentric views facilitates hand identification between left and right. With regard to detection and tracking, we contribute a pipeline that successfully operates on unseen egocentric videos to find the camera wearer's hands and associate them through time. Moreover, we emphasize on the value of scene information for action recognition. We acknowledge that the presence of objects is significant for the execution of actions by humans and in general for the description of a scene. To acquire this information, we utilize object detection for specific classes that are relevant to the actions we want to recognize.   Our experiments are targeted on videos of kitchen activities from the Epic-Kitchens dataset. We model action recognition as a sequence learning problem of the detected spatial positions in the frames. Our results show that explicit hand and object detections with no other visual information can be relied upon to classify hand-related human actions. Testing against methods fully dependent on visual features, signals that for actions where hand motions are conceptually important, a region-of-interest-based description of a video contains equally expressive information with comparable classification performance.",
+      "published": "2019-05-02T13:43:28Z",
+      "comment": "Accepted for publication at UIC 2019:Track 3, 8 pages, 5 figures, Index terms: egocentric action recognition, hand detection, hand tracking, hand identification, sequence classification, code available at: https://github.com/georkap/hand_track_classification",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Georgios Kapidis",
+        "Ronald Poppe",
+        "Elsbeth van Dam",
+        "Lucas P. J. J. Noldus",
+        "Remco C. Veltkamp"
+      ]
+    },
+    {
+      "id": "2611.09118v1",
+      "title": "Semantic Extraction Framework for Goal-Oriented V2X Communication Supporting Safe Intersection Passage",
+      "pdf_url": "https://arxiv.org/pdf/2611.09118v1",
+      "summary": "This paper proposes a transmitter-side semantic extraction framework for goal-oriented Vehicle-to-Everything (V2X) communication supporting safe intersection passage. Instead of transmitting raw sensory data, roadside infrastructure extracts task-relevant semantic information from video and traffic-signal sequences and organizes them into compact semantic packets for low-latency driving-decision assistance. The intersection-passing problem is formulated as a set of traffic tasks under Japanese traffic regulations, and the proposed pipeline generates perception and intent semantics through object detection, object tracking, region-of-interest (ROI)-based semantic extraction, and recommended-action generation. The framework is implemented and evaluated on a self-constructed, CARLA-based single-vehicle dataset collected under clear weather conditions. Experimental results show high recommended-action accuracy within the tested task set, while the mean processing latency remains below the frame interval of the 15~fps input video.",
+      "published": "2026-11-06T07:56:31Z",
+      "comment": "Accept by 2026 Asia-Pacific Conference on Communications",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Haoran Yang",
+        "Shan Lu",
+        "Takaya Yamazato"
+      ]
+    },
+    {
+      "id": "2609.25500v2",
+      "title": "mbariml: a curation pipeline for turning deep-sea imagery and video into object-detection training data",
+      "pdf_url": "https://arxiv.org/pdf/2609.25500v2",
+      "summary": "Training data quantity and quality greatly affect object detection model performance, regardless of model architecture. For object detection in deep-sea video and imagery, where the objects of interest (primarily organisms) are sparse, faint, and hard to identify, incremental improvements to detector performance may require an iterative approach to data labeling and management. This paper presents mbariml, a Python-based video and image analysis pipeline built around the data labeling and management process. mbariml uses an Ultralytics YOLO detection model, runs it over still images or video, stores every detection as a reviewable region of interest, groups those regions by visual similarity so that a human can accept or reject them in bulk, and exports the result as training data, statistics, image sidecars, and additional metadata. Existing YOLO and Pascal VOC datasets can be imported into the same database, so a legacy training set can be reviewed, extended, and re-exported alongside new detections. The human review stage is the center of the design: an annotator can validate, relabel, resize, delete, and draw entirely new localizations, optionally assisted by the SAM3 segmentation model, and every one of those edits is written back to the same database the detector wrote to. Video receives particular attention: the software treats each tracker-produced track as a provisional observation and selects one representative frame instead of retaining every detection in the track. We describe the pipeline stage by stage, including how each track's representative frame is chosen (from a user-selected third of the track, the middle by default), which we examine on 684 tracks from seafloor video.",
+      "published": "2026-09-21T23:57:55Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Lonny Lundsten",
+        "Kevin Barnard",
+        "Dave Caress"
+      ]
+    },
+    {
+      "id": "2007.16198v1",
+      "title": "Object Detection and Tracking Algorithms for Vehicle Counting: A Comparative Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2007.16198v1",
+      "summary": "The rapid advancement in the field of deep learning and high performance computing has highly augmented the scope of video based vehicle counting system. In this paper, the authors deploy several state of the art object detection and tracking algorithms to detect and track different classes of vehicles in their regions of interest (ROI). The goal of correctly detecting and tracking vehicles' in their ROI is to obtain an accurate vehicle count. Multiple combinations of object detection models coupled with different tracking systems are applied to access the best vehicle counting framework. The models' addresses challenges associated to different weather conditions, occlusion and low-light settings and efficiently extracts vehicle information and trajectories through its computationally rich training and feedback cycles. The automatic vehicle counts resulting from all the model combinations are validated and compared against the manually counted ground truths of over 9 hours' traffic video data obtained from the Louisiana Department of Transportation and Development. Experimental results demonstrate that the combination of CenterNet and Deep SORT, Detectron2 and Deep SORT, and YOLOv4 and Deep SORT produced the best overall counting percentage for all vehicles.",
+      "published": "2020-07-31T17:49:27Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Vishal Mandal",
+        "Yaw Adu-Gyamfi"
+      ]
+    },
+    {
+      "id": "2210.10226v1",
+      "title": "A Real-Time Wrong-Way Vehicle Detection Based on YOLO and Centroid Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2210.10226v1",
+      "summary": "Wrong-way driving is one of the main causes of road accidents and traffic jam all over the world. By detecting wrong-way vehicles, the number of accidents can be minimized and traffic jam can be reduced. With the increasing popularity of real-time traffic management systems and due to the availability of cheaper cameras, the surveillance video has become a big source of data. In this paper, we propose an automatic wrong-way vehicle detection system from on-road surveillance camera footage. Our system works in three stages: the detection of vehicles from the video frame by using the You Only Look Once (YOLO) algorithm, track each vehicle in a specified region of interest using centroid tracking algorithm and detect the wrong-way driving vehicles. YOLO is very accurate in object detection and the centroid tracking algorithm can track any moving object efficiently. Experiment with some traffic videos shows that our proposed system can detect and identify any wrong-way vehicle in different light and weather conditions. The system is very simple and easy to implement.",
+      "published": "2022-10-19T00:53:28Z",
+      "comment": "5 pages",
+      "primary_category": "cs.CV",
+      "journal_ref": "2020 IEEE Region 10 Symposium (TENSYMP), page:916-920",
+      "doi": "10.1109/TENSYMP50017.2020.9230463",
+      "authors": [
+        "Zillur Rahman",
+        "Amit Mazumder Ami",
+        "Muhammad Ahsan Ullah"
+      ]
+    },
+    {
+      "id": "2512.09258v1",
+      "title": "ROI-Packing: Efficient Region-Based Compression for Machine Vision",
+      "pdf_url": "https://arxiv.org/pdf/2512.09258v1",
+      "summary": "This paper introduces ROI-Packing, an efficient image compression method tailored specifically for machine vision. By prioritizing regions of interest (ROI) critical to end-task accuracy and packing them efficiently while discarding less relevant data, ROI-Packing achieves significant compression efficiency without requiring retraining or fine-tuning of end-task models. Comprehensive evaluations across five datasets and two popular tasks-object detection and instance segmentation-demonstrate up to a 44.10% reduction in bitrate without compromising end-task accuracy, along with an 8.88 % improvement in accuracy at the same bitrate compared to the state-of-the-art Versatile Video Coding (VVC) codec standardized by the Moving Picture Experts Group (MPEG).",
+      "published": "2025-12-10T02:29:53Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "2025 IEEE 8th International Conference on Multimedia Information Processing and Retrieval (MIPR), San Jose, CA, USA, 2025, pp. 233-238",
+      "doi": "10.1109/MIPR67560.2025.00044",
+      "authors": [
+        "Md Eimran Hossain Eimon",
+        "Alena Krause",
+        "Ashan Perera",
+        "Juan Merlos",
+        "Hari Kalva",
+        "Velibor Adzic",
+        "Borko Furht"
+      ]
+    },
+    {
+      "id": "1907.01176v1",
+      "title": "Multi-Cue Vehicle Detection for Semantic Video Compression In Georegistered Aerial Videos",
+      "pdf_url": "https://arxiv.org/pdf/1907.01176v1",
+      "summary": "Detection of moving objects such as vehicles in videos acquired from an airborne camera is very useful for video analytics applications. Using fast low power algorithms for onboard moving object detection would also provide region of interest-based semantic information for scene content aware image compression. This would enable more efficient and flexible communication link utilization in lowbandwidth airborne cloud computing networks. Despite recent advances in both UAV or drone platforms and imaging sensor technologies, vehicle detection from aerial video remains challenging due to small object sizes, platform motion and camera jitter, obscurations, scene complexity and degraded imaging conditions. This paper proposes an efficient moving vehicle detection pipeline which synergistically fuses both appearance and motion-based detections in a complementary manner using deep learning combined with flux tensor spatio-temporal filtering. Our proposed multi-cue pipeline is able to detect moving vehicles with high precision and recall, while filtering out false positives such as parked vehicles, through intelligent fusion. Experimental results show that incorporating contextual information of moving vehicles enables high semantic compression ratios of over 100:1 with high image fidelity, for better utilization of limited bandwidth air-to-ground network links.",
+      "published": "2019-07-02T05:40:02Z",
+      "comment": "CVPR2019 Workshop on Detecting Objects in Aerial Images",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Noor Al-Shakarji",
+        "Filiz Bunyak",
+        "Hadi Aliakbarpour",
+        "Guna Seetharaman",
+        "Kannappan Palaniappan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2207.10955v1",
+      "title": "Faster VoxelPose: Real-time 3D Human Pose Estimation by Orthographic Projection",
+      "pdf_url": "https://arxiv.org/pdf/2207.10955v1",
+      "summary": "While the voxel-based methods have achieved promising results for multi-person 3D pose estimation from multi-cameras, they suffer from heavy computation burdens, especially for large scenes. We present Faster VoxelPose to address the challenge by re-projecting the feature volume to the three two-dimensional coordinate planes and estimating X, Y, Z coordinates from them separately. To that end, we first localize each person by a 3D bounding box by estimating a 2D box and its height based on the volume features projected to the xy-plane and z-axis, respectively. Then for each person, we estimate partial joint coordinates from the three coordinate planes separately which are then fused to obtain the final 3D pose. The method is free from costly 3D-CNNs and improves the speed of VoxelPose by ten times and meanwhile achieves competitive accuracy as the state-of-the-art methods, proving its potential in real-time applications.",
+      "published": "2022-07-22T09:10:01Z",
+      "comment": "22 pages, 7 figures, submitted to ECCV 2022",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hang Ye",
+        "Wentao Zhu",
+        "Chunyu Wang",
+        "Rujie Wu",
+        "Yizhou Wang"
+      ]
+    },
+    {
+      "id": "1909.01203v1",
+      "title": "Cross View Fusion for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/1909.01203v1",
+      "summary": "We present an approach to recover absolute 3D human poses from multi-view images by incorporating multi-view geometric priors in our model. It consists of two separate steps: (1) estimating the 2D poses in multi-view images and (2) recovering the 3D poses from the multi-view 2D poses. First, we introduce a cross-view fusion scheme into CNN to jointly estimate 2D poses for multiple views. Consequently, the 2D pose estimation for each view already benefits from other views. Second, we present a recursive Pictorial Structure Model to recover the 3D pose from the multi-view 2D poses. It gradually improves the accuracy of 3D pose with affordable computational cost. We test our method on two public datasets H36M and Total Capture. The Mean Per Joint Position Errors on the two datasets are 26mm and 29mm, which outperforms the state-of-the-arts remarkably (26mm vs 52mm, 29mm vs 35mm). Our code is released at \\url{https://github.com/microsoft/multiview-human-pose-estimation-pytorch}.",
+      "published": "2019-09-03T14:15:30Z",
+      "comment": "Accepted by ICCV 2019",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Haibo Qiu",
+        "Chunyu Wang",
+        "Jingdong Wang",
+        "Naiyan Wang",
+        "Wenjun Zeng"
+      ]
+    },
+    {
+      "id": "1908.05293v3",
+      "title": "Multiview-Consistent Semi-Supervised Learning for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/1908.05293v3",
+      "summary": "The best performing methods for 3D human pose estimation from monocular images require large amounts of in-the-wild 2D and controlled 3D pose annotated datasets which are costly and require sophisticated systems to acquire. To reduce this annotation dependency, we propose Multiview-Consistent Semi Supervised Learning (MCSS) framework that utilizes similarity in pose information from unannotated, uncalibrated but synchronized multi-view videos of human motions as additional weak supervision signal to guide 3D human pose regression. Our framework applies hard-negative mining based on temporal relations in multi-view videos to arrive at a multi-view consistent pose embedding. When jointly trained with limited 3D pose annotations, our approach improves the baseline by 25% and state-of-the-art by 8.7%, whilst using substantially smaller networks. Lastly, but importantly, we demonstrate the advantages of the learned embedding and establish view-invariant pose retrieval benchmarks on two popular, publicly available multi-view human pose datasets, Human 3.6M and MPI-INF-3DHP, to facilitate future research.",
+      "published": "2019-08-14T18:13:57Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rahul Mitra",
+        "Nitesh B. Gundavarapu",
+        "Abhishek Sharma",
+        "Arjun Jain"
+      ]
+    },
+    {
+      "id": "2403.12440v2",
+      "title": "Self-learning Canonical Space for Multi-view 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2403.12440v2",
+      "summary": "Multi-view 3D human pose estimation is naturally superior to single view one, benefiting from more comprehensive information provided by images of multiple views. The information includes camera poses, 2D/3D human poses, and 3D geometry. However, the accurate annotation of these information is hard to obtain, making it challenging to predict accurate 3D human pose from multi-view images. To deal with this issue, we propose a fully self-supervised framework, named cascaded multi-view aggregating network (CMANet), to construct a canonical parameter space to holistically integrate and exploit multi-view information. In our framework, the multi-view information is grouped into two categories: 1) intra-view information , 2) inter-view information. Accordingly, CMANet consists of two components: intra-view module (IRV) and inter-view module (IEV). IRV is used for extracting initial camera pose and 3D human pose of each view; IEV is to fuse complementary pose information and cross-view 3D geometry for a final 3D human pose. To facilitate the aggregation of the intra- and inter-view, we define a canonical parameter space, depicted by per-view camera pose and human pose and shape parameters ($\u03b8$ and $\u03b2$) of SMPL model, and propose a two-stage learning procedure. At first stage, IRV learns to estimate camera pose and view-dependent 3D human pose supervised by confident output of an off-the-shelf 2D keypoint detector. At second stage, IRV is frozen and IEV further refines the camera pose and optimizes the 3D human pose by implicitly encoding the cross-view complement and 3D geometry constraint, achieved by jointly fitting predicted multi-view 2D keypoints. The proposed framework, modules, and learning strategy are demonstrated to be effective by comprehensive experiments and CMANet is superior to state-of-the-art methods in extensive quantitative and qualitative analysis.",
+      "published": "2024-03-19T04:54:59Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiaoben Li",
+        "Mancheng Meng",
+        "Ziyan Wu",
+        "Terrence Chen",
+        "Fan Yang",
+        "Dinggang Shen"
+      ]
+    },
+    {
+      "id": "1704.04793v1",
+      "title": "Harvesting Multiple Views for Marker-less 3D Human Pose Annotations",
+      "pdf_url": "https://arxiv.org/pdf/1704.04793v1",
+      "summary": "Recent advances with Convolutional Networks (ConvNets) have shifted the bottleneck for many computer vision tasks to annotated data collection. In this paper, we present a geometry-driven approach to automatically collect annotations for human pose prediction tasks. Starting from a generic ConvNet for 2D human pose, and assuming a multi-view setup, we describe an automatic way to collect accurate 3D human pose annotations. We capitalize on constraints offered by the 3D geometry of the camera setup and the 3D structure of the human body to probabilistically combine per view 2D ConvNet predictions into a globally optimal 3D pose. This 3D pose is used as the basis for harvesting annotations. The benefit of the annotations produced automatically with our approach is demonstrated in two challenging settings: (i) fine-tuning a generic ConvNet-based 2D pose predictor to capture the discriminative aspects of a subject's appearance (i.e.,\"personalization\"), and (ii) training a ConvNet from scratch for single view 3D human pose prediction without leveraging 3D pose groundtruth. The proposed multi-view pose estimator achieves state-of-the-art results on standard benchmarks, demonstrating the effectiveness of our method in exploiting the available multi-view information.",
+      "published": "2017-04-16T16:19:19Z",
+      "comment": "CVPR 2017 Camera Ready",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Georgios Pavlakos",
+        "Xiaowei Zhou",
+        "Konstantinos G. Derpanis",
+        "Kostas Daniilidis"
+      ]
+    },
+    {
+      "id": "2605.15583v1",
+      "title": "Unsupervised 3D Human Pose Estimation via Conditional Multi-view Ancestral Sampling",
+      "pdf_url": "https://arxiv.org/pdf/2605.15583v1",
+      "summary": "We propose a method of estimating a 3D human pose from a single view without 3D supervision. The key to our method is to leverage the 2D diffusion priors of motion diffusion models (MDMs) pre-trained on large 2D human pose datasets. Specifically, we extend multi-view ancestral sampling of diffusion models to the task of 2D-3D lifting of human pose. To this end, we newly propose a conditional multi-view ancestral sampling (cMAS) that optimizes the 3D pose such that its multi-view projections follow the manifold in 2D MDM noise space, while conditioning the 3D pose to match the given 2D poses and anatomical constraints of humans. Experiments on the Yoga dataset demonstrate that our method achieves better cross-domain performance compared to state-of-the-art supervised and unsupervised 3D pose estimation methods, including extreme human poses where 3D supervision is unavailable. Code is available at: https://github.com/asaa0001/c-MAS.",
+      "published": "2026-05-15T03:47:04Z",
+      "comment": "International Conference on Automatic Face and Gesture Recognition (FG 2026), Oral",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ryohei Goto",
+        "Takuya Fujihashi",
+        "Shunsuke Saruwatari",
+        "Fumio Okura"
+      ]
+    },
+    {
+      "id": "2110.07578v1",
+      "title": "Learning Temporal 3D Human Pose Estimation with Pseudo-Labels",
+      "pdf_url": "https://arxiv.org/pdf/2110.07578v1",
+      "summary": "We present a simple, yet effective, approach for self-supervised 3D human pose estimation. Unlike the prior work, we explore the temporal information next to the multi-view self-supervision. During training, we rely on triangulating 2D body pose estimates of a multiple-view camera system. A temporal convolutional neural network is trained with the generated 3D ground-truth and the geometric multi-view consistency loss, imposing geometrical constraints on the predicted 3D body skeleton. During inference, our model receives a sequence of 2D body pose estimates from a single-view to predict the 3D body pose for each of them. An extensive evaluation shows that our method achieves state-of-the-art performance in the Human3.6M and MPI-INF-3DHP benchmarks. Our code and models are publicly available at \\url{https://github.com/vru2020/TM_HPE/}.",
+      "published": "2021-10-14T17:40:45Z",
+      "comment": "Accepted for publication at AVSS 2021. Project page:https://github.com/vru2020/TM_HPE/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Arij Bouazizi",
+        "Ulrich Kressel",
+        "Vasileios Belagiannis"
+      ]
+    },
+    {
+      "id": "2210.05130v1",
+      "title": "ACRNet: Attention Cube Regression Network for Multi-view Real-time 3D Human Pose Estimation in Telemedicine",
+      "pdf_url": "https://arxiv.org/pdf/2210.05130v1",
+      "summary": "Human pose estimation (HPE) for 3D skeleton reconstruction in telemedicine has long received attention. Although the development of deep learning has made HPE methods in telemedicine simpler and easier to use, addressing low accuracy and high latency remains a big challenge. In this paper, we propose a novel multi-view Attention Cube Regression Network (ACRNet), which regresses the 3D position of joints in real time by aggregating informative attention points on each cube surface. More specially, a cube whose each surface contains uniformly distributed attention points with specific coordinate values is first created to wrap the target from the main view. Then, our network regresses the 3D position of each joint by summing and averaging the coordinates of attention points on each surface after being weighted. To verify our method, we first tested ACRNet on the open-source ITOP dataset; meanwhile, we collected a new multi-view upper body movement dataset (UBM) on the trunk support trainer (TruST) to validate the capability of our model in real rehabilitation scenarios. Experimental results demonstrate the superiority of ACRNet compared with other state-of-the-art methods. We also validate the efficacy of each module in ACRNet. Furthermore, Our work analyzes the performance of ACRNet under the medical monitoring indicator. Because of the high accuracy and running speed, our model is suitable for real-time telemedicine settings. The source code is available at https://github.com/BoceHu/ACRNet",
+      "published": "2022-10-11T04:08:30Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Boce Hu",
+        "Chenfei Zhu",
+        "Xupeng Ai",
+        "Sunil K. Agrawal"
+      ]
+    },
+    {
+      "id": "1804.01110v1",
+      "title": "Unsupervised Geometry-Aware Representation for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/1804.01110v1",
+      "summary": "Modern 3D human pose estimation techniques rely on deep networks, which require large amounts of training data. While weakly-supervised methods require less supervision, by utilizing 2D poses or multi-view imagery without annotations, they still need a sufficiently large set of samples with 3D annotations for learning to succeed.   In this paper, we propose to overcome this problem by learning a geometry-aware body representation from multi-view images without annotations. To this end, we use an encoder-decoder that predicts an image from one viewpoint given an image from another viewpoint. Because this representation encodes 3D geometry, using it in a semi-supervised setting makes it easier to learn a mapping from it to 3D human pose. As evidenced by our experiments, our approach significantly outperforms fully-supervised methods given the same amount of labeled data, and improves over other semi-supervised methods while using as little as 1% of the labeled data.",
+      "published": "2018-04-03T18:01:54Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Helge Rhodin",
+        "Mathieu Salzmann",
+        "Pascal Fua"
+      ]
+    },
+    {
+      "id": "2302.11301v2",
+      "title": "View Consistency Aware Holistic Triangulation for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2302.11301v2",
+      "summary": "The rapid development of multi-view 3D human pose estimation (HPE) is attributed to the maturation of monocular 2D HPE and the geometry of 3D reconstruction. However, 2D detection outliers in occluded views due to neglect of view consistency, and 3D implausible poses due to lack of pose coherence, remain challenges. To solve this, we introduce a Multi-View Fusion module to refine 2D results by establishing view correlations. Then, Holistic Triangulation is proposed to infer the whole pose as an entirety, and anatomy prior is injected to maintain the pose coherence and improve the plausibility. Anatomy prior is extracted by PCA whose input is skeletal structure features, which can factor out global context and joint-by-joint relationship from abstract to concrete. Benefiting from the closed-form solution, the whole framework is trained end-to-end. Our method outperforms the state of the art in both precision and plausibility which is assessed by a new metric.",
+      "published": "2023-02-22T11:36:40Z",
+      "comment": "8 pages, 6 figures, currently under review at Computer Vision and Image Understanding (CVIU) journal",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiaoyue Wan",
+        "Zhuo Chen",
+        "Xu Zhao"
+      ]
+    },
+    {
+      "id": "2312.17106v1",
+      "title": "Geometry-Biased Transformer for Robust Multi-View 3D Human Pose Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2312.17106v1",
+      "summary": "We address the challenges in estimating 3D human poses from multiple views under occlusion and with limited overlapping views. We approach multi-view, single-person 3D human pose reconstruction as a regression problem and propose a novel encoder-decoder Transformer architecture to estimate 3D poses from multi-view 2D pose sequences. The encoder refines 2D skeleton joints detected across different views and times, fusing multi-view and temporal information through global self-attention. We enhance the encoder by incorporating a geometry-biased attention mechanism, effectively leveraging geometric relationships between views. Additionally, we use detection scores provided by the 2D pose detector to further guide the encoder's attention based on the reliability of the 2D detections. The decoder subsequently regresses the 3D pose sequence from these refined tokens, using pre-defined queries for each joint. To enhance the generalization of our method to unseen scenes and improve resilience to missing joints, we implement strategies including scene centering, synthetic views, and token dropout. We conduct extensive experiments on three benchmark public datasets, Human3.6M, CMU Panoptic and Occlusion-Persons. Our results demonstrate the efficacy of our approach, particularly in occluded scenes and when few views are available, which are traditionally challenging scenarios for triangulation-based methods.",
+      "published": "2023-12-28T16:30:05Z",
+      "comment": "Accepted: 18th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2024)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Olivier Moliner",
+        "Sangxia Huang",
+        "Kalle \u00c5str\u00f6m"
+      ]
+    },
+    {
+      "id": "1902.02841v1",
+      "title": "3D Human Pose Estimation from Deep Multi-View 2D Pose",
+      "pdf_url": "https://arxiv.org/pdf/1902.02841v1",
+      "summary": "Human pose estimation - the process of recognizing a human's limb positions and orientations in a video - has many important applications including surveillance, diagnosis of movement disorders, and computer animation. While deep learning has lead to great advances in 2D and 3D pose estimation from single video sources, the problem of estimating 3D human pose from multiple video sensors with overlapping fields of view has received less attention. When the application allows use of multiple cameras, 3D human pose estimates may be greatly improved through fusion of multi-view pose estimates and observation of limbs that are fully or partially occluded in some views. Past approaches to multi-view 3D pose estimation have used probabilistic graphical models to reason over constraints, including per-image pose estimates, temporal smoothness, and limb length. In this paper, we present a pipeline for multi-view 3D pose estimation of multiple individuals which combines a state-of-art 2D pose detector with a factor graph of 3D limb constraints optimized with belief propagation. We evaluate our results on the TUM-Campus and Shelf datasets for multi-person 3D pose estimation and show that our system significantly out-performs the previous state-of-the-art with a simpler model of limb dependency.",
+      "published": "2019-02-07T20:55:19Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "2018 24th International Conference on Pattern Recognition (ICPR), Beijing, 2018, pp. 2326-2331",
+      "doi": "10.1109/ICPR.2018.8545631",
+      "authors": [
+        "Steven Schwarcz",
+        "Thomas Pollard"
+      ]
+    },
+    {
+      "id": "2408.10805v1",
+      "title": "MPL: Lifting 3D Human Pose from Multi-view 2D Poses",
+      "pdf_url": "https://arxiv.org/pdf/2408.10805v1",
+      "summary": "Estimating 3D human poses from 2D images is challenging due to occlusions and projective acquisition. Learning-based approaches have been largely studied to address this challenge, both in single and multi-view setups. These solutions however fail to generalize to real-world cases due to the lack of (multi-view) 'in-the-wild' images paired with 3D poses for training. For this reason, we propose combining 2D pose estimation, for which large and rich training datasets exist, and 2D-to-3D pose lifting, using a transformer-based network that can be trained from synthetic 2D-3D pose pairs. Our experiments demonstrate decreases up to 45% in MPJPE errors compared to the 3D pose obtained by triangulating the 2D poses. The framework's source code is available at https://github.com/aghasemzadeh/OpenMPL .",
+      "published": "2024-08-20T12:55:14Z",
+      "comment": "14 pages, accepted in ECCV T-CAP 2024, code: https://github.com/aghasemzadeh/OpenMPL",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Seyed Abolfazl Ghasemzadeh",
+        "Alexandre Alahi",
+        "Christophe De Vleeschouwer"
+      ]
+    },
+    {
+      "id": "2003.07581v1",
+      "title": "Weakly-Supervised 3D Human Pose Learning via Multi-view Images in the Wild",
+      "pdf_url": "https://arxiv.org/pdf/2003.07581v1",
+      "summary": "One major challenge for monocular 3D human pose estimation in-the-wild is the acquisition of training data that contains unconstrained images annotated with accurate 3D poses. In this paper, we address this challenge by proposing a weakly-supervised approach that does not require 3D annotations and learns to estimate 3D poses from unlabeled multi-view data, which can be acquired easily in in-the-wild environments. We propose a novel end-to-end learning framework that enables weakly-supervised training using multi-view consistency. Since multi-view consistency is prone to degenerated solutions, we adopt a 2.5D pose representation and propose a novel objective function that can only be minimized when the predictions of the trained model are consistent and plausible across all camera views. We evaluate our proposed approach on two large scale datasets (Human3.6M and MPII-INF-3DHP) where it achieves state-of-the-art performance among semi-/weakly-supervised methods.",
+      "published": "2020-03-17T08:47:16Z",
+      "comment": "CVPR 2020",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Umar Iqbal",
+        "Pavlo Molchanov",
+        "Jan Kautz"
+      ]
+    },
+    {
+      "id": "1911.09245v3",
+      "title": "Consensus-based Optimization for 3D Human Pose Estimation in Camera Coordinates",
+      "pdf_url": "https://arxiv.org/pdf/1911.09245v3",
+      "summary": "3D human pose estimation is frequently seen as the task of estimating 3D poses relative to the root body joint. Alternatively, we propose a 3D human pose estimation method in camera coordinates, which allows effective combination of 2D annotated data and 3D poses and a straightforward multi-view generalization. To that end, we cast the problem as a view frustum space pose estimation, where absolute depth prediction and joint relative depth estimations are disentangled. Final 3D predictions are obtained in camera coordinates by the inverse camera projection. Based on this, we also present a consensus-based optimization algorithm for multi-view predictions from uncalibrated images, which requires a single monocular training procedure. Although our method is indirectly tied to the training camera intrinsics, it still converges for cameras with different intrinsic parameters, resulting in coherent estimations up to a scale factor. Our method improves the state of the art on well known 3D human pose datasets, reducing the prediction error by 32% in the most common benchmark. We also reported our results in absolute pose position error, achieving 80~mm for monocular estimations and 51~mm for multi-view, on average.",
+      "published": "2019-11-21T02:19:08Z",
+      "comment": "Source code is available at https://github.com/dluvizon/3d-pose-consensus",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Diogo C Luvizon",
+        "Hedi Tabia",
+        "David Picard"
+      ]
+    },
+    {
+      "id": "2309.04756v1",
+      "title": "Probabilistic Triangulation for Uncalibrated Multi-View 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2309.04756v1",
+      "summary": "3D human pose estimation has been a long-standing challenge in computer vision and graphics, where multi-view methods have significantly progressed but are limited by the tedious calibration processes. Existing multi-view methods are restricted to fixed camera pose and therefore lack generalization ability. This paper presents a novel Probabilistic Triangulation module that can be embedded in a calibrated 3D human pose estimation method, generalizing it to uncalibration scenes. The key idea is to use a probability distribution to model the camera pose and iteratively update the distribution from 2D features instead of using camera pose. Specifically, We maintain a camera pose distribution and then iteratively update this distribution by computing the posterior probability of the camera pose through Monte Carlo sampling. This way, the gradients can be directly back-propagated from the 3D pose estimation to the 2D heatmap, enabling end-to-end training. Extensive experiments on Human3.6M and CMU Panoptic demonstrate that our method outperforms other uncalibration methods and achieves comparable results with state-of-the-art calibration methods. Thus, our method achieves a trade-off between estimation accuracy and generalizability. Our code is in https://github.com/bymaths/probabilistic_triangulation",
+      "published": "2023-09-09T11:03:37Z",
+      "comment": "9pages, 5figures, conference",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Boyuan Jiang",
+        "Lei Hu",
+        "Shihong Xia"
+      ]
+    },
+    {
+      "id": "2203.15865v3",
+      "title": "On Triangulation as a Form of Self-Supervision for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2203.15865v3",
+      "summary": "Supervised approaches to 3D pose estimation from single images are remarkably effective when labeled data is abundant. However, as the acquisition of ground-truth 3D labels is labor intensive and time consuming, recent attention has shifted towards semi- and weakly-supervised learning. Generating an effective form of supervision with little annotations still poses major challenge in crowded scenes. In this paper we propose to impose multi-view geometrical constraints by means of a weighted differentiable triangulation and use it as a form of self-supervision when no labels are available. We therefore train a 2D pose estimator in such a way that its predictions correspond to the re-projection of the triangulated 3D pose and train an auxiliary network on them to produce the final 3D poses. We complement the triangulation with a weighting mechanism that alleviates the impact of noisy predictions caused by self-occlusion or occlusion from other subjects. We demonstrate the effectiveness of our semi-supervised approach on Human3.6M and MPI-INF-3DHP datasets, as well as on a new multi-view multi-person dataset that features occlusion.",
+      "published": "2022-03-29T19:11:54Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Soumava Kumar Roy",
+        "Leonardo Citraro",
+        "Sina Honari",
+        "Pascal Fua"
+      ]
+    },
+    {
+      "id": "2601.09698v2",
+      "title": "COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2601.09698v2",
+      "summary": "3D human pose estimation from sparse multi-view camera rigs is an essential task for numerous applications, including action recognition, sports analysis, and human-robot interaction. While learned methods dominate the field on benchmarks, they require large annotated datasets; training-free optimization-based methods remain promising as they circumvent 3D supervision by solving a correspondence problem across views from 2D detections. Existing combinatorial formulations rely on pairwise associations to model this correspondence problem and enforce global consistency across views only as a downstream constraint. However, reconciling locally plausible pairwise matches becomes brittle under occlusion and noisy detections, where local errors propagate globally. We propose COMPOSE, which recasts multi-view 3D human pose estimation as a weighted exact-cover optimization over a hypergraph of person hypotheses. Our formulation replaces pairwise association and post-hoc consistency enforcement with a single global combinatorial objective. To address the exponentially large candidate space, we introduce a geometric pruning strategy alongside two complementary solvers: an exact Integer Linear Programming formulation and a scalable relaxation via Belief Propagation. Without any 3D supervision, COMPOSE improves average precision by up to 31 points over the best optimization-based method and 13 points over self-supervised learned methods, demonstrating the effectiveness of higher-order combinatorial association for training-free multi-view 3D human pose estimation.",
+      "published": "2026-01-14T18:50:17Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tony Danjun Wang",
+        "Tolga Birdal",
+        "Nassir Navab",
+        "Lennart Bastian"
+      ]
+    },
+    {
+      "id": "2509.00649v1",
+      "title": "MV-SSM: Multi-View State Space Modeling for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2509.00649v1",
+      "summary": "While significant progress has been made in single-view 3D human pose estimation, multi-view 3D human pose estimation remains challenging, particularly in terms of generalizing to new camera configurations. Existing attention-based transformers often struggle to accurately model the spatial arrangement of keypoints, especially in occluded scenarios. Additionally, they tend to overfit specific camera arrangements and visual scenes from training data, resulting in substantial performance drops in new settings. In this study, we introduce a novel Multi-View State Space Modeling framework, named MV-SSM, for robustly estimating 3D human keypoints. We explicitly model the joint spatial sequence at two distinct levels: the feature level from multi-view images and the person keypoint level. We propose a Projective State Space (PSS) block to learn a generalized representation of joint spatial arrangements using state space modeling. Moreover, we modify Mamba's traditional scanning into an effective Grid Token-guided Bidirectional Scanning (GTBS), which is integral to the PSS block. Multiple experiments demonstrate that MV-SSM achieves strong generalization, outperforming state-of-the-art methods: +10.8 on AP25 (+24%) on the challenging three-camera setting in CMU Panoptic, +7.0 on AP25 (+13%) on varying camera arrangements, and +15.3 PCP (+38%) on Campus A1 in cross-dataset evaluations. Project Website: https://aviralchharia.github.io/MV-SSM",
+      "published": "2025-08-31T00:57:41Z",
+      "comment": "CVPR 2025; Project Website: https://aviralchharia.github.io/MV-SSM",
+      "primary_category": "cs.CV",
+      "journal_ref": "CVPR, Nashville, TN, USA, 2025, pp. 11590-11599",
+      "doi": "10.1109/CVPR52734.2025.01082",
+      "authors": [
+        "Aviral Chharia",
+        "Wenbo Gou",
+        "Haoye Dong"
+      ]
+    },
+    {
+      "id": "2512.15488v1",
+      "title": "RUMPL: Ray-Based Transformers for Universal Multi-View 2D to 3D Human Pose Lifting",
+      "pdf_url": "https://arxiv.org/pdf/2512.15488v1",
+      "summary": "Estimating 3D human poses from 2D images remains challenging due to occlusions and projective ambiguity. Multi-view learning-based approaches mitigate these issues but often fail to generalize to real-world scenarios, as large-scale multi-view datasets with 3D ground truth are scarce and captured under constrained conditions. To overcome this limitation, recent methods rely on 2D pose estimation combined with 2D-to-3D pose lifting trained on synthetic data. Building on our previous MPL framework, we propose RUMPL, a transformer-based 3D pose lifter that introduces a 3D ray-based representation of 2D keypoints. This formulation makes the model independent of camera calibration and the number of views, enabling universal deployment across arbitrary multi-view configurations without retraining or fine-tuning. A new View Fusion Transformer leverages learned fused-ray tokens to aggregate information along rays, further improving multi-view consistency. Extensive experiments demonstrate that RUMPL reduces MPJPE by up to 53% compared to triangulation and over 60% compared to transformer-based image-representation baselines. Results on new benchmarks, including in-the-wild multi-view and multi-person datasets, confirm its robustness and scalability. The framework's source code is available at https://github.com/aghasemzadeh/OpenRUMPL",
+      "published": "2025-12-17T14:37:27Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Seyed Abolfazl Ghasemzadeh",
+        "Alexandre Alahi",
+        "Christophe De Vleeschouwer"
+      ]
+    },
+    {
+      "id": "2303.18246v3",
+      "title": "3D Human Pose Estimation via Intuitive Physics",
+      "pdf_url": "https://arxiv.org/pdf/2303.18246v3",
+      "summary": "Estimating 3D humans from images often produces implausible bodies that lean, float, or penetrate the floor. Such methods ignore the fact that bodies are typically supported by the scene. A physics engine can be used to enforce physical plausibility, but these are not differentiable, rely on unrealistic proxy bodies, and are difficult to integrate into existing optimization and learning frameworks. In contrast, we exploit novel intuitive-physics (IP) terms that can be inferred from a 3D SMPL body interacting with the scene. Inspired by biomechanics, we infer the pressure heatmap on the body, the Center of Pressure (CoP) from the heatmap, and the SMPL body's Center of Mass (CoM). With these, we develop IPMAN, to estimate a 3D body from a color image in a \"stable\" configuration by encouraging plausible floor contact and overlapping CoP and CoM. Our IP terms are intuitive, easy to implement, fast to compute, differentiable, and can be integrated into existing optimization and regression methods. We evaluate IPMAN on standard datasets and MoYo, a new dataset with synchronized multi-view images, ground-truth 3D bodies with complex poses, body-floor contact, CoM and pressure. IPMAN produces more plausible results than the state of the art, improving accuracy for static poses, while not hurting dynamic ones. Code and data are available for research at https://ipman.is.tue.mpg.de.",
+      "published": "2023-03-31T17:59:09Z",
+      "comment": "Accepted in CVPR'23. Project page: https://ipman.is.tue.mpg.de",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shashank Tripathi",
+        "Lea M\u00fcller",
+        "Chun-Hao P. Huang",
+        "Omid Taheri",
+        "Michael J. Black",
+        "Dimitrios Tzionas"
+      ]
+    },
+    {
+      "id": "2408.15810v1",
+      "title": "Multi-view Pose Fusion for Occlusion-Aware 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2408.15810v1",
+      "summary": "Robust 3D human pose estimation is crucial to ensure safe and effective human-robot collaboration. Accurate human perception,however, is particularly challenging in these scenarios due to strong occlusions and limited camera viewpoints. Current 3D human pose estimation approaches are rather vulnerable in such conditions. In this work we present a novel approach for robust 3D human pose estimation in the context of human-robot collaboration. Instead of relying on noisy 2D features triangulation, we perform multi-view fusion on 3D skeletons provided by absolute monocular methods. Accurate 3D pose estimation is then obtained via reprojection error optimization, introducing limbs length symmetry constraints. We evaluate our approach on the public dataset Human3.6M and on a novel version Human3.6M-Occluded, derived adding synthetic occlusions on the camera views with the purpose of testing pose estimation algorithms under severe occlusions. We further validate our method on real human-robot collaboration workcells, in which we strongly surpass current 3D human pose estimation methods. Our approach outperforms state-of-the-art multi-view human pose estimation techniques and demonstrates superior capabilities in handling challenging scenarios with strong occlusions, representing a reliable and effective solution for real human-robot collaboration setups.",
+      "published": "2024-08-28T14:10:57Z",
+      "comment": "ECCV workshops 2024",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Laura Bragagnolo",
+        "Matteo Terreran",
+        "Davide Allegro",
+        "Stefano Ghidoni"
+      ]
+    },
+    {
+      "id": "2407.03817v2",
+      "title": "Markerless Multi-view 3D Human Pose Estimation: a survey",
+      "pdf_url": "https://arxiv.org/pdf/2407.03817v2",
+      "summary": "3D human pose estimation involves reconstructing the human skeleton by detecting the body joints. Accurate and efficient solutions are required for several real-world applications including animation, human-robot interaction, surveillance, and sports. However, challenges such as occlusions, 2D pose mismatches, random camera perspectives, and limited 3D labelled data have been hampering the models' performance and limiting their deployment in real-world scenarios. The higher availability of cameras has led researchers to explore multi-view solutions to take advantage of the different perspectives to reconstruct the pose.   Most existing reviews have mainly focused on monocular 3D human pose estimation, so a comprehensive survey on multi-view approaches has been missing since 2012. According to the reviewed articles, the majority of the existing methods are fully-supervised approaches based on geometric constraints, which are often limited by 2D pose mismatches. To mitigate this, researchers have proposed incorporating temporal consistency or depth information. Alternatively, working directly with 3D features has been shown to completely overcome this issue, albeit at the cost of increased computational complexity. Additionally, models with lower levels of supervision have been identified to help address challenges such as annotated data scarcity and generalisation to new setups. Therefore, no method currently addresses all challenges associated with 3D pose reconstruction, and a trade-off between complexity and performance exists. Further research is needed to develop approaches capable of quickly inferring a highly accurate 3D pose with bearable computation cost. Techniques such as active learning, low-supervision methods, temporal consistency, view selection, depth information estimation, and multi-modal approaches are strategies to consider when developing a new method for this task.",
+      "published": "2024-07-04T10:44:35Z",
+      "comment": "26 pages, 10 tables, 6 figures, accepted at Image and Vision Computing (IMAVIS)",
+      "primary_category": "cs.CV",
+      "journal_ref": "In: Image and Vision Computing 155 (2025), p. 105437. issn: 0262-8856",
+      "doi": "10.1016/j.imavis.2025.105437",
+      "authors": [
+        "Ana Filipa Rodrigues Nogueira",
+        "H\u00e9lder P. Oliveira",
+        "Lu\u00eds F. Teixeira"
+      ]
+    },
+    {
+      "id": "2105.06599v1",
+      "title": "TriPose: A Weakly-Supervised 3D Human Pose Estimation via Triangulation from Video",
+      "pdf_url": "https://arxiv.org/pdf/2105.06599v1",
+      "summary": "Estimating 3D human poses from video is a challenging problem. The lack of 3D human pose annotations is a major obstacle for supervised training and for generalization to unseen datasets. In this work, we address this problem by proposing a weakly-supervised training scheme that does not require 3D annotations or calibrated cameras. The proposed method relies on temporal information and triangulation. Using 2D poses from multiple views as the input, we first estimate the relative camera orientations and then generate 3D poses via triangulation. The triangulation is only applied to the views with high 2D human joint confidence. The generated 3D poses are then used to train a recurrent lifting network (RLN) that estimates 3D poses from 2D poses. We further apply a multi-view re-projection loss to the estimated 3D poses and enforce the 3D poses estimated from multi-views to be consistent. Therefore, our method relaxes the constraints in practice, only multi-view videos are required for training, and is thus convenient for in-the-wild settings. At inference, RLN merely requires single-view videos. The proposed method outperforms previous works on two challenging datasets, Human3.6M and MPI-INF-3DHP. Codes and pretrained models will be publicly available.",
+      "published": "2021-05-14T00:46:48Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mohsen Gholami",
+        "Ahmad Rezaei",
+        "Helge Rhodin",
+        "Rabab Ward",
+        "Z. Jane Wang"
+      ]
+    },
+    {
+      "id": "2110.09554v3",
+      "title": "TransFusion: Cross-view Fusion with Transformer for 3D Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2110.09554v3",
+      "summary": "Estimating the 2D human poses in each view is typically the first step in calibrated multi-view 3D pose estimation. But the performance of 2D pose detectors suffers from challenging situations such as occlusions and oblique viewing angles. To address these challenges, previous works derive point-to-point correspondences between different views from epipolar geometry and utilize the correspondences to merge prediction heatmaps or feature representations. Instead of post-prediction merge/calibration, here we introduce a transformer framework for multi-view 3D pose estimation, aiming at directly improving individual 2D predictors by integrating information from different views. Inspired by previous multi-modal transformers, we design a unified transformer architecture, named TransFusion, to fuse cues from both current views and neighboring views. Moreover, we propose the concept of epipolar field to encode 3D positional information into the transformer model. The 3D position encoding guided by the epipolar field provides an efficient way of encoding correspondences between pixels of different views. Experiments on Human 3.6M and Ski-Pose show that our method is more efficient and has consistent improvements compared to other fusion methods. Specifically, we achieve 25.8 mm MPJPE on Human 3.6M with only 5M parameters on 256 x 256 resolution.",
+      "published": "2021-10-18T18:08:18Z",
+      "comment": "BMVC 2021. Code is available at: https://github.com/HowieMa/TransFusion-Pose",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Haoyu Ma",
+        "Liangjian Chen",
+        "Deying Kong",
+        "Zhe Wang",
+        "Xingwei Liu",
+        "Hao Tang",
+        "Xiangyi Yan",
+        "Yusheng Xie",
+        "Shih-Yao Lin",
+        "Xiaohui Xie"
+      ]
+    }
+  ]
+}

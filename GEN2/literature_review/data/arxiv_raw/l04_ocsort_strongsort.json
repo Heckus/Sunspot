@@ -1,0 +1,72 @@
+{
+  "status": "success",
+  "results_count": 4,
+  "papers": [
+    {
+      "id": "2202.13514v2",
+      "title": "StrongSORT: Make DeepSORT Great Again",
+      "pdf_url": "https://arxiv.org/pdf/2202.13514v2",
+      "summary": "Recently, Multi-Object Tracking (MOT) has attracted rising attention, and accordingly, remarkable progresses have been achieved. However, the existing methods tend to use various basic models (e.g, detector and embedding model), and different training or inference tricks, etc. As a result, the construction of a good baseline for a fair comparison is essential. In this paper, a classic tracker, i.e., DeepSORT, is first revisited, and then is significantly improved from multiple perspectives such as object detection, feature embedding, and trajectory association. The proposed tracker, named StrongSORT, contributes a strong and fair baseline for the MOT community. Moreover, two lightweight and plug-and-play algorithms are proposed to address two inherent \"missing\" problems of MOT: missing association and missing detection. Specifically, unlike most methods, which associate short tracklets into complete trajectories at high computation complexity, we propose an appearance-free link model (AFLink) to perform global association without appearance information, and achieve a good balance between speed and accuracy. Furthermore, we propose a Gaussian-smoothed interpolation (GSI) based on Gaussian process regression to relieve the missing detection. AFLink and GSI can be easily plugged into various trackers with a negligible extra computational cost (1.7 ms and 7.1 ms per image, respectively, on MOT17). Finally, by fusing StrongSORT with AFLink and GSI, the final tracker (StrongSORT++) achieves state-of-the-art results on multiple public benchmarks, i.e., MOT17, MOT20, DanceTrack and KITTI. Codes are available at https://github.com/dyhBUPT/StrongSORT and https://github.com/open-mmlab/mmtracking.",
+      "published": "2022-02-28T02:37:19Z",
+      "comment": "Accepted by IEEE Transactions on Multimedia 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunhao Du",
+        "Zhicheng Zhao",
+        "Yang Song",
+        "Yanyun Zhao",
+        "Fei Su",
+        "Tao Gong",
+        "Hongying Meng"
+      ]
+    },
+    {
+      "id": "2206.14651v2",
+      "title": "BoT-SORT: Robust Associations Multi-Pedestrian Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2206.14651v2",
+      "summary": "The goal of multi-object tracking (MOT) is detecting and tracking all the objects in a scene, while keeping a unique identifier for each object. In this paper, we present a new robust state-of-the-art tracker, which can combine the advantages of motion and appearance information, along with camera-motion compensation, and a more accurate Kalman filter state vector. Our new trackers BoT-SORT, and BoT-SORT-ReID rank first in the datasets of MOTChallenge [29, 11] on both MOT17 and MOT20 test sets, in terms of all the main MOT metrics: MOTA, IDF1, and HOTA. For MOT17: 80.5 MOTA, 80.2 IDF1, and 65.0 HOTA are achieved. The source code and the pre-trained models are available at https://github.com/NirAharon/BOT-SORT",
+      "published": "2022-06-29T13:45:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nir Aharon",
+        "Roy Orfaig",
+        "Ben-Zion Bobrovsky"
+      ]
+    },
+    {
+      "id": "2110.06864v3",
+      "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+      "pdf_url": "https://arxiv.org/pdf/2110.06864v3",
+      "summary": "Multi-object tracking (MOT) aims at estimating bounding boxes and identities of objects in videos. Most methods obtain identities by associating detection boxes whose scores are higher than a threshold. The objects with low detection scores, e.g. occluded objects, are simply thrown away, which brings non-negligible true object missing and fragmented trajectories. To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones. For the low score detection boxes, we utilize their similarities with tracklets to recover true objects and filter out the background detections. When applied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points. To put forwards the state-of-the-art performance of MOT, we design a simple and strong tracker, named ByteTrack. For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU. ByteTrack also achieves state-of-the-art performance on MOT20, HiEve and BDD100K tracking benchmarks. The source code, pre-trained models with deploy versions and tutorials of applying to other trackers are released at https://github.com/ifzhang/ByteTrack.",
+      "published": "2021-10-13T17:01:26Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yifu Zhang",
+        "Peize Sun",
+        "Yi Jiang",
+        "Dongdong Yu",
+        "Fucheng Weng",
+        "Zehuan Yuan",
+        "Ping Luo",
+        "Wenyu Liu",
+        "Xinggang Wang"
+      ]
+    },
+    {
+      "id": "2203.14360v3",
+      "title": "Observation-Centric SORT: Rethinking SORT for Robust Multi-Object Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2203.14360v3",
+      "summary": "Kalman filter (KF) based methods for multi-object tracking (MOT) make an assumption that objects move linearly. While this assumption is acceptable for very short periods of occlusion, linear estimates of motion for prolonged time can be highly inaccurate. Moreover, when there is no measurement available to update Kalman filter parameters, the standard convention is to trust the priori state estimations for posteriori update. This leads to the accumulation of errors during a period of occlusion. The error causes significant motion direction variance in practice. In this work, we show that a basic Kalman filter can still obtain state-of-the-art tracking performance if proper care is taken to fix the noise accumulated during occlusion. Instead of relying only on the linear state estimate (i.e., estimation-centric approach), we use object observations (i.e., the measurements by object detector) to compute a virtual trajectory over the occlusion period to fix the error accumulation of filter parameters during the occlusion period. This allows more time steps to correct errors accumulated during occlusion. We name our method Observation-Centric SORT (OC-SORT). It remains Simple, Online, and Real-Time but improves robustness during occlusion and non-linear motion. Given off-the-shelf detections as input, OC-SORT runs at 700+ FPS on a single CPU. It achieves state-of-the-art on multiple datasets, including MOT17, MOT20, KITTI, head tracking, and especially DanceTrack where the object motion is highly non-linear. The code and models are available at \\url{https://github.com/noahcao/OC_SORT}.",
+      "published": "2022-03-27T17:57:08Z",
+      "comment": "Accepted by CVPR 2023. 8 pages + 10 pages of appendix. Renamed OOS as Observation-centric Re-Update (ORU)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jinkun Cao",
+        "Jiangmiao Pang",
+        "Xinshuo Weng",
+        "Rawal Khirodkar",
+        "Kris Kitani"
+      ]
+    }
+  ]
+}

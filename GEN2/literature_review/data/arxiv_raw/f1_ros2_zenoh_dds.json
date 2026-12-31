@@ -1,0 +1,400 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2309.07496v4",
+      "title": "Comparison of Middlewares in Edge-to-Edge and Edge-to-Cloud Communication for Distributed ROS2 Systems",
+      "pdf_url": "https://arxiv.org/pdf/2309.07496v4",
+      "summary": "The increased data transmission and number of devices involved in communications among distributed systems make it challenging yet significantly necessary to have an efficient and reliable networking middleware. In robotics and autonomous systems, the wide application of ROS\\,2 brings the possibility of utilizing various networking middlewares together with DDS in ROS\\,2 for better communication among edge devices or between edge devices and the cloud. However, there is a lack of comprehensive communication performance comparison of integrating these networking middlewares with ROS\\,2. In this study, we provide a quantitative analysis for the communication performance of utilized networking middlewares including MQTT and Zenoh alongside DDS in ROS\\,2 among a multiple host system. For a complete and reliable comparison, we calculate the latency and throughput of these middlewares by sending distinct amounts and types of data through different network setups including Ethernet, Wi-Fi, and 4G. To further extend the evaluation to real-world application scenarios, we assess the drift error (the position changes) over time caused by these networking middlewares with the robot moving in an identical square-shaped path. Our results show that CycloneDDS performs better under Ethernet while Zenoh performs better under Wi-Fi and 4G. In the actual robot test, the robot moving trajectory drift error over time (96\\,s) via Zenoh is the smallest. It is worth noting we have a discussion of the CPU utilization of these networking middlewares and the performance impact caused by enabling the security feature in ROS\\,2 at the end of the paper.",
+      "published": "2023-09-14T08:01:11Z",
+      "comment": "Accepted by the Journal of Intelligent & Robotic Systems",
+      "primary_category": "cs.RO",
+      "journal_ref": "J Intell Robot Syst 110, 162 (2024)",
+      "doi": "10.1007/s10846-024-02187-z",
+      "authors": [
+        "Jiaqiang Zhang",
+        "Xianjia Yu",
+        "Sier Ha",
+        "Jorge Pena Queralta",
+        "Tomi Westerlund"
+      ]
+    },
+    {
+      "id": "2407.03091v1",
+      "title": "Performance Comparison of ROS2 Middlewares for Multi-robot Mesh Networks in Planetary Exploration",
+      "pdf_url": "https://arxiv.org/pdf/2407.03091v1",
+      "summary": "Recent advancements in Multi-Robot Systems (MRS) and mesh network technologies pave the way for innovative approaches to explore extreme environments. The Artemis Accords, a series of international agreements, have further catalyzed this progress by fostering cooperation in space exploration, emphasizing the use of cutting-edge technologies. In parallel, the widespread adoption of the Robot Operating System 2 (ROS 2) by companies across various sectors underscores its robustness and versatility. This paper evaluates the performances of available ROS 2 MiddleWare (RMW), such as FastRTPS, CycloneDDS and Zenoh, over a mesh network with a dynamic topology. The final choice of RMW is determined by the one that would fit the most the scenario: an exploration of the extreme extra-terrestrial environment using a MRS. The conducted study in a real environment highlights Zenoh as a potential solution for future applications, showing a reduced delay, reachability, and CPU usage while being competitive on data overhead and RAM usage over a dynamic mesh topology",
+      "published": "2024-07-03T13:30:57Z",
+      "comment": "PrePrint",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Lo\u00efck Pierre Chovet",
+        "Gabriel Manuel Garcia",
+        "Abhishek Bera",
+        "Antoine Richard",
+        "Kazuya Yoshida",
+        "Miguel Angel Olivares-Mendez"
+      ]
+    },
+    {
+      "id": "2506.16882v1",
+      "title": "ROS 2 Agnocast: Supporting Unsized Message Types for True Zero-Copy Publish/Subscribe IPC",
+      "pdf_url": "https://arxiv.org/pdf/2506.16882v1",
+      "summary": "Robot applications, comprising independent components that mutually publish/subscribe messages, are built on inter-process communication (IPC) middleware such as Robot Operating System 2 (ROS 2). In large-scale ROS 2 systems like autonomous driving platforms, true zero-copy communication -- eliminating serialization and deserialization -- is crucial for efficiency and real-time performance. However, existing true zero-copy middleware solutions lack widespread adoption as they fail to meet three essential requirements: 1) Support for all ROS 2 message types including unsized ones; 2) Minimal modifications to existing application code; 3) Selective implementation of zero-copy communication between specific nodes while maintaining conventional communication mechanisms for other inter-node communications including inter-host node communications. This first requirement is critical, as production-grade ROS 2 projects like Autoware rely heavily on unsized message types throughout their codebase to handle diverse use cases (e.g., various sensors), and depend on the broader ROS 2 ecosystem, where unsized message types are pervasive in libraries. The remaining requirements facilitate seamless integration with existing projects. While IceOryx middleware, a practical true zero-copy solution, meets all but the first requirement, other studies achieving the first requirement fail to satisfy the remaining criteria. This paper presents Agnocast, a true zero-copy IPC framework applicable to ROS 2 C++ on Linux that fulfills all these requirements. Our evaluation demonstrates that Agnocast maintains constant IPC overhead regardless of message size, even for unsized message types. In Autoware PointCloud Preprocessing, Agnocast achieves a 16% improvement in average response time and a 25% improvement in worst-case response time.",
+      "published": "2025-06-20T10:07:50Z",
+      "comment": "10 pages, 13 figures. Accepted for IEEE ISORC 2025; this is the author-accepted manuscript",
+      "primary_category": "cs.OS",
+      "authors": [
+        "Takahiro Ishikawa-Aso",
+        "Shinpei Kato"
+      ]
+    },
+    {
+      "id": "2510.11448v2",
+      "title": "A Faster and More Reliable Middleware for Autonomous Driving Systems",
+      "pdf_url": "https://arxiv.org/pdf/2510.11448v2",
+      "summary": "Ensuring safety in high-speed autonomous vehicles requires rapid control loops and tightly bounded delays from perception to actuation. Many open-source autonomy systems rely on ROS 2 middleware; when multiple sensor and control nodes share one compute unit, ROS 2 and its DDS transports add significant (de)serialization, copying, and discovery overheads, shrinking the available time budget. We present Sensor-in-Memory (SIM), a shared-memory transport designed for intra-host pipelines in autonomous vehicles. SIM keeps sensor data in native memory layouts (e.g., cv::Mat, PCL), uses lock-free bounded double buffers that overwrite old data to prioritize freshness, and integrates into ROS 2 nodes with four lines of code. Unlike traditional middleware, SIM operates beside ROS 2 and is optimized for applications where data freshness and minimal latency outweigh guaranteed completeness. SIM provides sequence numbers, a writer heartbeat, and optional checksums to ensure ordering, liveness, and basic integrity. On an NVIDIA Jetson Orin Nano, SIM reduces data-transport latency by up to 98% compared to ROS 2 zero-copy transports such as FastRTPS and Zenoh, lowers mean latency by about 95%, and narrows 95th/99th-percentile tail latencies by around 96%. In tests on a production-ready Level 4 vehicle running Autoware.Universe, SIM increased localization frequency from 7.5 Hz to 9.5 Hz. Applied across all latency-critical modules, SIM cut average perception-to-decision latency from 521.91 ms to 290.26 ms, reducing emergency braking distance at 40 mph (64 km/h) on dry concrete by 13.6 ft (4.14 m).",
+      "published": "2025-10-13T14:17:14Z",
+      "comment": "8 pages,7 figures, 8 tables",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yuankai He",
+        "Weisong Shi"
+      ]
+    },
+    {
+      "id": "2412.01799v1",
+      "title": "HPRM: High-Performance Robotic Middleware for Intelligent Autonomous Systems",
+      "pdf_url": "https://arxiv.org/pdf/2412.01799v1",
+      "summary": "The rise of intelligent autonomous systems, especially in robotics and autonomous agents, has created a critical need for robust communication middleware that can ensure real-time processing of extensive sensor data. Current robotics middleware like Robot Operating System (ROS) 2 faces challenges with nondeterminism and high communication latency when dealing with large data across multiple subscribers on a multi-core compute platform. To address these issues, we present High-Performance Robotic Middleware (HPRM), built on top of the deterministic coordination language Lingua Franca (LF). HPRM employs optimizations including an in-memory object store for efficient zero-copy transfer of large payloads, adaptive serialization to minimize serialization overhead, and an eager protocol with real-time sockets to reduce handshake latency. Benchmarks show HPRM achieves up to 173x lower latency than ROS2 when broadcasting large messages to multiple nodes. We then demonstrate the benefits of HPRM by integrating it with the CARLA simulator and running reinforcement learning agents along with object detection workloads. In the CARLA autonomous driving application, HPRM attains 91.1% lower latency than ROS2. The deterministic coordination semantics of HPRM, combined with its optimized IPC mechanisms, enable efficient and predictable real-time communication for intelligent autonomous systems.",
+      "published": "2024-12-02T18:46:29Z",
+      "comment": "7 pages",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jacky Kwok",
+        "Shulu Li",
+        "Marten Lohstroh",
+        "Edward A. Lee"
+      ]
+    },
+    {
+      "id": "2601.21011v1",
+      "title": "Meta-ROS: A Next-Generation Middleware Architecture for Adaptive and Scalable Robotic Systems",
+      "pdf_url": "https://arxiv.org/pdf/2601.21011v1",
+      "summary": "The field of robotics faces significant challenges related to the complexity and interoperability of existing middleware frameworks, like ROS2, which can be difficult for new developers to adopt. To address these issues, we propose Meta-ROS, a novel middleware solution designed to streamline robotics development by simplifying integration, enhancing performance, and ensuring cross-platform compatibility. Meta-ROS leverages modern communication protocols, such as Zenoh and ZeroMQ, to enable efficient and low-latency communication across diverse hardware platforms, while also supporting various data types like audio, images, and video. We evaluated Meta-ROS's performance through comprehensive testing, comparing it with existing middleware frameworks like ROS1 and ROS2. The results demonstrated that Meta-ROS outperforms ROS2, achieving up to 30% higher throughput, significantly reducing message latency, and optimizing resource usage. Additionally, its robust hardware support and developer-centric design facilitate seamless integration and ease of use, positioning Meta-ROS as an ideal solution for modern, real-time robotics AI applications.",
+      "published": "2026-01-28T20:06:30Z",
+      "comment": "Checkout the Python Library - https://pypi.org/project/metaros/ To be Submitted in ACM Transactions on Autonomous and Adaptive Systems (TAAS) Journal",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Anshul Ranjan",
+        "Anoosh Damodar",
+        "Neha Chougule",
+        "Dhruva S Nayak",
+        "Anantharaman P. N",
+        "Shylaja S S"
+      ]
+    },
+    {
+      "id": "2608.25102v1",
+      "title": "ROS2 Connect: A new ROS2 over WAN Solution",
+      "pdf_url": "https://arxiv.org/pdf/2608.25102v1",
+      "summary": "The Robot Operating System 2 (ROS2) has become a widely adopted framework for the development of distributed robotic systems. However, its communication architecture, based on DDS and RTPS, relies on multicast discovery mechanisms that are typically unavailable in wide-area network (WAN) environments, making remote operation challenging. This work presents ROS2 Connect, a WebSocket-based communication framework that enables transparent and secure ROS2 interaction across routed networks without requiring modifications to network infrastructure or DDS configurations. The proposed client-server architecture supports bidirectional exchange of topics, services, actions, and system data while integrating authentication and access control mechanisms. Experimental evaluation over a real WAN connection demonstrates significantly lower latency, higher stability, and improved scalability compared to existing solutions, including DDS Router, rosbridge and Zenoh. Initial results show that ROS2 Connect provides a reliable foundation for teleoperation and distributed robotics applications over wide-area networks.",
+      "published": "2026-08-25T19:52:47Z",
+      "comment": "Proceedings of the 8th International Workshop on Robotics Software Engineering co-located with the 2026 IEEE International Conference on Robotics and Automation (ROSE '26)",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Daniel Schott",
+        "Lakshminarasimhan Srinivasan",
+        "Christian Herrmann",
+        "Andreas N\u00fcchter"
+      ]
+    },
+    {
+      "id": "2201.00393v4",
+      "title": "ros2_tracing: Multipurpose Low-Overhead Framework for Real-Time Tracing of ROS 2",
+      "pdf_url": "https://arxiv.org/pdf/2201.00393v4",
+      "summary": "Testing and debugging have become major obstacles for robot software development, because of high system complexity and dynamic environments. Standard, middleware-based data recording does not provide sufficient information on internal computation and performance bottlenecks. Other existing methods also target very specific problems and thus cannot be used for multipurpose analysis. Moreover, they are not suitable for real-time applications. In this paper, we present ros2_tracing, a collection of flexible tracing tools and multipurpose instrumentation for ROS 2. It allows collecting runtime execution information on real-time distributed systems, using the low-overhead LTTng tracer. Tools also integrate tracing into the invaluable ROS 2 orchestration system and other usability tools. A message latency experiment shows that the end-to-end message latency overhead, when enabling all ROS 2 instrumentation, is on average 0.0033 ms, which we believe is suitable for production real-time systems. ROS 2 execution information obtained using ros2_tracing can be combined with trace data from the operating system, enabling a wider range of precise analyses, that help understand an application execution, to find the cause of performance bottlenecks and other issues. The source code is available at: https://github.com/ros2/ros2_tracing.",
+      "published": "2022-01-02T19:03:24Z",
+      "comment": "8 pages, 8 figures, 3 tables",
+      "primary_category": "cs.RO",
+      "journal_ref": "IEEE Robotics and Automation Letters, vol. 7, no. 3, pp. 6511-6518, July 2022",
+      "doi": "10.1109/LRA.2022.3174346",
+      "authors": [
+        "Christophe B\u00e9dard",
+        "Ingo L\u00fctkebohle",
+        "Michel Dagenais"
+      ]
+    },
+    {
+      "id": "2101.02074v3",
+      "title": "Latency Analysis of ROS2 Multi-Node Systems",
+      "pdf_url": "https://arxiv.org/pdf/2101.02074v3",
+      "summary": "The Robot Operating System 2 (ROS2) targets distributed real-time systems and is widely used in the robotics community. Especially in these systems, latency in data processing and communication can lead to instabilities. Though being highly configurable with respect to latency, ROS2 is often used with its default settings.   In this paper, we investigate the end-to-end latency of ROS2 for distributed systems with default settings and different Data Distribution Service (DDS) middlewares. In addition, we profile the ROS2 stack and point out latency bottlenecks. Our findings indicate that end-to-end latency strongly depends on the used DDS middleware. Moreover, we show that ROS2 can lead to 50% latency overhead compared to using low-level DDS communications. Our results imply guidelines for designing distributed ROS2 architectures and indicate possibilities for reducing the ROS2 overhead.",
+      "published": "2021-01-06T14:50:09Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Tobias Kronauer",
+        "Joshwa Pohlmann",
+        "Maximilian Matthe",
+        "Till Smejkal",
+        "Gerhard Fettweis"
+      ]
+    },
+    {
+      "id": "2605.23386v1",
+      "title": "Droneulator: A Portable UAV Simulator for Agricultural Workflows with RotorPy and Godot 4",
+      "pdf_url": "https://arxiv.org/pdf/2605.23386v1",
+      "summary": "Agricultural UAV research requires simulators that integrate realistic 3D scenes, high-fidelity vehicle dynamics, and robotics middleware, while remaining practical to deploy across heterogeneous development machines. We present Droneulator, a portable UAV simulator architecture that combines RotorPy for multirotor dynamics with Godot 4 for rendering and sensor generation. Droneulator exposes both PX4-based control and a lightweight WebSocket command path, and publishes synchronised visual and state streams through a Zenoh-based ROS~2-compatible pipeline. This integration enables a single stack to support inspection-oriented data capture, ROS~2/PX4 local planning, and reinforcement learning experiments without modifying the simulator infrastructure. We present quantified validation of the current system across three agricultural UAV workflows: tree-scale image collection for 3D reconstruction with COLMAP, local planning around canopy obstacles using EGO-Planner, and closed-loop reinforcement learning through a custom Gymnasium environment. In the reported setup, the results show that the simulator can sustain low-latency sensing, support reconstruction-oriented data collection under varying capture density, execute collision-free local planning around canopy obstacles, and support stable depth-sensing-based policy training for obstacle-aware navigation. Together, these results show the potential of Droneulator for agricultural UAV inspection, planning, and learning within one deployable stack.",
+      "published": "2026-05-22T08:58:29Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jacob Swindell",
+        "Michael Lowen",
+        "Marija Popovic",
+        "Riccardo Polvara"
+      ]
+    },
+    {
+      "id": "2605.04226v1",
+      "title": "ipc_shared_ptr: A Publish/Subscribe-Aware Smart Pointer for Cross-Process Object Lifetime Management",
+      "pdf_url": "https://arxiv.org/pdf/2605.04226v1",
+      "summary": "True zero-copy Inter-Process Communication (IPC) in publish/subscribe (pub/sub) middleware such as Robot Operating System 2 (ROS 2) requires subscribers to reference message objects in publisher-owned shared memory. Objects must not be reclaimed while referenced, yet must eventually be reclaimed, with correct handling of crash recovery and Transient Local QoS retention requirements. We propose ipc_shared_ptr, a pub/sub-aware smart pointer for cross-process message lifetime management. ipc_shared_ptr exploits pub/sub structural properties to specialize Birrell's reference listing, limiting global metadata updates to per-subscriber 0<->1 transitions and achieving an order-of-magnitude reduction in global communication over general-purpose distributed reference counting. We analyze the key metadata management tradeoff: scalability versus implementation simplicity. Owner-driven reclaim offers greater scalability, but concurrent membership changes and reclamation decisions produce races that widen the correctness-verification state space. Single-writer achieves structural atomicity, eliminating this complexity at the cost of a centralized bottleneck. iceoryx2 (owner-driven reclaim) and Agnocast -- a true zero-copy ROS 2 IPC middleware sharing the publisher's heap with subscribers and adopting ipc_shared_ptr with single-writer -- embody each architecture. Comparative evaluation at the scale of Autoware -- the largest open-source ROS 2 application -- confirms that single-writer achieves sufficient scalability: at 200 topics, two subscribers per topic and 100 Hz, Agnocast's E2E p99.9 is 2.9x lower than iceoryx2's, justifying implementation simplicity over owner-driven reclaim.",
+      "published": "2026-05-05T19:09:18Z",
+      "comment": "Accepted for publication in the 2026 IEEE 29th International Symposium on Real-Time Distributed Computing (ISORC); 10 pages, 8 figures",
+      "primary_category": "cs.OS",
+      "authors": [
+        "Takahiro Ishikawa-Aso",
+        "Atsushi Yano",
+        "Koichi Imai",
+        "Takuya Azumi",
+        "Shinpei Kato"
+      ]
+    },
+    {
+      "id": "2408.03696v1",
+      "title": "Bridging the Gap between ROS~2 and Classical Real-Time Scheduling for Periodic Tasks",
+      "pdf_url": "https://arxiv.org/pdf/2408.03696v1",
+      "summary": "The Robot Operating System 2 (ROS~2) is a widely used middleware that provides software libraries and tools for developing robotic systems. In these systems, tasks are scheduled by ROS~2 executors. Since the scheduling behavior of the default ROS~2 executor is inherently different from classical real-time scheduling theory, dedicated analyses or alternative executors, requiring substantial changes to ROS~2, have been required. In 2023, the events executor, which features an events queue and allows the possibility to make scheduling decisions immediately after a job completes, was introduced into ROS~2. In this paper, we show that, with only minor modifications of the events executor, a large body of research results from classical real-time scheduling theory becomes applicable. Hence, this enables analytical bounds on the worst-case response time and the end-to-end latency, outperforming bounds for the default ROS 2 executor in many scenarios. Our solution is easy to integrate into existing ROS 2 systems since it requires only minor backend modifications of the events executor, which is natively included in ROS 2. The evaluation results show that our ROS~2 events executor with minor modifications can have significant improvement in terms of dropped jobs, worst-case response time, end-to-end latency, and performance compared to the default ROS~2 executor.",
+      "published": "2024-08-07T11:23:09Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Harun Teper",
+        "Oren Bell",
+        "Mario G\u00fcnzel",
+        "Chris Gill",
+        "Jian-Jia Chen"
+      ]
+    },
+    {
+      "id": "2606.09203v2",
+      "title": "Deterministic Execution of ROS 2 Applications via Lingua Franca",
+      "pdf_url": "https://arxiv.org/pdf/2606.09203v2",
+      "summary": "The Robot Operating System 2 (ROS 2) is a widely used middleware for robotic systems, characterized by a publish-subscribe (pub-sub) communication mechanism in which computation is structured as callbacks dispatched by ROS 2 executors. Despite its popularity, the pub-sub pattern in ROS 2 is inherently nondeterministic: the order in which these callbacks run is nondeterministic even within a single executor, and distributed deployments add further nondeterminism from the interleaving of messages across nodes and from network latency. Such nondeterminism often leads to concurrency issues and makes it virtually impossible to analyze for safeness and provide guarantees.   We present a framework that is able to convert an unmodified ROS 2 application and run it under Lingua Franca (LF), a coordination language for deterministic execution using logical time, so that the same input always produces the same deterministic execution order. We first describe which ROS 2 features can be executed deterministically under logical time. Such features enable the possibility to establish an automatic conversion framework to extract information from a ROS 2 application and directly convert it into an LF program. The rich features of LF, such as logical-time delays, federated execution across processes, and fault handling, can then be applied to make the ROS 2 application be executed in a deterministic and timing-predictable manner without changing the ROS 2 code. We evaluate the framework on a synthetic example and on the Autoware reference system. We show that the order in which callbacks are executed differs in default ROS 2, while also having end-to-end latencies that vary across executions. In contrast, our LF-controlled ROS 2 system produces a deterministic execution order and consistent end-to-end latencies.",
+      "published": "2026-06-08T08:37:43Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Harun Teper",
+        "Shaokai Lin",
+        "Shulu Li",
+        "Edward A. Lee",
+        "Jian-Jia Chen"
+      ]
+    },
+    {
+      "id": "2607.15674v1",
+      "title": "A Generative Partially Specified Finite State Machine Approach to Complex Behaviour Planning",
+      "pdf_url": "https://arxiv.org/pdf/2607.15674v1",
+      "summary": "Autonomous robots operating in dynamic environments require behaviour planning systems that combine reactivity, interpretability, and adaptability. While Large Language Models have been successfully integrated with Behaviour Trees for dynamic replanning, Finite State Machines, despite their widespread adoption and computational efficiency, remain unexplored for generative approaches. We propose a Generative Partially Specified Finite State Machine (GPSFSM) neurosymbolic architecture that utilises the symbolic and semantic structure of FSMs, including states and event-triggered transitions, to implement Behaviour Planning. This paper introduces the first GPSFSM framework for robotics, featuring Fabric, an FSM engine that parses, validates, and executes behaviour plans that contain Sequential, Recovery, Parallel-Any, and Parallel-All control structures. We extend the Capabilities2 package in ROS2 with an asynchronous event system for behaviour chaining and runtime parameter injection for configurable execution, addressing the ad-hoc function representations that limit current generative systems. PromptTools provides a unified ROS 2 interface to local and cloud LLMs, with prompt buffering, enabling dynamic asynchronous composition of task and context information. Together, these components enable standardised semantic capability descriptions for robot-agnostic development. Experimental evaluation on navigation tasks demonstrates that our GPSFSM approach achieves consistently higher plan-generation success rates than the state-of-the-art BTGenBot system, particularly excelling in zero-shot scenarios where BTs typically struggle, while maintaining comparable or lower planning latency to frontier LLMs. We also demonstrate that our system can generate complex behaviours. We release an open-source ROS2 stack that makes generative FSM planning practical and reproducible for robotic systems.",
+      "published": "2026-07-17T06:33:31Z",
+      "comment": "Accepted for publication in the 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). 9 pages, 10 figures, 1 table",
+      "primary_category": "cs.RO",
+      "journal_ref": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Pittsburgh, PA, USA, 2026, pp. 10488-10495",
+      "doi": "10.1109/IROS61738.2026.11776437",
+      "authors": [
+        "Kalana Ratnayake",
+        "Michael Pritchard",
+        "David Hinwood",
+        "Maleen Jayasuriya",
+        "Damith Herath"
+      ]
+    },
+    {
+      "id": "2205.09778v3",
+      "title": "FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2",
+      "pdf_url": "https://arxiv.org/pdf/2205.09778v3",
+      "summary": "Mobility, power, and price points often dictate that robots do not have sufficient computing power on board to run contemporary robot algorithms at desired rates. Cloud computing providers such as AWS, GCP, and Azure offer immense computing power and increasingly low latency on demand, but tapping into that power from a robot is non-trivial. We present FogROS2, an open-source platform to facilitate cloud and fog robotics that is included in the Robot Operating System 2 (ROS 2) distribution. FogROS2 is distinct from its predecessor FogROS1 in 9 ways, including lower latency, overhead, and startup times; improved usability, and additional automation, such as region and computer type selection. Additionally, FogROS2 gains performance, timing, and additional improvements associated with ROS 2. In common robot applications, FogROS2 reduces SLAM latency by 50 %, reduces grasp planning time from 14 s to 1.2 s, and speeds up motion planning 45x. When compared to FogROS1, FogROS2 reduces network utilization by up to 3.8x, improves startup time by 63 %, and network round-trip latency by 97 % for images using video compression. The source code, examples, and documentation for FogROS2 are available at https://github.com/BerkeleyAutomation/FogROS2, and is available through the official ROS 2 repository at https://index.ros.org/p/fogros2/.",
+      "published": "2022-05-19T18:02:31Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jeffrey Ichnowski",
+        "Kaiyuan Chen",
+        "Karthik Dharmarajan",
+        "Simeon Adebola",
+        "Michael Danielczuk",
+        "V\u0131ctor Mayoral-Vilches",
+        "Nikhil Jha",
+        "Hugo Zhan",
+        "Edith LLontop",
+        "Derek Xu",
+        "Camilo Buscaron",
+        "John Kubiatowicz",
+        "Ion Stoica",
+        "Joseph Gonzalez",
+        "Ken Goldberg"
+      ]
+    },
+    {
+      "id": "2404.18208v1",
+      "title": "ROS 2 on a Chip, Achieving Brain-Like Speeds and Efficiency in Robotic Networking",
+      "pdf_url": "https://arxiv.org/pdf/2404.18208v1",
+      "summary": "The Robot Operating System (ROS) pubsub model played a pivotal role in developing sophisticated robotic applications. However, the complexities and real-time demands of modern robotics necessitate more efficient communication solutions that are deterministic and isochronous. This article introduces a groundbreaking approach: embedding ROS 2 message-passing infrastructure directly onto a specialized hardware chip, significantly enhancing speed and efficiency in robotic communications. Our FPGA prototypes of the chip design can send or receive packages in less than 2.5 microseconds, accelerating networking communications by more than 62x on average and improving energy consumption by more than 500x when compared to traditional ROS 2 software implementations on modern CPUs. Additionally, it dramatically reduces maximum latency in ROS 2 networking communication by more than 30,000x. In situations of peak latency, our design guarantees an isochronous response within 11 microseconds, a stark improvement over the potential hundreds of milliseconds reported by modern CPU systems under similar conditions.",
+      "published": "2024-04-28T15:03:49Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "V\u00edctor Mayoral-Vilches",
+        "Juan Manuel Reina-Mu\u00f1oz",
+        "Marti\u00f1o Crespo-\u00c1lvarez",
+        "David Mayoral-Vilches"
+      ]
+    },
+    {
+      "id": "2607.01304v1",
+      "title": "The Three Dimensions of ROS 2 Middleware",
+      "pdf_url": "https://arxiv.org/pdf/2607.01304v1",
+      "summary": "ROS 2 (Robot Operating System 2) has emerged as the de facto standard for modern robot software development, with middleware implementations such as the Data Distribution Service (DDS) and Zenoh forming the core infrastructure for distributed robotic communication. Despite their architectural flexibility, these middleware systems exhibit structural limitations, particularly under dynamic and resource-constrained wireless environments. This paper presents a systematic survey of ROS 2 middleware and introduces a conceptual framework to examine its architectural limits through three structural dimensions required by distributed robotic systems, namely Space, Time, and State. We first provide a structured analysis of middleware architecture and operational dynamics, including discovery, data exchange, and state management mechanisms. Building on this foundation, we formalize Time as temporal predictability for control loops, Space as spatial abstraction from physical topology to enable modular deployment, and State as contextual continuity despite dynamic node participation and intermittent connectivity. Through a comprehensive review of existing implementations and prior studies, we organize middleware research according to the structural trade-offs that arise among these dimensions. Under constrained wireless conditions, spatial abstraction can obscure network variability and weaken temporal guarantees, while mechanisms that preserve state continuity introduce computational and network overhead that competes with time-critical communication. These interactions reveal structural trade-offs that characterize the practical limits of contemporary robot middleware. By synthesizing architectural patterns and identifying gaps in current modeling and analysis approaches, this survey outlines a principled research roadmap for robust and scalable robotic middleware architectures.",
+      "published": "2026-07-01T15:35:10Z",
+      "comment": "31 pages, 3 figures. Survey paper",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Sanghoon Lee",
+        "Taehun Kim",
+        "Angelo Corsaro",
+        "Kyung-Joon Park"
+      ]
+    },
+    {
+      "id": "1809.09566v1",
+      "title": "Security and Performance Considerations in ROS 2: A Balancing Act",
+      "pdf_url": "https://arxiv.org/pdf/1809.09566v1",
+      "summary": "Robot Operating System (ROS) 2 is a ground-up re-design of ROS 1 to support performance critical cyber-physical systems (CPSs) using the Data Distribution Service (DDS) middleware. Accordingly, the security of ROS 2 is highly reliant on the security of its DDS communication protocol. However, finding a balance between the performance and security is non-trivial task. Inappropriate security implementations may cause not only significant loss on performance of the system, but also security failures in the system. In this paper, we provide an analysis of the DDS security protocol as well as an overview on how to find the balance between performance and security. To accomplish this, we evaluate the latency and throughput of the communication protocols of ROS 2 in both wired and wireless networks, and measure the efficiency loss caused by the enabling of security protocols such as Virtual Private Network (VPN) and DDS security protocol in ROS 2 in both network setups. The result can be directly used by robotics developers to find the optimal and balanced settings of ROS 2 applications. Additionally, we analyzed the security specification of DDS using existing security standards and tested the implementation of the DDS protocol by performing static analysis. The results of this work can be used to enhance the security of ROS 2.",
+      "published": "2018-09-24T12:52:14Z",
+      "comment": "6 pages, 6 figures",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Jongkil Kim",
+        "Jonathon M. Smereka",
+        "Calvin Cheung",
+        "Surya Nepal",
+        "Marthie Grobler"
+      ]
+    },
+    {
+      "id": "2508.11366v1",
+      "title": "Optimizing ROS 2 Communication for Wireless Robotic Systems",
+      "pdf_url": "https://arxiv.org/pdf/2508.11366v1",
+      "summary": "Wireless transmission of large payloads, such as high-resolution images and LiDAR point clouds, is a major bottleneck in ROS 2, the leading open-source robotics middleware. The default Data Distribution Service (DDS) communication stack in ROS 2 exhibits significant performance degradation over lossy wireless links. Despite the widespread use of ROS 2, the underlying causes of these wireless communication challenges remain unexplored. In this paper, we present the first in-depth network-layer analysis of ROS 2's DDS stack under wireless conditions with large payloads. We identify the following three key issues: excessive IP fragmentation, inefficient retransmission timing, and congestive buffer bursts. To address these issues, we propose a lightweight and fully compatible DDS optimization framework that tunes communication parameters based on link and payload characteristics. Our solution can be seamlessly applied through the standard ROS 2 application interface via simple XML-based QoS configuration, requiring no protocol modifications, no additional components, and virtually no integration efforts. Extensive experiments across various wireless scenarios demonstrate that our framework successfully delivers large payloads in conditions where existing DDS modes fail, while maintaining low end-to-end latency.",
+      "published": "2025-08-15T10:00:01Z",
+      "comment": "10 pages, 8 figures",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Sanghoon Lee",
+        "Taehun Kim",
+        "Jiyeong Chae",
+        "Kyung-Joon Park"
+      ]
+    },
+    {
+      "id": "2508.10413v1",
+      "title": "Probabilistic Latency Analysis of the Data Distribution Service in ROS 2",
+      "pdf_url": "https://arxiv.org/pdf/2508.10413v1",
+      "summary": "Robot Operating System 2 (ROS 2) is now the de facto standard for robotic communication, pairing UDP transport with the Data Distribution Service (DDS) publish-subscribe middleware. DDS achieves reliability through periodic heartbeats that solicit acknowledgments for missing samples and trigger selective retransmissions. In lossy wireless networks, the tight coupling among heartbeat period, IP fragmentation, and retransmission interval obscures end to end latency behavior and leaves practitioners with little guidance on how to tune these parameters. To address these challenges, we propose a probabilistic latency analysis (PLA) that analytically models the reliable transmission process of ROS 2 DDS communication using a discrete state approach. By systematically analyzing both middleware level and transport level events, PLA computes the steady state probability distribution of unacknowledged messages and the retransmission latency. We validate our PLA across 270 scenarios, exploring variations in packet delivery ratios, message sizes, and both publishing and retransmission intervals, demonstrating a close alignment between analytical predictions and experimental results. Our findings establish a theoretical basis to systematically optimize reliability, latency, and performance in wireless industrial robotics.",
+      "published": "2025-08-14T07:36:51Z",
+      "comment": "12 pages, 5 figures",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Sanghoon Lee",
+        "Hyung-Seok Park",
+        "Jiyeong Chae",
+        "Kyung-Joon Park"
+      ]
+    },
+    {
+      "id": "2308.16482v1",
+      "title": "A Customizable Conflict Resolution and Attribute-Based Access Control Framework for Multi-Robot Systems",
+      "pdf_url": "https://arxiv.org/pdf/2308.16482v1",
+      "summary": "As multi-robot systems continue to advance and become integral to various applications, managing conflicts and ensuring secure access control are critical challenges that need to be addressed. Access control is essential in multi-robot systems to ensure secure and authorized interactions among robots, protect sensitive data, and prevent unauthorized access to resources. This paper presents a novel framework for customizable conflict resolution and attribute-based access control in multi-robot systems for ROS 2 leveraging the Hyperledger Fabric blockchain. We introduce an attribute-based access control (ABAC) Fabric-ROS 2 bridge to enable secure communication and control between users and robots. By defining conflict resolution policies based on task priorities, robot capabilities, and user-defined constraints, our framework offers a flexible way to resolve conflicts. Additionally, it incorporates attribute-based access control, granting access rights based on user and robot attributes. ABAC offers a modular approach to control access compared to existing access control approaches in ROS 2, such as SROS2. Through this framework, multi-robot systems can be managed efficiently, securely, and adaptably, ensuring controlled access to resources and managing conflicts. Our experimental evaluation shows that our framework marginally improves latency and throughput over exiting Fabric and ROS 2 integration solutions. At higher network load, it is the only solution to operate reliably without a diverging transaction commitment latency. We also demonstrate how conflicts arising from simultaneous control or a robot by two users are resolved in real-time and motion distortion is effectively eliminated.",
+      "published": "2023-08-31T06:37:48Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Salma Salimi",
+        "Farhad Keramat",
+        "Tomi Westerlund",
+        "Jorge Pe\u00f1a Queralta"
+      ]
+    },
+    {
+      "id": "2609.19699v1",
+      "title": "BA-TRACE: Boundary-Aware Trace Reconstruction for Scenario-Based Evaluation of Mixed AUTOSAR Adaptive and ROS 2 Vehicular Embedded Systems",
+      "pdf_url": "https://arxiv.org/pdf/2609.19699v1",
+      "summary": "Modern vehicular embedded systems increasingly combine ROS 2-based autonomous-driving stacks with AUTOSAR Adaptive Platform (AUTOSAR AP). Such mixed stacks make scenario-based evaluation hard to interpret because execution paths cross DDS-SOME/IP middleware boundaries between ROS 2 and AUTOSAR AP. Existing simulators and tracing tools execute scenarios or collect platform-local traces but cannot reconstruct cross-domain data flows. This paper presents BA-TRACE, a boundary-aware trace reconstruction framework for scenario-based evaluation of mixed AUTOSAR AP and ROS 2 vehicular embedded systems. BA-TRACE combines ROS 2 trace events, AUTOSAR ara::log events, ARXML-derived structural dependencies, and bridge-level instrumentation to reconstruct an end-to-end execution graph across the DDS-SOME/IP boundary. A case study with an AWSIM/OpenSCENARIO-based object-detection and braking scenario shows that BA-TRACE reconstructs the expected cross-platform path and exposes boundary-specific latency such as point-cloud transfer overhead. The reconstructed topology is used as evidence of traceability, not as proof of behavioral correctness or safety.",
+      "published": "2026-09-17T04:52:10Z",
+      "primary_category": "cs.SE",
+      "authors": [
+        "Shunsuke Ito",
+        "Ryudai Iwakami",
+        "Hiroyuki Hanyu",
+        "Tasuku Ishigooka",
+        "Takuya Azumi"
+      ]
+    },
+    {
+      "id": "2511.01437v2",
+      "title": "Designing for Distributed Heterogeneous Modularity: On Software Architecture and Deployment of MoonBots",
+      "pdf_url": "https://arxiv.org/pdf/2511.01437v2",
+      "summary": "This paper presents the software architecture and deployment strategy behind the MoonBot platform: a modular space robotic system composed of heterogeneous components distributed across multiple computers, networks and ultimately celestial bodies. We introduce a principled approach to distributed, heterogeneous modularity, extending modular robotics beyond physical reconfiguration to software, communication and orchestration. We detail the architecture of our system that integrates component-based design, a data-oriented communication model using ROS2 and Zenoh, and a deployment orchestrator capable of managing complex multi-module assemblies. These abstractions enable dynamic reconfiguration, decentralized control, and seamless collaboration between numerous operators and modules. At the heart of this system lies our open-source Motion Stack software, validated by months of field deployment with self-assembling robots, inter-robot cooperation, and remote operation. Our architecture tackles the significant hurdles of modular robotics by significantly reducing integration and maintenance overhead, while remaining scalable and robust. Although tested with space in mind, we propose generalizable patterns for designing robotic systems that must scale across time, hardware, teams and operational environments.",
+      "published": "2025-11-03T10:45:14Z",
+      "comment": "6 pages, 8 figures. Accepted at ISPARO 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Elian Neppel",
+        "Shamistan Karimov",
+        "Ashutosh Mishra",
+        "Gustavo Hernan Diaz Huenupan",
+        "Hazal Gozbasi",
+        "Kentaro Uno",
+        "Shreya Santra",
+        "Kazuya Yoshida"
+      ]
+    },
+    {
+      "id": "1810.00556v4",
+      "title": "TZC: Efficient Inter-Process Communication for Robotics Middleware with Partial Serialization",
+      "pdf_url": "https://arxiv.org/pdf/1810.00556v4",
+      "summary": "Inter-process communication (IPC) is one of the core functions of modern robotics middleware. We propose an efficient IPC technique called TZC (Towards Zero-Copy). As a core component of TZC, we design a novel algorithm called partial serialization. Our formulation can generate messages that can be divided into two parts. During message transmission, one part is transmitted through a socket and the other part uses shared memory. The part within shared memory is never copied or serialized during its lifetime. We have integrated TZC with ROS and ROS2 and find that TZC can be easily combined with current open-source platforms. By using TZC, the overhead of IPC remains constant when the message size grows. In particular, when the message size is 4MB (less than the size of a full HD image), TZC can reduce the overhead of ROS IPC from tens of milliseconds to hundreds of microseconds and can reduce the overhead of ROS2 IPC from hundreds of milliseconds to less than 1 millisecond. We also demonstrate the benefits of TZC by integrating with TurtleBot2 that are used in autonomous driving scenarios. We show that by using TZC, the braking distance can be shortened by 16% than ROS.",
+      "published": "2018-10-01T07:15:40Z",
+      "primary_category": "cs.RO",
+      "doi": "10.1109/IROS40897.2019.8968462",
+      "authors": [
+        "Yu-Ping Wang",
+        "Wende Tan",
+        "Xu-Qiang Hu",
+        "Dinesh Manocha",
+        "Shi-Min Hu"
+      ]
+    },
+    {
+      "id": "2601.16336v2",
+      "title": "DMAVA: Distributed Multi-Autonomous Vehicle Architecture Using Autoware",
+      "pdf_url": "https://arxiv.org/pdf/2601.16336v2",
+      "summary": "Simulating and validating coordination among multiple autonomous vehicles remains challenging, as many existing simulation architectures are limited to single-vehicle operation or rely on centralized control. This paper presents the Distributed Multi-Autonomous Vehicle Architecture (DMAVA), a simulation architecture that enables concurrent execution of multiple independent vehicle autonomy stacks distributed across multiple physical hosts within a shared simulation environment. Each vehicle operates its own complete autonomous driving stack while maintaining coordinated behavior through a data-centric communication layer. The proposed system integrates ROS 2 Humble, Autoware Universe, AWSIM Labs, and Zenoh to support high data accuracy and controllability during multi-vehicle simulation, enabling consistent perception, planning, and control behavior under distributed execution. Experiments conducted on multiple-host configurations demonstrate stable localization, reliable inter-host communication, and consistent closed-loop control under distributed execution. DMAVA also serves as a foundation for Multi-Vehicle Autonomous Valet Parking, demonstrating its extensibility toward higher-level cooperative autonomy. Demo videos and source code are available at: https://github.com/zubxxr/distributed-multi-autonomous-vehicle-architecture.",
+      "published": "2026-01-22T21:45:14Z",
+      "comment": "7 pages, 3 figures, 5 tables, Submitted to IEEE IV 2026, Demo videos and source code available",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zubair Islam",
+        "Mohamed El-Darieby"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+\section{Live 3D Rendering, Dynamic Gaussian Splatting, and Digital Twins}
+\label{sec:rendering}
+
+\begin{shiftbox}[Paradigm Shift --- From 1.3\,Hz Wireframe Spheres \& RViz2 URDF to WebGPU, 4D Gaussian Splatting \& Real-Time Tactical Digital Twins]
+GEN\,1 rendered a static $1$\,m$^3$ wireframe cube and a single yellow sphere in WebGL Three.js updated via 750\,ms HTTP JSON polling ($\sim$1.3\,Hz), alongside a desktop RViz2 Collada court model. GEN\,2 Objective \textbf{O6} (and \textbf{O5} landing heatmaps) calls for fluid 60\,Hz browser-native 3D visualization, synchronized multi-camera replay, articulated player avatars, and emerging \textbf{photorealistic free-viewpoint 3D/4D Gaussian Splatting}.
+\end{shiftbox}
+
+\subsection{Modern Browser-Native 3D Engines, Robotics Viewers, and Low-Latency Telemetry}
+
+Real-time web and desktop visualization has undergone a generational leap since GEN\,1's Flask/MJPEG and JSON-polling stack:
+\begin{itemize}
+    \item \textbf{Three.js \code{WebGPURenderer} \& Compute Shaders:} Unlike legacy WebGL (which forced CPU-side sorting of splats and transparent particles), the modern Three.js \code{WebGPURenderer}~\cite{threejs2025webgpu} harnesses WebGPU compute shaders, TSL shading graphs, and parallel GPU radix sorting to render 1M+ Gaussian primitives alongside standard PBR court meshes, shadows, and ball-trajectory ribbons at 60\,FPS directly in a browser.
+    \item \textbf{Open-Source Multimodal Viewers (Rerun.io \& Foxglove MCAP):} During GEN\,2 engineering and debugging, \textbf{Rerun}~\cite{rerun2025docs} (Rust, Apache~2.0/MIT, native + WASM/WebGPU viewer) replaces slow RViz2 setup with a time-aware Entity Component System displaying synchronized 2D camera feeds, 3D ball arcs, skeletons, and loss curves in lines of Python/Rust. For durable match recording and instant scrubbing, \textbf{Foxglove MCAP}~\cite{foxglove2024mcap}—now the default \code{rosbag2} storage format—provides chunked, indexed, zero-corruption logging across cameras and telemetry streams.
+    \item \textbf{WebTransport (HTTP/3 QUIC) + FlatBuffers Telemetry:} Replacing GEN\,1's 750\,ms TCP HTTP polling, the W3C \textbf{WebTransport} API~\cite{w3c2025webtransport} provides \emph{unreliable QUIC datagrams} (eliminating TCP head-of-line blocking for continuous 60\,Hz player/ball coordinates) multiplexed alongside \emph{reliable streams} for discrete rally, serve, and score events. Pairing datagrams with zero-copy binary schemas (e.g., FlatBuffers) and client-side ballistic interpolation eliminates JSON garbage-collection stutter and enables sub-50\,ms interactive digital twins.
+\end{itemize}
+
+\subsection{3D and 4D Gaussian Splatting for Photorealistic Free-Viewpoint Replay}
+
+While tactical minimaps and articulated mannequins satisfy real-time coaching (Phase~4 core), \textbf{3D Gaussian Splatting (3DGS)}~\cite{kerbl20233d} revolutionized real-time novel-view synthesis by representing scenes as millions of explicit anisotropic 3D Gaussians rasterized at 100+\,FPS---unlocking photorealistic ``bullet-time'' volleyball replay from sparse cameras:
+\begin{itemize}
+    \item \textbf{Foundational Dynamic 3D/4DGS:} Three landmark extensions brought motion into 3DGS: \textbf{Dynamic 3D Gaussians}~\cite{luiten2023dynamic} performs persistent 6-DoF scene tracking and dynamic view synthesis; \textbf{Deformable 3D Gaussians}~\cite{yang2023deformable} models monocular dynamics via a canonical Gaussian field plus deformation MLP; and \textbf{4D Gaussian Splatting (4DGS)}~\cite{wu20234d} embeds spatio-temporal HexPlanes for real-time dynamic rendering. Subsequent works add semantic distillation (\code{DGD}~\cite{labe2024dgd}), alias-free rendering~\cite{chen2025alias}, generative 4D priors (\code{DreamGaussian4D}~\cite{ren2023dreamgauss}), event-boosted rapid-motion reconstruction~\cite{xu2024event}, and graph-based neural dynamics tracking~\cite{zhang2024dynamic}.
+    \item \textbf{Sparse-Camera \& Fast Training Breakthroughs (2024--2026):} Critically for Project Sunspot Topology~A, \textbf{4C4D}~\cite{zhou20264c4d} targets 4D dynamic reconstruction from \emph{as few as four portable cameras}. Training speeds have plummeted from hours to minutes or sub-second iterations via \code{Instant4D}~\cite{luo2025instant4d}, \code{Fast4DGS}~\cite{gao2026fast4dgs}, \code{InstantGS}~\cite{kim2026instantgs}, progressive 4DGS~\cite{chen2026progressiv}, and feed-forward/pose-free paradigms including \code{GGRt}~\cite{li2024ggrt}, compact feed-forward 4DGS~\cite{lee2026compact}, and dynamic SLAM integrations (\code{GARAD-SLAM}~\cite{li2025garad}, \code{4DGS-SLAM}~\cite{li20254d}, and task-conditioned \code{GaussLite}~\cite{thomas2026gausslite}).
+    \item \textbf{Sports-Specific 4D Reconstruction \& Stability:} Directly validating this direction for court sports, Wang et al.~\cite{wang20264d} reconstruct 4D badminton rallies from monocular video by explicitly modeling racket impact and swing dynamics, while \code{DyGS-Dataset}~\cite{li2026dygs} benchmarks temporal stability across dynamic scenes. Real-time appearance editing~\cite{chao2026reparametr} further enables team-color highlighting or lighting normalization during post-game review.
+\end{itemize}
+
+\subsection{Compression and Web Streaming of 3DGS / 4DGS Assets}
+
+Raw PLY splat dumps routinely consume hundreds of megabytes per frame—unusable over gymnasium Wi-Fi. Modern open formats and research solve web-scale delivery:
+\begin{itemize}
+    \item \textbf{Open Industry Formats:} Niantic's MIT-licensed \textbf{SPZ}~\cite{niantic2024spz} achieves $\sim$10$\times$ compression via quantized column streams and ZSTD/gzip. PlayCanvas's \textbf{SuperSplat / SOG} (Self-Organizing Gaussians)~\cite{playcanvas2025sog} shrinks raw PLY footprints by up to 95\% in Morton-ordered, GPU-ready layouts ideal for progressive WebGPU loading.
+    \item \textbf{Rate-Distortion \& Streaming 4DGS:} Research breakthroughs push dynamic bitrate efficiency even further via stall-free streaming 3DGS~\cite{wei2025no}, trajectory-aware rate-distortion compression (\code{TAC-4DGS}~\cite{schulz2026tac}), observability-guided bit allocation~\cite{zhu2026spend}, and coordinate-reshaped triplane video coding~\cite{lee2026coordinate}.
+\end{itemize}
+
+\subsection{Real-Time 3D Human Avatars for Players and Coaches}
+
+For \textbf{live} courtside viewing (where full per-frame 4DGS training still trails true 60\,Hz latency), driving lightweight parametric human avatars (SMPL/SMPL-X skeletons or skinned Gaussian proxies) from RTMPose/Faster VoxelPose streams hits 60+\,FPS effortlessly. Recent literature accelerates photorealistic avatar creation and animation from sparse views: \code{GST}~\cite{prospero2024gst} reconstructs posed 3D bodies from a single image via Gaussian Splatting Transformers; \code{SkinningGS}~\cite{li2025skinninggs} and topology-aware semantic Gaussian avatars~\cite{zhao2024topology} produce editable dynamic athletes; animatable 2DGS-avatars~\cite{yuan2025animatable} enhance surface detail from monocular feeds; \code{HumanGS}~\cite{chatterjee2026human} performs real-time feed-forward human reconstruction and animation from sparse multi-view RGB; and single-image frontal synthesis~\cite{lin2026human} handles occluded player views during broadcast replay.
+
+\subsection{Tactical 3D Overlays and Scored-Point Ground Heatmaps (O5)}
+
+Once court-frame ball landing coordinates $(x_{\text{land}}, y_{\text{land}}) \in [0, 18] \times [0, 9]$\,m are logged per rally, Objective \textbf{O5} transforms them into actionable coaching visuals:
+\begin{itemize}
+    \item \textbf{Continuous Kernel Density Heatmaps:} Rather than coarse $3 \times 3$ discrete zone buckets alone, 2D Gaussian KDE projected onto the WebGPU court floor visualizes exact serve targets, spike cross/line tendencies, and unreturned landing clusters with percentage annotations per FIVB tactical zone (Zones 1--6).
+    \item \textbf{Synchronized Ball Arcs \& Contact Markers:} Color-coding 3D trajectory ribbons by speed (e.g., serve vs.\ float vs.\ $110$\,km/h spike) and touch type (serve, reception, set, attack, block, dig) lets coaches inspect net clearance, set height, and attack approach angles interactively---delivering instant decision value directly atop the Three.js WebGPU scene.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{Visualization Layer} & \textbf{GEN\,1 Baseline} & \textbf{GEN\,2 Open-Source Target} & \textbf{Latency / Mode} \\
+\midrule
+Live 3D Court \& Ball & WebGL Three.js cube + 1 sphere & Three.js \code{WebGPURenderer} + court mesh + colored trajectory ribbons + KDE heatmap~\cite{threejs2025webgpu} & 60\,FPS / Live \\
+State Sync Protocol & HTTP JSON poll (750\,ms) & W3C WebTransport (QUIC datagrams) + FlatBuffers + ballistic interpolation~\cite{w3c2025webtransport} & $<20$\,ms / Live \\
+Engineering Debugger & RViz2 + Collada URDF & Rerun.io (WASM/WebGPU) + Foxglove MCAP logs~\cite{rerun2025docs,foxglove2024mcap} & Live + Offline \\
+Player Representation & None & Low-poly articulated mannequins (live) / \code{HumanGS} \& \code{SkinningGS} avatars (replay)~\cite{chatterjee2026human,li2025skinninggs} & 60\,Hz / Replay \\
+Free-Viewpoint Replay & None & 4-cam \code{4C4D} / \code{Instant4D} + SPZ/SOG web delivery~\cite{zhou20264c4d,luo2025instant4d,niantic2024spz,playcanvas2025sog} & Post-rally \\
+\bottomrule
+\end{tabularx}
+\caption{Evolution of live 3D rendering, telemetry synchronization, and replay tooling from GEN\,1 to GEN\,2.}
+\label{tab:rendering_compare}
+\end{table}

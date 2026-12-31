@@ -1,0 +1,59 @@
+\section{Object Detection, High-Speed Ball Tracking, and Auto-Labeling}
+\label{sec:detection}
+
+\begin{shiftbox}[Paradigm Shift --- From Manual YOLOv8 + HSV Heuristics to Temporal Heatmaps \& Auto-Distillation]
+GEN\,1 relied on manually curated bounding boxes (\code{yolo\_dataset\_manager}), single-frame \code{YOLOv8n/s} weights trained for up to 49.3\,hours (95.2\% mAP@50, 57.2\% mAP@50-95), and a heuristic three-tier \code{IVIS\,v1} fallback combining \code{MOG2} background subtraction, yellow HSV thresholding, and a 3-frame constant-velocity ghost predictor. Contemporary open-source pipelines replace every stage: \textbf{NMS-free YOLO and real-time DETR detectors} eliminate anchor/NMS bottlenecks, \textbf{multi-frame heatmap ball trackers} resolve motion-blurred streaks and occlusions, and \textbf{foundation auto-labeling} cuts manual dataset engineering by an order of magnitude.
+\end{shiftbox}
+
+\subsection{Evolution of Real-Time Object Detectors (YOLOv7--YOLO26, RT-DETR, D-FINE, RF-DETR)}
+
+Single-stage CNN detectors have undergone rapid architectural refinement since GEN\,1's YOLOv8 baseline. Anchor-free design choices pioneered by YOLOX~\cite{ge2021yolox} and its optimized industrial variants~\cite{wu2022yolox} demonstrated that decoupled heads and dynamic label assignment outperform legacy anchor-based pipelines, while YOLOv7 established strong re-parameterized baselines explored across infrastructure inspection and quantization studies~\cite{pham2022road,wang2025yolov7,baghbanbashi2024quantizing}. Subsequent generations systematically addressed two failure modes critical to volleyball analytics---information loss across deep backbones and Non-Maximum Suppression (NMS) latency variance:
+\begin{itemize}
+    \item \textbf{Gradient Preservation \& Dual-Label NMS-Free CNNs:} YOLOv9~\cite{wang2024yolov9} introduced Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Networks (GELAN) to retain fine-grained spatial cues needed for tiny distant volleyballs. YOLOv10~\cite{wang2024yolov10} eliminated post-processing NMS altogether via consistent dual assignments, delivering deterministic inference latency. Comparative architectural surveys trace the evolution from YOLOv5 and YOLOv8 through YOLO11~\cite{hidayatullah2025yolov8,he2024comprehens,ultralytics2024yolo11} and adverse-condition robustness benchmarks~\cite{nguyen2026performanc}.
+    \item \textbf{Attention-Centric \& Next-Generation YOLO:} YOLOv12~\cite{tian2025yolov12} integrated area-attention modules into the real-time YOLO backbone, prompting independent evaluations of attention overhead versus detection accuracy~\cite{alif2025yolov12,khanam2025review,jegham2024yolo}. More recently, studies on Ultralytics YOLO26 (and emerging YOLO27 prototypes) benchmark end-to-end NMS-free heads and fine-grained small-object segmentation directly against YOLOv8~\cite{sapkota2025ultralytic,oguine2026yolo26,sapkota2026optimizing}.
+    \item \textbf{Real-Time Detection Transformers (DETR Family):} Breaking the assumption that CNNs always beat transformers at edge latency, RT-DETR~\cite{zhao2023detrs} paired an efficient hybrid encoder with IoU-aware query selection to surpass YOLOs end-to-end without NMS. Cross-domain evaluations confirm strong generalization of RT-DETR against YOLO baselines~\cite{alimov2024domain,barboza2026benchmarki}, while specialized variants improve efficiency and dense small-object recall via Mixture-of-Experts decomposition~\cite{nguyen2026enhancing}, UAV-oriented multi-scale heads~\cite{shufang2025rt}, and hybrid YOLO-backbone/RT-DETR-head 3D designs~\cite{kadvani2026pillardetr}. D-FINE~\cite{peng2024fine} reframes bounding-box regression as fine-grained probability distribution refinement, and DEIM~\cite{huang2024deim} accelerates convergence via dense one-to-one matching.
+    \item \textbf{RF-DETR and Permissive Commercial Licensing:} Crucially for deployable sports products, Roboflow's RF-DETR~\cite{robinson2025rf,robinson2025rfdetr} applies Neural Architecture Search over DINOv2-pretrained backbones to achieve 48.4--56.5 $\text{AP}_{50:95}$ on COCO at 2.3--6.8\,ms FP16 TensorRT latency (NVIDIA T4) under a permissive \textbf{Apache~2.0} license (N/S/M/L tiers), contrasting with Ultralytics' copyleft AGPL-3.0 license and topping cross-domain generalization on RF100-VL.
+\end{itemize}
+
+\subsection{Specialized High-Speed, Tiny, and Motion-Blurred Sports Ball Trackers}
+
+At spike velocities of $25$--$35$\,m/s, an indoor volleyball subtends only $16$--$20$\,px across a 1080p frame at 18\,m distance (GEN\,1's depth-sensitivity study) and streaks severely under standard 30\,FPS exposure. Generic single-frame detectors lack temporal motion context, causing missed detections precisely when the ball crosses the net or passes across bright gymnasium banners.
+
+Modern sports ball detection abandons single-frame bounding boxes in favor of \textbf{multi-frame heatmap regression}:
+\begin{itemize}
+    \item \textbf{TrackNet and Multi-Frame Heatmaps:} The seminal TrackNet~\cite{huang2019tracknet} replaced object boxes with pixel-wise Gaussian probability heatmaps predicted from consecutive RGB frames ($[I_{t-2}, I_{t-1}, I_t]$), enabling a CNN to infer trajectory continuity and distinguish genuine high-speed balls from static yellow/white clutter. Note that the name ``TrackNet'' has also appeared in unrelated domains such as 6D robotic pose residual tracking~\cite{wen2020se}, which should be distinguished from sports ball TrackNet.
+    \item \textbf{Widely Applicable Strong Baseline (WASB):} Tarashima et al.~\cite{tarashima2023widely} systematically unified sports ball detection and tracking across soccer, volleyball, tennis, badminton, and basketball using high-resolution feature pyramids (HRNet-style), temporal frame stacking, and lightweight post-processing, establishing an open, sport-agnostic benchmark that directly outperforms single-frame YOLO detectors on fast tiny balls.
+    \item \textbf{Monocular Trajectory \& Occlusion-Aware Models:} MonoTrack~\cite{liu2022monotrack} demonstrates how high-accuracy 2D shuttle tracking couples directly with physical trajectory reconstruction in monocular badminton video. Addressing net and player occlusions—the single hardest failure mode in indoor volleyball—TOTNet~\cite{xu2025totnet} introduces occlusion-aware temporal tracking with visibility reasoning, eliminating the heuristic 3-frame linear ghost cap of GEN\,1's \code{IVIS\,v1}.
+    \item \textbf{Explicit Motion-Blur Modeling:} Rather than treating motion blur as noise, BlurBall~\cite{gossard2025blurball} jointly estimates the ball's sub-frame center \emph{and} its motion-blur streak vector in table tennis, turning rolling/long-exposure streaks into instantaneous velocity cues—an insight directly transferable to lower-cost indoor volleyball cameras operating in dim school gymnasiums.
+\end{itemize}
+
+\subsection{Foundation Models, Open-Vocabulary Detection, and Automated Labeling}
+
+GEN\,1 spent tens of hours hand-annotating and deduplicating volleyball frames in a bespoke React/Fabric.js tool (\code{yolo\_dataset\_manager}), yet still suffered $\sim$1{,}000 mislabeled background images. Today, \textbf{vision foundation models} enable near-zero-touch auto-labeling and distillation:
+\begin{itemize}
+    \item \textbf{Promptable Video Segmentation (SAM\,2):} Meta's Segment Anything Model~2 (SAM\,2)~\cite{ravi2024sam} extends promptable segmentation across arbitrary videos using a streaming memory mechanism, overcoming static-image limits highlighted in comparative analyses~\cite{geetha2024sam}. Clicking a ball or player once propagates tight masks across an entire rally automatically.
+    \item \textbf{Open-Set \& Open-Vocabulary Grounding:} Grounding DINO~\cite{liu2023grounding} marries transformer detection with language pre-training to localize arbitrary text prompts (e.g., \textit{``yellow-blue volleyball''}, \textit{``libero jersey''}, \textit{``net antenna''}). For real-time open-vocabulary inference, YOLO-World~\cite{cheng2024yolo}, Mamba-YOLO-World~\cite{wang2024mamba}, and RT-DETR-World~\cite{zhang2026rt} transfer rich vision-language semantics into edge-speed backbones.
+    \item \textbf{Self-Supervised \& Unified Foundation Backbones:} DINOv2~\cite{oquab2023dinov2} delivers robust, domain-invariant visual features that serve as superior backbones for few-shot court/player classification, team jersey clustering, and RF-DETR~\cite{robinson2025rf}. Florence-2~\cite{xiao2023florence} unifies captioning, grounding, OCR, and segmentation under a single lightweight prompt interface, useful for bootstrapping jersey text and court-state metadata.
+    \item \textbf{Open-Source Auto-Distillation (\code{Autodistill}):} Toolkits such as \code{autodistill-grounded-sam-2}~\cite{roboflow2024autodistill} wire Grounding DINO and SAM\,2 into an automated dataset factory: unlabeled gymnasium footage is pseudo-labeled offline by heavy foundation models and distilled into a fast TensorRT/Hailo student detector (YOLO11 or RF-DETR-Nano) for live courtside execution.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Family / Tool} & \textbf{Paradigm} & \textbf{NMS / Temporal} & \textbf{License} & \textbf{GEN\,2 Volleyball Role} \\
+\midrule
+GEN\,1 YOLOv8 + IVIS\,v1 & Single-frame CNN + HSV & NMS req. / 3-fr linear & AGPL-3.0 & Legacy baseline (95.2\% mAP@50 ball) \\
+YOLOv9 / v10 / 11 / 12 / 26 & Modern CNN / Attn. & NMS-free (v10, 26) / 1-fr & AGPL-3.0 & Player detection, quick baselines~\cite{wang2024yolov9,wang2024yolov10,tian2025yolov12,oguine2026yolo26} \\
+RT-DETR / D-FINE / DEIM & Hybrid Transformer & NMS-free / 1-fr & Apache 2.0 & High-precision player + ball detector~\cite{zhao2023detrs,peng2024fine,huang2024deim} \\
+RF-DETR (N/S/M/L) & NAS + DINOv2 DETR & NMS-free / 1-fr & Apache 2.0 & Commercial-safe primary detector~\cite{robinson2025rf,robinson2025rfdetr} \\
+TrackNet / WASB & Multi-frame heatmap & No NMS / 3+ frames & Open research & Primary fast-ball 2D localizer~\cite{huang2019tracknet,tarashima2023widely} \\
+TOTNet / BlurBall & Occlusion / Blur-aware & No NMS / Temporal & Open research & Net occlusion \& spike-streak tracking~\cite{xu2025totnet,gossard2025blurball} \\
+Grounding DINO + SAM\,2 & Foundation Auto-Label & Promptable video & Apache 2.0 & Zero-touch Dataset v3 labeling~\cite{liu2023grounding,ravi2024sam,roboflow2024autodistill} \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of GEN\,1 legacy detection against modern open-source detectors, temporal ball trackers, and auto-labeling pipelines.}
+\label{tab:detection_compare}
+\end{table}

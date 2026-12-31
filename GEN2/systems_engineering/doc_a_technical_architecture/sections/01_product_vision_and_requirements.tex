@@ -1,0 +1,87 @@
+\section{Product Vision, Operational Concept, and System Requirements}
+\label{sec:vision_req}
+
+Project SUNSPOT Generation 2 (Topology A+) translates the findings of the Phase~1 literature review into a single deployable sports-intelligence product. Where Generation~1 proved feasibility inside a static $1 \times 1 \times 1$\,m cube using unsynchronized rolling-shutter cameras, apparent-radius depth ranging, and 1.3\,Hz HTTP polling, Generation~2 targets full-scale indoor volleyball match play on regulation $18 \times 9$\,m courts without requiring broadcast infrastructure, permanent ceiling rigging, or dedicated camera operators.
+
+\subsection{Finished Product Walkthrough}
+
+The finished SUNSPOT product consists of two physically decoupled subsystems connected by a portable match archive file called a \code{.sunspot} court save.
+
+\subsubsection{Courtside Portable Kit (Live Match Operation)}
+
+All courtside hardware packs into a single foam-lined hard carry case weighing under 12\,kg (excluding collapsible light stands). During a match, the operator performs the following workflow:
+\begin{enumerate}
+    \item Mounting camera pods: Two to four compact Hybrid Smart Camera Pods are clamped to venue wall rails or mounted onto elevated collapsible tripods positioned near the court corners (2.5 to 4.0\,m elevation). Four pods represent the complete Topology A+ configuration; two opposing diagonal pods form the minimum viable triangulation kit, and a single pod remains usable as a degraded Topology B portable fallback.
+    \item Choosing power and link mode: Each pod supports cable-free battery operation using a hot-swappable USB-C PD 65\,W battery sled, synchronizing shutters over a dedicated RF trigger pulse while sending lightweight tracking telemetry over Wi-Fi 6E. Where permanent power or zero RF interference is preferred, the operator connects a single Cat6 cable carrying IEEE 802.3at PoE+ power, gigabit Ethernet, and IEEE 1588 PTP hardware clock sync. Pods auto-detect PoE link presence and switch modes without rebooting.
+    \item Powering the Central Portable Edge Hub: A briefcase-sized rugged enclosure placed at the scorer's bench houses an embedded GPU compute module, a 5-port PoE+ switch, a dedicated 6\,GHz Wi-Fi 6E access point, a directional court boundary microphone aimed toward the referee stand and net, and a removable 1--2\,TB NVMe archive bay.
+    \item Automated court registration: Once pods display steady green sync status LEDs, each pod runs single-frame line and keypoint detection against the painted FIVB court markings. No calibration cube, checkerboard walk, or manual corner clicking is needed for standard match play (a one-time ChArUco intrinsic verification runs only when changing lenses).
+    \item Live match coaching: Any laptop or tablet on the Hub's local Wi-Fi connects to a browser URL running the Three.js WebGPU dashboard. Without installing native apps, coaches observe a 60\,Hz simplified 3D court with color-coded ball flight arcs, articulated low-poly player proxies, the live scoreboard, serving possession, points-per-player cards (aces, kills, blocks, errors), and cumulative 2D Gaussian kernel density (KDE) scored-point landing heatmaps. A persistent one-tap override bar lets an assistant adjust non-visual referee calls (carries, double contacts, net faults, or foot faults) without losing historical rally telemetry.
+    \item Closing and saving the match: At match end, the operator taps Finish Match. The Hub closes the structured \code{telemetry.mcap} database, automatically pulls the synchronized high-bitrate video shards recorded on each pod's local solid-state drive over Wi-Fi 6E or PoE, verifies SHA-256 checksums across every segment, and seals the complete \code{.sunspot} directory bundle onto the removable NVMe drive or external SSD.
+\end{enumerate}
+
+\subsubsection{At-Home Workstation Replay Studio}
+
+Back in a lab, office, or home workspace, the removable NVMe drive attaches to an RTX 4090 or RTX 5090 workstation (or uploads selected rallies to a rented cloud RTX 4090 instance during early project phases). Opening the \code{.sunspot} bundle launches a layered dual-mode processing pipeline:
+\begin{itemize}
+    \item Pass 1 (Fast Tactical 3D Twin, roughly 10 minutes per full match): Runs global multi-view bundle adjustment, Faster VoxelPose 3D skeletal reconstruction, temporally smoothed SMPL body fitting for all 12 athletes, and bidirectional aerodynamic spline optimization on the ball trajectory across every rally. Coaches can immediately scrub the entire match in crisp 3D tactical mode with exact contact angles, jump heights, attack speeds, and net clearances.
+    \item Pass 2 (Photorealistic 4D Gaussian Splatting Studio, queued per rally): Builds one static 3D Gaussian Splatting (3DGS) shell of the empty/peripheral gymnasium, prunes dead-ball downtime (reducing a 90-minute match to roughly 22--28 minutes of active rally footage), and prioritizes coach-starred or decisive rallies first. Dynamic foreground players and ball motion are reconstructed via sparse-view 4DGS (4C4D / Instant4D) and HumanGS priors, then compressed into web-streamable SPZ or SOG chunks. Opening those rallies in the same WebGPU viewer upgrades avatars into photorealistic free-viewpoint "bullet-time" replay.
+\end{itemize}
+
+\subsection{Standard World Coordinate Frame and Domain Geometry}
+
+Every camera, detector, physics filter, scoring rule, and 3D viewer in SUNSPOT operates in a single right-handed FIVB world coordinate frame $\mathcal{W}$ expressed in meters:
+\begin{itemize}
+    \item Origin $(0, 0, 0)$ lies on the painted court surface at the corner intersection of Team A's endline and the left sideline (when looking across the net from Team A toward Team B).
+    \item The $+X_w$ axis runs lengthwise along the sideline from Team A's endline ($X_w = 0.0$\,m) across the centerline/net ($X_w = 9.0$\,m) to Team B's endline ($X_w = 18.0$\,m).
+    \item The $+Y_w$ axis runs across the court width from the left sideline ($Y_w = 0.0$\,m) to the right sideline ($Y_w = 9.0$\,m).
+    \item The $+Z_w$ axis points vertically upward normal to the playing floor ($Z_w = 0.0$\,m). Standard FIVB net top heights sit at $Z_{\text{net}} = 2.43$\,m (men) and $2.24$\,m (women), with software configuration supporting youth heights and a $10.0$\,m vertical flight ceiling envelope.
+    \item The monitored free-zone envelope extends 3.0\,m beyond all four boundary lines, defining an active tracking volume of $X_w \in [-3.0, 21.0]$\,m, $Y_w \in [-3.0, 12.0]$\,m, and $Z_w \in [0.0, 10.0]$\,m.
+    \item Standard indoor volleyball physical constants are fixed at outer radius $R_{\text{ball}} = 0.105$\,m (circumference 65--67\,cm) and mass $m_{\text{ball}} = 0.270$\,kg.
+\end{itemize}
+
+Note that Three.js WebGPU defaults to a Y-up coordinate system. The serialization boundary explicitly applies a single deterministic transform $(x_{\text{gl}}, y_{\text{gl}}, z_{\text{gl}}) = (X_w - 9.0, Z_w, Y_w - 4.5)$ exclusively inside the browser ingestion adapter so all backend geometry, physics, and archives remain strictly Z-up FIVB metric.
+
+\subsection{Formal System Requirements Matrix}
+
+Table~\ref{tab:sys_req} defines the quantitative system requirements governing Topology A+. Every requirement traces directly to one or more GEN~2 objectives (O1--O6) from the literature review, and maps to explicit verification test cases defined in Document~B (SUNSPOT-GEN2-DOC-B).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{1.2cm}@{}}
+\toprule
+\textbf{Req ID} & \textbf{Category} & \textbf{Requirement Statement} & \textbf{Target Metric / Threshold} & \textbf{Obj.} \\
+\midrule
+\textbf{SYS-REQ-01} & 3D Ball Accuracy & Continuous court-referenced 3D ball triangulation across the active $24 \times 15 \times 10$\,m volume during serves, sets, blocks, and spikes up to 35\,m/s. & $\le 3.5$\,cm RMSE (4-pod); $\le 5.0$\,cm RMSE (2-pod) & O1 \\
+\textbf{SYS-REQ-02} & Ball Continuity & Maintain valid track through net crossings and triple-block occlusion without reverting to unconstrained linear ghosting. & $\ge 92\%$ visible frames; $\le 250$\,ms re-acquisition & O1, O3 \\
+\textbf{SYS-REQ-03} & Shutter Sync & Inter-pod global shutter exposure alignment across all active cameras under both wired PoE and wireless battery operation. & $< 10\,\mu$s (PoE PTP); $< 50\,\mu$s (RF \code{XTR}) & O1, O6 \\
+\textbf{SYS-REQ-04} & Player Tracking & Simultaneous ground-plane localization of all 12 on-court athletes with team attribution (including libero contrast jersey) and jersey digit voting. & $\le 10$\,cm floor RMSE; IDF1 $\ge 0.85$; jersey $\ge 85\%$ & O2 \\
+\textbf{SYS-REQ-05} & Live Latency & End-to-end delay from global shutter mid-exposure to updated 3D court frame rendered in the courtside WebGPU tablet browser. & $\le 35$\,ms P95 (live 60\,Hz telemetry path) & O1, O6 \\
+\textbf{SYS-REQ-06} & Wi-Fi Immunity & Live 60\,Hz match analytics must remain uninterrupted inside congested gymnasium RF environments without frame-dropping stalls. & $\le 250$\,kbps aggregate live link; zero stall at 15\% loss & O1--O5 \\
+\textbf{SYS-REQ-07} & Score & Autonomous rally segmentation (dead-ball, serve toss, in-play, terminal) and serving-team tracking aligned to FIVB indoor rules. & $\ge 95\%$ rally-boundary F1; 100\% deterministic state & O3, O4 \\
+\textbf{SYS-REQ-08} & Player Points & Automated attribution of terminal point outcomes per player (service ace, attack kill, block stuff, attack/serve error) with touch history. & $\ge 85\%$ auto-attribution; 100\% auditable log & O2, O3 \\
+\textbf{SYS-REQ-09} & Coach Override & Courtside UI must provide one-tap undo, point reassignment, and fault tagging (carry, double, net, foot fault) updating ledger instantly. & $< 200$\,ms state sync; non-destructive event log & O3, O4 \\
+\textbf{SYS-REQ-10} & Audio Whistle & Passive acoustic monitoring near court perimeter to spot referee whistle blows and ball-impact onsets aiding dead-ball transitions. & $\ge 92\%$ whistle recall in $\ge 80$\,dBA gym noise & O3 \\
+\textbf{SYS-REQ-11} & Ground Heatmap & Continuous 2D Gaussian KDE landing-zone distribution rendered on floor mesh with exact percentages per FIVB tactical Zones 1--6. & Sub-ball-radius ($10.5$\,cm) line margin at 4 pods & O5 \\
+\textbf{SYS-REQ-12} & Auto-Calibration & Zero-cube extrinsic registration from painted court markings with optional ChArUco intrinsic verification during lens changes. & $\le 1.5$\,px median line reprojection error & O1, O2 \\
+\textbf{SYS-REQ-13} & Battery Runtime & Wireless pod and portable hub operation must cover an entire tournament match (including warm-up and five full sets) without swapping. & $\ge 3.5$\,hours continuous; safe hot-swap & Ops \\
+\textbf{SYS-REQ-14} & Setup & Single-operator physical mounting, sync lock, court calibration, and browser dashboard readiness in an unfamiliar gymnasium. & $\le 12$\,minutes (4-pod kit); $\le 6$\,minutes (2-pod) & Ops \\
+\textbf{SYS-REQ-15} & Court Save & Every match must persist a self-contained \code{.sunspot} bundle containing telemetry, calibration, overrides, and PTS-aligned raw video shards. & Zero dropped frames; SHA-256 verified; $\ge 25$\,Mbps/pod & O6 \\
+\textbf{SYS-REQ-16} & Pass 1 Replay & At-home RTX workstation generates full-match refined 3D skeletons, SMPL avatars, and smoothed ball physics across all rallies. & $\le 12$\,minutes turnaround for a 90-min match & O6 \\
+\textbf{SYS-REQ-17} & Pass 2 4DGS & At-home RTX workstation produces free-viewpoint dynamic 4DGS replays for active rallies, compressed for browser WebGPU scrubbing. & $\ge 28$\,dB PSNR; $\le 95\%$ size drop via SPZ/SOG; 60\,FPS & O6 \\
+\textbf{SYS-REQ-18} & Licensing & Production runtime stack must permit commercial sports-tech distribution without copyleft contamination of proprietary code. & Apache 2.0 / MIT / BSD runtime core (no AGPL) & Legal \\
+\bottomrule
+\end{tabularx}
+\caption{Traceable system requirements baseline for Project SUNSPOT GEN 2 (Topology A+).}
+\label{tab:sys_req}
+\end{table}
+
+\subsection{Operational Modes and Graceful Degradation}
+
+Although Topology A+ is engineered around four synchronized pods plus an at-home RTX workstation, the exact same software binaries operate cleanly across three progressive deployment tiers:
+\begin{itemize}
+    \item Tier A+ (4-Pod Full Studio): All four corners instrumented, full triple-block occlusion coverage, line-call grade $\le 3.5$\,cm accuracy, and high-fidelity 4-view 4DGS replay.
+    \item Tier A (2-Pod Diagonal Live): Two opposing elevated pods achieve $\le 5.0$\,cm triangulation across open play, live scoring, heatmaps, and dual-view Pass~1 SMPL replay, suitable as the Phase~2 MVP and rapid away-game travel kit.
+    \item Tier B (1-Pod Portable Fallback): A single pod auto-registers the court via PnLCalib, tracks player positions on the court floor plane, and lifts ball arcs using aerodynamic drag ODE fitting~\cite{huang2026monocular,boussouf2026volley3d}, ensuring a single working camera still delivers useful coaching analytics if another pod suffers battery depletion or physical impact.
+\end{itemize}

@@ -1,0 +1,91 @@
+{
+  "status": "success",
+  "results_count": 5,
+  "papers": [
+    {
+      "id": "2207.06966v1",
+      "title": "Scene Text Recognition with Permuted Autoregressive Sequence Models",
+      "pdf_url": "https://arxiv.org/pdf/2207.06966v1",
+      "summary": "Context-aware STR methods typically use internal autoregressive (AR) language models (LM). Inherent limitations of AR models motivated two-stage methods which employ an external LM. The conditional independence of the external LM on the input image may cause it to erroneously rectify correct predictions, leading to significant inefficiencies. Our method, PARSeq, learns an ensemble of internal AR LMs with shared weights using Permutation Language Modeling. It unifies context-free non-AR and context-aware AR inference, and iterative refinement using bidirectional context. Using synthetic training data, PARSeq achieves state-of-the-art (SOTA) results in STR benchmarks (91.9% accuracy) and more challenging datasets. It establishes new SOTA results (96.0% accuracy) when trained on real data. PARSeq is optimal on accuracy vs parameter count, FLOPS, and latency because of its simple, unified structure and parallel token processing. Due to its extensive use of attention, it is robust on arbitrarily-oriented text which is common in real-world images. Code, pretrained weights, and data are available at: https://github.com/baudm/parseq.",
+      "published": "2022-07-14T14:51:50Z",
+      "comment": "Accepted at the 17th European Conference on Computer Vision (ECCV 2022)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Darwin Bautista",
+        "Rowel Atienza"
+      ]
+    },
+    {
+      "id": "2011.13367v3",
+      "title": "SoccerNet-v2: A Dataset and Benchmarks for Holistic Understanding of Broadcast Soccer Videos",
+      "pdf_url": "https://arxiv.org/pdf/2011.13367v3",
+      "summary": "Understanding broadcast videos is a challenging task in computer vision, as it requires generic reasoning capabilities to appreciate the content offered by the video editing. In this work, we propose SoccerNet-v2, a novel large-scale corpus of manual annotations for the SoccerNet video dataset, along with open challenges to encourage more research in soccer understanding and broadcast production. Specifically, we release around 300k annotations within SoccerNet's 500 untrimmed broadcast soccer videos. We extend current tasks in the realm of soccer to include action spotting, camera shot segmentation with boundary detection, and we define a novel replay grounding task. For each task, we provide and discuss benchmark results, reproducible with our open-source adapted implementations of the most relevant works in the field. SoccerNet-v2 is presented to the broader research community to help push computer vision closer to automatic solutions for more general video understanding and production purposes.",
+      "published": "2020-11-26T16:10:16Z",
+      "comment": "Paper accepted for the CVsports workshop at CVPR2021. This document contains 8 pages + references + supplementary material",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Adrien Deli\u00e8ge",
+        "Anthony Cioppa",
+        "Silvio Giancola",
+        "Meisam J. Seikavandi",
+        "Jacob V. Dueholm",
+        "Kamal Nasrollahi",
+        "Bernard Ghanem",
+        "Thomas B. Moeslund",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2104.09333v1",
+      "title": "Camera Calibration and Player Localization in SoccerNet-v2 and Investigation of their Representations for Action Spotting",
+      "pdf_url": "https://arxiv.org/pdf/2104.09333v1",
+      "summary": "Soccer broadcast video understanding has been drawing a lot of attention in recent years within data scientists and industrial companies. This is mainly due to the lucrative potential unlocked by effective deep learning techniques developed in the field of computer vision. In this work, we focus on the topic of camera calibration and on its current limitations for the scientific community. More precisely, we tackle the absence of a large-scale calibration dataset and of a public calibration network trained on such a dataset. Specifically, we distill a powerful commercial calibration tool in a recent neural network architecture on the large-scale SoccerNet dataset, composed of untrimmed broadcast videos of 500 soccer games. We further release our distilled network, and leverage it to provide 3 ways of representing the calibration results along with player localization. Finally, we exploit those representations within the current best architecture for the action spotting task of SoccerNet-v2, and achieve new state-of-the-art performances.",
+      "published": "2021-04-19T14:21:05Z",
+      "comment": "Paper accepted at the CVsports workshop at CVPR2021",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Anthony Cioppa",
+        "Adrien Deli\u00e8ge",
+        "Floriane Magera",
+        "Silvio Giancola",
+        "Olivier Barnich",
+        "Bernard Ghanem",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2211.13481v2",
+      "title": "The Second-place Solution for CVPR 2022 SoccerNet Tracking Challenge",
+      "pdf_url": "https://arxiv.org/pdf/2211.13481v2",
+      "summary": "This is our second-place solution for CVPR 2022 SoccerNet Tracking Challenge. Our method mainly includes two steps: online short-term tracking using our Cascaded Buffer-IoU (C-BIoU) Tracker, and, offline long-term tracking using appearance feature and hierarchical clustering. At each step, online tracking yielded HOTA scores near 90, and offline tracking further improved HOTA scores to around 93.2.",
+      "published": "2022-11-24T08:58:15Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fan Yang",
+        "Shigeyuki Odashima",
+        "Shoichi Masui",
+        "Shan Jiang"
+      ]
+    },
+    {
+      "id": "2204.06918v2",
+      "title": "SoccerNet-Tracking: Multiple Object Tracking Dataset and Benchmark in Soccer Videos",
+      "pdf_url": "https://arxiv.org/pdf/2204.06918v2",
+      "summary": "Tracking objects in soccer videos is extremely important to gather both player and team statistics, whether it is to estimate the total distance run, the ball possession or the team formation. Video processing can help automating the extraction of those information, without the need of any invasive sensor, hence applicable to any team on any stadium. Yet, the availability of datasets to train learnable models and benchmarks to evaluate methods on a common testbed is very limited. In this work, we propose a novel dataset for multiple object tracking composed of 200 sequences of 30s each, representative of challenging soccer scenarios, and a complete 45-minutes half-time for long-term tracking. The dataset is fully annotated with bounding boxes and tracklet IDs, enabling the training of MOT baselines in the soccer domain and a full benchmarking of those methods on our segregated challenge sets. Our analysis shows that multiple player, referee and ball tracking in soccer videos is far from being solved, with several improvement required in case of fast motion or in scenarios of severe occlusion.",
+      "published": "2022-04-14T12:22:12Z",
+      "comment": "Paper accepted for the CVsports workshop at CVPR2022. This document contains 8 pages + references",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/cvprw56347.2022.00393",
+      "authors": [
+        "Anthony Cioppa",
+        "Silvio Giancola",
+        "Adrien Deliege",
+        "Le Kang",
+        "Xin Zhou",
+        "Zhiyu Cheng",
+        "Bernard Ghanem",
+        "Marc Van Droogenbroeck"
+      ]
+    }
+  ]
+}

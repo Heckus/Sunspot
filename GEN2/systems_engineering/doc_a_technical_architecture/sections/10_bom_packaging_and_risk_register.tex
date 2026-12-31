@@ -1,0 +1,112 @@
+\section{Bill of Materials, Mechanical Packaging, and Risk Register}
+\label{sec:bom_risk}
+
+This chapter translates Topology A+ into an itemized, budget-tiered Bill of Materials (BOM) supporting the incremental build path detailed in Document~B. All prices reflect indicative retail/maker pricing in Australian dollars (A\$) alongside US dollar (US\$) equivalents at the fixed reference rate 1\,USD = 1.54\,AUD (excluding shipping/GST variance where applicable).
+
+\subsection{Tiered Bill of Materials (Per-Pod, Hub, Full Kit, and Home Studio)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.8cm} r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Line Item (Per Hybrid Smart Pod)} & \textbf{Est. A\$} & \textbf{Est. US\$} & \textbf{Notes / Spec} \\
+\midrule
+Raspberry Pi 5 (4\,GB) + active heatsink & 110 & 71 & Quad A76 host; active PWM cooling \\
+Raspberry Pi AI HAT+ (Hailo-8, 26\,TOPS)~\cite{raspberrypi2024aihatplus} & 170 & 110 & PCIe Gen 3 NPU accelerator \\
+Raspberry Pi Global Shutter Cam (IMX296)~\cite{raspberrypi2024gscam} & 78 & 51 & Global shutter, \code{XTR}/\code{XVS} pads \\
+CS-mount 4.0\,mm $f/1.4$ low-distortion lens & 45 & 29 & $64.2^\circ$ HFOV, manual iris/focus \\
+USB 3.2 Gen 1 NVMe enclosure + 256\,GB SSD & 55 & 36 & Dedicated video shard writer (400\,MB/s) \\
+802.3at PoE+ splitter + ideal-diode ORing PCB & 35 & 23 & Auto-switch PoE+ / USB-C PD battery \\
+RP2040 Pico + RF sync transceiver + OLED & 28 & 18 & \code{XTR} pulse shaper + \code{sync\_seq\_id} \\
+Wi-Fi 6E USB adapter + RP-SMA antenna & 35 & 23 & 6\,GHz clean live telemetry/pull link \\
+Vented enclosure + $1/4$\,in inserts + cables & 44 & 29 & Aluminum plate + PETG/ABS shell \\
+USB-C PD 65\,W 20{,}000\,mAh battery sled & 55 & 36 & 4.3--5.2\,hr wireless runtime \\
+\midrule
+\textbf{Subtotal — 1 Complete Smart Pod} & \textbf{A\$655} & \textbf{US\$425} & Add A\$40 for 2.5\,m light stand/clamp \\
+\bottomrule
+\end{tabularx}
+\caption{Itemized BOM for one Hybrid Smart Camera Pod (baseline Pi 5 + Hailo-8 architecture). Note: Phase~1 bench bring-up can omit the battery sled, PoE splitter, and enclosure initially ($\sim$A\$550 / US\$357 starter).}
+\label{tab:pod_bom}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.8cm} r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Line Item (Central Portable Edge Hub)} & \textbf{Est. A\$} & \textbf{Est. US\$} & \textbf{Notes / Spec} \\
+\midrule
+NVIDIA Jetson Orin Nano Super Dev Kit~\cite{nvidia2024jetsonorinnanosuper} & 385 & 250 & 67\,TOPS*, 8\,GB LPDDR5, CUDA/TRT \\
+5-port GbE Managed PoE+ Switch (120\,W) & 115 & 75 & VLAN PTP isolation + 4$\times$ pod power \\
+Dedicated Wi-Fi 6E Access Point (tri-band) & 135 & 88 & Private 6\,GHz SSID for pods + tablets \\
+USB Audio ADC + court boundary mic + cable & 65 & 42 & 48\,kHz whistle + impact onset capture \\
+2\,TB PCIe Gen 4 NVMe SSD + USB4/M.2 carrier & 185 & 120 & Removable \code{.sunspot} archive vault \\
+RF Sync Master MCU + rugged hub case + UPS & 145 & 94 & Padded carry box + surge protection \\
+\midrule
+\textbf{Subtotal — Central Portable Edge Hub} & \textbf{A\$1,030} & \textbf{US\$669} & Powers 2--4 pods seamlessly \\
+\bottomrule
+\end{tabularx}
+\caption{Itemized BOM for the Central Portable Edge Hub (*NVIDIA sparse INT8 TOPS).}
+\label{tab:hub_bom}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{System Tier / Build Stage} & \textbf{Est. A\$} & \textbf{Est. US\$} & \textbf{Capabilities Unlocked} \\
+\midrule
+Phase 0: Software \& Simulation & A\$0 & US\$0 & Full ICDs, synthetic ray sim, Dataset v3, CI \\
+Phase 1: 1-Pod Bench Starter & A\$550 & US\$357 & Zero-copy capture, shard write, Topology B fallback \\
+Phase 2: 2-Pod Live MVP + Hub + Stands & A\$2,250 & US\$1,460 & $\le 5$\,cm DLT, 60\,Hz WebGPU, live score, player pts \\
+Phase 3: Full 4-Pod Pro Field Kit + Case & A\$3,890 & US\$2,526 & $\le 3.5$\,cm 4-corner, occlusion-proof, \code{.sunspot} case \\
+Phase 4a: Cloud RTX 4090 Bridge (optional) & $\sim$A\$1.10/hr & $\sim$US\$0.70/hr & Validates Pass 1 + Pass 2 4DGS before GPU capex \\
+Phase 4b: Owned Home RTX 4090 Workstation & A\$5,200 & US\$3,377 & RTX 4090 24\,GB + 64\,GB RAM + 4\,TB NVMe \\
+\midrule
+\textbf{Complete Topology A+ (Field + Home RTX)} & \textbf{A\$9,090} & \textbf{US\$5,903} & \textbf{$<$10\% the cost of broadcast Hawk-Eye setups} \\
+\bottomrule
+\end{tabularx}
+\caption{Cumulative capital cost summary across progressive SUNSPOT GEN 2 tiers (excludes existing developer laptop/tablet). Note: Phase 2/3 totals include 4$\times$ collapsible stands, Cat6 spools, and Pelican-style hard case ($\sim$A\$240).}
+\label{tab:total_bom}
+\end{table}
+
+\subsection{Mechanical Packaging and Field Ergonomics}
+
+The complete 4-pod kit divides cleanly into two ergonomic carries:
+\begin{itemize}
+    \item Case 1 (Electronics Pelican-style hard case, $\sim$7.8\,kg): Custom-cut EVA foam slots for four Smart Pods (batteries unclipped for air-transport safety compliance), four CS lenses with caps, Central Hub module, boundary microphone, and spares pouch (extra CSI ribbon, USB-C cables, micro-tool kit).
+    \item Bag 2 (Rigging soft bag, $\sim$4.2\,kg): Four collapsible 2.6\,m aluminum lighting stands with sandbag hooks, four heavy-duty wall-rail clamps with secondary steel safety tethers (mandatory for overhead mounts above spectators), and optional 25\,m Cat6 drum reels for venues requesting wired PoE mode.
+\end{itemize}
+
+\subsection{Technical Risk Register and Mitigation Plan}
+
+Table~\ref{tab:risk_register} tracks the ten highest-impact engineering risks identified in Topology A+ alongside concrete preventive mitigations and verification triggers.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+\textbf{Risk ID} & \textbf{Failure Mode} & \textbf{Sev.} & \textbf{Architectural Mitigation} & \textbf{Test Gate} \\
+\midrule
+\textbf{R-01} & Hailo-8 HEF lacks efficient RF-DETR attention ops & High & Compile/profile before buying pods 2--4; swap detector head to D-FINE/RT-DETR CNN or promote pod slot to Jetson Orin Nano Super. & \textbf{TC-02} \\
+\textbf{R-02} & Pi~5 CPU saturates encoding 1080p60 shards without HW ASIC & High & Pin NEON \code{libx264} ultrafast to 2 cores; drop shard resolution to 720p60@25\,Mbps or migrate encoder slot to RK3588 co-processor. & \textbf{TC-03} \\
+\textbf{R-03} & Indoor 100\,Hz/120\,Hz LED flicker causes exposure strobing & Med & Default 1.2\,ms global shutter + $f/1.4$ lens; selectable 2.0\,ms flicker-safe preset; flat-field gain calibration during startup. & \textbf{TC-03} \\
+\textbf{R-04} & RF sync beacon drops behind concrete pillars / gym noise & Med & Narrowband 915\,MHz FSK isolated from Wi-Fi + RP2040 $\pm 2$\,ppm local PLL holdover; single-cable PoE PTP mode available if needed. & \textbf{TC-05}, \textbf{TC-06} \\
+\textbf{R-05} & Crowded spectator Wi-Fi degrades wireless link & Low & Live payload only 0.20\,Mbps on 6\,GHz Wi-Fi 6E; drop-oldest Zenoh QoS + QUIC datagrams; post-match pull works via USB SSD swap too. & \textbf{TC-08} \\
+\textbf{R-06} & Tripod kicked/shifted mid-match breaks calibration & Med & 5\,s automatic line-residual check flags $>2.5$\,px drift and auto-triggers PnLCalib re-lock on next dead-ball pause. & \textbf{TC-04} \\
+\textbf{R-07} & Triple-block or net mesh hides ball for $>200$\,ms & Med & 4-corner sightlines + TOTNet occlusion tracking + aerodynamic EKF single-ray updates bridge gaps seamlessly up to 400\,ms. & \textbf{TC-13} \\
+\textbf{R-08} & Loud crowd cheering masks or fakes referee whistle & Med & $2.5$--$4.5$\,kHz tonal HNR gate + lightweight 1D-CNN classifier + non-destructive 1-tap tablet override fallback. & \textbf{TC-11}, \textbf{TC-12} \\
+\textbf{R-09} & Thermal throttling during 35$^\circ$C Queensland summer sets & Med & External finned aluminum plate + PWM blower + 3.5\,hr enclosed soak test keeping silicon $<72^\circ$C. & \textbf{TC-14} \\
+\textbf{R-10} & 4DGS sparse-view floating artifacts on fast spikes & Low & Static gym shell baked separately; ball always rendered from exact Pass~1 analytic physics; Pass~1 SMPL guarantees instant backup view. & \textbf{TC-17} \\
+\bottomrule
+\end{tabularx}
+\caption{Topology A+ technical risk register with pre-assigned verification test cases in Document~B.}
+\label{tab:risk_register}
+\end{table}

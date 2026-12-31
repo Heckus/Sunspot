@@ -1,0 +1,59 @@
+\section{Incremental System Integration Strategy and Fault Isolation}
+\label{sec:integration}
+
+Rather than assembling all four camera pods, the Hub, live dashboard, audio detector, and 4DGS studio simultaneously in a "big bang" test inside a booked sports hall, SUNSPOT GEN~2 climbs a six-level Hardware-in-the-Loop (HIL) integration ladder. Each rung introduces exactly one new class of real-world uncertainty so faults isolate immediately.
+
+\subsection{Six-Stage V-Model HIL Integration Ladder}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    lvl/.style={rectangle, rounded corners=2pt, draw=sunnavy, fill=sunlight, line width=0.7pt, minimum height=0.72cm, align=left, inner sep=4pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=sunblue}
+]
+    \node[lvl, text width=11.6cm] (l1) at (0, 0) {\textbf{L1 — Synthetic SIL (Phase 0, A\$0):} \quad \code{volley\_ray\_sim} $\to$ DLT + EKF + FIVB FSM + WebGPU UI (no hardware).};
+    \node[lvl, text width=11.6cm] (l2) at (0.35, -1.2) {\textbf{L2 — Recorded Real MCAP Replay (Phase 0/1):} \quad Real court clips $\to$ Autodistill $\to$ RF-DETR/WASB/Pose $\to$ Fusion.};
+    \node[lvl, text width=11.6cm] (l3) at (0.7, -2.4) {\textbf{L3 — Bench Dual-Cam Strobe Rig (Phase 2):} \quad 2 pods + Hub on desk, LED strobe sync, \code{tc netem} Wi-Fi chaos.};
+    \node[lvl, text width=11.6cm] (l4) at (1.05, -3.6) {\textbf{L4 — Half-Court Gym Walk-Through (Phase 2):} \quad Real venue lights, PnLCalib, drop/pendulum ball grid, live score.};
+    \node[lvl, text width=11.6cm] (l5) at (1.4, -4.8) {\textbf{L5 — Full 4-Pod 6v6 Live Scrimmage (Phase 3):} \quad 4 corners, triple blocks, crowd noise, 3.5\,hr battery/thermal soak.};
+    \node[lvl, text width=11.6cm, draw=sungreen!85!black, fill=sungreen!8] (l6) at (1.75, -6.0) {\textbf{L6 — End-to-End .sunspot $\to$ Home 4DGS (Phase 4):} \quad Sealed archive $\to$ Pass 1 SMPL + Pass 2 SPZ/SOG WebGPU playback.};
+
+    \foreach \a/\b in {l1/l2, l2/l3, l3/l4, l4/l5, l5/l6} {
+        \draw[arr] ([xshift=-4.8cm]\a.south) -- ([xshift=-4.8cm]\b.north);
+    }
+
+    \node[font=\tiny\color{sunamber}, rotate=90, anchor=south] at (-6.0, -2.5) {INCREASING REAL-WORLD FIDELITY \& RISK ISOLATION};
+\end{tikzpicture}
+}
+\caption{Six-stage incremental Hardware-in-the-Loop (HIL) integration ladder isolating software, optics, timing, RF, and gym physics one layer at a time.}
+\label{fig:hil_ladder}
+\end{figure}
+
+\subsection{Integration Checkpoint Rules and Fault-Isolation Protocol}
+
+Whenever an integration stage produces unexpected 3D residuals, dropped frames, or bad scores, engineers must isolate boundaries strictly from bottom (physical photons) upward (browser pixels) using the checklist in Table~\ref{tab:fault_isolation}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Observed Symptom} & \textbf{First Layer to Inspect} & \textbf{Diagnostic Action (Rerun / CLI)} \\
+\midrule
+3D ball splits into double arcs or "teleports" at net & \textbf{ICD-01} Sync \& \code{sync\_seq\_id} pairing & Inspect \code{sync\_skew\_us} timeline in Rerun; confirm all cameras share identical \code{sync\_seq\_id} and skew $<50\,\mu$s. Check off-by-one frame tagger bug. \\
+3D ball drifts $>10$\,cm uniformly on one court side & \textbf{ICD-02} Extrinsics / Intrinsics & Re-project painted 3D FIVB court CAD lines onto every camera's setup image; inspect median line residual ($>2.0$\,px signals bump or bad focal length). \\
+Ball disappears during high-speed spikes ($>25$\,m/s) & Exposure blur \& WASB QAT & Inspect raw \code{.mkv} crops during spike; confirm 1.2\,ms exposure (not auto-exposed to 8\,ms!) and verify \code{a16\_w8} heatmap quantization. \\
+Live WebGPU tablet freezes while pod FPS stays 60 & Wi-Fi 6E / Zenoh / QUIC & Check \code{zenoh} drop counters and \code{obs60} bitrate; confirm MediaMTX setup video preview is disabled; verify WebTransport UDP port open on AP. \\
+Wrong player credited with kill/ace on scoreboard & Contact radius \& PARSeq ID & Step frame-by-frame in Rerun around \code{CONTACT\_CANDIDATE}; verify Z-up wrist-ball distance vs.\ $r_{\text{touch}}=0.48$\,m and inspect jersey crop posterior. \\
+Pass 2 4DGS shows blurry duplicate players & Shard PTS alignment (\textbf{ICD-05}) & Diff \code{cam\_01..04.pts.csv} sequence IDs at rally start frame; re-verify global BA residual $<0.5$\,px before retraining 4DGS. \\
+\bottomrule
+\end{tabularx}
+\caption{Bottom-up fault-isolation decision table minimizing debugging time during HIL integration.}
+\label{tab:fault_isolation}
+\end{table}
+
+\subsection{Configuration Control During Gym Integration}
+
+Every gym session logs a lightweight metadata tag inside \code{manifest.json} capturing: Git commit SHA across pod/hub/web, active model weight hashes, exact \code{schema\_ver}, lens serial numbers, ambient gym temperature, lighting preset (1.2\,ms vs.\ 2.0\,ms flicker-safe), and sync mode (RF vs.\ PoE PTP). Never swap two subsystems (e.g., updating both the ball heatmap weights and the EKF covariance matrix) between consecutive field tests without recording separate runs.

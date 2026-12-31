@@ -1,0 +1,80 @@
+{
+  "status": "success",
+  "results_count": 5,
+  "papers": [
+    {
+      "id": "2207.11709v2",
+      "title": "TVCalib: Camera Calibration for Sports Field Registration in Soccer",
+      "pdf_url": "https://arxiv.org/pdf/2207.11709v2",
+      "summary": "Sports field registration in broadcast videos is typically interpreted as the task of homography estimation, which provides a mapping between a planar field and the corresponding visible area of the image. In contrast to previous approaches, we consider the task as a camera calibration problem. First, we introduce a differentiable objective function that is able to learn the camera pose and focal length from segment correspondences (e.g., lines, point clouds), based on pixel-level annotations for segments of a known calibration object. The calibration module iteratively minimizes the segment reprojection error induced by the estimated camera parameters. Second, we propose a novel approach for 3D sports field registration from broadcast soccer images. Compared to the typical solution, which subsequently refines an initial estimation, our solution does it in one step. The proposed method is evaluated for sports field registration on two datasets and achieves superior results compared to two state-of-the-art approaches.",
+      "published": "2022-07-24T10:31:25Z",
+      "comment": "Accepted for publication at WACV'23",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jonas Theiner",
+        "Ralph Ewerth"
+      ]
+    },
+    {
+      "id": "2404.08401v5",
+      "title": "PnLCalib: Sports Field Registration via Points and Lines Optimization",
+      "pdf_url": "https://arxiv.org/pdf/2404.08401v5",
+      "summary": "Camera calibration in broadcast sports videos presents numerous challenges for accurate sports field registration due to multiple camera angles, varying camera parameters, and frequent occlusions of the field. Traditional search-based methods depend on initial camera pose estimates, which can struggle in non-standard positions and dynamic environments. In response, we propose an optimization-based calibration pipeline that leverages a 3D soccer field model and a predefined set of keypoints to overcome these limitations. Our method also introduces a novel refinement module that improves initial calibration by using detected field lines in a non-linear optimization process. This approach outperforms existing techniques in both multi-view and single-view 3D camera calibration tasks, while maintaining competitive performance in homography estimation. Extensive experimentation on real-world soccer datasets, including SoccerNet-Calibration, WorldCup 2014, and TS-WorldCup, highlights the robustness and accuracy of our method across diverse broadcast scenarios. Our approach offers significant improvements in camera calibration precision and reliability.",
+      "published": "2024-04-12T11:15:15Z",
+      "comment": "Extended version of \"No Bells, Just Whistles: Sports Field Registration Leveraging Geometric Properties\"",
+      "primary_category": "cs.CV",
+      "journal_ref": "Computer Vision and Image Understanding, Volume 267, April 2026, 104712",
+      "doi": "10.1016/j.cviu.2026.104712",
+      "authors": [
+        "Marc Guti\u00e9rrez-P\u00e9rez",
+        "Antonio Agudo"
+      ]
+    },
+    {
+      "id": "1909.08034v2",
+      "title": "Optimizing Through Learned Errors for Accurate Sports Field Registration",
+      "pdf_url": "https://arxiv.org/pdf/1909.08034v2",
+      "summary": "We propose an optimization-based framework to register sports field templates onto broadcast videos. For accurate registration we go beyond the prevalent feed-forward paradigm. Instead, we propose to train a deep network that regresses the registration error, and then register images by finding the registration parameters that minimize the regressed error. We demonstrate the effectiveness of our method by applying it to real-world sports broadcast videos, outperforming the state of the art. We further apply our method on a synthetic toy example and demonstrate that our method brings significant gains even when the problem is simplified and unlimited training data is available.",
+      "published": "2019-09-17T19:07:00Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wei Jiang",
+        "Juan Camilo Gamboa Higuera",
+        "Baptiste Angles",
+        "Weiwei Sun",
+        "Mehrsan Javan",
+        "Kwang Moo Yi"
+      ]
+    },
+    {
+      "id": "2504.20052v1",
+      "title": "Can Geometry Save Central Views for Sports Field Registration?",
+      "pdf_url": "https://arxiv.org/pdf/2504.20052v1",
+      "summary": "Single-frame sports field registration often serves as the foundation for extracting 3D information from broadcast videos, enabling applications related to sports analytics, refereeing, or fan engagement. As sports fields have rigorous specifications in terms of shape and dimensions of their line, circle and point components, sports field markings are commonly used as calibration targets for this task. However, because of the sparse and uneven distribution of field markings, close-up camera views around central areas of the field often depict only line and circle markings. On these views, sports field registration is challenging for the vast majority of existing methods, as they focus on leveraging line field markings and their intersections. It is indeed a challenge to include circle correspondences in a set of linear equations. In this work, we propose a novel method to derive a set of points and lines from circle correspondences, enabling the exploitation of circle correspondences for both sports field registration and image annotation. In our experiments, we illustrate the benefits of our bottom-up geometric method against top-performing detectors and show that our method successfully complements them, enabling sports field registration in difficult scenarios.",
+      "published": "2025-04-10T16:40:42Z",
+      "comment": "10 pages, 10 figures, 1 table, 40 references",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Floriane Magera",
+        "Thomas Hoyoux",
+        "Martin Castin",
+        "Olivier Barnich",
+        "Anthony Cioppa",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2304.04437v1",
+      "title": "Monocular 3D Human Pose Estimation for Sports Broadcasts using Partial Sports Field Registration",
+      "pdf_url": "https://arxiv.org/pdf/2304.04437v1",
+      "summary": "The filming of sporting events projects and flattens the movement of athletes in the world onto a 2D broadcast image. The pixel locations of joints in these images can be detected with high validity. Recovering the actual 3D movement of the limbs (kinematics) of the athletes requires lifting these 2D pixel locations back into a third dimension, implying a certain scene geometry. The well-known line markings of sports fields allow for the calibration of the camera and for determining the actual geometry of the scene. Close-up shots of athletes are required to extract detailed kinematics, which in turn obfuscates the pertinent field markers for camera calibration. We suggest partial sports field registration, which determines a set of scene-consistent camera calibrations up to a single degree of freedom. Through joint optimization of 3D pose estimation and camera calibration, we demonstrate the successful extraction of 3D running kinematics on a 400m track. In this work, we combine advances in 2D human pose estimation and camera calibration via partial sports field registration to demonstrate an avenue for collecting valid large-scale kinematic datasets. We generate a synthetic dataset of more than 10k images in Unreal Engine 5 with different viewpoints, running styles, and body types, to show the limitations of existing monocular 3D HPE methods. Synthetic data and code are available at https://github.com/tobibaum/PartialSportsFieldReg_3DHPE.",
+      "published": "2023-04-10T07:41:44Z",
+      "comment": "accept at \"9th International Workshop on Computer Vision in Sports (CVsports) at CVPR 2023\"",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tobias Baumgartner",
+        "Stefanie Klatt"
+      ]
+    }
+  ]
+}

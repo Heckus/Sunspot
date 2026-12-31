@@ -1,0 +1,86 @@
+{
+  "status": "success",
+  "results_count": 5,
+  "papers": [
+    {
+      "id": "2409.14784v1",
+      "title": "SAMEdge: An Edge-cloud Video Analytics Architecture for the Segment Anything Model",
+      "pdf_url": "https://arxiv.org/pdf/2409.14784v1",
+      "summary": "As artificial intelligence continues to evolve, it is increasingly capable of handling a wide range of video analytics tasks with merely one large model. One of the key foundation technologies is the Segment Anything Model (SAM), which allows the video analytics tasks to be determined on the fly according to the input prompts from the user. However, achieving real-time response in video analytics applications is crucial for user experiences due to the limited communication and computation resources on the edge, especially with SAM, where users may continuously interact by adding or adjusting prompts.   In this paper, we propose SAMEdge, a novel edge-cloud computing architecture designed to support SAM computations for edge users. SAMEdge integrates new modules on the edge and the cloud to maximize analytics accuracy under visual prompts and image prompts input with latency constraints. It addresses resource challenges associated with prompt encoding and image encoding by offering a visual prompt transformation algorithm for visual prompts and efficient workload partitioning for image encoding. SAMEdge is implemented by extending the open-source SAM project from Meta AI. We demonstrate the practical application of SAMEdge through a case study on a Visual Tour Guide application. Our evaluation indicates that SAMEdge significantly enhances the accuracy of the video analytics application under distinct network bandwidths across various prompts.",
+      "published": "2024-09-23T07:59:09Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Rui Lu",
+        "Siping Shi",
+        "Yanting Liu",
+        "Dan Wang"
+      ]
+    },
+    {
+      "id": "2605.06027v1",
+      "title": "FluxShard: Motion-Aware Feature Cache Reuse for Collaborative Video Analytics in Mobile Edge Computing",
+      "pdf_url": "https://arxiv.org/pdf/2605.06027v1",
+      "summary": "Caching and reusing intermediate features across consecutive frames is a common technique to reduce redundant computation and transmission for edge-cloud video analytics in mobile edge computation. Existing methods manage the cache in a fixed or globally shifted coordinate system, treating it as an indivisible whole. Under the non-uniform motion patterns of mobile scenes, this whole-scene granularity invalidates large portions of the cache even when most content has merely shifted spatially, wasting computation and bandwidth. The root cause is a granularity mismatch: the cache is managed per scene, yet motion varies per region. In this paper, we present FluxShard, a motion-aware edge-cloud video analytics system that uses codec-level block motion vectors (MVs) to manage feature cache reuse and recomputation at the granularity of individual motion regions. By re-indexing cached features along per-block MVs, FluxShard separates spatial displacement from content changes, recovering reusable content that whole-scene methods would otherwise discard. To ensure correct reuse under heterogeneous motion, the Receptive Field Alignment Principle (RFAP) identifies, from the input-level MV field alone, the positions that must be recomputed due to inconsistent spatial composition within receptive fields. To maintain cache coherence across frames, MV-guided cache remapping warps the entire feature cache to the current coordinate system each frame, sustaining a high reuse ratio over time. A profiling-driven dispatcher routes the remaining sparse workload between edge and cloud for lower latency. Evaluation across multiple vision tasks, dynamic video benchmarks, and network conditions shows that FluxShard reduces latency by 32.6-83.8% and energy by 14.9-64.0% over all baselines under the prescribed accuracy budget.",
+      "published": "2026-05-07T11:17:45Z",
+      "comment": "14 pages, 7 figures",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Xiuxian Guan",
+        "Zongyuan Zhang",
+        "Zheng Lin",
+        "Zekai Sun",
+        "Tianyang Duan",
+        "Zihan Fang",
+        "Rui Wang",
+        "Heming Cui",
+        "Wei Ni",
+        "Jun Luo",
+        "Yuanwei Liu"
+      ]
+    },
+    {
+      "id": "2210.01402v1",
+      "title": "Streaming Video Analytics On The Edge With Asynchronous Cloud Support",
+      "pdf_url": "https://arxiv.org/pdf/2210.01402v1",
+      "summary": "Emerging Internet of Things (IoT) and mobile computing applications are expected to support latency-sensitive deep neural network (DNN) workloads. To realize this vision, the Internet is evolving towards an edge-computing architecture, where computing infrastructure is located closer to the end device to help achieve low latency. However, edge computing may have limited resources compared to cloud environments and thus, cannot run large DNN models that often have high accuracy. In this work, we develop REACT, a framework that leverages cloud resources to execute large DNN models with higher accuracy to improve the accuracy of models running on edge devices. To do so, we propose a novel edge-cloud fusion algorithm that fuses edge and cloud predictions, achieving low latency and high accuracy. We extensively evaluate our approach and show that our approach can significantly improve the accuracy compared to baseline approaches. We focus specifically on object detection in videos (applicable in many video analytics scenarios) and show that the fused edge-cloud predictions can outperform the accuracy of edge-only and cloud-only scenarios by as much as 50%. We also show that REACT can achieve good performance across tradeoff points by choosing a wide range of system parameters to satisfy use-case specific constraints, such as limited network bandwidth or GPU cycles.",
+      "published": "2022-10-04T06:22:13Z",
+      "comment": "12 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Anurag Ghosh",
+        "Srinivasan Iyengar",
+        "Stephen Lee",
+        "Anuj Rathore",
+        "Venkat N Padmanabhan"
+      ]
+    },
+    {
+      "id": "2109.01201v1",
+      "title": "ECO: Edge-Cloud Optimization of 5G applications",
+      "pdf_url": "https://arxiv.org/pdf/2109.01201v1",
+      "summary": "Centralized cloud computing with 100+ milliseconds network latencies cannot meet the tens of milliseconds to sub-millisecond response times required for emerging 5G applications like autonomous driving, smart manufacturing, tactile internet, and augmented or virtual reality. We describe a new, dynamic runtime that enables such applications to make effective use of a 5G network, computing at the edge of this network, and resources in the centralized cloud, at all times. Our runtime continuously monitors the interaction among the microservices, estimates the data produced and exchanged among the microservices, and uses a novel graph min-cut algorithm to dynamically map the microservices to the edge or the cloud to satisfy application-specific response times. Our runtime also handles temporary network partitions, and maintains data consistency across the distributed fabric by using microservice proxies to reduce WAN bandwidth by an order of magnitude, all in an {\\it application-specific manner} by leveraging knowledge about the application's functions, latency-critical pipelines and intermediate data. We illustrate the use of our runtime by successfully mapping two complex, representative real-world video analytics applications to the AWS/Verizon Wavelength edge-cloud architecture, and improving application response times by 2x when compared with a static edge-cloud implementation.",
+      "published": "2021-09-02T20:29:32Z",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Kunal Rao",
+        "Giuseppe Coviello",
+        "Wang-Pin Hsiung",
+        "Srimat Chakradhar"
+      ]
+    },
+    {
+      "id": "2201.00063v1",
+      "title": "Croesus: Multi-Stage Processing and Transactions for Video-Analytics in Edge-Cloud Systems",
+      "pdf_url": "https://arxiv.org/pdf/2201.00063v1",
+      "summary": "Emerging edge applications require both a fast response latency and complex processing. This is infeasible without expensive hardware that can process complex operations -- such as object detection -- within a short time. Many approach this problem by addressing the complexity of the models -- via model compression, pruning and quantization -- or compressing the input. In this paper, we propose a different perspective when addressing the performance challenges. Croesus is a multi-stage approach to edge-cloud systems that provides the ability to find the balance between accuracy and performance. Croesus consists of two stages (that can be generalized to multiple stages): an initial and a final stage. The initial stage performs the computation in real-time using approximate/best-effort computation at the edge. The final stage performs the full computation at the cloud, and uses the results to correct any errors made at the initial stage. In this paper, we demonstrate the implications of such an approach on a video analytics use-case and show how multi-stage processing yields a better balance between accuracy and performance. Moreover, we study the safety of multi-stage transactions via two proposals: multi-stage serializability (MS-SR) and multi-stage invariant confluence with Apologies (MS-IA).",
+      "published": "2021-12-31T21:38:05Z",
+      "comment": "Published in ICDE2022",
+      "primary_category": "eess.SY",
+      "authors": [
+        "Samaa Gazzaz",
+        "Vishal Chakraborty",
+        "Faisal Nawab"
+      ]
+    }
+  ]
+}

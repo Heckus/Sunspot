@@ -1,0 +1,67 @@
+{
+  "status": "success",
+  "results_count": 4,
+  "papers": [
+    {
+      "id": "2107.06495v4",
+      "title": "ggViz: Accelerating Large-Scale Esports Game Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2107.06495v4",
+      "summary": "While esports organizations are increasingly adopting practices of conventional sports teams, such as dedicated analysts and data-driven decision-making, video-based game review is still the primary mode of game analysis. In conventional sports, advances in data collection have introduced systems that allow for sketch-based querying of game situations. However, due to data limitations, as well as differences in the sport itself, esports has seen a dearth of such systems. In this paper, we leverage player tracking data for Counter-Strike: Global Offensive (CSGO) to develop ggViz, a visual analytics system that allows users to query a large esports data set through game state sketches to find similar game states. Users are guided to game states of interest using win probability charts and round icons, and can summarize collections of states through heatmaps. We motivate our design through interviews with esports experts to especially address the issue of game review. We demonstrate ggViz's utility through detailed case studies and expert interviews with coaches, managers, and analysts from professional esports teams.",
+      "published": "2021-07-14T05:48:26Z",
+      "comment": "Accepted to CHI Play 2022 Full Papers",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Peter Xenopoulos",
+        "Joao Rulff",
+        "Claudio Silva"
+      ]
+    },
+    {
+      "id": "2404.04100v1",
+      "title": "ChoreoVis: Planning and Assessing Formations in Dance Choreographies",
+      "pdf_url": "https://arxiv.org/pdf/2404.04100v1",
+      "summary": "Sports visualization has developed into an active research field over the last decades. Many approaches focus on analyzing movement data recorded from unstructured situations, such as soccer. For the analysis of choreographed activities like formation dancing, however, the goal differs, as dancers follow specific formations in coordinated movement trajectories. To date, little work exists on how visual analytics methods can support such choreographed performances. To fill this gap, we introduce a new visual approach for planning and assessing dance choreographies. In terms of planning choreographies, we contribute a web application with interactive authoring tools and views for the dancers' positions and orientations, movement trajectories, poses, dance floor utilization, and movement distances. For assessing dancers' real-world movement trajectories, extracted by manual bounding box annotations, we developed a timeline showing aggregated trajectory deviations and a dance floor view for detailed trajectory comparison. Our approach was developed and evaluated in collaboration with dance instructors, showing that introducing visual analytics into this domain promises improvements in training efficiency for the future.",
+      "published": "2024-04-05T13:51:26Z",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Samuel Beck",
+        "Nina Doerr",
+        "Kuno Kurzhals",
+        "Alexander Riedlinger",
+        "Fabian Schmierer",
+        "Michael Sedlmair",
+        "Steffen Koch"
+      ]
+    },
+    {
+      "id": "2512.17446v1",
+      "title": "VAIR: Visual Analytics for Injury Risk Exploration in Sports",
+      "pdf_url": "https://arxiv.org/pdf/2512.17446v1",
+      "summary": "Injury prevention in sports requires understanding how bio-mechanical risks emerge from movement patterns captured in real-world scenarios. However, identifying and interpreting injury prone events from raw video remains difficult and time-consuming. We present VAIR, a visual analytics system that supports injury risk analysis using 3D human motion reconstructed from sports video. VAIR combines pose estimation, bio-mechanical simulation, and synchronized visualizations to help users explore how joint-level risk indicators evolve over time. Domain experts can inspect movement segments through temporally aligned joint angles, angular velocity, and internal forces to detect patterns associated with known injury mechanisms. Through case studies involving Achilles tendon and Anterior cruciate ligament (ACL) injuries in basketball, we show that VAIR enables more efficient identification and interpretation of risky movements. Expert feedback confirms that VAIR improves diagnostic reasoning and supports both retrospective analysis and proactive intervention planning.",
+      "published": "2025-12-19T10:57:50Z",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Chunggi Lee",
+        "Ut Gong",
+        "Tica Lin",
+        "Stefanie Zollmann",
+        "Scott A Epsley",
+        "Adam Petway",
+        "Hanspeter Pfister"
+      ]
+    },
+    {
+      "id": "2608.05971v1",
+      "title": "PoseForge: Editable Pose Analytics for AI-Assisted Sports Coaching",
+      "pdf_url": "https://arxiv.org/pdf/2608.05971v1",
+      "summary": "Athletic coaching increasingly relies on video analysis, yet raw footage lacks tools to quantify motion or simulate valid technique corrections. Drawing on formative interviews with eleven cricket experts (coaches, performance analysts, captains, and players), we introduce PoseForge, a visual analytics system that extracts 3D skeletal poses from single-camera sports videos for interactive movement analysis. In a cricket batting case study, PoseForge computes interpretable kinematic metrics such as feet gap and elbow angle, compares them against scientifically derived norms, and uses an AI coach to suggest targeted adjustments, presented visually and through natural-language feedback (e.g., \"increase feet gap by 10 cm\"). Users can directly modify poses via mouse interaction or natural-language instructions, with inverse kinematics maintaining anatomical plausibility and real-time updates of metrics and comparisons. An evaluation with the same eleven cricket experts found PoseForge effective for diagnosing movement issues and exploring corrective alternatives, highlighting its applicability in low-resource, academy, and grassroots coaching settings, while identifying opportunities for enhanced sport-specific metrics and longitudinal tracking. PoseForge is available as open-source software at https://github.com/DataVisards/PoseForge.",
+      "published": "2026-08-06T12:46:19Z",
+      "comment": "13 pages, 5 figures, 2 tables. To appear in IEEE VIS 2026",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Shuvam Swapnil Dash",
+        "Arpit Narechania"
+      ]
+    }
+  ]
+}

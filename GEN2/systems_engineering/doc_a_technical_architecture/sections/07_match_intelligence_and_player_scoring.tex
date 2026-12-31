@@ -1,0 +1,85 @@
+\section{Match Intelligence, FIVB Scoring State Machine, and Player Points}
+\label{sec:scoring_fsm}
+
+Converting 60\,Hz metric 3D ball and athlete trajectories into live scores, serving possession, scored-point landing heatmaps, and per-player point statistics requires a deterministic, auditable rules engine aligned to FIVB indoor volleyball regulations.
+
+\subsection{Formal FIVB Rally Finite-State Machine}
+
+Figure~\ref{fig:fivb_fsm} depicts the seven-state finite-state machine running at 60\,Hz inside the Hub's native fusion process. Every state transition writes an immutable timestamped \code{MatchEvent} record into the event-sourced ledger (persisted immediately to \code{telemetry.mcap}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.05cm and 1.35cm,
+    st/.style={rectangle, rounded corners=4pt, draw=sunnavy, fill=sunlight, line width=0.75pt, text width=3.3cm, minimum height=0.95cm, align=center, inner sep=4pt, font=\tiny},
+    term/.style={rectangle, rounded corners=4pt, draw=sungreen!85!black, fill=sungreen!8, line width=0.8pt, text width=3.3cm, minimum height=0.95cm, align=center, inner sep=4pt, font=\tiny},
+    ovr/.style={rectangle, rounded corners=4pt, draw=sunamber, fill=sunamber!10, line width=0.8pt, text width=3.3cm, minimum height=0.95cm, align=center, inner sep=4pt, font=\tiny},
+    arr/.style={-{Stealth[length=2mm]}, semithick, color=sunnavy},
+    oarr/.style={-{Stealth[length=2mm]}, dashed, semithick, color=sunamber}
+]
+    \node[st] (idle) {\textbf{IDLE\_DEAD\_BALL}\\Ball low/outside or\\between rallies};
+    \node[st, right=of idle] (toss) {\textbf{PRE\_SERVE\_TOSS}\\Server behind endline\\vertical toss detected};
+    \node[st, right=of toss] (serve) {\textbf{SERVE\_IN\_FLIGHT}\\Contact behind line\\ball crossing net};
+    \node[st, right=of serve] (rally) {\textbf{RALLY\_IN\_PLAY}\\Active touch seq.\\max 3 hits/side};
+
+    \node[st, below=1.05cm of rally] (pend) {\textbf{TERMINAL\_PENDING}\\Floor bounce, net\\out, or whistle};
+    \node[term, left=of pend] (award) {\textbf{POINT\_AWARDED}\\Commit winner, stat\\\& heatmap drop};
+    \node[ovr, left=of award] (edit) {\textbf{COACH\_OVERRIDE}\\1-tap undo/fault\\rewrites derived view};
+
+    \draw[arr] (idle) -- node[above, font=\tiny, fill=white, inner sep=1pt] {toss $>1.5$\,m} (toss);
+    \draw[arr] (toss) -- node[above, font=\tiny, fill=white, inner sep=1pt] {strike} (serve);
+    \draw[arr] (toss.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\tiny, fill=white, inner sep=1pt] {drop/catch} (idle.south);
+    \draw[arr] (serve) -- node[above, font=\tiny, fill=white, inner sep=1pt] {net/rcv touch} (rally);
+    \draw[arr] (serve) -- node[right, font=\tiny, fill=white, inner sep=1pt] {ace/fault} (pend);
+    \draw[arr] (rally) -- node[right, font=\tiny, fill=white, inner sep=1pt] {bounce/whistle/4-hit} (pend);
+    \draw[arr] (pend) -- node[above, font=\tiny, fill=white, inner sep=1pt] {confirm $\le 0.5$\,s} (award);
+    \draw[arr] (award.west) -- ++(-0.35,0) |- ($(idle.south)+(0,-0.55)$) -| (idle.south);
+    \draw[oarr] (edit.north) |- node[pos=0.25, left, font=\tiny\color{sunamber}] {recompute} (award.north);
+    \draw[oarr] (award.south) -- ++(0,-0.35) -| node[pos=0.25, below, font=\tiny\color{sunamber}] {tablet tap} (edit.south);
+\end{tikzpicture}
+}
+\caption{Deterministic FIVB rally finite-state machine supporting autonomous scoring and non-destructive coach overrides.}
+\label{fig:fivb_fsm}
+\end{figure}
+
+State-transition conditions rely strictly on physical metrics computed in Section~\ref{sec:calib_3d}:
+\begin{itemize}
+    \item Serve initiation (\code{PRE\_SERVE\_TOSS} $\to$ \code{SERVE\_IN\_FLIGHT}): A player standing in the serving zone ($X_w < 0.05$\,m for Team~A or $X_w > 17.95$\,m for Team~B, $Y_w \in [-0.5, 9.5]$\,m) generates a vertical ball toss exceeding $Z_w \ge 1.5$\,m followed by a sharp wrist-ball contact impulse ($\Delta\|\dot{\mathbf{X}}_w\| \ge 6.0$\,m/s within 50\,ms).
+    \item Touch attribution and side-hit counting: Each \code{CONTACT\_CANDIDATE} assigns ownership to the nearest athlete whose triangulated wrist, forearm, or shoulder keypoint lies within $r_{\text{touch}} = 0.48$\,m of the ball center (falling back to torso/head cylinder if occluded). Consecutive contacts on the same court side increment the side touch counter (excluding a legal block touch at $Z_w \ge 2.1$\,m within $\pm 0.35$\,m of $X_w = 9.0$\,m). A fourth non-block contact triggers a four-hit violation.
+    \item Terminal ground contact and line-call footprint: Ball-floor landing occurs when the fitted trajectory crosses $Z_w \le R_{\text{ball}} = 0.105$\,m with downward velocity $\dot{Z}_w < -0.5$\,m/s. Accounting for ball compression footprint radius $r_{\text{comp}} \approx 0.045$\,m and painted line width ($0.05$\,m), a landing at $(x_{\text{land}}, y_{\text{land}})$ is classified IN when $x_{\text{land}} \in [-r_{\text{comp}}, 18.0 + r_{\text{comp}}]$ and $y_{\text{land}} \in [-r_{\text{comp}}, 9.0 + r_{\text{comp}}]$ (using full boundary ellipse when velocity is shallow). Near-line hits within $\pm 8$\,cm set a \code{CLOSE\_CALL} flag visible for coach review.
+    \item Whistle freeze: An \code{AudioEvent} referee whistle stops active rally evaluation, marks \code{TERMINAL\_PENDING}, and—if no ground contact or antenna hit occurred within $\pm 0.4$\,s—surfaces a subtle non-visual fault prompt on the tablet UI (\code{CARRY}, \code{DOUBLE}, \code{NET}, \code{FOOT\_FAULT}, or \code{REPLAY}).
+\end{itemize}
+
+\subsection{Points-per-Player Statistical Attribution Rules}
+
+To satisfy the user's requirement for live points-per-player tracking (\textbf{SYS-REQ-08}), the scoring engine evaluates the ordered touch history $[e_1, e_2, \dots, e_k]$ of every completed rally to assign credit or error directly to the responsible jersey ID:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Outcome Category} & \textbf{Kinematic / Touch Rule} & \textbf{Point \& Stat Attribution} \\
+\midrule
+Service Ace & Serve crosses net plane legally, lands IN opponents' court with zero receiver touch (or single unplayable shank into dead zone). & +1 team point; Server credited with \code{ACE} (total points +1). \\
+Service Error & Server toss struck into net below tape, outside boundary, or foot-fault override. & +1 opponent point; Server logged \code{SRV\_ERR}. \\
+Attack Kill & Terminal attack hit (touch $\ge 2$ on attacking side, or overpass) lands IN opponent court untouched or off blocker into dead floor. & +1 team point; Attacker credited with \code{KILL} (total points +1). \\
+Block Stuff (Kill Block) & Legal block contact at $X_w \approx 9.0 \pm 0.4$\,m, $Z_w \ge 2.0$\,m immediately deflects ball back down onto attacker's floor IN. & +1 blocking team point; Blocker credited with \code{BLK\_PT} (total points +1). \\
+Attack Error / Blocked & Attacker hits directly into net, lands OUT without block touch, or gets blocked straight down. & +1 opponent point; Attacker logged \code{ATK\_ERR} (and \code{BLK\_PT} if blocked). \\
+Non-Visual Fault & Whistle stop tagged via 1-tap tablet override (carry, double contact, net touch, rotation error). & +1 opponent point; player assigned \code{FLT\_ERR} if tapped. \\
+\bottomrule
+\end{tabularx}
+\caption{Automated terminal-event classification mapping rally kinematics to points-per-player ledgers.}
+\label{tab:player_stats_rules}
+\end{table}
+
+\subsection{Scoring Integrity and Non-Destructive One-Tap Coach Override}
+
+No vision system can read subtle fingertip double-contacts or net-judge hand signals 100\% autonomously. SUNSPOT solves this cleanly via an event-sourced ledger:
+\begin{itemize}
+    \item Raw sensor observations, detected touches, and automated FIVB decisions remain immutable in \code{telemetry.mcap}.
+    \item A lightweight materialized view computes current set score, serving rotation, team side-out efficiency, and player point totals (Total Points = \code{ACE} + \code{KILL} + \code{BLK\_PT}).
+    \item When a coach or bench assistant taps a single button on the tablet override bar (Undo Last Point, Swap Point Winner, Mark Out/In, Tag Carry/Double/Net/Foot Fault, or Star Rally for Priority 4DGS), the Hub appends a tiny \code{CoachOverrideEvent} (~80 bytes) over a reliable WebTransport stream and recomputes the entire scoreboard and player-stat sheet in under 10\,ms, broadcasting the corrected state to every connected tablet immediately.
+\end{itemize}

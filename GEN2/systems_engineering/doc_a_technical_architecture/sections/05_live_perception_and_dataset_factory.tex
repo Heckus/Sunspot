@@ -1,0 +1,86 @@
+\section{Dataset v3 Auto-Distillation Factory and On-Pod Perception Pipeline}
+\label{sec:perception}
+
+Generation~1 invested tens of hours manually drawing bounding boxes inside a bespoke React/Fabric.js tool (\code{yolo\_dataset\_manager}), yet still struggled with tiny high-speed balls at far court distances and background false positives from yellow gym wall stripes. GEN~2 replaces manual curation with a foundation-model auto-labeling pipeline feeding compact, permissively licensed on-pod neural networks executing strictly inside zero-copy memory.
+
+\subsection{Dataset v3 Auto-Distillation Factory}
+
+Rather than labeling live court video manually, offline workstation tooling automates label generation from recorded full-court match footage (plus archived GEN~1 clips kept strictly as a regression benchmark):
+\begin{enumerate}
+    \item Ingestion and deduplication: Raw video clips are decoded and sampled adaptively—retaining every frame inside active fast rallies while subsampling dead-ball downtime—and deduplicated using DINOv2 cosine similarity~\cite{oquab2023dinov2} to eliminate redundant static frames.
+    \item Foundation pseudo-labeling (Autodistill): Grounding DINO~\cite{liu2023grounding} accepts text prompts (\textit{"volleyball"}, \textit{"volleyball player"}, \textit{"referee"}, \textit{"net antenna"}) to generate initial box proposals, which SAM~2~\cite{ravi2024sam} propagates across entire rally segments with streaming memory masks~\cite{roboflow2024autodistill}. High-resolution athlete crops are passed through ViTPose-Large~\cite{xu2022vitpose} for teacher 17-keypoint 2D poses, while court-line intersections are bootstrapped via PnLCalib~\cite{rez2024pnlcalib} plus Florence-2 sanity checks~\cite{xiao2023florence} on jersey crops.
+    \item Physics-consistency self-filtering: Unlike static image datasets, sports footage obeys rigid physical laws. Any candidate ball label that violates a maximum acceleration or parabolic flight residual relative to adjacent frames is automatically flagged for deletion or brief human spot-review in Rerun.io~\cite{rerun2025docs}. Human effort focuses strictly on auditing the top 5\% highest-uncertainty frames (e.g., ball partially obscured by net tape).
+    \item Active-learning loop: After live matches, hard frames captured inside \code{.sunspot} bundles (frames where multi-view DLT failed consensus or a single camera disagreed with 3D reprojection) automatically feed back into the Dataset v3.x factory for quarterly student retraining.
+\end{enumerate}
+
+\subsection{On-Pod 60\,Hz Perception Pipeline}
+
+Each Smart Camera Pod runs three tightly coupled vision tasks over every synchronized global-shutter frame inside a 9.5\,ms nominal (12.0\,ms P95) Hailo-8 budget (see Figure~\ref{fig:onpod_pipeline}). No frame leaves hardware DMA memory between camera capture and neural inference.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.85cm,
+    box/.style={rectangle, rounded corners=2pt, draw=sunnavy, fill=sunlight, line width=0.65pt, text width=2.75cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    mdl/.style={rectangle, rounded corners=2pt, draw=sunblue, fill=sunblue!8, line width=0.75pt, text width=3.0cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    outb/.style={rectangle, rounded corners=2pt, draw=sungreen!80!black, fill=sungreen!7, line width=0.7pt, text width=2.7cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, color=sunnavy}
+]
+    \node[box] (cap) {\textbf{IMX296 CSI-2}\\$1456\times 1088$ @ 60\\DMA-BUF ring\\(\code{sync\_seq\_id})};
+
+    % Parallel branches with generous vertical clearance
+    \node[mdl, right=1.0cm of cap, yshift=1.85cm] (ball) {\textbf{WASB / TOTNet}\\3-frame temporal stack\\Heatmap + BlurBall vec.};
+    \node[mdl, right=1.0cm of cap] (det) {\textbf{RF-DETR-Nano}\\$640\times 640$ INT8/FP16\\Players, ref, antennas\\+ court anchors};
+    \node[mdl, right=1.0cm of cap, yshift=-1.85cm] (shard) {\textbf{Local Shard Writer}\\2 isolated A76 cores\\H.265/H.264 1\,s GOP\\USB3 NVMe SSD};
+
+    % Pose stage downstream of detector
+    \node[mdl, right=0.95cm of det, text width=2.75cm] (pose) {\textbf{RTMPose-s}\\Batched 12 crops\\$256\times 192$ SimCC\\17 kpts/player};
+
+    % Pack stage
+    \node[outb, right=0.95cm of pose] (pack) {\textbf{FlatBuffers Pack}\\$\sim$100\,B/player + ball\\50\,kbps Zenoh tx\\(best-effort)};
+
+    \draw[arr] (cap.east) -- ++(0.42,0) |- (ball.west);
+    \draw[arr] (cap.east) -- (det.west);
+    \draw[arr] (cap.east) -- ++(0.42,0) |- (shard.west);
+    \draw[arr] (det.east) -- (pose.west) node[midway, above, font=\tiny] {ROIs};
+    \draw[arr] (ball.east) -| (pack.north) node[pos=0.25, above, font=\tiny] {2D + streak};
+    \draw[arr] (pose.east) -- (pack.west) node[midway, above, font=\tiny] {17 kpts};
+    \draw[arr] (det.south) -- ++(0,-0.32) -| ($(pack.south)+(-0.2,0)$) node[pos=0.25, below, font=\tiny, fill=white, inner sep=1pt] {boxes + anchors};
+\end{tikzpicture}
+}
+\caption{Zero-copy on-pod 60\,Hz inference and concurrent local shard recording graph.}
+\label{fig:onpod_pipeline}
+\end{figure}
+
+\subsubsection{Ball Localizer: Multi-Frame WASB / TOTNet with BlurBall Velocity Cue}
+
+Single-frame object detectors lose fast volleyballs whenever the ball crosses white ceiling lights, yellow banners, or the net mesh. GEN~2 deploys a lightweight temporal heatmap tracker derived from WASB~\cite{tarashima2023widely} and occlusion-aware TOTNet~\cite{xu2025totnet}:
+\begin{itemize}
+    \item Input tensor: Three consecutive luminance/RGB frames $[I_{t-2}, I_{t-1}, I_t]$ stacked along the channel dimension (9 channels total) at $640 \times 480$ or $768 \times 512$ resolution, retaining tiny far-court ball signatures while fitting comfortably inside edge memory.
+    \item Output representation: One dense sub-pixel Gaussian probability heatmap $\hat{H}_t$ plus a two-channel local offset / visibility head. Soft-argmax around peak blobs returns up to three ranked sub-pixel centroid candidates $\mathbf{u}_b = (u, v)$ with confidence scores and estimated blur-streak orientation angle $\theta_{\text{blur}}$ and length $L_{\text{blur}}$ inspired by BlurBall~\cite{gossard2025blurball}. Even when an exposure streak blurs a 35\,m/s spike, the streak vector supplies an instantaneous 2D velocity prior to the Hub's aerodynamic filter.
+    \item Target execution time: 3.5\,ms nominal on Hailo-8 (or 3.2\,ms TensorRT FP16 on Orin Nano Super), distilled from a heavier full-resolution HRNet/TOTNet teacher~\cite{liu2026edgecrafte}.
+\end{itemize}
+
+\subsubsection{Player, Referee, and Net Detector: RF-DETR-Nano (Apache 2.0)}
+
+For multi-entity localization, the pod executes a distilled RF-DETR-Nano~\cite{robinson2025rfdetr} detector (Apache~2.0 licensed, NMS-free end-to-end transformer head over a DINOv2-derived backbone). Because RF-DETR produces fixed query slots without non-maximum suppression, worst-case latency remains deterministic regardless of player crowding during triple blocks or timeouts. Detected classes include: \code{player}, \code{libero}, \code{referee}, \code{net\_antenna}, and \code{ball\_fallback} (an auxiliary single-frame check that aids re-acquisition after long dead-ball pauses). At startup and once every 300 frames (5\,s cadence, negligible overhead), a low-rate \code{PnLCalib} keypoint/line head confirms static court registration has not shifted due to tripod bump.
+
+\subsubsection{2D Athlete Pose Estimation: Batched RTMPose-s}
+
+Every detected on-court player crop (up to 14 crops including referee/libero) is batched at $256 \times 192$ through RTMPose-s~\cite{jiang2023rtmpose}, which replaces heavy 2D heatmap deconvolutions with 1D SimCC coordinate classification. On-pod 2D pose provides three indispensable downstream capabilities:
+\begin{enumerate}
+    \item Accurate ground-plane foot contact: Using ankle/toe midpoints instead of bottom-of-bounding-box corners prevents upward jump errors from throwing off player floor coordinates.
+    \item 3D wrist-ball contact spotting: Triangulated wrist positions pinpoint exactly which player contacted the ball during serve, set, spike, block, and dig sequences.
+    \item Dynamic jersey crop gating: Only when a player's torso faces the camera cleanly (measured via shoulder-hip angle and visibility scores) does the pod transmit a compact $96 \times 96$ JPEG jersey patch (max 2--4\,kB, throttled $\le 2$\,Hz per track) to the Hub for PARSeq jersey OCR~\cite{bautista2022scene}.
+\end{enumerate}
+
+\subsection{Mixed-Precision Quantization and Hailo-8 Fallback Strategy}
+
+Aggressive full-INT8 post-training quantization (PTQ) degrades sub-pixel ball heatmap peaks and regression heads by up to 4--8\% AP on small targets~\cite{ahn2023performanc,sharif2026decoder}. To preserve accuracy:
+\begin{itemize}
+    \item Quantization-Aware Training (QAT) is mandatory for the final ball heatmap head and RF-DETR box-regression heads, calibrating quantization ranges specifically on full-court dark-gym frames collected in Dataset v3.
+    \item On Jetson Orin targets, mixed precision runs convolutional backbones in INT8 and attention/heatmap/SimCC output heads in FP16 TensorRT.
+    \item On Hailo-8 targets (strictly INT8/16-bit activation support inside HEF binaries), output heatmap layers run in 16-bit quantized activations (\code{a16\_w8}) via the Hailo Dataflow Compiler, trading $<0.4$\,ms latency to protect sub-pixel centroid precision.
+    \item Operator compatibility gate: Before procuring multiple Hailo-8 units, Document~B \textbf{TC-02} compiles RF-DETR-Nano, WASB-lite, and RTMPose-s to HEF. If transformer attention operators inside RF-DETR-Nano fall back to CPU or exceed 6\,ms on Hailo-8, the pod switches seamlessly to a compiled Apache~2.0 D-FINE-Nano/RT-DETR CNN-heavy student~\cite{peng2024fine,zhao2023detrs} or upgrades the pod compute slot to Jetson Orin Nano Super (Option~3 in Table~\ref{tab:split_vs_central}).
+\end{itemize}

@@ -1,0 +1,52 @@
+{
+  "status": "success",
+  "results_count": 3,
+  "papers": [
+    {
+      "id": "2204.12484v3",
+      "title": "ViTPose: Simple Vision Transformer Baselines for Human Pose Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2204.12484v3",
+      "summary": "Although no specific domain knowledge is considered in the design, plain vision transformers have shown excellent performance in visual recognition tasks. However, little effort has been made to reveal the potential of such simple structures for pose estimation tasks. In this paper, we show the surprisingly good capabilities of plain vision transformers for pose estimation from various aspects, namely simplicity in model structure, scalability in model size, flexibility in training paradigm, and transferability of knowledge between models, through a simple baseline model called ViTPose. Specifically, ViTPose employs plain and non-hierarchical vision transformers as backbones to extract features for a given person instance and a lightweight decoder for pose estimation. It can be scaled up from 100M to 1B parameters by taking the advantages of the scalable model capacity and high parallelism of transformers, setting a new Pareto front between throughput and performance. Besides, ViTPose is very flexible regarding the attention type, input resolution, pre-training and finetuning strategy, as well as dealing with multiple pose tasks. We also empirically demonstrate that the knowledge of large ViTPose models can be easily transferred to small ones via a simple knowledge token. Experimental results show that our basic ViTPose model outperforms representative methods on the challenging MS COCO Keypoint Detection benchmark, while the largest model sets a new state-of-the-art. The code and models are available at https://github.com/ViTAE-Transformer/ViTPose.",
+      "published": "2022-04-26T17:55:04Z",
+      "comment": "Neurips 2022. 81.1 mAP on MS COCO Keypoint Detection test-dev set. V2: Update Multi-task training results: 92.8 AP on OCHuman, 78.3 AP on CrowdPose, 94.3 PCKh on MPII, and 43.2 AP on AI Challenger",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yufei Xu",
+        "Jing Zhang",
+        "Qiming Zhang",
+        "Dacheng Tao"
+      ]
+    },
+    {
+      "id": "2303.07399v2",
+      "title": "RTMPose: Real-Time Multi-Person Pose Estimation based on MMPose",
+      "pdf_url": "https://arxiv.org/pdf/2303.07399v2",
+      "summary": "Recent studies on 2D pose estimation have achieved excellent performance on public benchmarks, yet its application in the industrial community still suffers from heavy model parameters and high latency. In order to bridge this gap, we empirically explore key factors in pose estimation including paradigm, model architecture, training strategy, and deployment, and present a high-performance real-time multi-person pose estimation framework, RTMPose, based on MMPose. Our RTMPose-m achieves 75.8% AP on COCO with 90+ FPS on an Intel i7-11700 CPU and 430+ FPS on an NVIDIA GTX 1660 Ti GPU, and RTMPose-l achieves 67.0% AP on COCO-WholeBody with 130+ FPS. To further evaluate RTMPose's capability in critical real-time applications, we also report the performance after deploying on the mobile device. Our RTMPose-s achieves 72.2% AP on COCO with 70+ FPS on a Snapdragon 865 chip, outperforming existing open-source libraries. Code and models are released at https://github.com/open-mmlab/mmpose/tree/1.x/projects/rtmpose.",
+      "published": "2023-03-13T18:26:11Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tao Jiang",
+        "Peng Lu",
+        "Li Zhang",
+        "Ningsheng Ma",
+        "Rui Han",
+        "Chengqi Lyu",
+        "Yining Li",
+        "Kai Chen"
+      ]
+    },
+    {
+      "id": "2004.06239v4",
+      "title": "VoxelPose: Towards Multi-Camera 3D Human Pose Estimation in Wild Environment",
+      "pdf_url": "https://arxiv.org/pdf/2004.06239v4",
+      "summary": "We present an approach to estimate 3D poses of multiple people from multiple camera views. In contrast to the previous efforts which require to establish cross-view correspondence based on noisy and incomplete 2D pose estimations, we present an end-to-end solution which directly operates in the $3$D space, therefore avoids making incorrect decisions in the 2D space. To achieve this goal, the features in all camera views are warped and aggregated in a common 3D space, and fed into Cuboid Proposal Network (CPN) to coarsely localize all people. Then we propose Pose Regression Network (PRN) to estimate a detailed 3D pose for each proposal. The approach is robust to occlusion which occurs frequently in practice. Without bells and whistles, it outperforms the state-of-the-arts on the public datasets. Code will be released at https://github.com/microsoft/multiperson-pose-estimation-pytorch.",
+      "published": "2020-04-13T23:50:01Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hanyue Tu",
+        "Chunyu Wang",
+        "Wenjun Zeng"
+      ]
+    }
+  ]
+}

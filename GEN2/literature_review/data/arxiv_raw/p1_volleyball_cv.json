@@ -1,0 +1,403 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2303.06439v1",
+      "title": "DECOMPL: Decompositional Learning with Attention Pooling for Group Activity Recognition from a Single Volleyball Image",
+      "pdf_url": "https://arxiv.org/pdf/2303.06439v1",
+      "summary": "Group Activity Recognition (GAR) aims to detect the activity performed by multiple actors in a scene. Prior works model the spatio-temporal features based on the RGB, optical flow or keypoint data types. However, using both the temporality and these data types altogether increase the computational complexity significantly. Our hypothesis is that by only using the RGB data without temporality, the performance can be maintained with a negligible loss in accuracy. To that end, we propose a novel GAR technique for volleyball videos, DECOMPL, which consists of two complementary branches. In the visual branch, it extracts the features using attention pooling in a selective way. In the coordinate branch, it considers the current configuration of the actors and extracts the spatial information from the box coordinates. Moreover, we analyzed the Volleyball dataset that the recent literature is mostly based on, and realized that its labeling scheme degrades the group concept in the activities to the level of individual actors. We manually reannotated the dataset in a systematic manner for emphasizing the group concept. Experimental results on the Volleyball as well as Collective Activity (from another domain, i.e., not volleyball) datasets demonstrated the effectiveness of the proposed model DECOMPL, which delivered the best/second best GAR performance with the reannotations/original annotations among the comparable state-of-the-art techniques. Our code, results and new annotations will be made available through GitHub after the revision process.",
+      "published": "2023-03-11T16:30:51Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Berker Demirel",
+        "Huseyin Ozkan"
+      ]
+    },
+    {
+      "id": "2309.14753v1",
+      "title": "Advanced Volleyball Stats for All Levels: Automatic Setting Tactic Detection and Classification with a Single Camera",
+      "pdf_url": "https://arxiv.org/pdf/2309.14753v1",
+      "summary": "This paper presents PathFinder and PathFinderPlus, two novel end-to-end computer vision frameworks designed specifically for advanced setting strategy classification in volleyball matches from a single camera view. Our frameworks combine setting ball trajectory recognition with a novel set trajectory classifier to generate comprehensive and advanced statistical data. This approach offers a fresh perspective for in-game analysis and surpasses the current level of granularity in volleyball statistics. In comparison to existing methods used in our baseline PathFinder framework, our proposed ball trajectory detection methodology in PathFinderPlus exhibits superior performance for classifying setting tactics under various game conditions. This robustness is particularly advantageous in handling complex game situations and accommodating different camera angles. Additionally, our study introduces an innovative algorithm for automatic identification of the opposing team's right-side (opposite) hitter's current row (front or back) during gameplay, providing critical insights for tactical analysis. The successful demonstration of our single-camera system's feasibility and benefits makes high-level technical analysis accessible to volleyball enthusiasts of all skill levels and resource availability. Furthermore, the computational efficiency of our system allows for real-time deployment, enabling in-game strategy analysis and on-the-spot gameplan adjustments.",
+      "published": "2023-09-26T08:29:02Z",
+      "comment": "ICDM workshop 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Haotian Xia",
+        "Rhys Tracy",
+        "Yun Zhao",
+        "Yuqing Wang",
+        "Yuan-Fang Wang",
+        "Weining Shen"
+      ]
+    },
+    {
+      "id": "2209.13846v2",
+      "title": "VREN: Volleyball Rally Dataset with Expression Notation Language",
+      "pdf_url": "https://arxiv.org/pdf/2209.13846v2",
+      "summary": "This research is intended to accomplish two goals: The first goal is to curate a large and information rich dataset that contains crucial and succinct summaries on the players' actions and positions and the back-and-forth travel patterns of the volleyball in professional and NCAA Div-I indoor volleyball games. While several prior studies have aimed to create similar datasets for other sports (e.g. badminton and soccer), creating such a dataset for indoor volleyball is not yet realized. The second goal is to introduce a volleyball descriptive language to fully describe the rally processes in the games and apply the language to our dataset. Based on the curated dataset and our descriptive sports language, we introduce three tasks for automated volleyball action and tactic analysis using our dataset: (1) Volleyball Rally Prediction, aimed at predicting the outcome of a rally and helping players and coaches improve decision-making in practice, (2) Setting Type and Hitting Type Prediction, to help coaches and players prepare more effectively for the game, and (3) Volleyball Tactics and Attacking Zone Statistics, to provide advanced volleyball statistics and help coaches understand the game and opponent's tactics better. We conducted case studies to show how experimental results can provide insights to the volleyball analysis community. Furthermore, experimental evaluation based on real-world data establishes a baseline for future studies and applications of our dataset and language. This study bridges the gap between the indoor volleyball field and computer science. The dataset is available at: https://github.com/haotianxia/VREN.",
+      "published": "2022-09-28T05:52:35Z",
+      "comment": "ICKG 2022",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Haotian Xia",
+        "Rhys Tracy",
+        "Yun Zhao",
+        "Erwan Fraisse",
+        "Yuan-Fang Wang",
+        "Linda Petzold"
+      ]
+    },
+    {
+      "id": "2402.01083v1",
+      "title": "Estimating individual contributions to team success in women's college volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2402.01083v1",
+      "summary": "The progression of a single point in volleyball starts with a serve and then alternates between teams, each team allowed up to three contacts with the ball. Using charted data from the 2022 NCAA Division I women's volleyball season (4,147 matches, 600,000+ points, more than 5 million recorded contacts), we model the progression of a point as a Markov chain with the state space defined by the sequence of contacts in the current volley. We estimate the probability of each team winning the point, which changes on each contact. We attribute changes in point probability to the player(s) responsible for each contact, facilitating measurement of performance on the point scale for different skills. Traditional volleyball statistics do not allow apples-to-apples comparisons across skills, and they do not measure the impact of the performances on team success. For adversarial contacts (serve/receive and attack/block/dig), we estimate a hierarchical linear model for the outcome, with random effects for the players involved; and we adjust performance for strength of schedule not only on the conference/team level but on the individual player level. We can use the results to answer practical questions for volleyball coaches.",
+      "published": "2024-02-02T00:50:00Z",
+      "comment": "23 pages, 10 figures, 2023 NESSIS",
+      "primary_category": "stat.AP",
+      "journal_ref": "Journal of Quantitative Analysis 21 (2025) 117-135",
+      "doi": "10.1515/jqas-2024-0038",
+      "authors": [
+        "Scott Powers",
+        "Luke Stancil",
+        "Naomi Consiglio"
+      ]
+    },
+    {
+      "id": "2202.13765v4",
+      "title": "Simple mechanism rules the dynamics of volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2202.13765v4",
+      "summary": "In volleyball games, we define a rally as the succession of events observed since the ball is served until one of the two teams on the court scores the point. In this process, athletes evolve in response to physical and information constraints, spanning several spatiotemporal scales and interplaying co-adaptively with the environment. Aiming to study the emergence of complexity in this system, we carried out a study focused on three steps: data collection, data analysis, and modeling. First, we collected data from 20 high-level professional volleyball games. Then we conducted a data-driven analysis from where we identified fundamental insights that we used to define a parsimonious stochastic model for the dynamics of the game. On these bases, we show that it is possible to give a closed-form expression for the probability that the players perform n hits in a rally using only two stochastic variables. Our results fully agree with the empirical observations and represent a new advance in the comprehension of team-sports competition complexity and dynamics.",
+      "published": "2022-02-18T00:10:04Z",
+      "primary_category": "physics.soc-ph",
+      "authors": [
+        "A. Chacoma",
+        "O. V. Billoni"
+      ]
+    },
+    {
+      "id": "2310.13097v1",
+      "title": "A Multi-Stage Temporal Convolutional Network for Volleyball Jumps Classification Using a Waist-Mounted IMU",
+      "pdf_url": "https://arxiv.org/pdf/2310.13097v1",
+      "summary": "Monitoring the number of jumps for volleyball players during training or a match can be crucial to prevent injuries, yet the measurement requires considerable workload and cost using traditional methods such as video analysis. Also, existing methods do not provide accurate differentiation between different types of jumps. In this study, an unobtrusive system with a single inertial measurement unit (IMU) on the waist was proposed to recognize the types of volleyball jumps. A Multi-Layer Temporal Convolutional Network (MS-TCN) was applied for sample-wise classification. The model was evaluated on ten volleyball players and twenty-six volleyball players, during a lab session with a fixed protocol of jumping and landing tasks, and during four volleyball training sessions, respectively. The MS-TCN model achieved better performance than a state-of-the-art deep learning model but with lower computational cost. In the lab sessions, most jump counts showed small differences between the predicted jumps and video-annotated jumps, with an overall count showing a Limit of Agreement (LoA) of 0.1+-3.40 (r=0.884). For comparison, the proposed algorithm showed slightly worse results than VERT (a commercial jumping assessment device) with a LoA of 0.1+-2.08 (r=0.955) but the differences were still within a comparable range. In the training sessions, the recognition of three types of jumps exhibited a mean difference from observation of less than 10 jumps: block, smash, and overhead serve. These results showed the potential of using a single IMU to recognize the types of volleyball jumps. The sample-wise architecture provided high resolution of recognition and the MS-TCN required fewer parameters to train compared with state-of-the-art models.",
+      "published": "2023-10-19T18:55:10Z",
+      "comment": "NA",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Meng Shang",
+        "Camilla De Bleecker",
+        "Jos Vanrenterghem",
+        "Roel De Ridder",
+        "Sabine Verschueren",
+        "Carolina Varon",
+        "Walter De Raedt",
+        "Bart Vanrumste"
+      ]
+    },
+    {
+      "id": "2206.01038v1",
+      "title": "A Survey on Video Action Recognition in Sports: Datasets, Methods and Applications",
+      "pdf_url": "https://arxiv.org/pdf/2206.01038v1",
+      "summary": "To understand human behaviors, action recognition based on videos is a common approach. Compared with image-based action recognition, videos provide much more information. Reducing the ambiguity of actions and in the last decade, many works focused on datasets, novel models and learning approaches have improved video action recognition to a higher level. However, there are challenges and unsolved problems, in particular in sports analytics where data collection and labeling are more sophisticated, requiring sport professionals to annotate data. In addition, the actions could be extremely fast and it becomes difficult to recognize them. Moreover, in team sports like football and basketball, one action could involve multiple players, and to correctly recognize them, we need to analyse all players, which is relatively complicated. In this paper, we present a survey on video action recognition for sports analytics. We introduce more than ten types of sports, including team sports, such as football, basketball, volleyball, hockey and individual sports, such as figure skating, gymnastics, table tennis, tennis, diving and badminton. Then we compare numerous existing frameworks for sports analysis to present status quo of video action recognition in both team sports and individual sports. Finally, we discuss the challenges and unsolved problems in this area and to facilitate sports analytics, we develop a toolbox using PaddlePaddle, which supports football, basketball, table tennis and figure skating action recognition.",
+      "published": "2022-06-02T13:19:36Z",
+      "comment": "26 pages. The toolbox is available at https://github.com/PaddlePaddle/PaddleVideo",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fei Wu",
+        "Qingzhong Wang",
+        "Jian Bian",
+        "Haoyi Xiong",
+        "Ning Ding",
+        "Feixiang Lu",
+        "Jun Cheng",
+        "Dejing Dou"
+      ]
+    },
+    {
+      "id": "1704.03058v1",
+      "title": "CERN: Confidence-Energy Recurrent Network for Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/1704.03058v1",
+      "summary": "This work is about recognizing human activities occurring in videos at distinct semantic levels, including individual actions, interactions, and group activities. The recognition is realized using a two-level hierarchy of Long Short-Term Memory (LSTM) networks, forming a feed-forward deep architecture, which can be trained end-to-end. In comparison with existing architectures of LSTMs, we make two key contributions giving the name to our approach as Confidence-Energy Recurrent Network -- CERN. First, instead of using the common softmax layer for prediction, we specify a novel energy layer (EL) for estimating the energy of our predictions. Second, rather than finding the common minimum-energy class assignment, which may be numerically unstable under uncertainty, we specify that the EL additionally computes the p-values of the solutions, and in this way estimates the most confident energy minimum. The evaluation on the Collective Activity and Volleyball datasets demonstrates: (i) advantages of our two contributions relative to the common softmax and energy-minimization formulations and (ii) a superior performance relative to the state-of-the-art approaches.",
+      "published": "2017-04-10T21:08:39Z",
+      "comment": "Accepted to IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tianmin Shu",
+        "Sinisa Todorovic",
+        "Song-Chun Zhu"
+      ]
+    },
+    {
+      "id": "2505.05907v1",
+      "title": "AI-assisted Automatic Jump Detection and Height Estimation in Volleyball Using a Waist-worn IMU",
+      "pdf_url": "https://arxiv.org/pdf/2505.05907v1",
+      "summary": "The physical load of jumps plays a critical role in injury prevention for volleyball players. However, manual video analysis of jump activities is time-intensive and costly, requiring significant effort and expensive hardware setups. The advent of the inertial measurement unit (IMU) and machine learning algorithms offers a convenient and efficient alternative. Despite this, previous research has largely focused on either jump classification or physical load estimation, leaving a gap in integrated solutions. This study aims to present a pipeline to automatically detect jumps and predict heights using data from a waist-worn IMU. The pipeline leverages a Multi-Stage Temporal Convolutional Network (MS-TCN) to detect jump segments in time-series data and classify the specific jump category. Subsequently, jump heights are estimated using three downstream regression machine learning models based on the identified segments. Our method is verified on a dataset comprising 10 players and 337 jumps. Compared to the result of VERT in height estimation (R-squared=-1.53), a commercial device commonly used in jump landing tasks, our method not only accurately identifies jump activities and their specific types (F1-score=0.90) but also demonstrates superior performance in height prediction (R-squared=0.50). This integrated solution offers a promising tool for monitoring physical load and mitigating injury risk in volleyball players.",
+      "published": "2025-05-09T09:25:18Z",
+      "comment": "submitted to EMBC conference 2025 (accepeted)",
+      "primary_category": "eess.SP",
+      "authors": [
+        "Weiyi Xu",
+        "Chunzhuo Wang",
+        "Meng Shang",
+        "Camilla De Bleecker",
+        "Maria Torres Vega",
+        "Jos Vanrenterghem",
+        "Bart Vanrumste"
+      ]
+    },
+    {
+      "id": "2502.09967v1",
+      "title": "VicKAM: Visual Conceptual Knowledge Guided Action Map for Weakly Supervised Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2502.09967v1",
+      "summary": "Existing weakly supervised group activity recognition methods rely on object detectors or attention mechanisms to capture key areas automatically. However, they overlook the semantic information associated with captured areas, which may adversely affect the recognition performance. In this paper, we propose a novel framework named Visual Conceptual Knowledge Guided Action Map (VicKAM) which effectively captures the locations of individual actions and integrates them with action semantics for weakly supervised group activity recognition.It generates individual action prototypes from training set as visual conceptual knowledge to bridge action semantics and visual representations. Guided by this knowledge, VicKAM produces action maps that indicate the likelihood of each action occurring at various locations, based on image correlation theorem. It further augments individual action maps using group activity related statistical information, representing individual action distribution under different group activities, to establish connections between action maps and specific group activities. The augmented action map is incorporated with action semantic representations for group activity recognition.Extensive experiments on two public benchmarks, the Volleyball and the NBA datasets, demonstrate the effectiveness of our proposed method, even in cases of limited training data. The code will be released later.",
+      "published": "2025-02-14T07:49:06Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhuming Wang",
+        "Yihao Zheng",
+        "Jiarui Li",
+        "Yaofei Wu",
+        "Yan Huang",
+        "Zun Li",
+        "Lifang Wu",
+        "Liang Wang"
+      ]
+    },
+    {
+      "id": "2410.07153v2",
+      "title": "CHASE: Learning Convex Hull Adaptive Shift for Skeleton-based Multi-Entity Action Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2410.07153v2",
+      "summary": "Skeleton-based multi-entity action recognition is a challenging task aiming to identify interactive actions or group activities involving multiple diverse entities. Existing models for individuals often fall short in this task due to the inherent distribution discrepancies among entity skeletons, leading to suboptimal backbone optimization. To this end, we introduce a Convex Hull Adaptive Shift based multi-Entity action recognition method (CHASE), which mitigates inter-entity distribution gaps and unbiases subsequent backbones. Specifically, CHASE comprises a learnable parameterized network and an auxiliary objective. The parameterized network achieves plausible, sample-adaptive repositioning of skeleton sequences through two key components. First, the Implicit Convex Hull Constrained Adaptive Shift ensures that the new origin of the coordinate system is within the skeleton convex hull. Second, the Coefficient Learning Block provides a lightweight parameterization of the mapping from skeleton sequences to their specific coefficients in convex combinations. Moreover, to guide the optimization of this network for discrepancy minimization, we propose the Mini-batch Pair-wise Maximum Mean Discrepancy as the additional objective. CHASE operates as a sample-adaptive normalization method to mitigate inter-entity distribution discrepancies, thereby reducing data bias and improving the subsequent classifier's multi-entity action recognition performance. Extensive experiments on six datasets, including NTU Mutual 11/26, H2O, Assembly101, Collective Activity and Volleyball, consistently verify our approach by seamlessly adapting to single-entity backbones and boosting their performance in multi-entity scenarios. Our code is publicly available at https://github.com/Necolizer/CHASE .",
+      "published": "2024-10-09T17:55:43Z",
+      "comment": "NeurIPS 2024 Camera-ready Version. Project Website: https://necolizer.github.io/CHASE/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yuhang Wen",
+        "Mengyuan Liu",
+        "Songtao Wu",
+        "Beichen Ding"
+      ]
+    },
+    {
+      "id": "1404.6413v1",
+      "title": "Indoor Activity Detection and Recognition for Sport Games Analysis",
+      "pdf_url": "https://arxiv.org/pdf/1404.6413v1",
+      "summary": "Activity recognition in sport is an attractive field for computer vision research. Game, player and team analysis are of great interest and research topics within this field emerge with the goal of automated analysis. The very specific underlying rules of sports can be used as prior knowledge for the recognition task and present a constrained environment for evaluation. This paper describes recognition of single player activities in sport with special emphasis on volleyball. Starting from a per-frame player-centered activity recognition, we incorporate geometry and contextual information via an activity context descriptor that collects information about all player's activities over a certain timespan relative to the investigated player. The benefit of this context information on single player activity recognition is evaluated on our new real-life dataset presenting a total amount of almost 36k annotated frames containing 7 activity classes within 6 videos of professional volleyball games. Our incorporation of the contextual information improves the average player-centered classification performance of 77.56% by up to 18.35% on specific classes, proving that spatio-temporal context is an important clue for activity recognition.",
+      "published": "2014-04-25T13:25:09Z",
+      "comment": "Part of the OAGM 2014 proceedings (arXiv:1404.3538)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Georg Waltner",
+        "Thomas Mauthner",
+        "Horst Bischof"
+      ]
+    },
+    {
+      "id": "1511.06181v2",
+      "title": "What Players do with the Ball: A Physically Constrained Interaction Modeling",
+      "pdf_url": "https://arxiv.org/pdf/1511.06181v2",
+      "summary": "Tracking the ball is critical for video-based analysis of team sports. However, it is difficult, especially in low-resolution images, due to the small size of the ball, its speed that creates motion blur, and its often being occluded by players. In this paper, we propose a generic and principled approach to modeling the interaction between the ball and the players while also imposing appropriate physical constraints on the ball's trajectory. We show that our approach, formulated in terms of a Mixed Integer Program, is more robust and more accurate than several state-of-the-art approaches on real-life volleyball, basketball, and soccer sequences.",
+      "published": "2015-11-19T14:25:04Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Andrii Maksai",
+        "Xinchao Wang",
+        "Pascal Fua"
+      ]
+    },
+    {
+      "id": "2209.12248v1",
+      "title": "D$^{\\bf{3}}$: Duplicate Detection Decontaminator for Multi-Athlete Tracking in Sports Videos",
+      "pdf_url": "https://arxiv.org/pdf/2209.12248v1",
+      "summary": "Tracking multiple athletes in sports videos is a very challenging Multi-Object Tracking (MOT) task, since athletes often have the same appearance and are intimately covered with each other, making a common occlusion problem becomes an abhorrent duplicate detection. In this paper, the duplicate detection is newly and precisely defined as occlusion misreporting on the same athlete by multiple detection boxes in one frame. To address this problem, we meticulously design a novel transformer-based Duplicate Detection Decontaminator (D$^3$) for training, and a specific algorithm Rally-Hungarian (RH) for matching. Once duplicate detection occurs, D$^3$ immediately modifies the procedure by generating enhanced boxes losses. RH, triggered by the team sports substitution rules, is exceedingly suitable for sports videos. Moreover, to complement the tracking dataset that without shot changes, we release a new dataset based on sports video named RallyTrack. Extensive experiments on RallyTrack show that combining D$^3$ and RH can dramatically improve the tracking performance with 9.2 in MOTA and 4.5 in HOTA. Meanwhile, experiments on MOT-series and DanceTrack discover that D$^3$ can accelerate convergence during training, especially save up to 80 percent of the original training time on MOT17. Finally, our model, which is trained only with volleyball videos, can be applied directly to basketball and soccer videos for MAT, which shows priority of our method. Our dataset is available at https://github.com/heruihr/rallytrack.",
+      "published": "2022-09-25T15:46:39Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rui He",
+        "Zehua Fu",
+        "Qingjie Liu",
+        "Yunhong Wang",
+        "Xunxun Chen"
+      ]
+    },
+    {
+      "id": "1607.02643v1",
+      "title": "Hierarchical Deep Temporal Models for Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/1607.02643v1",
+      "summary": "In this paper we present an approach for classifying the activity performed by a group of people in a video sequence. This problem of group activity recognition can be addressed by examining individual person actions and their relations. Temporal dynamics exist both at the level of individual person actions as well as at the level of group activity. Given a video sequence as input, methods can be developed to capture these dynamics at both person-level and group-level detail. We build a deep model to capture these dynamics based on LSTM (long short-term memory) models. In order to model both person-level and group-level dynamics, we present a 2-stage deep temporal model for the group activity recognition problem. In our approach, one LSTM model is designed to represent action dynamics of individual people in a video sequence and another LSTM model is designed to aggregate person-level information for group activity recognition. We collected a new dataset consisting of volleyball videos labeled with individual and group activities in order to evaluate our method. Experimental results on this new Volleyball Dataset and the standard benchmark Collective Activity Dataset demonstrate the efficacy of the proposed models.",
+      "published": "2016-07-09T18:23:36Z",
+      "comment": "arXiv admin note: text overlap with arXiv:1511.06040",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mostafa S. Ibrahim",
+        "Srikanth Muralidharan",
+        "Zhiwei Deng",
+        "Arash Vahdat",
+        "Greg Mori"
+      ]
+    },
+    {
+      "id": "2610.38358v1",
+      "title": "Volley3D: Unified 3D Full-Sequence Reconstruction from Monocular Broadcasts",
+      "pdf_url": "https://arxiv.org/pdf/2610.38358v1",
+      "summary": "3D reconstruction from single-view sports broadcast is a pivotal capability for automated analytics and immersive AR/VR replays, yet notoriously ill-posed due to difficult-to-calibrate moving cameras and depth ambiguity. Unlike widely studied racket sports, team sports such as volleyball feature unpredictable multi-contact sequences and high altitude jumps. These dynamics categorically invalidate the standard planar projection assumptions relied upon by existing methods. To resolve these limitations without 3D training supervision, we propose a complete, physics-grounded pipeline tailored to monocular broadcast volleyball. First, we include a correction module to the perspective drift induced by ground-plane projection by coupling temporal jump spotting with Newtonian interpolation for 3D player placement. Second, for 3D ball trajectory estimation, we design a dedicated sub-trajectory segmentation architecture alongside a collision-matching algorithm. By anchoring physical equations to reconstructed 3D hand vertices, we lift noisy ball 2D detections into a spatiotemporally coherent 3D scene. Evaluations on multi-camera benchmarks demonstrate our approach significantly reduces 3D spatial drift compared to 2D-reprojection baselines.",
+      "published": "2026-10-28T06:56:55Z",
+      "comment": "8 pages + 10 pages of supplementary. Videos available on the project webpage: noambsf.github.io/Volley3D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "No\u00e2m Boussouf",
+        "Adrien Maglo",
+        "Mohamed Chaouch",
+        "Hideo Saito"
+      ]
+    },
+    {
+      "id": "2108.04186v1",
+      "title": "Pose is all you need: The pose only group activity recognition system (POGARS)",
+      "pdf_url": "https://arxiv.org/pdf/2108.04186v1",
+      "summary": "We introduce a novel deep learning based group activity recognition approach called the Pose Only Group Activity Recognition System (POGARS), designed to use only tracked poses of people to predict the performed group activity. In contrast to existing approaches for group activity recognition, POGARS uses 1D CNNs to learn spatiotemporal dynamics of individuals involved in a group activity and forgo learning features from pixel data. The proposed model uses a spatial and temporal attention mechanism to infer person-wise importance and multi-task learning for simultaneously performing group and individual action classification. Experimental results confirm that POGARS achieves highly competitive results compared to state-of-the-art methods on a widely used public volleyball dataset despite only using tracked pose as input. Further our experiments show by using pose only as input, POGARS has better generalization capabilities compared to methods that use RGB as input.",
+      "published": "2021-08-09T17:16:04Z",
+      "comment": "12 pages, 7 figures",
+      "primary_category": "cs.CV",
+      "journal_ref": "Machine.Vision.and.Applications. 33 (2002)",
+      "doi": "10.1007/s00138-022-01346-2",
+      "authors": [
+        "Haritha Thilakarathne",
+        "Aiden Nibali",
+        "Zhen He",
+        "Stuart Morgan"
+      ]
+    },
+    {
+      "id": "2511.12606v3",
+      "title": "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2511.12606v3",
+      "summary": "Group Activity Recognition (GAR) is well studied on the video modality for surveillance and indoor team sports (e.g., volleyball, basketball). Yet, other modalities such as agent positions and trajectories over time, i.e. tracking, remain comparatively under-explored despite being compact, agent-centric signals that explicitly encode spatial interactions. Understanding whether pixel (video) or position (tracking) modalities leads to better group activity recognition is therefore important to drive further research on the topic. However, no standardized benchmark currently exists that aligns broadcast video and tracking data for the same group activities, leading to a lack of apples-to-apples comparison between these modalities for GAR. In this work, we introduce SoccerNet-GAR, a multimodal dataset built from the $64$ matches of the football World Cup 2022. Specifically, the broadcast videos and player tracking modalities for $87{,}939$ group activities are synchronized and annotated with $10$ categories. Furthermore, we define a unified evaluation protocol to benchmark two strong unimodal approaches: (i) competitive video-based classifiers and (ii) tracking-based classifiers leveraging graph neural networks. In particular, our novel role-aware graph architecture for tracking-based GAR directly encodes tactical structure through positional edges connecting players by their on-pitch roles. Our tracking model achieves $77.8\\%$ balanced accuracy compared to $60.9\\%$ for the best video baseline, while training with $7 \\times$ less GPU hours and $479 \\times$ fewer parameters ($180K$ vs. $86.3M$). This study provides new insights into the relative strengths of pixels and positions for group activity recognition in sports.",
+      "published": "2025-11-16T14:04:12Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Drishya Karki",
+        "Merey Ramazanova",
+        "Anthony Cioppa",
+        "Silvio Giancola",
+        "Bernard Ghanem"
+      ]
+    },
+    {
+      "id": "2305.16487v2",
+      "title": "EgoHumans: An Egocentric 3D Multi-Human Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2305.16487v2",
+      "summary": "We present EgoHumans, a new multi-view multi-human video benchmark to advance the state-of-the-art of egocentric human 3D pose estimation and tracking. Existing egocentric benchmarks either capture single subject or indoor-only scenarios, which limit the generalization of computer vision algorithms for real-world applications. We propose a novel 3D capture setup to construct a comprehensive egocentric multi-human benchmark in the wild with annotations to support diverse tasks such as human detection, tracking, 2D/3D pose estimation, and mesh recovery. We leverage consumer-grade wearable camera-equipped glasses for the egocentric view, which enables us to capture dynamic activities like playing tennis, fencing, volleyball, etc. Furthermore, our multi-view setup generates accurate 3D ground truth even under severe or complete occlusion. The dataset consists of more than 125k egocentric images, spanning diverse scenes with a particular focus on challenging and unchoreographed multi-human activities and fast-moving egocentric views. We rigorously evaluate existing state-of-the-art methods and highlight their limitations in the egocentric scenario, specifically on multi-human tracking. To address such limitations, we propose EgoFormer, a novel approach with a multi-stream transformer architecture and explicit 3D spatial reasoning to estimate and track the human pose. EgoFormer significantly outperforms prior art by 13.6% IDF1 on the EgoHumans dataset.",
+      "published": "2023-05-25T21:37:36Z",
+      "comment": "Accepted to ICCV 2023 (Oral)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rawal Khirodkar",
+        "Aayush Bansal",
+        "Lingni Ma",
+        "Richard Newcombe",
+        "Minh Vo",
+        "Kris Kitani"
+      ]
+    },
+    {
+      "id": "1812.07124v1",
+      "title": "Multi-Level Sequence GAN for Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/1812.07124v1",
+      "summary": "We propose a novel semi-supervised, Multi-Level Sequential Generative Adversarial Network (MLS-GAN) architecture for group activity recognition. In contrast to previous works which utilise manually annotated individual human action predictions, we allow the models to learn it's own internal representations to discover pertinent sub-activities that aid the final group activity recognition task. The generator is fed with person-level and scene-level features that are mapped temporally through LSTM networks. Action-based feature fusion is performed through novel gated fusion units that are able to consider long-term dependencies, exploring the relationships among all individual actions, to learn an intermediate representation or `action code' for the current group activity. The network achieves its semi-supervised behaviour by allowing it to perform group action classification together with the adversarial real/fake validation. We perform extensive evaluations on different architectural variants to demonstrate the importance of the proposed architecture. Furthermore, we show that utilising both person-level and scene-level features facilitates the group activity prediction better than using only person-level features. Our proposed architecture outperforms current state-of-the-art results for sports and pedestrian based classification tasks on Volleyball and Collective Activity datasets, showing it's flexible nature for effective learning of group activities.",
+      "published": "2018-12-18T01:21:36Z",
+      "comment": "Published in ACCV 18",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Harshala Gammulle",
+        "Simon Denman",
+        "Sridha Sridharan",
+        "Clinton Fookes"
+      ]
+    },
+    {
+      "id": "2502.01932v6",
+      "title": "VolleyBots: A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic Play",
+      "pdf_url": "https://arxiv.org/pdf/2502.01932v6",
+      "summary": "Robot sports, characterized by well-defined objectives, explicit rules, and dynamic interactions, present ideal scenarios for demonstrating embodied intelligence. In this paper, we present VolleyBots, a novel robot sports testbed where multiple drones cooperate and compete in the sport of volleyball under physical dynamics. VolleyBots integrates three features within a unified platform: competitive and cooperative gameplay, turn-based interaction structure, and agile 3D maneuvering. These intertwined features yield a complex problem combining motion control and strategic play, with no available expert demonstrations. We provide a comprehensive suite of tasks ranging from single-drone drills to multi-drone cooperative and competitive tasks, accompanied by baseline evaluations of representative reinforcement learning (RL), multi-agent reinforcement learning (MARL) and game-theoretic algorithms. Simulation results show that on-policy RL methods outperform off-policy methods in single-agent tasks, but both approaches struggle in complex tasks that combine motion control and strategic play. We additionally design a hierarchical policy which achieves 69.5% win rate against the strongest baseline in the 3 vs 3 task, demonstrating its potential for tackling the complex interplay between low-level control and high-level strategy. To highlight VolleyBots' sim-to-real potential, we further demonstrate the zero-shot deployment of a policy trained entirely in simulation on real-world drones.",
+      "published": "2025-02-04T02:07:23Z",
+      "comment": "Accepted by NeurIPS 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zelai Xu",
+        "Ruize Zhang",
+        "Chao Yu",
+        "Huining Yuan",
+        "Xiangmin Yi",
+        "Shilong Ji",
+        "Chuqi Wang",
+        "Wenhao Tang",
+        "Feng Gao",
+        "Wenbo Ding",
+        "Xinlei Chen",
+        "Yu Wang"
+      ]
+    },
+    {
+      "id": "1812.10328v1",
+      "title": "A Multi-Stream Convolutional Neural Network Framework for Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/1812.10328v1",
+      "summary": "In this work, we present a framework based on multi-stream convolutional neural networks (CNNs) for group activity recognition. Streams of CNNs are separately trained on different modalities and their predictions are fused at the end. Each stream has two branches to predict the group activity based on person and scene level representations. A new modality based on the human pose estimation is presented to add extra information to the model. We evaluate our method on the Volleyball and Collective Activity datasets. Experimental results show that the proposed framework is able to achieve state-of-the-art results when multiple or single frames are given as input to the model with 90.50% and 86.61% accuracy on Volleyball dataset, respectively, and 87.01% accuracy of multiple frames group activity on Collective Activity dataset.",
+      "published": "2018-12-26T14:30:46Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sina Mokhtarzadeh Azar",
+        "Mina Ghadimi Atigh",
+        "Ahmad Nickabadi"
+      ]
+    },
+    {
+      "id": "2209.13154v1",
+      "title": "Observation Centric and Central Distance Recovery on Sports Player Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2209.13154v1",
+      "summary": "Multi-Object Tracking over humans has improved rapidly with the development of object detection and re-identification. However, multi-actor tracking over humans with similar appearance and nonlinear movement can still be very challenging even for the state-of-the-art tracking algorithm. Current motion-based tracking algorithms often use Kalman Filter to predict the motion of an object, however, its linear movement assumption can cause failure in tracking when the target is not moving linearly. And for multi-players tracking over the sports field, because the players in the same team are usually wearing the same color of jersey, making re-identification even harder both in the short term and long term in the tracking process. In this work, we proposed a motionbased tracking algorithm and three post-processing pipelines for three sports including basketball, football, and volleyball, we successfully handle the tracking of the non-linear movement of players on the sports fields. Experiments result on the testing set of ECCV DeeperAction Challenge SportsMOT Dataset demonstrate the effectiveness of our method, which achieves a HOTA of 73.968, ranking 3rd place on the 2022 Sportsmot workshop final leaderboard.",
+      "published": "2022-09-27T04:48:11Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hsiang-Wei Huang",
+        "Cheng-Yen Yang",
+        "Jenq-Neng Hwang",
+        "Pyong-Kun Kim",
+        "Kwangju Kim",
+        "Kyoungoh Lee"
+      ]
+    },
+    {
+      "id": "2305.06310v4",
+      "title": "SoGAR: Self-supervised Spatiotemporal Attention-based Social Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2305.06310v4",
+      "summary": "This paper introduces a novel approach to Social Group Activity Recognition (SoGAR) using Self-supervised Transformers network that can effectively utilize unlabeled video data. To extract spatio-temporal information, we created local and global views with varying frame rates. Our self-supervised objective ensures that features extracted from contrasting views of the same video were consistent across spatio-temporal domains. Our proposed approach is efficient in using transformer-based encoders to alleviate the weakly supervised setting of group activity recognition. By leveraging the benefits of transformer models, our approach can model long-term relationships along spatio-temporal dimensions. Our proposed SoGAR method achieved state-of-the-art results on three group activity recognition benchmarks, namely JRDB-PAR, NBA, and Volleyball datasets, surpassing the current numbers in terms of F1-score, MCA, and MPCA metrics.",
+      "published": "2023-04-27T03:41:15Z",
+      "comment": "Under review for IEEE Access journal; 12 pages, 7 figures. arXiv admin note: text overlap with arXiv:2303.12149",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Naga VS Raviteja Chappa",
+        "Pha Nguyen",
+        "Alexander H Nelson",
+        "Han-Seok Seo",
+        "Xin Li",
+        "Page Daniel Dobbs",
+        "Khoa Luu"
+      ]
+    },
+    {
+      "id": "2410.21108v2",
+      "title": "LiGAR: LiDAR-Guided Hierarchical Transformer for Multi-Modal Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2410.21108v2",
+      "summary": "Group Activity Recognition (GAR) remains challenging in computer vision due to the complex nature of multi-agent interactions. This paper introduces LiGAR, a LIDAR-Guided Hierarchical Transformer for Multi-Modal Group Activity Recognition. LiGAR leverages LiDAR data as a structural backbone to guide the processing of visual and textual information, enabling robust handling of occlusions and complex spatial arrangements. Our framework incorporates a Multi-Scale LIDAR Transformer, Cross-Modal Guided Attention, and an Adaptive Fusion Module to integrate multi-modal data at different semantic levels effectively. LiGAR's hierarchical architecture captures group activities at various granularities, from individual actions to scene-level dynamics. Extensive experiments on the JRDB-PAR, Volleyball, and NBA datasets demonstrate LiGAR's superior performance, achieving state-of-the-art results with improvements of up to 10.6% in F1-score on JRDB-PAR and 5.9% in Mean Per Class Accuracy on the NBA dataset. Notably, LiGAR maintains high performance even when LiDAR data is unavailable during inference, showcasing its adaptability. Our ablation studies highlight the significant contributions of each component and the effectiveness of our multi-modal, multi-scale approach in advancing the field of group activity recognition.",
+      "published": "2024-10-28T15:11:49Z",
+      "comment": "Accepted at WACV 2025; 14 pages, 4 figures, 10 tables",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Naga Venkata Sai Raviteja Chappa",
+        "Khoa Luu"
+      ]
+    }
+  ]
+}

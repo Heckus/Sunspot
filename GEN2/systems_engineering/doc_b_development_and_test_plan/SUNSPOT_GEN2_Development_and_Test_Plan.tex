@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.85cm, headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, backgrounds}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  doi=true,
+  isbn=false,
+  url=true,
+  eprint=true,
+  maxbibnames=5,
+  minbibnames=3,
+  dashed=false
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage[hidelinks, colorlinks=true, linkcolor=sunnavy, citecolor=sunblue, urlcolor=sunamber]{hyperref}
+
+% ============================================================
+% Restrained Theme Colors
+% ============================================================
+\definecolor{sunnavy}{HTML}{1B365D}
+\definecolor{sunblue}{HTML}{2C5F8A}
+\definecolor{sunamber}{HTML}{C86D1F}
+\definecolor{sunslate}{HTML}{4A5568}
+\definecolor{sunlight}{HTML}{F4F6F9}
+\definecolor{sunborder}{HTML}{CBD5E0}
+\definecolor{sungreen}{HTML}{276749}
+\definecolor{sunred}{HTML}{9B2C2C}
+
+% ============================================================
+% Subtle Structural Note Box (used sparingly)
+% ============================================================
+\newtcolorbox{gatenote}[1][]{
+  enhanced,
+  breakable,
+  colback=sunlight,
+  colframe=sunborder,
+  colbacktitle=sunnavy,
+  coltitle=white,
+  boxrule=0.5pt,
+  leftrule=2.5pt,
+  arc=1.5pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\small\bfseries,
+  title={#1}
+}
+
+% ============================================================
+% Header / Footer & Clean Plain-Text Typography
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{sunslate}{Project SUNSPOT \textbar{} GEN 2 Development \& Test Plan}}
+\fancyhead[R]{\small\textcolor{sunslate}{Document B \textbar{} Rev 1.0}}
+\fancyfoot[C]{\small\textcolor{sunslate}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2pt}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\renewcommand*{\bibfont}{\footnotesize}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+% --- Title Page ---
+\begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{1.1cm}
+    \begin{center}
+        {\color{sunamber}\rule{\textwidth}{2.2pt}}\\[0.55cm]
+        {\small\scshape\textcolor{sunblue}{Project SUNSPOT \textbar{} Generation 2 Systems Engineering Package \textbar{} Document B}}\\[0.45cm]
+        {\Huge\bfseries\textcolor{sunnavy}{Development Plan, Integration Flowcharts,\\and Verification Test Manual}}\\[0.35cm]
+        {\LARGE\textcolor{sunnavy}{Operational Systems Engineering Handbook for Incremental,\\Budget-Gated Construction of Topology A+}}\\[0.45cm]
+        {\large\textcolor{sunslate}{Tailored for 1--2 Engineers Collaborating with Agentic AI Tools,\\from Zero-Hardware Simulation to Full 4-Pod Match Intelligence and 4D Replay}}\\[0.55cm]
+        {\color{sunnavy}\rule{\textwidth}{0.9pt}}\\[1.0cm]
+
+        \begin{minipage}{0.93\textwidth}
+            \colorbox{sunlight}{%
+                \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+                    \vspace{0.35cm}
+                    \textbf{\textcolor{sunnavy}{Executive Summary}}\\[0.3em]
+                    \small
+                    This document is the day-to-day execution handbook used to build, integrate, test, and refine Project SUNSPOT Generation 2 (Topology A+) from an empty repository to a verified four-camera indoor volleyball tracking and post-match 4D replay system. Designed specifically for a lean team of one to two engineers leveraging agentic AI coding tools on a constrained starting budget, it enforces a contract-first, incremental budget-gated lifecycle. Phase~0 validates interfaces, 3D geometry, scoring state machines, WebGPU visualization, and Dataset v3 auto-labeling at A\$0 hardware spend via a synthetic multi-camera ray simulator. Capital purchases proceed only after passing formal quantitative gates: Gate~G1 unlocks Pod~1 bench bring-up (~A\$550 / US\$357), Gate~G2 unlocks Pod~2 and the Central Portable Edge Hub for a complete 2-pod live MVP (~A\$1,700 additional), Gate~G3 adds Pods~3 and~4 for full four-corner occlusion coverage and the \code{.sunspot} archive kit (~A\$1,640 additional), and Gate~G4 validates the at-home dual-mode 3D/4D replay pipeline first on rented cloud RTX 4090 GPUs (~A\$1.10/hr) before optional workstation purchase. The handbook provides master flowcharts, linear and two-person parallel swimlanes, six field-level Interface Control Definitions (\textbf{ICD-01}--\textbf{ICD-06}), 30 bounded Work Packages (\textbf{WP-0.1}--\textbf{WP-4.6}), a six-stage hardware-in-the-loop integration ladder, 18 executable pass/fail test procedures (\textbf{TC-01}--\textbf{TC-18}), and a complete requirements verification matrix closing back to Document~A.
+                    \vspace{0.35cm}
+                }%
+            }
+        \end{minipage}
+
+        \vfill
+
+        \begin{minipage}{0.94\textwidth}
+        \small
+        \begin{tabularx}{\linewidth}{@{}l X@{}}
+            \toprule
+            \textbf{Document ID} & SUNSPOT-GEN2-DOC-B (Rev 1.0) \\
+            \textbf{Engineering Team Model} & 1--2 human engineers + agentic AI coding tools \\
+            \textbf{Execution Strategy} & Contract-first, incremental budget-gated build (Gates G1--G4) \\
+            \textbf{Companion Specification} & Document A (\code{SUNSPOT\_GEN2\_Technical\_Architecture.tex}) \\
+            \textbf{Work Packages} & 30 bounded modules (\textbf{WP-0.1} through \textbf{WP-4.6}) \\
+            \textbf{Verification Suite} & 18 executable test procedures (\textbf{TC-01} through \textbf{TC-18}) \\
+            \textbf{Currency Convention} & Australian dollars (A\$) with US dollar (US\$) equivalents at 1\,USD = 1.54\,AUD \\
+            \bottomrule
+        \end{tabularx}
+        \end{minipage}
+        \vspace{0.85cm}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+
+% ============================================================
+% Modular Systems Engineering Chapters
+% ============================================================
+\input{sections/01_se_methodology_and_agentic_workflow}
+\input{sections/02_master_project_flowcharts_and_gates}
+\input{sections/03_interface_control_definitions}
+\input{sections/04_wbs_phases_0_and_1}
+\input{sections/05_wbs_phases_2_and_3}
+\input{sections/06_wbs_phase_4_home_studio}
+\input{sections/07_system_integration_strategy}
+\input{sections/08_component_and_phase_test_procedures}
+\input{sections/09_system_acceptance_and_refinement_loop}
+
+% ============================================================
+% References
+% ============================================================
+\newpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

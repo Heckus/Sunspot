@@ -1,0 +1,240 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2610.38358v1",
+      "title": "Volley3D: Unified 3D Full-Sequence Reconstruction from Monocular Broadcasts",
+      "pdf_url": "https://arxiv.org/pdf/2610.38358v1",
+      "summary": "3D reconstruction from single-view sports broadcast is a pivotal capability for automated analytics and immersive AR/VR replays, yet notoriously ill-posed due to difficult-to-calibrate moving cameras and depth ambiguity. Unlike widely studied racket sports, team sports such as volleyball feature unpredictable multi-contact sequences and high altitude jumps. These dynamics categorically invalidate the standard planar projection assumptions relied upon by existing methods. To resolve these limitations without 3D training supervision, we propose a complete, physics-grounded pipeline tailored to monocular broadcast volleyball. First, we include a correction module to the perspective drift induced by ground-plane projection by coupling temporal jump spotting with Newtonian interpolation for 3D player placement. Second, for 3D ball trajectory estimation, we design a dedicated sub-trajectory segmentation architecture alongside a collision-matching algorithm. By anchoring physical equations to reconstructed 3D hand vertices, we lift noisy ball 2D detections into a spatiotemporally coherent 3D scene. Evaluations on multi-camera benchmarks demonstrate our approach significantly reduces 3D spatial drift compared to 2D-reprojection baselines.",
+      "published": "2026-10-28T06:56:55Z",
+      "comment": "8 pages + 10 pages of supplementary. Videos available on the project webpage: noambsf.github.io/Volley3D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "No\u00e2m Boussouf",
+        "Adrien Maglo",
+        "Mohamed Chaouch",
+        "Hideo Saito"
+      ]
+    },
+    {
+      "id": "2309.14753v1",
+      "title": "Advanced Volleyball Stats for All Levels: Automatic Setting Tactic Detection and Classification with a Single Camera",
+      "pdf_url": "https://arxiv.org/pdf/2309.14753v1",
+      "summary": "This paper presents PathFinder and PathFinderPlus, two novel end-to-end computer vision frameworks designed specifically for advanced setting strategy classification in volleyball matches from a single camera view. Our frameworks combine setting ball trajectory recognition with a novel set trajectory classifier to generate comprehensive and advanced statistical data. This approach offers a fresh perspective for in-game analysis and surpasses the current level of granularity in volleyball statistics. In comparison to existing methods used in our baseline PathFinder framework, our proposed ball trajectory detection methodology in PathFinderPlus exhibits superior performance for classifying setting tactics under various game conditions. This robustness is particularly advantageous in handling complex game situations and accommodating different camera angles. Additionally, our study introduces an innovative algorithm for automatic identification of the opposing team's right-side (opposite) hitter's current row (front or back) during gameplay, providing critical insights for tactical analysis. The successful demonstration of our single-camera system's feasibility and benefits makes high-level technical analysis accessible to volleyball enthusiasts of all skill levels and resource availability. Furthermore, the computational efficiency of our system allows for real-time deployment, enabling in-game strategy analysis and on-the-spot gameplan adjustments.",
+      "published": "2023-09-26T08:29:02Z",
+      "comment": "ICDM workshop 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Haotian Xia",
+        "Rhys Tracy",
+        "Yun Zhao",
+        "Yuqing Wang",
+        "Yuan-Fang Wang",
+        "Weining Shen"
+      ]
+    },
+    {
+      "id": "1903.11785v2",
+      "title": "A Fast Free-viewpoint Video Synthesis Algorithm for Sports Scenes",
+      "pdf_url": "https://arxiv.org/pdf/1903.11785v2",
+      "summary": "In this paper, we report on a parallel freeviewpoint video synthesis algorithm that can efficiently reconstruct a high-quality 3D scene representation of sports scenes. The proposed method focuses on a scene that is captured by multiple synchronized cameras featuring wide-baselines. The following strategies are introduced to accelerate the production of a free-viewpoint video taking the improvement of visual quality into account: (1) a sparse point cloud is reconstructed using a volumetric visual hull approach, and an exact 3D ROI is found for each object using an efficient connected components labeling algorithm. Next, the reconstruction of a dense point cloud is accelerated by implementing visual hull only in the ROIs; (2) an accurate polyhedral surface mesh is built by estimating the exact intersections between grid cells and the visual hull; (3) the appearance of the reconstructed presentation is reproduced in a view-dependent manner that respectively renders the non-occluded and occluded region with the nearest camera and its neighboring cameras. The production for volleyball and judo sequences demonstrates the effectiveness of our method in terms of both execution time and visual quality.",
+      "published": "2019-03-28T05:02:30Z",
+      "comment": "7 pages, 11 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jun Chen",
+        "Ryosuke Watanabe",
+        "Keisuke Nonaka",
+        "Tomoaki Konno",
+        "Hiroshi Sankoh",
+        "Sei Naito"
+      ]
+    },
+    {
+      "id": "2402.01083v1",
+      "title": "Estimating individual contributions to team success in women's college volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2402.01083v1",
+      "summary": "The progression of a single point in volleyball starts with a serve and then alternates between teams, each team allowed up to three contacts with the ball. Using charted data from the 2022 NCAA Division I women's volleyball season (4,147 matches, 600,000+ points, more than 5 million recorded contacts), we model the progression of a point as a Markov chain with the state space defined by the sequence of contacts in the current volley. We estimate the probability of each team winning the point, which changes on each contact. We attribute changes in point probability to the player(s) responsible for each contact, facilitating measurement of performance on the point scale for different skills. Traditional volleyball statistics do not allow apples-to-apples comparisons across skills, and they do not measure the impact of the performances on team success. For adversarial contacts (serve/receive and attack/block/dig), we estimate a hierarchical linear model for the outcome, with random effects for the players involved; and we adjust performance for strength of schedule not only on the conference/team level but on the individual player level. We can use the results to answer practical questions for volleyball coaches.",
+      "published": "2024-02-02T00:50:00Z",
+      "comment": "23 pages, 10 figures, 2023 NESSIS",
+      "primary_category": "stat.AP",
+      "journal_ref": "Journal of Quantitative Analysis 21 (2025) 117-135",
+      "doi": "10.1515/jqas-2024-0038",
+      "authors": [
+        "Scott Powers",
+        "Luke Stancil",
+        "Naomi Consiglio"
+      ]
+    },
+    {
+      "id": "1511.06181v2",
+      "title": "What Players do with the Ball: A Physically Constrained Interaction Modeling",
+      "pdf_url": "https://arxiv.org/pdf/1511.06181v2",
+      "summary": "Tracking the ball is critical for video-based analysis of team sports. However, it is difficult, especially in low-resolution images, due to the small size of the ball, its speed that creates motion blur, and its often being occluded by players. In this paper, we propose a generic and principled approach to modeling the interaction between the ball and the players while also imposing appropriate physical constraints on the ball's trajectory. We show that our approach, formulated in terms of a Mixed Integer Program, is more robust and more accurate than several state-of-the-art approaches on real-life volleyball, basketball, and soccer sequences.",
+      "published": "2015-11-19T14:25:04Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Andrii Maksai",
+        "Xinchao Wang",
+        "Pascal Fua"
+      ]
+    },
+    {
+      "id": "2205.01564v1",
+      "title": "On the problem of projectile motion in a medium with quadratic resistance",
+      "pdf_url": "https://arxiv.org/pdf/2205.01564v1",
+      "summary": "A classic problem of the motion of a projectile thrown at an angle to the horizon in a medium with a quadratic resistance law is studied. An approximate analytical solution of the equations of projectile motion is presented, which has a high accuracy. The proposed formulas are universal, that is, they can be used for any initial conditions of throwing over a wide range of the change of medium resistance coefficient. The motion of a shuttlecock of badminton, bullet, table tennis ball and volleyball are presented as examples.",
+      "published": "2022-05-03T15:39:53Z",
+      "comment": "9 pages, 6 figures, 1 table",
+      "primary_category": "physics.class-ph",
+      "authors": [
+        "Peter Chudinov"
+      ]
+    },
+    {
+      "id": "2202.13765v4",
+      "title": "Simple mechanism rules the dynamics of volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2202.13765v4",
+      "summary": "In volleyball games, we define a rally as the succession of events observed since the ball is served until one of the two teams on the court scores the point. In this process, athletes evolve in response to physical and information constraints, spanning several spatiotemporal scales and interplaying co-adaptively with the environment. Aiming to study the emergence of complexity in this system, we carried out a study focused on three steps: data collection, data analysis, and modeling. First, we collected data from 20 high-level professional volleyball games. Then we conducted a data-driven analysis from where we identified fundamental insights that we used to define a parsimonious stochastic model for the dynamics of the game. On these bases, we show that it is possible to give a closed-form expression for the probability that the players perform n hits in a rally using only two stochastic variables. Our results fully agree with the empirical observations and represent a new advance in the comprehension of team-sports competition complexity and dynamics.",
+      "published": "2022-02-18T00:10:04Z",
+      "primary_category": "physics.soc-ph",
+      "authors": [
+        "A. Chacoma",
+        "O. V. Billoni"
+      ]
+    },
+    {
+      "id": "2305.16487v2",
+      "title": "EgoHumans: An Egocentric 3D Multi-Human Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2305.16487v2",
+      "summary": "We present EgoHumans, a new multi-view multi-human video benchmark to advance the state-of-the-art of egocentric human 3D pose estimation and tracking. Existing egocentric benchmarks either capture single subject or indoor-only scenarios, which limit the generalization of computer vision algorithms for real-world applications. We propose a novel 3D capture setup to construct a comprehensive egocentric multi-human benchmark in the wild with annotations to support diverse tasks such as human detection, tracking, 2D/3D pose estimation, and mesh recovery. We leverage consumer-grade wearable camera-equipped glasses for the egocentric view, which enables us to capture dynamic activities like playing tennis, fencing, volleyball, etc. Furthermore, our multi-view setup generates accurate 3D ground truth even under severe or complete occlusion. The dataset consists of more than 125k egocentric images, spanning diverse scenes with a particular focus on challenging and unchoreographed multi-human activities and fast-moving egocentric views. We rigorously evaluate existing state-of-the-art methods and highlight their limitations in the egocentric scenario, specifically on multi-human tracking. To address such limitations, we propose EgoFormer, a novel approach with a multi-stream transformer architecture and explicit 3D spatial reasoning to estimate and track the human pose. EgoFormer significantly outperforms prior art by 13.6% IDF1 on the EgoHumans dataset.",
+      "published": "2023-05-25T21:37:36Z",
+      "comment": "Accepted to ICCV 2023 (Oral)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rawal Khirodkar",
+        "Aayush Bansal",
+        "Lingni Ma",
+        "Richard Newcombe",
+        "Minh Vo",
+        "Kris Kitani"
+      ]
+    },
+    {
+      "id": "2003.14109v1",
+      "title": "Real-Time Camera Pose Estimation for Sports Fields",
+      "pdf_url": "https://arxiv.org/pdf/2003.14109v1",
+      "summary": "Given an image sequence featuring a portion of a sports field filmed by a moving and uncalibrated camera, such as the one of the smartphones, our goal is to compute automatically in real time the focal length and extrinsic camera parameters for each image in the sequence without using a priori knowledges of the position and orientation of the camera. To this end, we propose a novel framework that combines accurate localization and robust identification of specific keypoints in the image by using a fully convolutional deep architecture. Our algorithm exploits both the field lines and the players' image locations, assuming their ground plane positions to be given, to achieve accuracy and robustness that is beyond the current state of the art. We will demonstrate its effectiveness on challenging soccer, basketball, and volleyball benchmark datasets.",
+      "published": "2020-03-31T11:27:33Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "Machine Vision and Applications 31, 16 (2020)",
+      "doi": "10.1007/s00138-020-01064-7",
+      "authors": [
+        "Leonardo Citraro",
+        "Pablo M\u00e1rquez-Neila",
+        "Stefano Savar\u00e8",
+        "Vivek Jayaram",
+        "Charles Dubout",
+        "F\u00e9lix Renaut",
+        "Andr\u00e9s Hasfura",
+        "Horesh Ben Shitrit",
+        "Pascal Fua"
+      ]
+    },
+    {
+      "id": "1810.10658v1",
+      "title": "Sports Camera Calibration via Synthetic Data",
+      "pdf_url": "https://arxiv.org/pdf/1810.10658v1",
+      "summary": "Calibrating sports cameras is important for autonomous broadcasting and sports analysis. Here we propose a highly automatic method for calibrating sports cameras from a single image using synthetic data. First, we develop a novel camera pose engine. The camera pose engine has only three significant free parameters so that it can effectively generate a lot of camera poses and corresponding edge (i.e, field marking) images. Then, we learn compact deep features via a siamese network from paired edge image and camera pose and build a feature-pose database. After that, we use a novel two-GAN (generative adversarial network) model to detect field markings in real images. Finally, we query an initial camera pose from the feature-pose database and refine camera poses using truncated distance images. We evaluate our method on both synthetic and real data. Our method not only demonstrates the robustness on the synthetic data but also achieves the state-of-the-art accuracy on a standard soccer dataset and very high performance on a volleyball dataset.",
+      "published": "2018-10-25T00:10:57Z",
+      "comment": "6 + 1 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jianhui Chen",
+        "James J. Little"
+      ]
+    },
+    {
+      "id": "2404.06626v1",
+      "title": "Why is soccer so popular: Understanding underdog achievement and randomness in team ball sports",
+      "pdf_url": "https://arxiv.org/pdf/2404.06626v1",
+      "summary": "In this paper, we examine team ball sports to investigate how the likelihood of weaker teams winning against stronger ones, referred to as underdog achievement, is influenced by inherent randomness factors that affect match outcomes in such sports. To address our research question, we collected data on match scores and computed corresponding team rankings from major international competitions for 12 popular team ball sports: basketball, cricket, field hockey, futsal, handball, ice hockey, lacrosse, roller hockey, rugby, soccer, volleyball, and water polo. Then, we developed an underdog achievement score to identify the sports with the highest occurrences of weaker teams prevailing over stronger ones, and we designed a randomness model consisting of factors that contribute to unexpected match outcomes within each sport. Our findings indicate that soccer is among the sports in which a weaker team is most likely to win. Through principal component analysis (PCA) and correlation analysis, we demonstrate that our randomness model can explain such a phenomenon, showing that the underdog achievement can be attributed to numerous factors that can randomly influence match outcomes.",
+      "published": "2024-04-09T21:22:09Z",
+      "primary_category": "stat.AP",
+      "authors": [
+        "Luis Nunes Vicente",
+        "Thaksheel Alleck",
+        "Tommaso Giovannelli",
+        "Roman Mitchell",
+        "Ori Remen"
+      ]
+    },
+    {
+      "id": "2511.00261v2",
+      "title": "Spot The Ball: A Benchmark for Visual Social Inference",
+      "pdf_url": "https://arxiv.org/pdf/2511.00261v2",
+      "summary": "Humans excel at visual social inference, the ability to infer hidden elements of a scene from subtle behavioral cues such as other people's gaze, pose, and orientation. This ability drives everyday social reasoning in humans and is critical for developing more human-like AI agents. We introduce Spot The Ball, a challenging benchmark for evaluating visual social inference in vision-language models (VLMs) using sports as a test domain. The task is to localize a removed sports ball from soccer, basketball, and volleyball images. We present a curated evaluation set with human baselines and a scalable pipeline for generating additional test items. We evaluate four state-of-the-art VLMs (Gemini, GPT, LLaMA, Qwen) using three prompting strategies, finding that humans are consistently two to three times more accurate (20-34%) than models ($\\leq$ 17%) across all sports. Our analyses show that models rely on superficial spatial heuristics--such as guessing near the image center or nearby players--while humans leverage social cues like gaze direction and body pose. These findings reveal a persistent human-model gap in visual social reasoning and underscore the need for architectures that explicitly encode structured behavioral cues to achieve robust, human-like inference.",
+      "published": "2025-10-31T21:20:46Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Neha Balamurugan",
+        "Sarah Wu",
+        "Adam Chun",
+        "Gabe Gaw",
+        "Cristobal Eyzaguirre",
+        "Tobias Gerstenberg"
+      ]
+    },
+    {
+      "id": "2609.28049v1",
+      "title": "Prompt, Probe, Train, or Annotate? Single-camera sports video understanding in amateur settings",
+      "pdf_url": "https://arxiv.org/pdf/2609.28049v1",
+      "summary": "Video understanding is usually benchmarked on curated, single-actor, or professionally filmed clips, and a strong score there is routinely read as evidence a model is robust enough for deployment. Amateur team sport is a useful, largely untested place to check that assumption: over eight million students played a school sport in the United States in 2024-25 alone, almost none of it filmed by more than a single fixed camera, with several candidate actors crowded into frame and no operator or second angle to fall back on. Using volleyball as a test case, we ask whether strong performance on general video and world-model benchmarks translates into reliable, per-player attribution once footage is this chaotic, turning footage into statistics through a chain of tasks from finding play boundaries to naming who did what. We evaluate four approaches (prompting and agentic reasoning over frontier vision-language models, classical computer vision with small trained specialists, self-supervised video world models, and manual annotation) at every stage, on 66 amateur matches with 46,648 human-labelled contacts, filmed under conditions no published benchmark uses. No single paradigm wins every stage, and static, single-frame computer vision is not competitive at any stage involving motion or identity. A prompted model segments matches well, yet a far smaller trained model beats it at spotting contacts for a fraction of the cost, and the sport's own rules recover rally outcomes the pixels cannot. Identity is where every automated approach struggles: a jersey number is a static fact temporal reasoning cannot recover if never visible, unlike sporting action, a repeated motor pattern a temporal model can exploit, which is why holistic reasoning improves event detection while identity stays unchanged. We close with where each approach earns its cost, and what transfers beyond volleyball to amateur sport.",
+      "published": "2026-09-23T13:05:24Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sai Varun Kodathala",
+        "Prashanth Pollishetty",
+        "Jaylen Cargill"
+      ]
+    },
+    {
+      "id": "2508.11569v1",
+      "title": "TrajSV: A Trajectory-based Model for Sports Video Representations and Applications",
+      "pdf_url": "https://arxiv.org/pdf/2508.11569v1",
+      "summary": "Sports analytics has received significant attention from both academia and industry in recent years. Despite the growing interest and efforts in this field, several issues remain unresolved, including (1) data unavailability, (2) lack of an effective trajectory-based framework, and (3) requirement for sufficient supervision labels. In this paper, we present TrajSV, a trajectory-based framework that addresses various issues in existing studies. TrajSV comprises three components: data preprocessing, Clip Representation Network (CRNet), and Video Representation Network (VRNet). The data preprocessing module extracts player and ball trajectories from sports broadcast videos. CRNet utilizes a trajectory-enhanced Transformer module to learn clip representations based on these trajectories. Additionally, VRNet learns video representations by aggregating clip representations and visual features with an encoder-decoder architecture. Finally, a triple contrastive loss is introduced to optimize both video and clip representations in an unsupervised manner. The experiments are conducted on three broadcast video datasets to verify the effectiveness of TrajSV for three types of sports (i.e., soccer, basketball, and volleyball) with three downstream applications (i.e., sports video retrieval, action spotting, and video captioning). The results demonstrate that TrajSV achieves state-of-the-art performance in sports video retrieval, showcasing a nearly 70% improvement. It outperforms baselines in action spotting, achieving state-of-the-art results in 9 out of 17 action categories, and demonstrates a nearly 20% improvement in video captioning. Additionally, we introduce a deployed system along with the three applications based on TrajSV.",
+      "published": "2025-08-15T16:23:36Z",
+      "comment": "This paper has been accepted by TCSVT",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zheng Wang",
+        "Shihao Xu",
+        "Wei Shi"
+      ]
+    },
+    {
+      "id": "2502.01932v6",
+      "title": "VolleyBots: A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic Play",
+      "pdf_url": "https://arxiv.org/pdf/2502.01932v6",
+      "summary": "Robot sports, characterized by well-defined objectives, explicit rules, and dynamic interactions, present ideal scenarios for demonstrating embodied intelligence. In this paper, we present VolleyBots, a novel robot sports testbed where multiple drones cooperate and compete in the sport of volleyball under physical dynamics. VolleyBots integrates three features within a unified platform: competitive and cooperative gameplay, turn-based interaction structure, and agile 3D maneuvering. These intertwined features yield a complex problem combining motion control and strategic play, with no available expert demonstrations. We provide a comprehensive suite of tasks ranging from single-drone drills to multi-drone cooperative and competitive tasks, accompanied by baseline evaluations of representative reinforcement learning (RL), multi-agent reinforcement learning (MARL) and game-theoretic algorithms. Simulation results show that on-policy RL methods outperform off-policy methods in single-agent tasks, but both approaches struggle in complex tasks that combine motion control and strategic play. We additionally design a hierarchical policy which achieves 69.5% win rate against the strongest baseline in the 3 vs 3 task, demonstrating its potential for tackling the complex interplay between low-level control and high-level strategy. To highlight VolleyBots' sim-to-real potential, we further demonstrate the zero-shot deployment of a policy trained entirely in simulation on real-world drones.",
+      "published": "2025-02-04T02:07:23Z",
+      "comment": "Accepted by NeurIPS 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zelai Xu",
+        "Ruize Zhang",
+        "Chao Yu",
+        "Huining Yuan",
+        "Xiangmin Yi",
+        "Shilong Ji",
+        "Chuqi Wang",
+        "Wenhao Tang",
+        "Feng Gao",
+        "Wenbo Ding",
+        "Xinlei Chen",
+        "Yu Wang"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+\section{Data Rates, Zero-Copy Pipelines, Transport, and Middleware}
+\label{sec:transport}
+
+\begin{shiftbox}[Paradigm Shift --- From Raw RGB24 Piping, Docker DDS \& Flask MJPEG to Zero-Copy NVMM, Zenoh \& WebRTC/SRT]
+GEN\,1 piped uncompressed \code{rgb24} frames out of \code{Picamera2} into CPU \code{libx264} software encoding, wrapped single-camera nodes inside Dockerized ROS\,2 Humble CycloneDDS ($\sim$20\,FPS ceiling), and streamed annotated MJPEG plus 750\,ms HTTP JSON polling to browsers. Scaling to 4 synchronized high-FPS cameras demands a rigorous \textbf{bandwidth and latency engineering budget} combining hardware DMA/NVMM zero-copy buffers, lightweight modern middleware, and sub-500\,ms media transports.
+\end{shiftbox}
+
+\subsection{Multi-Camera Data-Rate and Bandwidth Budgets}
+
+For a single image frame of resolution $W \times H$ at frame rate $F$ and $b$ bits per pixel, raw uncompressed bitrate is $R_{\text{raw}} = W \cdot H \cdot F \cdot b$. Table~\ref{tab:bitrate_budget} quantifies why copying uncompressed RGB24 frames through Python RAM or sending raw images across Ethernet collapses multi-camera arrays:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stream Configuration} & \textbf{1 Camera} & \textbf{4 Cameras} & \textbf{1 GbE Load?} & \textbf{Transport Feasibility} \\
+\midrule
+1080p@60\,FPS, Raw RGB24 (24\,bpp) & 2.99\,Gbps & 11.94\,Gbps & \textcolor{sunred}{12$\times$ over} & Zero-copy DMA/NVMM intra-chip only \\
+1080p@60\,FPS, Raw NV12 (12\,bpp) & 1.49\,Gbps & 5.97\,Gbps & \textcolor{sunred}{6$\times$ over} & Requires PCIe/CSI/10\,GbE \\
+1080p@120\,FPS, Raw NV12 (12\,bpp) & 2.99\,Gbps & 11.94\,Gbps & \textcolor{sunred}{12$\times$ over} & Local sensor-to-NPU only \\
+1080p@60\,FPS, H.265/HEVC (HW) & 8--15\,Mbps & 32--60\,Mbps & \textcolor{sungreen}{3--6\%} & Smooth over GbE / Wi-Fi\,6 \\
+720p@120\,FPS, H.264/HEVC (HW) & 12--20\,Mbps & 48--80\,Mbps & \textcolor{sungreen}{5--8\%} & Ideal Topology A archive + remote view \\
+\textbf{Edge Metadata Only} (12 players + ball) & $\sim$0.05\,Mbps & \textbf{0.20\,Mbps} & \textcolor{sungreen}{$<0.1$\%} & Real-time telemetry to Web/3D viewer \\
+\bottomrule
+\end{tabularx}
+\caption{Quantitative raw vs.\ compressed bitrate budget for indoor volleyball multi-camera capture.}
+\label{tab:bitrate_budget}
+\end{table}
+
+\subsection{Zero-Copy Hardware Pipelines and Robotics Middleware Evolution}
+
+As confirmed by ROS\,2 latency analyses~\cite{kronauer2021latency,lee2025probabilis} and low-overhead tracing via \code{ros2\_tracing}~\cite{dard2022ros2}, the primary bottleneck in vision-heavy ROS\,2 graphs is \emph{repeated serialization and memory copying} across DDS loopback sockets:
+\begin{itemize}
+    \item \textbf{GPU/DMA Zero-Copy Video Analytics:} \textbf{NVIDIA DeepStream SDK}~\cite{nvidia2025deepstream} builds GStreamer graphs that keep decoded frames pinned inside \code{NVMM} hardware memory across \code{nvstreammux} batching, TensorRT \code{nvinfer}, \code{nvtracker}, and hardware video encoding—completely eliminating CPU-to-GPU round-trips.
+    \item \textbf{True Zero-Copy Shared-Memory IPC:} Building on partial-serialization ideas introduced by \code{TZC}~\cite{wang2018tzc}, modern open-source middlewares achieve deterministic zero-copy IPC: \textbf{Eclipse iceoryx2}~\cite{eclipse2025iceoryx2} implements lock-free shared-memory pools in Rust with Python/C++ bindings; \textbf{ROS\,2 Agnocast}~\cite{aso2025ros} extends zero-copy pub/sub to dynamically sized message types; and \code{ipc\_shared\_ptr}~\cite{aso2026ipc} solves safe cross-process lifetime management for shared sensor buffers. Broader autonomous-system middlewares such as \code{HPRM}~\cite{kwok2024hprm}, \code{Meta-ROS}~\cite{ranjan2026meta}, and reliability-focused AV stacks~\cite{he2025faster} reinforce this zero-copy trajectory.
+    \item \textbf{Eclipse Zenoh (\code{rmw\_zenoh}) vs.\ DDS:} Comprehensive edge-to-edge, edge-to-cloud, and mesh-network evaluations~\cite{zhang2023comparison,chovet2024performanc,lee2026three} reveal that DDS multicast discovery (SPDP/SEDP) degrades severely over lossy gymnasium Wi-Fi~\cite{lee2025optimizing}. \textbf{Eclipse Zenoh}~\cite{eclipse2025zenoh}, adopted as an official ROS\,2 RMW backend (\code{rmw\_zenoh}), slashes discovery overhead, adds native shared-memory intra-host transport, and bridges edge-to-cloud effortlessly without requiring DDS router bridges---complementing WAN-focused solutions like \code{FogROS2}~\cite{ichnowski2022fogros2} and \code{ROS2 Connect}~\cite{schott2026ros2}.
+\end{itemize}
+
+\subsection{Sub-Second Video Streaming Protocols (SRT, WebRTC, QUIC, MoQ)}
+
+Replacing GEN\,1's high-bandwidth, CPU-heavy Flask MJPEG loop requires modern low-latency media transport:
+\begin{itemize}
+    \item \textbf{Hybrid SRT + WebRTC via MediaMTX:} \textbf{MediaMTX}~\cite{mediamtx2025docs} acts as a zero-dependency router enabling loss-resilient \textbf{SRT} (Secure Reliable Transport) camera ingest over noisy gym networks coupled with native \textbf{WebRTC (WHIP/WHEP)} browser egress at 150--400\,ms glass-to-glass latency. Research on WebRTC adaptive QoS~\cite{n2022adaptive}, frame-level bandwidth estimation (\code{Camel})~\cite{liu2026camel}, and pseudo-dual streaming (\code{PDStream})~\cite{xiao2025pdstream} further curtails tail-latency spikes under fluctuating Wi-Fi conditions.
+    \item \textbf{QUIC and Media over QUIC (MoQ):} Comparative evaluations of QUIC-based versus WebRTC remote rendering~\cite{as2025streaming} and wireless interactive VR streaming~\cite{casasnovas2024experiment} confirm that UDP/QUIC eliminates TCP head-of-line blocking. The emerging IETF \textbf{Media over QUIC Transport (MOQT)} specification~\cite{ietf2025moqt} unifies sub-second WebRTC-class latency with CDN-friendly pub/sub relay trees---ideal for broadcasting live volleyball analytics to dozens of coaches' tablets simultaneously.
+\end{itemize}
+
+\subsection{Semantic Filtering, ROI Encoding, and Compressive Inference}
+
+When bandwidth or inference compute is tight, sending uniform high-bitrate pixels of static bleachers wastes 80--95\% of bits. Modern semantic and Region-of-Interest (ROI) pipelines preserve tiny ball clarity while shrinking payloads dramatically:
+\begin{itemize}
+    \item \textbf{ROI \& Semantic Compression:} Classical multi-cue semantic compression~\cite{shakarji2019cue}, Swin-Transformer ROI-based deep image compression~\cite{li2023roi}, \textbf{ROI-Packing} specifically tailored to preserve downstream object-detector accuracy~\cite{eimon2025roi}, and ROI point-cloud sequence compression (\code{DetVPCC})~\cite{yan2025detvpcc} allocate bit budgets strictly to moving players and the ball.
+    \item \textbf{Packed Inference \& Edge Filtering:} \code{Mondrian}~\cite{jeon2024mondrian} packs active ROIs into compact canvases for single-pass GPU inference, adaptive spatial-temporal semantic filtering~\cite{chen2024edge} drops redundant background frames at the edge, goal-oriented semantic extraction~\cite{yang2026semantic} transmits compact coordinates rather than raw video, and multi-view fusion frameworks~\cite{yang2023view} avoid duplicating redundant views. Together with ultra-low-latency streaming VLM orchestration~\cite{dai2026latency}, these approaches reduce network traffic by $10$--$100\times$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pipeline Stage} & \textbf{GEN\,1 (est.)} & \textbf{GEN\,2 Target} & \textbf{Key Enabler} \\
+\midrule
+Sensor Exposure \& Readout & 16--33\,ms & 2--8\,ms & Global-shutter IMX296 + short exposure \\
+CSI/ISP $\rightarrow$ Accelerator Copy & 8--18\,ms & $<0.5$\,ms & DMA-BUF / NVMM zero-copy~\cite{nvidia2025deepstream,eclipse2025iceoryx2} \\
+Detection + Ball + Pose Inference & 45--55\,ms & 6--14\,ms & TensorRT FP16/INT8 or Hailo-8 HEF \\
+MOT + Triangulation + Physics & N/A & 1--3\,ms & C++/Rust DLT + Kalman/factor graph \\
+3D Telemetry Serialization \& Net & 750\,ms poll & 5--15\,ms & WebTransport + FlatBuffers (60\,Hz) \\
+Browser Frame Render & 30--60\,ms & 8--16\,ms & WebGPU compute pipeline \\
+\midrule
+\textbf{Total Glass-to-3D Latency} & \textbf{850--900+\,ms} & \textbf{22--56\,ms} & \textbf{15--35$\times$ lower interactive latency} \\
+\bottomrule
+\end{tabularx}
+\caption{End-to-end glass-to-3D-dashboard latency budget contrasting GEN\,1 against a zero-copy GEN\,2 architecture.}
+\label{tab:latency_budget}
+\end{table}

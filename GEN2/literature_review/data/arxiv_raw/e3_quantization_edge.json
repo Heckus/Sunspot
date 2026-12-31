@@ -1,0 +1,384 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2612.16873v1",
+      "title": "Preserving Open-Vocabulary Semantics in Binary Head One-Stage Detectors",
+      "pdf_url": "https://arxiv.org/pdf/2612.16873v1",
+      "summary": "Open-vocabulary object detection (OVOD) recognizes objects beyond a fixed training vocabulary, a capability valuable for embodied agents, mobile robots, and other edge perception systems, where computational resources are often limited. Binary quantization can reduce arithmetic cost. In dense prediction, the head still processes every feature location, and quantization can perturb the region-text rankings needed for novel-category recognition. To address these issues, we propose Dense Alignment with a Single-stage Head (DASH), a binary-head OVOD approach. Specifically, the Lightweight Cross-Interaction Head (LCI-Head) replaces repeated dense convolutional towers with a compact design to reduce head computation. Dense Semantic Alignment (DSA) further aligns frozen crop semantics with proposal-assigned dense locations while retaining pooled-proposal supervision, thereby aligning the distillation process with the detector's location-wise readout. On OV-COCO with ViT-B/16, BiDASH achieves 35.6 novel AP50, compared with 36.5 for full-precision DASH and 32.1 for the matched 1-bit OV-FCOS. BiDASH retains 97.64 percent of the full-precision DASH score. Dense supervision also improves top-five class recall at novel-object centers after head binarization. On OV-LVIS, rare-category box AP drops from 19.9 to 16.6 after head binarization. On an ARM phone, the bit-packed BiDASH head achieves a 3.82x speedup over the full-precision DASH head.",
+      "published": "2026-12-10T14:55:00Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Baichen Fan",
+        "Chongxi Meng",
+        "Zhipeng Wang",
+        "Bin He"
+      ]
+    },
+    {
+      "id": "2611.15579v1",
+      "title": "FoveaDet: Software-Hardware Co-Design of Foveated CNN-Transformer for Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2611.15579v1",
+      "summary": "Deploying real-time object detection on power-constrained edge platforms is challenging as processing full-resolution frames is often computationally redundant. Inspired by biological foveation which assigns variable resolution based on visual saliency, we propose a novel software-hardware co-design framework called FoveaDet. On the software side, FoveaDet dynamically identifies salient regions to predict fixation points, followed by aggressive patch pruning in Vision Transformers (ViT) to discard irrelevant background data. To mitigate slowdowns from sequential patch generation, we implement optimized interpolation and patch selection algorithms. Evaluated on standard GPUs, this foveated approach reduces floating-point operations by 65.4% to 92.2% and accelerates inference by 4.76x, while suffering a negligible mAP drop compared to dense baselines. To eliminate hardware bottlenecks, we complement the algorithm with a custom RISC-V core featuring specialized instructions to accelerate the foveated processing pipeline. FoveaDet provides a scalable, efficient architecture capable of unlocking advanced vision processing on severely constrained mobile platforms.",
+      "published": "2026-11-11T15:02:22Z",
+      "comment": "5 pages, 6 figures. Submitted to IEEE ISCAS 2027",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Deepak Mewada",
+        "Apporva Saraf",
+        "Ashwin Lele"
+      ]
+    },
+    {
+      "id": "2610.39408v1",
+      "title": "YOLOF-MLD: A Multi-Level Distillation Framework for Efficient Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2610.39408v1",
+      "summary": "Efficient object detection on resource-constrained edge devices is essential for safety-critical applications such as fire-smoke monitoring. However, current lightweight frameworks, such as YOLO26, still rely on the parameter-dense multi-branch Feature Pyramid Network (FPN), preventing full exploitation of their lightweight advantage. Replacing FPN with YOLOF's single-input-single-output (SiSo) neck is a promising solution but causes substantial accuracy loss. To alleviate this, we propose YOLOF-MLD, a CPU-efficient multi-level distillation (MLD) framework that combines a YOLO26n backbone, a SiSo neck, and MLD. It aligns features at the backbone via sliced-semantics matching, neck with receptive-field matching, and response levels. On D-Fire and Annotated Fire-Smoke (AFS) datasets, YOLOF-MLD reduces the parameter count of YOLO26n by 35.7\\% and achieves a 62.3\\% speedup on Raspberry Pi 5, attaining 71.6% and 59.9% mAP@50, respectively, compared with 75.5% and 60.0% for YOLO26n. These results demonstrate a competitive accuracy--latency trade-off for edge deployment. Our code is available at https://github.com/XiaolongWU111/YOLOF---MLD/blob/main/README.md.",
+      "published": "2026-10-29T05:45:17Z",
+      "comment": "4 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiaolong Wu",
+        "Liming Zheng",
+        "Zitong Liu",
+        "Yue Zheng"
+      ]
+    },
+    {
+      "id": "2609.19964v1",
+      "title": "Enhanced Knowledge Distillation for Detection Transformer via Teacher Prediction Refinement",
+      "pdf_url": "https://arxiv.org/pdf/2609.19964v1",
+      "summary": "Detection Transformers (DETRs) achieve strong performance in object detection but remain challenging to deploy on edge devices due to their high computational cost. Existing DETR distillation methods mainly focus on aligning distillation points, while largely overlooking the quality of the teacher's supervision itself. We observe that due to stage-wise non-monotonic prediction behavior in DETRs, well-localized or correctly classified predictions from earlier stages may degrade in later ones, and some negative predictions become increasingly overconfident. As a result, relying solely on the current stage's predictions yields inaccurate and inconsistent supervision. To address this issue, we propose Teacher Prediction Refinement Distillation (TPRD), a plug-and-play module that refines teacher predictions before distillation by exploiting stage-wise prediction information. TPRD improves supervision quality through Positive Prediction Correction (PPC), which corrects degraded positive predictions by restoring more accurate ones from earlier stages, ensuring reliable localization and classification signals, and Negative Prediction Suppression (NPS) suppresses the influence of overconfident negatives, preventing them from providing misleading supervision to the student. To preserve informative dark knowledge, we further introduce Maximum Dark Knowledge Preservation (MDKP), which selectively refines target-class logits while retaining non-target relations. Extensive experiments on MS COCO and PASCAL VOC demonstrate the effectiveness and robustness of the proposed method. Our code is available at https://github.com/xingyitong1/TPRD.",
+      "published": "2026-09-17T09:38:21Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yitong Xing",
+        "Yuhao Cheng",
+        "Yanping Li",
+        "Yichao Yan"
+      ]
+    },
+    {
+      "id": "2609.03378v1",
+      "title": "When Depth Hurts: Reliability-Aware Geometry Distillation for Depth-Free RGB-D Salient Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2609.03378v1",
+      "summary": "Depth can resolve appearance ambiguity in RGB-D salient object detection (SOD), yet sensor depth is not uniformly reliable. Missing regions, blurred boundaries, and structural artifacts can propagate through multimodal fusion and make an RGB-D detector less accurate than its RGB-only counterpart. Existing quality-aware approaches regulate observed depth but remain dependent on the same potentially defective modality. We propose \\method, a reliability-aware geometry distillation framework developed for RGB-D SOD benchmarks without using dataset-provided depth during training or inference. A frozen Depth Anything V2 model serves only as a training-time teacher, transferring dense relative geometry, hierarchical spatial attention, and boundary structure to a compact edge-aware geometry branch. Pooled bidirectional interaction aligns geometry with appearance, and a pixel-wise reliability estimator selectively injects geometry that is compatible with the current RGB representation. The teacher is removed after training, leaving an RGB-only inference network. Trained on 2,985 RGB-mask pairs, \\method{} achieves the best or tied-best result in 26 of 36 metric-dataset comparisons against ten recent RGB-D SOD methods, including a 13.4\\% relative MAE reduction on ReDWeb-S. When retrained on DUTS-TR, it also improves the strongest prior $F$-measure by 4.2\\% on PASCAL-S, showing that the distilled geometry transfers beyond a particular sensor or dataset domain. Code will be released upon publication.",
+      "published": "2026-09-03T05:29:10Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xuehao Wang",
+        "Jiaxin Hua",
+        "Runmei Li",
+        "Zhenyu Wu",
+        "Chenglizhao Chen",
+        "Ke Gu",
+        "Aimin Hao"
+      ]
+    },
+    {
+      "id": "2606.31456v2",
+      "title": "Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models",
+      "pdf_url": "https://arxiv.org/pdf/2606.31456v2",
+      "summary": "With an increasing number of Object Detection (OD) models being deployed on edge devices, Zero-Shot Quantization for OD (ZSQ-OD) aims to quantize these models when access to the original training data is prohibited. Existing research on Zero-Shot Quantization-Aware Training (QAT) for OD synthesizes training sets through noise optimization. However, this approach struggles to maintain performance in low-bit regions. In this paper, we introduce GoodQ (Generative off-the-shelf models for object detector Quantization), a QAT pipeline that utilizes off-the-shelf generative models to construct a training set. We first identify three challenges that arise when introducing a generative model to the ZSQ-OD task: 1) each image contains dense information with multiple instances, 2) the class-wise distribution in the original dataset is imbalanced, and 3) the pseudo-labels assigned to the generated images can potentially act as noisy signals during QAT. GoodQ addresses these challenges by 1) introducing an Information-Dense Prompting strategy to generate multi-instance images, 2) applying Intrinsic Distribution-Aware Selection to match the pretrained class distribution, and 3) employing Teacher-guided Adaptive Noise Reduction to mitigate noise arising from the QAT process. Our framework achieves state-of-the-art performance in low-bit ZSQ (W4A4) and extends quantization to extreme bit-widths (W3A3). Furthermore, we conduct an extensive analysis to uncover the underlying factors contributing to the efficacy of GoodQ.",
+      "published": "2026-06-30T10:29:15Z",
+      "comment": "Published at ECCV 2026",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Hyunho Lee",
+        "Kyomin Hwang",
+        "Hyeonjin Kim",
+        "Suyoung Kim",
+        "Sunghyun Wee",
+        "Nojun Kwak"
+      ]
+    },
+    {
+      "id": "2605.25860v1",
+      "title": "SAM3-Assisted Training of Lightweight YOLO Models for Precision Pig Farming",
+      "pdf_url": "https://arxiv.org/pdf/2605.25860v1",
+      "summary": "Deep learning-based object detection has revolutionized Precision Livestock Farming (PLF), yet a critical barrier remains: high-performance Foundation Models (such as SAM 3) are too computationally intensive for edge deployment, while lightweight models (like YOLO) require prohibitive manual annotation efforts. This work proposes a fully automated knowledge distillation pipeline that leverages the Segment Anything Model 3 (SAM 3) to generate zero-shot pseudo-labels for training efficient YOLOv8 detectors. By treating SAM 3 as an offline auto-annotator, we eliminate the manual labeling bottleneck, producing models capable of real-time inference on resource-constrained hardware. We systematically evaluate this approach on the PigLife dataset, comparing SAM 3-supervised models against human-annotated baselines. Results demonstrate that a SAM 3-trained YOLOv8m achieves a mean Average Precision (mAP) of 79.4% without human intervention, while reducing inference latency by approximately 200$\\times$ compared to the teacher model. Furthermore, stratified analysis reveals that in low-occlusion scenarios, the automated pipeline achieves detection rates comparable to human benchmarks ($AP_{50} > 99\\%$). These findings indicate that foundation models can serve as effective, zero-annotation-cost supervisors, enabling scalable edge computing solutions for smart agriculture.",
+      "published": "2026-05-25T13:50:24Z",
+      "comment": "Accepted for publication at the IEEE Sensors Applications Symposium (SAS 2026)",
+      "primary_category": "cs.CV",
+      "journal_ref": "2026 IEEE Sensors Applications Symposium (SAS), pp. 1-6",
+      "doi": "10.1109/SAS70013.2026.11744191",
+      "authors": [
+        "Marcos Vinicius Mendes Faria",
+        "Thiago Borges Pereira",
+        "Isabella C. F. S. Condotta",
+        "Thiago Meireles Paix\u00e3o",
+        "Francisco de Assis Boldt"
+      ]
+    },
+    {
+      "id": "2605.10269v1",
+      "title": "Increasing the Efficiency of DETR for Maritime High-Resolution Images",
+      "pdf_url": "https://arxiv.org/pdf/2605.10269v1",
+      "summary": "Maritime object detection is critical for the safe navigation of unmanned surface vessels (USVs), requiring accurate recognition of obstacles from small buoys to large vessels. Real-time detection is challenging due to long distances, small object sizes, large-scale variations, edge computing limitations, and the high memory demands of high-resolution imagery. Existing solutions, such as downsampling or image splitting, often reduce accuracy or require additional processing, while memory-efficient models typically handle only limited resolutions. To overcome these limitations, we leverage Vision Mamba (ViM) backbones, which build on State Space Models (SSMs) to capture long-range dependencies while scaling linearly with sequence length. Images are tokenized into sequences for efficient high-resolution processing. For further computational efficiency, we design a tailored Feature Pyramid Network with successive downsampling and SSM layers, as well as token pruning to reduce unnecessary computation on background regions. Compared to state-of-the-art methods like RT-DETR with ResNet50 backbone, our approach achieves a better balance between performance and computational efficiency in maritime object detection.",
+      "published": "2026-05-11T09:31:12Z",
+      "comment": "Accepted to IEEE ITSC 2026. Copyright 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses. DOI to be added upon publication",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tinsae Yehuala",
+        "Hao Cheng",
+        "Ville Lehtola"
+      ]
+    },
+    {
+      "id": "2605.07321v1",
+      "title": "TREA: Low-precision Time-Multiplexed, Resource-Efficient Edge Accelerator for Object Detection and Classification",
+      "pdf_url": "https://arxiv.org/pdf/2605.07321v1",
+      "summary": "This work presents TREA, a low-precision time-multiplexed and resource-efficient edge-AI accelerator for object detection and classification, targeting stringent area-power-latency constraints of edge vision platforms. The proposed architecture integrates a dual-precision (4/8-bit) SIMD multiply-accumulate (DQ-MAC) unit based on most-significant-digit-first (MSDF) shift-and-add computation with run-time bit truncation, eliminating conventional multiplier overhead and reducing accumulator bit-width. The DQ-MAC supports 4x FxP4 or 1x FxP8 operations per cycle, achieving up to 4x throughput improvement without hardware duplication. A structured hardware-aware reductive pruning (SHARP) strategy is co-designed with the SIMD datapath, enabling near 50% structured sparsity while maintaining full MAC utilization. This allows a 3x3 convolution kernel to be computed in 1 cycle in FxP4 mode compared to 9 cycles in FxP8, and a 5x5 kernel in 3 cycles versus 25 cycles, yielding up to 9x latency reduction at the kernel level. The accelerator further incorporates a reconfigurable CORDIC-based nonlinear activation function (RQ-NAF) core with a 9-stage pipeline, supporting Sigmoid, Tanh, and ReLU at one output per cycle after pipeline fill, while enabling (N-1) hardware reuse through time-multiplexing. The complete TREA architecture employs a 1D array of 100 SIMD DQ-MAC units with layer-wise hardware reuse, significantly reducing area and control complexity. Experimental results demonstrate substantial improvements in latency, hardware utilization, and energy efficiency compared to conventional fixed-precision and non-reconfigurable accelerators, validating TREA as an effective solution for real-time edge vision workloads.",
+      "published": "2026-05-08T06:28:34Z",
+      "comment": "TVLSI (Under Review)",
+      "primary_category": "cs.AR",
+      "doi": "10.1109/TVLSI.2026.3729762",
+      "authors": [
+        "Vijay Pratap Sharma",
+        "Mukul Lokhande",
+        "Ratko Pilipovic",
+        "Omkar Kokane",
+        "Santosh Kumar Vishvakarma"
+      ]
+    },
+    {
+      "id": "2605.00146v1",
+      "title": "Real-Time Frame- and Event-based Object Detection with Spiking Neural Networks on Edge Neuromorphic Hardware: Design, Deployment and Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2605.00146v1",
+      "summary": "Real-time object detection on energy-constrained platforms is critical for applications such as UAV-based inspection, autonomous navigation, and mobile robotics. Spiking neural networks (SNNs) on neuromorphic hardware are believed to be significantly more energy-efficient than conventional artificial neural networks (ANNs). In this work, we present a comprehensive methodology for designing general SNN detection architectures targeting neuromorphic platforms, along with the engineering adaptations required to deploy them on the state-of-the-art Neuromorphic processor, Intel Loihi 2. We benchmark SNN-based object detection on Loihi 2 using both frame-based and event-based datasets, comparing performance with ANN-based detection on the NVIDIA Jetson Orin Nano, NVIDIA Jetson Nano B01, and the Apple M2 CPU. Our results show that SNNs on Loihi 2 can perform real-time detection while achieving the lowest per-inference dynamic energy among all platforms. Also, Loihi 2 outperforms the other platforms in terms of power consumption, though ANNs on Jetson Orin Nano achieve higher inference rates. Furthermore, our ANN-to-SNN distillation-aware training enables SNNs to recover 87-100% of the detection accuracy of their ANN counterparts while maintaining lower inference latency; without distillation, SNNs exhibit an 11-27% accuracy drop. These results highlight the potential of neuromorphic systems for energy-efficient, real-time object detection at the edge.",
+      "published": "2026-04-30T19:07:36Z",
+      "comment": "11 figures, 7 tables, 53 pages",
+      "primary_category": "cs.CV",
+      "doi": "10.1016/j.neucom.2026.133820",
+      "authors": [
+        "Udayanga G. W. K. N. Gamage",
+        "Yan Zeng",
+        "Cesar Cadena",
+        "Matteo Fumagalli",
+        "Silvia Tolu"
+      ]
+    },
+    {
+      "id": "2604.26857v1",
+      "title": "Edge AI for Automotive Vulnerable Road User Safety: Deployable Detection via Knowledge Distillation",
+      "pdf_url": "https://arxiv.org/pdf/2604.26857v1",
+      "summary": "Deploying accurate object detection for Vulnerable Road User (VRU) safety on edge hardware requires balancing model capacity against computational constraints. Large models achieve high accuracy but fail under INT8 quantization required for edge deployment, while small models sacrifice detection performance. This paper presents a knowledge distillation (KD) framework that trains a compact YOLOv8-S student (11.2M parameters) to mimic a YOLOv8-L teacher (43.7M parameters), achieving 3.9x compression while preserving quantization robustness. We evaluate on full-scale BDD100K (70K training images) with Post-Training Quantization to INT8. The teacher suffers catastrophic degradation under INT8 (-23% mAP), while the KD student retains accuracy (-5.6% mAP). Analysis reveals that KD transfers precision calibration rather than raw detection capacity: the KD student achieves 0.748 precision versus 0.653 for direct training at INT8, a 14.5% gain at equivalent recall, reducing false alarms by 44% versus the collapsed teacher. At INT8, the KD student exceeds the teacher's FP32 precision (0.748 vs. 0.718) in a model 3.9x smaller. These findings establish knowledge distillation as a requirement for deploying accurate, safety-critical VRU detection on edge hardware.",
+      "published": "2026-04-29T16:24:45Z",
+      "comment": "6 pages, 3 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Akshay Karjol",
+        "Darrin M. Hanna"
+      ]
+    },
+    {
+      "id": "2603.18739v5",
+      "title": "EdgeCrafter: Compact ViTs for Edge Dense Prediction via Task-Specialized Distillation",
+      "pdf_url": "https://arxiv.org/pdf/2603.18739v5",
+      "summary": "Deploying high-performance dense prediction models on resource-constrained edge devices remains challenging due to strict computation and memory budgets. In practice, lightweight systems for object detection, instance segmentation, and pose estimation are still dominated by CNN-based architectures such as YOLO, while compact Vision Transformers (ViTs) often struggle to achieve comparable accuracy-efficiency trade-offs, even with large-scale pretraining. We argue that this gap arises primarily from insufficient task-specific representation learning in small-scale ViTs, rather than from an inherent mismatch between ViTs and edge dense prediction. To address this issue, we introduce EdgeCrafter, a unified compact ViT framework for edge dense prediction centered on ECDet, a detection model built on a distilled compact backbone and an edge-friendly encoder-decoder design. The resulting detection-distilled representation transfers directly to instance segmentation and human pose estimation through lightweight task-specific prediction modules. Without using task annotations beyond COCO, ECDet-S achieves 51.7 box AP with fewer than 10M parameters, while ECInsSeg-X and ECPose-X reach 48.4 mask AP and 74.8 keypoint AP, respectively. As a complementary but more compute-intensive setting, Objects365 detection pretraining consistently improves performance across all scales, with the X variants reaching 59.9 box AP, 49.8 mask AP, and 75.9 keypoint AP. These results show that compact ViTs, when combined with task-specialized distillation and edge-aware design, can be a practical and competitive solution for edge dense prediction. Code is available at: https://intellindust-ai-lab.github.io/projects/EdgeCrafter",
+      "published": "2026-03-19T10:39:51Z",
+      "comment": "Accepted by TMLR 2026. The Objects365 pre-training results have also been updated. Code is available at: https://intellindust-ai-lab.github.io/projects/EdgeCrafter",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Longfei Liu",
+        "Yongjie Hou",
+        "Yang Li",
+        "Qirui Wang",
+        "Youyang Sha",
+        "Yongjun Yu",
+        "Yinzhi Wang",
+        "Peizhe Ru",
+        "Xuanlong Yu",
+        "Xi Shen"
+      ]
+    },
+    {
+      "id": "2603.15106v2",
+      "title": "PrototypeNAS: Rapid Design of Deep Neural Networks for Microcontroller Units",
+      "pdf_url": "https://arxiv.org/pdf/2603.15106v2",
+      "summary": "Enabling efficient deep neural network (DNN) inference on edge devices with different hardware constraints is a challenging task that typically requires DNN architectures to be specialized for each device separately. To avoid the huge manual effort, one can use neural architecture search (NAS). However, many existing NAS methods are resource-intensive and time-consuming because they require the training of many different DNNs from scratch. Furthermore, they do not take the resource constraints of the target system into account. To address these shortcomings, we propose PrototypeNAS, a zero-shot NAS method to accelerate and automate the selection, compression, and specialization of DNNs to different target microcontroller units (MCUs). We propose a novel three-step search method that decouples DNN design and specialization from DNN training for a given target platform. First, we present a novel search space that not only cuts out smaller DNNs from a single large architecture, but instead combines the structural optimization of multiple architecture types, as well as optimization of their pruning and quantization configurations. Second, we explore the use of an ensemble of zero-shot proxies during optimization instead of a single one. Third, we propose the use of Hypervolume subset selection to distill DNN architectures from the Pareto front of the multi-objective optimization that represent the most meaningful tradeoffs between accuracy and FLOPs. We evaluate the effectiveness of PrototypeNAS on 12 different datasets in three different tasks: image classification, time series classification, and object detection. Our results demonstrate that PrototypeNAS is able to identify DNN models within minutes that are small enough to be deployed on off-the-shelf MCUs and still achieve accuracies comparable to the performance of large DNN models.",
+      "published": "2026-03-16T10:59:19Z",
+      "comment": "Accepted at ECML-PKDD 2026. 18 pages, 7 figures, 4 tables. This work was funded by the European Commission as part of the MANOLO project under the Horizon Europe programme Grant Agreement No.101135782",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Mark Deutel",
+        "Simon Geis",
+        "Axel Plinge"
+      ]
+    },
+    {
+      "id": "2603.09624v1",
+      "title": "Decoder-Free Distillation for Quantized Image Restoration",
+      "pdf_url": "https://arxiv.org/pdf/2603.09624v1",
+      "summary": "Quantization-Aware Training (QAT), combined with Knowledge Distillation (KD), holds immense promise for compressing models for edge deployment. However, joint optimization for precision-sensitive image restoration (IR) to recover visual quality from degraded images remains largely underexplored. Directly adapting QAT-KD to low-level vision reveals three critical bottlenecks: teacher-student capacity mismatch, spatial error amplification during decoder distillation, and an optimization \"tug-of-war\" between reconstruction and distillation losses caused by quantization noise. To tackle these, we introduce Quantization-aware Distilled Restoration (QDR), a framework for edge-deployed IR. QDR eliminates capacity mismatch via FP32 self-distillation and prevents error amplification through Decoder-Free Distillation (DFD), which corrects quantization errors strictly at the network bottleneck. To stabilize the optimization tug-of-war, we propose a Learnable Magnitude Reweighting (LMR) that dynamically balances competing gradients. Finally, we design an Edge-Friendly Model (EFM) featuring a lightweight Learnable Degradation Gating (LDG) to dynamically modulate spatial degradation localization. Extensive experiments across four IR tasks demonstrate that our Int8 model recovers 96.5% of FP32 performance, achieves 442 frames per second (FPS) on an NVIDIA Jetson Orin, and boosts downstream object detection by 16.3 mAP",
+      "published": "2026-03-10T13:03:47Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "S. M. A. Sharif",
+        "Abdur Rehman",
+        "Seongwan Kim",
+        "Jaeho Lee"
+      ]
+    },
+    {
+      "id": "2603.06920v1",
+      "title": "DLRMamba: Distilling Low-Rank Mamba for Edge Multispectral Fusion Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2603.06920v1",
+      "summary": "Multispectral fusion object detection is a critical task for edge-based maritime surveillance and remote sensing, demanding both high inference efficiency and robust feature representation for high-resolution inputs. However, current State Space Models (SSMs) like Mamba suffer from significant parameter redundancy in their standard 2D Selective Scan (SS2D) blocks, which hinders deployment on resource-constrained hardware and leads to the loss of fine-grained structural information during conventional compression. To address these challenges, we propose the Low-Rank Two-Dimensional Selective Structured State Space Model (Low-Rank SS2D), which reformulates state transitions via matrix factorization to exploit intrinsic feature sparsity. Furthermore, we introduce a Structure-Aware Distillation strategy that aligns the internal latent state dynamics of the student with a full-rank teacher model to compensate for potential representation degradation. This approach substantially reduces computational complexity and memory footprint while preserving the high-fidelity spatial modeling required for object recognition. Extensive experiments on five benchmark datasets and real-world edge platforms, such as Raspberry Pi 5, demonstrate that our method achieves a superior efficiency-accuracy trade-off, significantly outperforming existing lightweight architectures in practical deployment scenarios.",
+      "published": "2026-03-06T22:43:57Z",
+      "comment": "Has been submitted to the IEEE TGRS journal",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qianqian Zhang",
+        "Leon Tabaro",
+        "Ahmed M. Abdelmoniem",
+        "Junshe An"
+      ]
+    },
+    {
+      "id": "2602.14040v1",
+      "title": "Explainability-Inspired Layer-Wise Pruning of Deep Neural Networks for Efficient Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2602.14040v1",
+      "summary": "Deep neural networks (DNNs) have achieved remarkable success in object detection tasks, but their increasing complexity poses significant challenges for deployment on resource-constrained platforms. While model compression techniques such as pruning have emerged as essential tools, traditional magnitude-based pruning methods do not necessarily align with the true functional contribution of network components to task-specific performance. In this work, we present an explainability-inspired, layer-wise pruning framework tailored for efficient object detection. Our approach leverages a SHAP-inspired gradient--activation attribution to estimate layer importance, providing a data-driven proxy for functional contribution rather than relying solely on static weight magnitudes. We conduct comprehensive experiments across diverse object detection architectures, including ResNet-50, MobileNetV2, ShuffleNetV2, Faster R-CNN, RetinaNet, and YOLOv8, evaluating performance on the Microsoft COCO 2017 validation set. The results show that the proposed attribution-inspired pruning consistently identifies different layers as least important compared to L1-norm-based methods, leading to improved accuracy--efficiency trade-offs. Notably, for ShuffleNetV2, our method yields a 10\\% empirical increase in inference speed, whereas L1-pruning degrades performance by 13.7\\%. For RetinaNet, the proposed approach preserves the baseline mAP (0.151) with negligible impact on inference speed, while L1-pruning incurs a 1.3\\% mAP drop for a 6.2\\% speed increase. These findings highlight the importance of data-driven layer importance assessment and demonstrate that explainability-inspired compression offers a principled direction for deploying deep neural networks on edge and resource-constrained platforms while preserving both performance and interpretability.",
+      "published": "2026-02-15T08:07:19Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Abhinav Shukla",
+        "Nachiket Tapas"
+      ]
+    },
+    {
+      "id": "2601.12693v1",
+      "title": "BlocksecRT-DETR: Decentralized Privacy-Preserving and Token-Efficient Federated Transformer Learning for Secure Real-Time Object Detection in ITS",
+      "pdf_url": "https://arxiv.org/pdf/2601.12693v1",
+      "summary": "Federated real-time object detection using transformers in Intelligent Transportation Systems (ITS) faces three major challenges: (1) missing-class non-IID data heterogeneity from geographically diverse traffic environments, (2) latency constraints on edge hardware for high-capacity transformer models, and (3) privacy and security risks from untrusted client updates and centralized aggregation. We propose BlockSecRT-DETR, a BLOCKchain-SECured Real-Time Object DEtection TRansformer framework for ITS that provides a decentralized, token-efficient, and privacy-preserving federated training solution using RT-DETR transformer, incorporating a blockchain-secured update validation mechanism for trustworthy aggregation. In this framework, challenges (1) and (2) are jointly addressed through a unified client-side design that integrates RT-DETR training with a Token Engineering Module (TEM). TEM prunes low-utility tokens, reducing encoder complexity and latency on edge hardware, while aggregated updates mitigate non-IID data heterogeneity across clients. To address challenge (3), BlockSecRT-DETR incorporates a decentralized blockchain-secured update validation mechanism that enables tamper-proof, privacy-preserving, and trust-free authenticated model aggregation without relying on a central server. We evaluated the proposed framework under a missing-class Non-IID partition of the KITTI dataset and conducted a blockchain case study to quantify security overhead. TEM improves inference latency by 17.2% and reduces encoder FLOPs by 47.8%, while maintaining global detection accuracy (89.20% mAP@0.5). The blockchain integration adds 400 ms per round, and the ledger size remains under 12 KB due to metadata-only on-chain storage.",
+      "published": "2026-01-19T03:29:55Z",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Mohoshin Ara Tahera",
+        "Sabbir Rahman",
+        "Shuvalaxmi Dass",
+        "Sharif Ullah",
+        "Mahmoud Abouyessef"
+      ]
+    },
+    {
+      "id": "2601.11644v1",
+      "title": "Predicting When to Trust Vision-Language Models for Spatial Reasoning",
+      "pdf_url": "https://arxiv.org/pdf/2601.11644v1",
+      "summary": "Vision-Language Models (VLMs) demonstrate impressive capabilities across multimodal tasks, yet exhibit systematic spatial reasoning failures, achieving only 49% (CLIP) to 54% (BLIP-2) accuracy on basic directional relationships. For safe deployment in robotics and autonomous systems, we need to predict when to trust VLM spatial predictions rather than accepting all outputs. We propose a vision-based confidence estimation framework that validates VLM predictions through independent geometric verification using object detection. Unlike text-based approaches relying on self-assessment, our method fuses four signals via gradient boosting: geometric alignment between VLM claims and coordinates, spatial ambiguity from overlap, detection quality, and VLM internal uncertainty. We achieve 0.674 AUROC on BLIP-2 (34.0% improvement over text-based baselines) and 0.583 AUROC on CLIP (16.1% improvement), generalizing across generative and classification architectures. Our framework enables selective prediction: at 60% target accuracy, we achieve 61.9% coverage versus 27.6% baseline (2.2x improvement) on BLIP-2. Feature analysis reveals vision-based signals contribute 87.4% of model importance versus 12.7% from VLM confidence, validating that external geometric verification outperforms self-assessment. We demonstrate reliable scene graph construction where confidence-based pruning improves precision from 52.1% to 78.3% while retaining 68.2% of edges.",
+      "published": "2026-01-14T22:00:28Z",
+      "comment": "9 pages, 5 figures, 6 tables",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Muhammad Imran",
+        "Yugyung Lee"
+      ]
+    },
+    {
+      "id": "2512.18046v3",
+      "title": "YolovN-CBi: A Lightweight and Efficient Architecture for Real-Time Detection of Small UAVs",
+      "pdf_url": "https://arxiv.org/pdf/2512.18046v3",
+      "summary": "Unmanned Aerial Vehicles, commonly known as, drones pose increasing risks in civilian and defense settings, demanding accurate and real-time drone detection systems. However, detecting drones is challenging because of their small size, rapid movement, and low visual contrast. A modified architecture of YolovN called the YolovN-CBi is proposed that incorporates the Convolutional Block Attention Module (CBAM) and the Bidirectional Feature Pyramid Network (BiFPN) to improve sensitivity to small object detections. A curated training dataset consisting of 28K images is created with various flying objects and a local test dataset is collected with 2500 images consisting of very small drone objects. The proposed architecture is evaluated on four benchmark datasets, along with the local test dataset. The baseline Yolov5 and the proposed Yolov5-CBi architecture outperform newer Yolo versions, including Yolov8 and Yolov12, in the speed-accuracy trade-off for small object detection. Four other variants of the proposed CBi architecture are also proposed and evaluated, which vary in the placement and usage of CBAM and BiFPN. These variants are further distilled using knowledge distillation techniques for edge deployment, using a Yolov5m-CBi teacher and a Yolov5n-CBi student. The distilled model achieved a mA@P0.5:0.9 of 0.6573, representing a 6.51% improvement over the teacher's score of 0.6171, highlighting the effectiveness of the distillation process. The distilled model is 82.9% faster than the baseline model, making it more suitable for real-time drone detection. These findings highlight the effectiveness of the proposed CBi architecture, together with the distilled lightweight models in advancing efficient and accurate real-time detection of small UAVs.",
+      "published": "2025-12-19T20:27:53Z",
+      "comment": "This manuscript has been submitted to the journal Computer Optics and is currently under review",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ami Pandat",
+        "Punna Rajasekhar",
+        "Gopika Vinod",
+        "Rohit Shukla"
+      ]
+    },
+    {
+      "id": "2512.00017v2",
+      "title": "Hardware-Aware DNN Compression for Homogeneous Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2512.00017v2",
+      "summary": "Deploying deep neural networks (DNNs) across homogeneous edge devices (the devices with the same SKU labeled by the manufacturer) often assumes identical performance among them. However, once a device model is widely deployed, the performance of each device becomes different after a period of running. This is caused by the differences in user configurations, environmental conditions, manufacturing variances, battery degradation, etc. Existing DNN compression methods have not taken this scenario into consideration and can not guarantee good compression results in all homogeneous edge devices. To address this, we propose Homogeneous-Device Aware Pruning (HDAP), a hardware-aware DNN compression framework explicitly designed for homogeneous edge devices, aiming to achieve optimal average performance of the compressed model across all devices. To deal with the difficulty of time-consuming hardware-aware evaluations for thousands or millions of homogeneous edge devices, HDAP partitions all the devices into several device clusters, which can dramatically reduce the number of devices to evaluate and use the surrogate-based evaluation instead of hardware evaluation in real-time. Extensive experiments on multiple device types (Jetson Xavier NX and Jetson Nano) and task types (image classification with ResNet50, MobileNetV1, ResNet56, VGG16; object detection with YOLOv8n) demonstrate that HDAP consistently achieves lower average latency and competitive accuracy compared to state-of-the-art methods, with significant speedups (e.g., 2.86$\\times$ on ResNet50 at 1.0G FLOPs). HDAP offers an effective solution for scalable, high-performance DNN deployment methods for homogeneous edge devices.",
+      "published": "2025-10-23T12:52:41Z",
+      "comment": "This submission was created unintentionally when attempting to submit a new version of an existing paper. The correct and actively maintained version of this work is available as arXiv:2501.15240",
+      "primary_category": "cs.AR",
+      "doi": "10.1109/DOCS67533.2025.11200827",
+      "authors": [
+        "Kunlong Zhang",
+        "Guiying Li",
+        "Ning Lu",
+        "Peng Yang",
+        "Ke Tang"
+      ]
+    },
+    {
+      "id": "2510.15026v1",
+      "title": "MOBIUS: Big-to-Mobile Universal Instance Segmentation via Multi-modal Bottleneck Fusion and Calibrated Decoder Pruning",
+      "pdf_url": "https://arxiv.org/pdf/2510.15026v1",
+      "summary": "Scaling up model size and training data has advanced foundation models for instance-level perception, achieving state-of-the-art in-domain and zero-shot performance across object detection and segmentation. However, their high computational cost limits adoption on resource-constrained platforms. We first examine the limitations of existing architectures in enabling efficient edge deployment without compromising performance. We then introduce MOBIUS, a family of foundation models for universal instance segmentation, designed for Pareto-optimal downscaling to support deployment across devices ranging from high-end accelerators to mobile hardware. To reduce training and inference demands, we propose: (i) a bottleneck pixel decoder for efficient multi-scale and multi-modal fusion, (ii) a language-guided uncertainty calibration loss for adaptive decoder pruning, and (iii) a streamlined, unified training strategy. Unlike efficient baselines that trade accuracy for reduced complexity, MOBIUS reduces pixel and transformer decoder FLOPs by up to 55% and 75%, respectively, while maintaining state-of-the-art performance in just a third of the training iterations. MOBIUS establishes a new benchmark for efficient segmentation on both high-performance computing platforms and mobile devices.",
+      "published": "2025-10-16T18:00:00Z",
+      "comment": "ICCV 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mattia Segu",
+        "Marta Tintore Gazulla",
+        "Yongqin Xian",
+        "Luc Van Gool",
+        "Federico Tombari"
+      ]
+    },
+    {
+      "id": "2509.20854v1",
+      "title": "Punching Above Precision: Small Quantized Model Distillation with Learnable Regularizer",
+      "pdf_url": "https://arxiv.org/pdf/2509.20854v1",
+      "summary": "Quantization-aware training (QAT) combined with knowledge distillation (KD) is a promising strategy for compressing Artificial Intelligence (AI) models for deployment on resource-constrained hardware. However, existing QAT-KD methods often struggle to balance task-specific (TS) and distillation losses due to heterogeneous gradient magnitudes, especially under low-bit quantization. We propose Game of Regularizer (GoR), a novel learnable regularization method that adaptively balances TS and KD objectives using only two trainable parameters for dynamic loss weighting. GoR reduces conflict between supervision signals, improves convergence, and boosts the performance of small quantized models (SQMs). Experiments on image classification, object detection (OD), and large language model (LLM) compression show that GoR consistently outperforms state-of-the-art QAT-KD methods. On low-power edge devices, it delivers faster inference while maintaining full-precision accuracy. We also introduce QAT-EKD-GoR, an ensemble distillation framework that uses multiple heterogeneous teacher models. Under optimal conditions, the proposed EKD-GoR can outperform full-precision models, providing a robust solution for real-world deployment.",
+      "published": "2025-09-25T07:43:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Abdur Rehman",
+        "S M A Sharif",
+        "Md Abdur Rahaman",
+        "Mohamed Jismy Aashik Rasool",
+        "Seongwan Kim",
+        "Jaeho Lee"
+      ]
+    },
+    {
+      "id": "2509.12918v3",
+      "title": "A Novel Compression Framework for YOLOv8: Achieving Real-Time Aerial Object Detection on Edge Devices via Structured Pruning and Channel-Wise Distillation",
+      "pdf_url": "https://arxiv.org/pdf/2509.12918v3",
+      "summary": "Efficient deployment of deep learning models for aerial object detection on resource-constrained devices requires significant compression without com-promising performance. In this study, we propose a novel three-stage compression pipeline for the YOLOv8 object detection model, integrating sparsity-aware training, structured channel pruning, and Channel-Wise Knowledge Distillation (CWD). First, sparsity-aware training introduces dynamic sparsity during model optimization, effectively balancing parameter reduction and detection accuracy. Second, we apply structured channel pruning by leveraging batch normalization scaling factors to eliminate redundant channels, significantly reducing model size and computational complexity. Finally, to mitigate the accuracy drop caused by pruning, we employ CWD to transfer knowledge from the original model, using an adjustable temperature and loss weighting scheme tailored for small and medium object detection. Extensive experiments on the VisDrone dataset demonstrate the effectiveness of our approach across multiple YOLOv8 variants. For YOLOv8m, our method reduces model parameters from 25.85M to 6.85M (a 73.51% reduction), FLOPs from 49.6G to 13.3G, and MACs from 101G to 34.5G, while reducing AP50 by only 2.7%. The resulting compressed model achieves 47.9 AP50 and boosts inference speed from 26 FPS (YOLOv8m baseline) to 45 FPS, enabling real-time deployment on edge devices. We further apply TensorRT as a lightweight optimization step. While this introduces a minor drop in AP50 (from 47.9 to 47.6), it significantly improves inference speed from 45 to 68 FPS, demonstrating the practicality of our approach for high-throughput, re-source-constrained scenarios.",
+      "published": "2025-09-16T10:11:59Z",
+      "comment": "28 pages, 11 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Melika Sabaghian",
+        "Mohammad Ali Keyvanrad",
+        "Seyyedeh Mahila Moghadami"
+      ]
+    },
+    {
+      "id": "2509.05954v1",
+      "title": "StripDet: Strip Attention-Based Lightweight 3D Object Detection from Point Cloud",
+      "pdf_url": "https://arxiv.org/pdf/2509.05954v1",
+      "summary": "The deployment of high-accuracy 3D object detection models from point cloud remains a significant challenge due to their substantial computational and memory requirements. To address this, we introduce StripDet, a novel lightweight framework designed for on-device efficiency. First, we propose the novel Strip Attention Block (SAB), a highly efficient module designed to capture long-range spatial dependencies. By decomposing standard 2D convolutions into asymmetric strip convolutions, SAB efficiently extracts directional features while reducing computational complexity from quadratic to linear. Second, we design a hardware-friendly hierarchical backbone that integrates SAB with depthwise separable convolutions and a simple multiscale fusion strategy, achieving end-to-end efficiency. Extensive experiments on the KITTI dataset validate StripDet's superiority. With only 0.65M parameters, our model achieves a 79.97% mAP for car detection, surpassing the baseline PointPillars with a 7x parameter reduction. Furthermore, StripDet outperforms recent lightweight and knowledge distillation-based methods, achieving a superior accuracy-efficiency trade-off while establishing itself as a practical solution for real-world 3D detection on edge devices.",
+      "published": "2025-09-07T07:32:31Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Weichao Wang",
+        "Wendong Mao",
+        "Zhongfeng Wang"
+      ]
+    },
+    {
+      "id": "2509.04153v1",
+      "title": "Real Time FPGA Based CNNs for Detection, Classification, and Tracking in Autonomous Systems: State of the Art Designs and Optimizations",
+      "pdf_url": "https://arxiv.org/pdf/2509.04153v1",
+      "summary": "This paper presents a comprehensive review of recent advances in deploying convolutional neural networks (CNNs) for object detection, classification, and tracking on Field Programmable Gate Arrays (FPGAs). With the increasing demand for real-time computer vision applications in domains such as autonomous vehicles, robotics, and surveillance, FPGAs have emerged as a powerful alternative to GPUs and ASICs due to their reconfigurability, low power consumption, and deterministic latency. We critically examine state-of-the-art FPGA implementations of CNN-based vision tasks, covering algorithmic innovations, hardware acceleration techniques, and the integration of optimization strategies like pruning, quantization, and sparsity-aware methods to maximize performance within hardware constraints. This survey also explores the landscape of modern FPGA platforms, including classical LUT-DSP based architectures, System-on-Chip (SoC) FPGAs, and Adaptive Compute Acceleration Platforms (ACAPs), comparing their capabilities in handling deep learning workloads. Furthermore, we review available software development tools such as Vitis AI, FINN, and Intel FPGA AI Suite, which significantly streamline the design and deployment of AI models on FPGAs. The paper uniquely discusses hybrid architecture that combine GPUs and FPGAs for collaborative acceleration of AI inference, addressing challenges related to energy efficiency and throughput. Additionally, we highlight hardware-software co-design practices, dataflow optimizations, and pipelined processing techniques essential for real-time inference on resource-constrained devices. Through this survey, researchers and engineers are equipped with insights to develop next-generation, power-efficient, and high-performance vision systems optimized for FPGA deployment in edge and embedded applications.",
+      "published": "2025-09-04T12:28:36Z",
+      "primary_category": "cs.AR",
+      "authors": [
+        "Safa Mohammed Sali",
+        "Mahmoud Meribout",
+        "Ashiyana Abdul Majeed"
+      ]
+    }
+  ]
+}

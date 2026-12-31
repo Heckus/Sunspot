@@ -1,0 +1,392 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2611.22852v1",
+      "title": "Technical Report of Mobile Manipulator Robot for Industrial Environments",
+      "pdf_url": "https://arxiv.org/pdf/2611.22852v1",
+      "summary": "This paper presents the design and implementation of Auriga Robotics' mobile manipulator robot, developed at the Robotics and Intelligent Automation Laboratory, Department of Electrical Engineering, Shahid Beheshti University. Hereafter, this platform is referred to as the @Work Robot. The robot targets industrial tasks, with an emphasis on improving efficiency in repetitive or hazardous work environments. It uses a 4-wheel Mecanum drive for omnidirectional movement and a 5-degree-of-freedom manipulator arm with a 3D-printed gripper for object handling and navigation. The electronics consist of custom PCB boards built around ESP32 microcontrollers, together with an NVIDIA Jetson Orin NX that handles high-level processing and real-time system control. On the software side, Hector SLAM provides mapping and localization, A* handles path planning, and YOLO performs real-time object detection. These modules draw on fused sensor data to deliver robust navigation and reliable collision avoidance. Overall, the system shows effective hardware-software integration, with consistent performance in autonomous navigation, object handling, and task execution in industrial-like settings.",
+      "published": "2026-11-17T14:34:18Z",
+      "comment": "25 pages, 22 figures, 4 tables. Technical report of Team Auriga's 2025 mobile manipulator (@Work) platform (Robotics and Intelligent Automation Laboratory, Shahid Beheshti University)",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Aria Dadnavi",
+        "Matin Jamshidi",
+        "Kian Khatibi",
+        "Shahriar Karimi Makhsous",
+        "Saina Najafi Shabestari",
+        "Seyed Sobhan Hosseini Hajibekandeh",
+        "Zahra Mahaam",
+        "Reyhane Mohasseli",
+        "Ghazal Ghoreishi",
+        "Amirhossein Gholizadeh Behbahani",
+        "Mohammad Hossein Moaiyeri"
+      ]
+    },
+    {
+      "id": "2610.18417v1",
+      "title": "Resource-Efficient 3D Shape and Orientation Estimation of Road Users using Roadside RGB Camera and 3D Radar",
+      "pdf_url": "https://arxiv.org/pdf/2610.18417v1",
+      "summary": "End-to-end deep learning pipelines for camera-radar 3D object detection are well established in driver assistance systems and autonomous vehicles; however, adapting them to roadside-mounted infrastructure presents significant challenges. On vehicles, sensor heights, pitch angles, and relative geometries remain largely uniform, allowing end-to-end models to generalize effectively. On the contrary, roadside sensor installations vary drastically in height, tilt, and field of view across locations, rendering end-to-end models prone to failure and difficult to adapt without massive location-specific datasets. Hence, instead of designing a complex end-to-end pipeline for direct 3D bounding box estimation, a low-cost, resource-efficient two-stage approach is proposed for real-time 3D shape and orientation estimation. The first stage utilizes any off-the-shelf, state-of-the-art method to extract 2D camera bounding boxes and associated 3D radar points for each road user. The proposed second stage then processes these inputs to construct 3D oriented bounding boxes where radar data determines 3D position, predefined templates define size for each road user, and a tiny neural network predicts a site-specific and optimized yaw angle. The algorithm is successfully validated at a curved road with a junction for pedestrians, bicycles, and cars, where it achieves 25 frames per second on an NVIDIA Jetson ORIN for real-time applications.",
+      "published": "2026-10-13T13:58:01Z",
+      "comment": "Accepted at the 18th IEEE Symposium Sensor Data Fusion: Trends, Solutions and Applications (SDF 2026), Bonn, Germany",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shiva Agrawal",
+        "Savankumar Bhanderi",
+        "Gordon Elger"
+      ]
+    },
+    {
+      "id": "2609.21330v1",
+      "title": "The EventCV Library for Event-Based Robotic Vision",
+      "pdf_url": "https://arxiv.org/pdf/2609.21330v1",
+      "summary": "Event cameras detect per-pixel brightness changes asynchronously on microsecond timescales, with high dynamic range and low power draw. These are desirable properties for robots that move fast or work in difficult lighting conditions. However, integrating an event camera into a real-world robotic pipeline still requires substantial effort: plug-and-play drivers do not exist, event streams are recorded in a variety of incompatible file formats, and most projects rely on custom research-grade code. Here, we present EventCV, an open-source and extensible Rust library with OpenCV-style Python bindings that lowers the entry barrier to working with event cameras. EventCV provides a wide range of features: denoising filters and geometric transforms, augmentations, corner detection and unsupervised feature learning, contrast-maximization motion estimation, a video-to-events simulator, and Open Neural Network Exchange (ONNX) inference for deployment in robotic stacks. EventCV integrates the Neuromorphic Drivers package, allowing an event camera stream to be processed directly in real time. No existing toolkit covers this range of operations in one package, and EventCV builds representations and decodes files 1.1x to 3.7x faster than the currently available libraries. We deploy EventCV on a Jetson Orin AGX and present three robotics case studies spanning object detection, on-device model inference, and localization. Project webpage: https://eventcv.net.",
+      "published": "2026-09-18T05:30:02Z",
+      "comment": "9 pages, 9 figures, 3 tables, under review",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Adam D. Hines",
+        "Michael Milford",
+        "Tobias Fischer"
+      ]
+    },
+    {
+      "id": "2605.30544v1",
+      "title": "On-Device Generative AI for GDPR-Compliant Visual Monitoring: Natural Language Alerts from Local Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2605.30544v1",
+      "summary": "Visual monitoring systems that rely on cloud-based AI inference expose raw image data to external services, creating fundamental tensions with the data-minimisation principle of the General Data Protection Regulation (GDPR). This paper presents a proof-of-concept privacy-by-design pipeline that resolves this tension by confining all inference entirely to the edge device. A YOLOv5n-seg model compiled for a Hailo-8L AI accelerator delivers real-time object detection on a Raspberry Pi 5, from which raw pixel buffers are immediately discarded after inference. A stateful trigger engine forwards minimal JSON event payloads to a locally hosted instance of Phi-3 Mini (3.8B parameters, Q4_0 quantisation), which synthesises one-to-two sentence natural-language alerts for a human operator. No image data crosses the network boundary at any point; only the generated text alert is transmitted. We describe the full system architecture and implementation, report measured inference latency and resource utilisation on the target hardware, and present representative generated alerts. The results demonstrate that combining a dedicated neural-network accelerator with an on-device large language model on a single-board computer is not only feasible but produces practically deployable, human-readable monitoring output while aligning with GDPR Art. 5(1)(c) by design.",
+      "published": "2026-05-28T20:21:52Z",
+      "comment": "6 pages, 4 figures, 3 tables, 1 listing",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Gudrun Schappacher-Tilp",
+        "Nicoletta Kaehling",
+        "Jan Kornberger",
+        "Egon Teiniker"
+      ]
+    },
+    {
+      "id": "2605.07321v1",
+      "title": "TREA: Low-precision Time-Multiplexed, Resource-Efficient Edge Accelerator for Object Detection and Classification",
+      "pdf_url": "https://arxiv.org/pdf/2605.07321v1",
+      "summary": "This work presents TREA, a low-precision time-multiplexed and resource-efficient edge-AI accelerator for object detection and classification, targeting stringent area-power-latency constraints of edge vision platforms. The proposed architecture integrates a dual-precision (4/8-bit) SIMD multiply-accumulate (DQ-MAC) unit based on most-significant-digit-first (MSDF) shift-and-add computation with run-time bit truncation, eliminating conventional multiplier overhead and reducing accumulator bit-width. The DQ-MAC supports 4x FxP4 or 1x FxP8 operations per cycle, achieving up to 4x throughput improvement without hardware duplication. A structured hardware-aware reductive pruning (SHARP) strategy is co-designed with the SIMD datapath, enabling near 50% structured sparsity while maintaining full MAC utilization. This allows a 3x3 convolution kernel to be computed in 1 cycle in FxP4 mode compared to 9 cycles in FxP8, and a 5x5 kernel in 3 cycles versus 25 cycles, yielding up to 9x latency reduction at the kernel level. The accelerator further incorporates a reconfigurable CORDIC-based nonlinear activation function (RQ-NAF) core with a 9-stage pipeline, supporting Sigmoid, Tanh, and ReLU at one output per cycle after pipeline fill, while enabling (N-1) hardware reuse through time-multiplexing. The complete TREA architecture employs a 1D array of 100 SIMD DQ-MAC units with layer-wise hardware reuse, significantly reducing area and control complexity. Experimental results demonstrate substantial improvements in latency, hardware utilization, and energy efficiency compared to conventional fixed-precision and non-reconfigurable accelerators, validating TREA as an effective solution for real-time edge vision workloads.",
+      "published": "2026-05-08T06:28:34Z",
+      "comment": "TVLSI (Under Review)",
+      "primary_category": "cs.AR",
+      "doi": "10.1109/TVLSI.2026.3729762",
+      "authors": [
+        "Vijay Pratap Sharma",
+        "Mukul Lokhande",
+        "Ratko Pilipovic",
+        "Omkar Kokane",
+        "Santosh Kumar Vishvakarma"
+      ]
+    },
+    {
+      "id": "2605.00146v1",
+      "title": "Real-Time Frame- and Event-based Object Detection with Spiking Neural Networks on Edge Neuromorphic Hardware: Design, Deployment and Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2605.00146v1",
+      "summary": "Real-time object detection on energy-constrained platforms is critical for applications such as UAV-based inspection, autonomous navigation, and mobile robotics. Spiking neural networks (SNNs) on neuromorphic hardware are believed to be significantly more energy-efficient than conventional artificial neural networks (ANNs). In this work, we present a comprehensive methodology for designing general SNN detection architectures targeting neuromorphic platforms, along with the engineering adaptations required to deploy them on the state-of-the-art Neuromorphic processor, Intel Loihi 2. We benchmark SNN-based object detection on Loihi 2 using both frame-based and event-based datasets, comparing performance with ANN-based detection on the NVIDIA Jetson Orin Nano, NVIDIA Jetson Nano B01, and the Apple M2 CPU. Our results show that SNNs on Loihi 2 can perform real-time detection while achieving the lowest per-inference dynamic energy among all platforms. Also, Loihi 2 outperforms the other platforms in terms of power consumption, though ANNs on Jetson Orin Nano achieve higher inference rates. Furthermore, our ANN-to-SNN distillation-aware training enables SNNs to recover 87-100% of the detection accuracy of their ANN counterparts while maintaining lower inference latency; without distillation, SNNs exhibit an 11-27% accuracy drop. These results highlight the potential of neuromorphic systems for energy-efficient, real-time object detection at the edge.",
+      "published": "2026-04-30T19:07:36Z",
+      "comment": "11 figures, 7 tables, 53 pages",
+      "primary_category": "cs.CV",
+      "doi": "10.1016/j.neucom.2026.133820",
+      "authors": [
+        "Udayanga G. W. K. N. Gamage",
+        "Yan Zeng",
+        "Cesar Cadena",
+        "Matteo Fumagalli",
+        "Silvia Tolu"
+      ]
+    },
+    {
+      "id": "2604.23442v2",
+      "title": "Resource-Constrained UAV-Based Weed Detection for Site-Specific Management on Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2604.23442v2",
+      "summary": "Weeds compete with crops for light, water, and nutrients, reducing yield and crop quality. Efficient weed detection is essential for site-specific weed management (SSWM). Although deep learning models have been deployed on UAV-based edge systems, a systematic understanding of how different model architectures perform under real-world resource constraints is still lacking. To address this gap, this study proposes a deployment-oriented framework for real-time UAV-based weed detection on resource-constrained edge platforms. The framework integrates UAV data acquisition, model development, and on-device inference, with a focus on balancing detection accuracy and computational efficiency. A diverse set of state-of-the-art object detection models is evaluated, including convolution-based YOLO models (v8-v12) and transformer-based RT-DETR models (v1-v2). Experiments on three edge devices (Jetson Orin Nano, Jetson AGX Xavier, and Jetson AGX Orin) demonstrate clear trade-offs between accuracy and inference latency across models and hardware configurations. Results show that high-capacity models achieve up to 86.9% mAP50 but suffer from high latency, limiting real-time deployment. In contrast, lightweight models achieve 66%-71% mAP50 with significantly lower latency, enabling real-time performance. Among all models, RT-DETRv2-R50-M achieves competitive accuracy (79% mAP50) with improved efficiency, while YOLOv10n provides the fastest inference speed. YOLOv11s and RT-DETRv2-R50-M offer the best balance between accuracy and speed, making them strong candidates for real-time UAV deployment.",
+      "published": "2026-04-25T20:58:51Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Linyuan Wang",
+        "Haibo Yao",
+        "Te-Ming Tseng",
+        "Kelvin Betitame",
+        "Xin Sun",
+        "Yanbo Huang",
+        "Dong Chen"
+      ]
+    },
+    {
+      "id": "2604.22331v1",
+      "title": "Depth-Aware Rover: A Study of Edge AI and Monocular Vision for Real-World Implementation",
+      "pdf_url": "https://arxiv.org/pdf/2604.22331v1",
+      "summary": "This study analyses simulated and real-world implementations of depth-aware rover navigation, highlighting the transition from stereo vision to monocular depth estimation using edge AI. A Unity-based lunar terrain simulator with stereo cameras and OpenCV's StereoSGBM was used to generate disparity maps. A physical rover built on Raspberry Pi 4 employed UniDepthV2 for monocular metric depth estimation and YOLO12n for real-time object detection. While stereo vision yielded higher accuracy in simulation, the monocular approach proved more robust and cost-effective in real-world deployment, achieving 0.1 FPS for depth and 10 FPS for detection.",
+      "published": "2026-04-24T08:03:59Z",
+      "comment": "Accepted by IEEE",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Lomash Relia",
+        "Jai G Singla",
+        " Amitabh",
+        "Nitant Dube"
+      ]
+    },
+    {
+      "id": "2603.28670v1",
+      "title": "Sim-to-Real Fruit Detection Using Synthetic Data: Quantitative Evaluation and Embedded Deployment with Isaac Sim",
+      "pdf_url": "https://arxiv.org/pdf/2603.28670v1",
+      "summary": "This study investigates the effectiveness of synthetic data for sim-to-real transfer in object detection under constrained data conditions and embedded deployment requirements. Synthetic datasets were generated in NVIDIA Isaac Sim and combined with limited real-world fruit images to train YOLO-based detection models under real-only, synthetic-only, and hybrid regimes. Performance was evaluated on two test datasets: an in-domain dataset with conditions matching the training data and a domain shift dataset containing real fruit and different background conditions. Results show that models trained exclusively on real data achieve the highest accuracy, while synthetic-only models exhibit reduced performance due to a domain gap. Hybrid training strategies significantly improve performance compared to synthetic-only approaches and achieve results close to real-only training while reducing the need for manual annotation. Under domain shift conditions, all models show performance degradation, with hybrid models providing improved robustness. The trained models were successfully deployed on a Jetson Orin NX using TensorRT optimization, achieving real-time inference performance. The findings highlight that synthetic data is most effective when used in combination with real data and that deployment constraints must be considered alongside detection accuracy.",
+      "published": "2026-03-30T16:52:29Z",
+      "comment": "18 pages, 6 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Martina Hutter-Mironovova"
+      ]
+    },
+    {
+      "id": "2602.10660v1",
+      "title": "AurigaNet: A Real-Time Multi-Task Network for Enhanced Urban Driving Perception",
+      "pdf_url": "https://arxiv.org/pdf/2602.10660v1",
+      "summary": "Self-driving cars hold significant potential to reduce traffic accidents, alleviate congestion, and enhance urban mobility. However, developing reliable AI systems for autonomous vehicles remains a substantial challenge. Over the past decade, multi-task learning has emerged as a powerful approach to address complex problems in driving perception. Multi-task networks offer several advantages, including increased computational efficiency, real-time processing capabilities, optimized resource utilization, and improved generalization. In this study, we present AurigaNet, an advanced multi-task network architecture designed to push the boundaries of autonomous driving perception. AurigaNet integrates three critical tasks: object detection, lane detection, and drivable area instance segmentation. The system is trained and evaluated using the BDD100K dataset, renowned for its diversity in driving conditions. Key innovations of AurigaNet include its end-to-end instance segmentation capability, which significantly enhances both accuracy and efficiency in path estimation for autonomous vehicles. Experimental results demonstrate that AurigaNet achieves an 85.2% IoU in drivable area segmentation, outperforming its closest competitor by 0.7%. In lane detection, AurigaNet achieves a remarkable 60.8% IoU, surpassing other models by more than 30%. Furthermore, the network achieves an mAP@0.5:0.95 of 47.6% in traffic object detection, exceeding the next leading model by 2.9%. Additionally, we validate the practical feasibility of AurigaNet by deploying it on embedded devices such as the Jetson Orin NX, where it demonstrates competitive real-time performance. These results underscore AurigaNet's potential as a robust and efficient solution for autonomous driving perception systems. The code can be found here https://github.com/KiaRational/AurigaNet.",
+      "published": "2026-02-11T09:04:29Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Kiarash Ghasemzadeh",
+        "Sedigheh Dehghani"
+      ]
+    },
+    {
+      "id": "2601.07845v1",
+      "title": "Edge-AI Perception Node for Cooperative Road-Safety Enforcement and Connected-Vehicle Integration",
+      "pdf_url": "https://arxiv.org/pdf/2601.07845v1",
+      "summary": "Rapid motorization in emerging economies such as India has created severe enforcement asymmetries, with over 11 million recorded violations in 2023 against a human policing density of roughly one officer per 4000 vehicles. Traditional surveillance and manual ticketing cannot scale to this magnitude, motivating the need for an autonomous, cooperative, and energy efficient edge AI perception infrastructure. This paper presents a real time roadside perception node for multi class traffic violation analytics and safety event dissemination within a connected and intelligent vehicle ecosystem. The node integrates YOLOv8 Nano for high accuracy multi object detection, DeepSORT for temporally consistent vehicle tracking, and a rule guided OCR post processing engine capable of recognizing degraded or multilingual license plates compliant with MoRTH AIS 159 and ISO 7591 visual contrast standards. Deployed on an NVIDIA Jetson Nano with a 128 core Maxwell GPU and optimized via TensorRT FP16 quantization, the system sustains 28 to 30 frames per second inference at 9.6 W, achieving 97.7 percent violation detection accuracy and 84.9 percent OCR precision across five violation classes, namely signal jumping, zebra crossing breach, wrong way driving, illegal U turn, and speeding, without manual region of interest calibration. Comparative benchmarking against YOLOv4 Tiny, PP YOLOE S, and Nano DetPlus demonstrates a 10.7 percent mean average precision gain and a 1.4 times accuracy per watt improvement. Beyond enforcement, the node publishes standardized safety events of CAM and DENM type to connected vehicles and intelligent transportation system backends via V2X protocols, demonstrating that roadside edge AI analytics can augment cooperative perception and proactive road safety management within the IEEE Intelligent Vehicles ecosystem.",
+      "published": "2026-01-06T08:02:58Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shree Charran R",
+        "Rahul Kumar Dubey"
+      ]
+    },
+    {
+      "id": "2510.14946v1",
+      "title": "EdgeNavMamba: Mamba Optimized Object Detection for Energy Efficient Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2510.14946v1",
+      "summary": "Deployment of efficient and accurate Deep Learning models has long been a challenge in autonomous navigation, particularly for real-time applications on resource-constrained edge devices. Edge devices are limited in computing power and memory, making model efficiency and compression essential. In this work, we propose EdgeNavMamba, a reinforcement learning-based framework for goal-directed navigation using an efficient Mamba object detection model. To train and evaluate the detector, we introduce a custom shape detection dataset collected in diverse indoor settings, reflecting visual cues common in real-world navigation. The object detector serves as a pre-processing module, extracting bounding boxes (BBOX) from visual input, which are then passed to an RL policy to control goal-oriented navigation. Experimental results show that the student model achieved a reduction of 67% in size, and up to 73% in energy per inference on edge devices of NVIDIA Jetson Orin Nano and Raspberry Pi 5, while keeping the same performance as the teacher model. EdgeNavMamba also maintains high detection accuracy in MiniWorld and IsaacLab simulators while reducing parameters by 31% compared to the baseline. In the MiniWorld simulator, the navigation policy achieves over 90% success across environments of varying complexity.",
+      "published": "2025-10-16T17:55:56Z",
+      "comment": "The 11th IEEE International Conference on Edge Computing and Scalable Cloud (IEEE EdgeCom 2025)",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Romina Aalishah",
+        "Mozhgan Navardi",
+        "Tinoosh Mohsenin"
+      ]
+    },
+    {
+      "id": "2508.11584v3",
+      "title": "Visual Perception Engine: Fast and Flexible Multi-Head Inference for Robotic Vision Tasks",
+      "pdf_url": "https://arxiv.org/pdf/2508.11584v3",
+      "summary": "Deploying multiple machine learning models on resource-constrained robotic platforms for different perception tasks often results in redundant computations, large memory footprints, and complex integration challenges. In response, this work presents Visual Perception Engine (VPEngine), a modular framework designed to enable efficient GPU usage for visual multitasking while maintaining extensibility and developer accessibility. Our framework architecture leverages a shared foundation model backbone that extracts image representations, which are efficiently shared, without any unnecessary GPU-CPU memory transfers, across multiple specialized task-specific model heads running in parallel. This design eliminates the computational redundancy inherent in feature extraction component when deploying traditional sequential models while enabling dynamic task prioritization based on application demands. We demonstrate our framework's capabilities through an example implementation using DINOv2 as the foundation model with multiple task (depth, object detection and semantic segmentation) heads, achieving up to 3x speedup compared to sequential execution. Building on CUDA Multi-Process Service (MPS), VPEngine offers efficient GPU utilization and maintains a constant memory footprint while allowing per-task inference frequencies to be adjusted dynamically during runtime. The framework is written in Python and is open source with ROS2 C++ (Humble) bindings for ease of use by the robotics community across diverse robotic platforms. Our example implementation demonstrates end-to-end real-time performance at $\\geq$50 Hz on NVIDIA Jetson Orin AGX for TensorRT optimized models.",
+      "published": "2025-08-15T16:42:23Z",
+      "comment": "\\c{opyright} 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works",
+      "primary_category": "cs.RO",
+      "journal_ref": "IEEE Robotics and Automation Practice (2026)",
+      "doi": "10.1109/RAP.2026.3733847",
+      "authors": [
+        "Jakub \u0141ucki",
+        "Jonathan Becktor",
+        "Georgios Georgakis",
+        "Rob Royce",
+        "Shehryar Khattak"
+      ]
+    },
+    {
+      "id": "2508.04976v1",
+      "title": "CSRAP: Enhanced Canvas Attention Scheduling for Real-Time Mission Critical Perception",
+      "pdf_url": "https://arxiv.org/pdf/2508.04976v1",
+      "summary": "Real-time perception on edge platforms faces a core challenge: executing high-resolution object detection under stringent latency constraints on limited computing resources. Canvas-based attention scheduling was proposed in earlier work as a mechanism to reduce the resource demands of perception subsystems. It consolidates areas of interest in an input data frame onto a smaller area, called a canvas frame, that can be processed at the requisite frame rate. This paper extends prior canvas-based attention scheduling literature by (i) allowing for variable-size canvas frames and (ii) employing selectable canvas frame rates that may depart from the original data frame rate. We evaluate our solution by running YOLOv11, as the perception module, on an NVIDIA Jetson Orin Nano to inspect video frames from the Waymo Open Dataset. Our results show that the additional degrees of freedom improve the attainable quality/cost trade-offs, thereby allowing for a consistently higher mean average precision (mAP) and recall with respect to the state of the art.",
+      "published": "2025-08-07T02:03:50Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Md Iftekharul Islam Sakib",
+        "Yigong Hu",
+        "Tarek Abdelzaher"
+      ]
+    },
+    {
+      "id": "2507.12344v1",
+      "title": "Improving Lightweight Weed Detection via Knowledge Distillation",
+      "pdf_url": "https://arxiv.org/pdf/2507.12344v1",
+      "summary": "Weed detection is a critical component of precision agriculture, facilitating targeted herbicide application and reducing environmental impact. However, deploying accurate object detection models on resource-limited platforms remains challenging, particularly when differentiating visually similar weed species commonly encountered in plant phenotyping applications. In this work, we investigate Channel-wise Knowledge Distillation (CWD) and Masked Generative Distillation (MGD) to enhance the performance of lightweight models for real-time smart spraying systems. Utilizing YOLO11x as the teacher model and YOLO11n as both reference and student, both CWD and MGD effectively transfer knowledge from the teacher to the student model. Our experiments, conducted on a real-world dataset comprising sugar beet crops and four weed types (Cirsium, Convolvulus, Fallopia, and Echinochloa), consistently show increased AP50 across all classes. The distilled CWD student model achieves a notable improvement of 2.5% and MGD achieves 1.9% in mAP50 over the baseline without increasing model complexity. Additionally, we validate real-time deployment feasibility by evaluating the student YOLO11n model on Jetson Orin Nano and Raspberry Pi 5 embedded devices, performing five independent runs to evaluate performance stability across random seeds. These findings confirm CWD and MGD as an effective, efficient, and practical approach for improving deep learning-based weed detection accuracy in precision agriculture and plant phenotyping scenarios.",
+      "published": "2025-07-16T15:38:07Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ahmet O\u011fuz Salt\u0131k",
+        "Max Voigt",
+        "Sourav Modak",
+        "Mike Beckworth",
+        "Anthony Stein"
+      ]
+    },
+    {
+      "id": "2507.06011v4",
+      "title": "ECORE: Energy-Conscious Optimized Routing for Deep Learning Models at the Edge",
+      "pdf_url": "https://arxiv.org/pdf/2507.06011v4",
+      "summary": "Edge computing enables data processing closer to the source, significantly reducing latency, an essential requirement for real-time vision-based analytics such as object detection in surveillance and smart city environments. However, these tasks place substantial demands on resource-constrained edge devices, making the joint optimization of energy consumption and detection accuracy critical. To address this challenge, we propose ECORE, a framework that integrates multiple dynamic routing strategies, including a novel estimation-based techniques and an innovative greedy selection algorithm, to direct image processing requests to the most suitable edge device-model pair. ECORE dynamically balances energy efficiency and detection performance based on object characteristics. We evaluate our framework through extensive experiments on real-world datasets, comparing against widely used baseline techniques. The evaluation leverages established object detection models (YOLO, SSD, EfficientDet) and diverse edge platforms, including Jetson Orin Nano, Raspberry Pi 4 and 5, and TPU accelerators. Results demonstrate that our proposed context-aware routing strategies can reduce energy consumption and latency by 35% and 49%, respectively, while incurring only a 2% loss in detection accuracy compared to accuracy-centric methods.",
+      "published": "2025-07-08T14:16:14Z",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Daghash K. Alqahtani",
+        "Maria A. Rodriguez",
+        "Muhammad Aamir Cheema",
+        "Hamid Rezatofighi",
+        "Adel N. Toosi"
+      ]
+    },
+    {
+      "id": "2507.01182v1",
+      "title": "Rapid Salient Object Detection with Difference Convolutional Neural Networks",
+      "pdf_url": "https://arxiv.org/pdf/2507.01182v1",
+      "summary": "This paper addresses the challenge of deploying salient object detection (SOD) on resource-constrained devices with real-time performance. While recent advances in deep neural networks have improved SOD, existing top-leading models are computationally expensive. We propose an efficient network design that combines traditional wisdom on SOD and the representation power of modern CNNs. Like biologically-inspired classical SOD methods relying on computing contrast cues to determine saliency of image regions, our model leverages Pixel Difference Convolutions (PDCs) to encode the feature contrasts. Differently, PDCs are incorporated in a CNN architecture so that the valuable contrast cues are extracted from rich feature maps. For efficiency, we introduce a difference convolution reparameterization (DCR) strategy that embeds PDCs into standard convolutions, eliminating computation and parameters at inference. Additionally, we introduce SpatioTemporal Difference Convolution (STDC) for video SOD, enhancing the standard 3D convolution with spatiotemporal contrast capture. Our models, SDNet for image SOD and STDNet for video SOD, achieve significant improvements in efficiency-accuracy trade-offs. On a Jetson Orin device, our models with $<$ 1M parameters operate at 46 FPS and 150 FPS on streamed images and videos, surpassing the second-best lightweight models in our experiments by more than $2\\times$ and $3\\times$ in speed with superior accuracy. Code will be available at https://github.com/hellozhuo/stdnet.git.",
+      "published": "2025-07-01T20:41:05Z",
+      "comment": "16 pages, accepted in TPAMI",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhuo Su",
+        "Li Liu",
+        "Matthias M\u00fcller",
+        "Jiehua Zhang",
+        "Diana Wofk",
+        "Ming-Ming Cheng",
+        "Matti Pietik\u00e4inen"
+      ]
+    },
+    {
+      "id": "2506.09098v1",
+      "title": "WD-DETR: Wavelet Denoising-Enhanced Real-Time Object Detection Transformer for Robot Perception with Event Cameras",
+      "pdf_url": "https://arxiv.org/pdf/2506.09098v1",
+      "summary": "Previous studies on event camera sensing have demonstrated certain detection performance using dense event representations. However, the accumulated noise in such dense representations has received insufficient attention, which degrades the representation quality and increases the likelihood of missed detections. To address this challenge, we propose the Wavelet Denoising-enhanced DEtection TRansformer, i.e., WD-DETR network, for event cameras. In particular, a dense event representation is presented first, which enables real-time reconstruction of events as tensors. Then, a wavelet transform method is designed to filter noise in the event representations. Such a method is integrated into the backbone for feature extraction. The extracted features are subsequently fed into a transformer-based network for object prediction. To further reduce inference time, we incorporate the Dynamic Reorganization Convolution Block (DRCB) as a fusion module within the hybrid encoder. The proposed method has been evaluated on three event-based object detection datasets, i.e., DSEC, Gen1, and 1Mpx. The results demonstrate that WD-DETR outperforms tested state-of-the-art methods. Additionally, we implement our approach on a common onboard computer for robots, the NVIDIA Jetson Orin NX, achieving a high frame rate of approximately 35 FPS using TensorRT FP16, which is exceptionally well-suited for real-time perception of onboard robotic systems.",
+      "published": "2025-06-10T14:24:50Z",
+      "comment": "https://youtu.be/AQAgVdrx1DE",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yangjie Cui",
+        "Boyang Gao",
+        "Yiwei Zhang",
+        "Xin Dong",
+        "Jinwu Xiang",
+        "Daochun Li",
+        "Zhan Tu"
+      ]
+    },
+    {
+      "id": "2505.09837v1",
+      "title": "EdgeAI Drone for Autonomous Construction Site Demonstrator",
+      "pdf_url": "https://arxiv.org/pdf/2505.09837v1",
+      "summary": "The fields of autonomous systems and robotics are receiving considerable attention in civil applications such as construction, logistics, and firefighting. Nevertheless, the widespread adoption of these technologies is hindered by the necessity for robust processing units to run AI models. Edge-AI solutions offer considerable promise, enabling low-power, cost-effective robotics that can automate civil services, improve safety, and enhance sustainability. This paper presents a novel Edge-AI-enabled drone-based surveillance system for autonomous multi-robot operations at construction sites. Our system integrates a lightweight MCU-based object detection model within a custom-built UAV platform and a 5G-enabled multi-agent coordination infrastructure. We specifically target the real-time obstacle detection and dynamic path planning problem in construction environments, providing a comprehensive dataset specifically created for MCU-based edge applications. Field experiments demonstrate practical viability and identify optimal operational parameters, highlighting our approach's scalability and computational efficiency advantages compared to existing UAV solutions. The present and future roles of autonomous vehicles on construction sites are also discussed, as well as the effectiveness of edge-AI solutions. We share our dataset publicly at github.com/egirgin/storaige-b950",
+      "published": "2025-05-14T22:34:26Z",
+      "comment": "Paper presented at the 4th Workshop on Future of Construction: Safe, Reliable, and Precise Robots in Construction Environments, ICRA 2025, Atlanta, GA, United States",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Emre Girgin",
+        "Arda Taha Candan",
+        "Co\u015fkun An\u0131l Zaman"
+      ]
+    },
+    {
+      "id": "2505.13468v1",
+      "title": "An Edge AI Solution for Space Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2505.13468v1",
+      "summary": "Effective Edge AI for space object detection (SOD) tasks that can facilitate real-time collision assessment and avoidance is essential with the increasing space assets in near-Earth orbits. In SOD, low Earth orbit (LEO) satellites must detect other objects with high precision and minimal delay. We explore an Edge AI solution based on deep-learning-based vision sensing for SOD tasks and propose a deep learning model based on Squeeze-and-Excitation (SE) layers, Vision Transformers (ViT), and YOLOv9 framework. We evaluate the performance of these models across various realistic SOD scenarios, demonstrating their ability to detect multiple satellites with high accuracy and very low latency.",
+      "published": "2025-05-08T14:51:19Z",
+      "comment": "Accepted as poster paper at the 2025 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wenxuan Zhang",
+        "Peng Hu"
+      ]
+    },
+    {
+      "id": "2505.00757v1",
+      "title": "Efficient On-Chip Implementation of 4D Radar-Based 3D Object Detection on Hailo-8L",
+      "pdf_url": "https://arxiv.org/pdf/2505.00757v1",
+      "summary": "4D radar has attracted attention in autonomous driving due to its ability to enable robust 3D object detection even under adverse weather conditions. To practically deploy such technologies, it is essential to achieve real-time processing within low-power embedded environments. Addressing this, we present the first on-chip implementation of a 4D radar-based 3D object detection model on the Hailo-8L AI accelerator. Although conventional 3D convolutional neural network (CNN) architectures require 5D inputs, the Hailo-8L only supports 4D tensors, posing a significant challenge. To overcome this limitation, we introduce a tensor transformation method that reshapes 5D inputs into 4D formats during the compilation process, enabling direct deployment without altering the model structure. The proposed system achieves 46.47% AP_3D and 52.75% AP_BEV, maintaining comparable accuracy to GPU-based models while achieving an inference speed of 13.76 Hz. These results demonstrate the applicability of 4D radar-based perception technologies to autonomous driving systems.",
+      "published": "2025-05-01T12:10:04Z",
+      "comment": "4pages, 2 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Woong-Chan Byun",
+        "Dong-Hee Paek",
+        "Seung-Hyun Song",
+        "Seung-Hyun Kong"
+      ]
+    },
+    {
+      "id": "2504.21033v1",
+      "title": "Transcending Dimensions using Generative AI: Real-Time 3D Model Generation in Augmented Reality",
+      "pdf_url": "https://arxiv.org/pdf/2504.21033v1",
+      "summary": "Traditional 3D modeling requires technical expertise, specialized software, and time-intensive processes, making it inaccessible for many users. Our research aims to lower these barriers by combining generative AI and augmented reality (AR) into a cohesive system that allows users to easily generate, manipulate, and interact with 3D models in real time, directly within AR environments. Utilizing cutting-edge AI models like Shap-E, we address the complex challenges of transforming 2D images into 3D representations in AR environments. Key challenges such as object isolation, handling intricate backgrounds, and achieving seamless user interaction are tackled through advanced object detection methods, such as Mask R-CNN. Evaluation results from 35 participants reveal an overall System Usability Scale (SUS) score of 69.64, with participants who engaged with AR/VR technologies more frequently rating the system significantly higher, at 80.71. This research is particularly relevant for applications in gaming, education, and AR-based e-commerce, offering intuitive, model creation for users without specialized skills.",
+      "published": "2025-04-27T17:19:48Z",
+      "primary_category": "cs.GR",
+      "authors": [
+        "Majid Behravan",
+        "Maryam Haghani",
+        "Denis Gracanin"
+      ]
+    },
+    {
+      "id": "2504.10165v3",
+      "title": "WildLive: Near Real-time Visual Wildlife Tracking onboard UAVs",
+      "pdf_url": "https://arxiv.org/pdf/2504.10165v3",
+      "summary": "Live tracking of wildlife via high-resolution video processing directly onboard drones is widely unexplored and most existing solutions rely on streaming video to ground stations to support navigation. Yet, both autonomous animal-reactive flight control beyond visual line of sight and/or mission-specific individual and behaviour recognition tasks rely to some degree on this capability. In response, we introduce WildLive - a near real-time animal detection and tracking framework for high-resolution imagery running directly onboard uncrewed aerial vehicles (UAVs). The system performs multi-animal detection and tracking at 17.81fps for HD and 7.53fps on 4K video streams suitable for operation during higher altitude flights to minimise animal disturbance. Our system is optimised for Jetson Orin AGX onboard hardware. It integrates the efficiency of sparse optical flow tracking and mission-specific sampling with device-optimised and proven YOLO-driven object detection and segmentation techniques. Essentially, computational resource is focused onto spatio-temporal regions of high uncertainty to significantly improve UAV processing speeds. Alongside, we introduce our WildLive dataset, which comprises 200K+ annotated animal instances across 19K+ frames from 4K UAV videos collected at the Ol Pejeta Conservancy in Kenya. All frames contain ground truth bounding boxes, segmentation masks, as well as individual tracklets and tracking point trajectories. We compare our system against current object tracking approaches including OC-SORT, ByteTrack, and SORT. Our multi-animal tracking experiments with onboard hardware confirm that near real-time high-resolution wildlife tracking is possible on UAVs whilst maintaining high accuracy levels as needed for future navigational and mission-specific animal-centric operational autonomy. Our materials are available at: https://dat-nguyenvn.github.io/WildLive/",
+      "published": "2025-04-14T12:21:16Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nguyen Ngoc Dat",
+        "Tom Richardson",
+        "Matthew Watson",
+        "Kilian Meier",
+        "Jenna Kline",
+        "Sid Reid",
+        "Guy Maalouf",
+        "Duncan Hine",
+        "Majid Mirmehdi",
+        "Tilo Burghardt"
+      ]
+    },
+    {
+      "id": "2504.00957v2",
+      "title": "Enabling Efficient Processing of Spiking Neural Networks with On-Chip Learning on Commodity Neuromorphic Processors for Edge AI Systems",
+      "pdf_url": "https://arxiv.org/pdf/2504.00957v2",
+      "summary": "The rising demand for energy-efficient edge AI systems (e.g., mobile agents/robots) has increased the interest in neuromorphic computing, since it offers ultra-low power/energy AI computation through spiking neural network (SNN) algorithms on neuromorphic processors. However, their efficient implementation strategy has not been comprehensively studied, hence limiting SNN deployments for edge AI systems. Toward this, we propose a design methodology to enable efficient SNN processing on commodity neuromorphic processors. To do this, we first study the key characteristics of targeted neuromorphic hardware (e.g., memory and compute budgets), and leverage this information to perform compatibility analysis for network selection. Afterward, we employ a mapping strategy for efficient SNN implementation on the targeted processor. Furthermore, we incorporate an efficient on-chip learning mechanism to update the systems' knowledge for adapting to new input classes and dynamic environments. The experimental results show that the proposed methodology leads the system to achieve low latency of inference (i.e., less than 50ms for image classification, less than 200ms for real-time object detection in video streaming, and less than 1ms in keyword recognition) and low latency of on-chip learning (i.e., less than 2ms for keyword recognition), while incurring less than 250mW of processing power and less than 15mJ of energy consumption across the respective different applications and scenarios. These results show the potential of the proposed methodology in enabling efficient edge AI systems for diverse application use-cases.",
+      "published": "2025-04-01T16:52:03Z",
+      "comment": "Accepted at the International Joint Conference on Neural Networks (IJCNN) 2025 in Rome, Italy",
+      "primary_category": "cs.NE",
+      "doi": "10.1109/IJCNN64981.2025.11228298",
+      "authors": [
+        "Rachmad Vidya Wicaksana Putra",
+        "Pasindu Wickramasinghe",
+        "Muhammad Shafique"
+      ]
+    },
+    {
+      "id": "2503.07371v2",
+      "title": "HGO-YOLO: Advancing Anomaly Behavior Detection with Hierarchical Features and Lightweight Optimized Detection",
+      "pdf_url": "https://arxiv.org/pdf/2503.07371v2",
+      "summary": "Accurate, real-time object detection on resource-constrained hardware is critical for anomaly-behavior monitoring. We introduce HGO-YOLO, a lightweight detector that combines GhostHGNetv2 with an optimized parameter-sharing head (OptiConvDetect) to deliver an outstanding accuracy-efficiency trade-off. By embedding GhostConv into the HGNetv2 backbone with multi-scale residual fusion, the receptive field is enlarged while redundant computation is reduced by 50%. OptiConvDetect shares a partial-convolution layer for the classification and regression branches, cutting detection-head FLOPs by 41% without accuracy loss. On three anomaly datasets (fall, fight, smoke), HGO-YOLO attains 87.4% mAP@0.5 and 81.1% recall at 56 FPS on a single CPU with just 4.3 GFLOPs and 4.6 MB-surpassing YOLOv8n by +3.0% mAP, -51.7% FLOPs, and 1.7* speed. Real-world tests on a Jetson Orin Nano further confirm a stable throughput gain of 42 FPS.",
+      "published": "2025-03-10T14:29:12Z",
+      "comment": "12 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qizhi Zheng",
+        "Zhongze Luo",
+        "Meiyan Guo",
+        "Xinzhu Wang",
+        "Renqimuge Wu",
+        "Qiu Meng",
+        "Guanghui Dong"
+      ]
+    }
+  ]
+}

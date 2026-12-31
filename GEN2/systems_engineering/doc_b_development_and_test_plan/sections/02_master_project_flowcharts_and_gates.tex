@@ -1,0 +1,209 @@
+\section{Master Project Flowcharts, Dependency DAG, and Budget Gates}
+\label{sec:flowcharts_gates}
+
+This chapter supplies three operational maps governing the entire SUNSPOT GEN~2 build: (1) the budget-gated procurement and phase-progression flowchart, (2) the technical dependency directed acyclic graph (DAG) identifying which modules can proceed simultaneously without blocking, and (3) side-by-side execution swimlanes for a single engineer versus two engineers working concurrently.
+
+\subsection{Master Budget-Gated Phase Flowchart}
+
+Figure~\ref{fig:master_phase_flow} maps the complete build from zero hardware spend to a verified four-pod + home RTX 4DGS studio. Every vertical transition requires explicit gate sign-off before releasing the next hardware purchase tranche.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.65cm,
+    ph/.style={rectangle, rounded corners=3pt, draw=sunnavy, fill=sunlight, line width=0.8pt, text width=3.5cm, minimum height=2.55cm, align=left, inner sep=5.5pt, font=\scriptsize},
+    gate/.style={diamond, aspect=2.0, draw=sunamber, fill=sunamber!10, line width=0.8pt, inner sep=2.5pt, align=center, font=\tiny\bfseries},
+    passarr/.style={-{Stealth[length=2mm]}, thick, color=sungreen!80!black},
+    failarr/.style={-{Stealth[length=1.8mm]}, dashed, semithick, color=sunred!80!black}
+]
+    % Row 1
+    \node[ph] (p0) {\textbf{Phase 0: Foundation}\\{\color{sunslate}Spend: A\$0 (US\$0)}\\$\bullet$ Freeze ICD-01..06\\$\bullet$ VolleyBots-style sim\\$\bullet$ Autodistill Dataset v3\\$\bullet$ Train/quantize models\\$\bullet$ Replay harness + CI};
+    \node[gate, right=0.8cm of p0] (g1) {Gate G1\\TC-01, TC-02\\Buy Pod 1};
+    \node[ph, right=0.8cm of g1] (p1) {\textbf{Phase 1: Pod 1 Bring-Up}\\{\color{sunslate}+A\$550 (US\$357)}\\$\bullet$ IMX296 + Hailo-8 pod\\$\bullet$ DMA-BUF 60\,Hz cap.\\$\bullet$ Local shard writer\\$\bullet$ PnLCalib auto-reg.\\$\bullet$ Topo B 1-cam fallback};
+    \node[gate, right=0.8cm of p1] (g2) {Gate G2\\TC-03, TC-04\\Buy P2+Hub};
+
+    % Row 2 (generous vertical clearance!)
+    \node[ph, below=2.15cm of p0] (p2) {\textbf{Phase 2: 2-Pod Live MVP}\\{\color{sunslate}+A\$1,700 (US\$1,103)}\\$\bullet$ Pod 2 + Central Hub\\$\bullet$ RF XTR + PTP sync\\$\bullet$ Zenoh + DLT + EKF\\$\bullet$ FIVB + player pts FSM\\$\bullet$ Whistle + 1-tap UI};
+    \node[gate, right=0.8cm of p2] (g3) {Gate G3\\TC-05..TC-12\\Buy P3+P4};
+    \node[ph, right=0.8cm of g3] (p3) {\textbf{Phase 3: 4-Pod Pro Kit}\\{\color{sunslate}+A\$1,640 (US\$1,066)}\\$\bullet$ 4-corner full array\\$\bullet$ Block occlusion fuse\\$\bullet$ PARSeq jersey lock\\$\bullet$ KDE Zones 1--6 map\\$\bullet$ .sunspot auto-pull};
+    \node[gate, right=0.8cm of p3] (g4) {Gate G4\\TC-13..15,18\\Cloud/RTX};
+
+    % Phase 4 cleanly below Row 2 centered across entire diagram
+    \node[ph, draw=sungreen!85!black, fill=sungreen!7, below=1.45cm of $(p2.south)!0.5!(g4.south)$, text width=15.0cm, minimum height=1.35cm, align=center] (p4) {
+        \textbf{Phase 4: At-Home Layered 3D/4D Studio} \quad {\color{sunslate}(Bridge: Cloud RTX 4090 $\sim$A\$1.10/hr $\to$ Optional Owned RTX 4090 A\$5,200 / US\$3,377)}\\
+        Pass~1: VGGT/BA + Faster VoxelPose + SMPL ($\sim$10\,min/match) \quad $\vert$ \quad Pass~2: Static 3DGS + Rally Queue + 4C4D/HumanGS $\to$ SPZ/SOG WebGPU Replay (\textbf{TC-16, TC-17})
+    };
+
+    % Forward arrows Row 1
+    \draw[passarr] (p0) -- (g1);
+    \draw[passarr] (g1) -- node[above, font=\tiny\color{sungreen!80!black}] {PASS} (p1);
+    \draw[passarr] (p1) -- (g2);
+
+    % Connector G2 -> P2 cleanly inside inter-row gutter
+    \draw[passarr] (g2.south) -- ++(0,-0.85) -| (p2.north) node[pos=0.25, above, font=\tiny\color{sungreen!80!black}] {PASS: release Phase 2 funds};
+
+    % Forward arrows Row 2
+    \draw[passarr] (p2) -- (g3);
+    \draw[passarr] (g3) -- node[above, font=\tiny\color{sungreen!80!black}] {PASS} (p3);
+    \draw[passarr] (p3) -- (g4);
+
+    % Connector G4 -> P4
+    \draw[passarr] (g4.south) -- ++(0,-0.55) -| (p4.east) node[pos=0.82, right, font=\tiny\color{sungreen!80!black}] {PASS};
+
+    % Feedback arrows cleanly ABOVE Row 1 and BELOW Row 2 (zero box crossings!)
+    \draw[failarr] (g1.north) -- ++(0,0.95) -| node[pos=0.25, above, font=\tiny\color{sunred!80!black}] {FAIL: swap model/arch before spend} (p0.north);
+    \draw[failarr] (g2.north) -- ++(0,0.95) -| node[pos=0.25, above, font=\tiny\color{sunred!80!black}] {FAIL: tune encoder / optics} (p1.north);
+    \draw[failarr] (g3.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\tiny\color{sunred!80!black}, fill=white, inner sep=1pt] {FAIL: hold Pods 3--4} (p2.south);
+\end{tikzpicture}
+}
+\caption{Master 5-phase SUNSPOT GEN 2 development and budget-gated procurement flowchart.}
+\label{fig:master_phase_flow}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+\textbf{Gate} & \textbf{Authorizes Spend} & \textbf{Mandatory Quantitative Exit Criteria} & \textbf{Hold / Pivot Action if Failed} \\
+\midrule
+\textbf{G1} & Pod 1 Starter (A\$550 / US\$357) & Synthetic triangulation/scoring tests 100\% pass (\textbf{TC-01}); RF-DETR/WASB/RTMPose compile cleanly and meet latency target in simulator/profiler (\textbf{TC-02}). & Swap incompatible detector head (e.g., D-FINE CNN) or budget Orin Nano pod before buying. \\
+\textbf{G2} & Pod 2 + Hub + Stands (+A\$1,700) & Pod~1 holds 60\,FPS zero-copy with $<0.5\%$ shard drops and $<72^\circ$C (\textbf{TC-03}); PnLCalib court reprojection $\le 1.5$\,px (\textbf{TC-04}). & Drop shard codec to 720p60 ultrafast or add RK3588 encoder board before duplicating pod. \\
+\textbf{G3} & Pods 3--4 + Hard Case (+A\$1,640) & Sync $<50\,\mu$s RF / $<10\,\mu$s PTP (\textbf{TC-05}, \textbf{TC-06}); 2-pod RMSE $\le 5.0$\,cm (\textbf{TC-07}); live UI $\le 35$\,ms under 15\% loss (\textbf{TC-08}, \textbf{TC-09}); scoring + override pass (\textbf{TC-10}--\textbf{TC-12}). & Tune RF antenna/PLL or switch to PoE-first deployment before scaling to 4 corners. \\
+\textbf{G4} & Cloud RTX $\to$ Home Workstation & 4-pod occlusion test $\le 3.5$\,cm (\textbf{TC-13}); 3.5\,hr battery/thermal soak (\textbf{TC-14}); zero-drop \code{.sunspot} SHA-256 save (\textbf{TC-15}); $\le 12$\,min setup (\textbf{TC-18}). & Resolve thermal/storage bottlenecks on field kit before committing GPU studio capex. \\
+\bottomrule
+\end{tabularx}
+\caption{Formal spend-authorization gate criteria protecting limited project capital.}
+\label{tab:gate_criteria}
+\end{table}
+
+\subsection{Subsystem Dependency DAG (Critical Path vs.\ Parallel Work)}
+
+Figure~\ref{fig:dep_dag} illustrates exact technical dependencies across subsystems. Notice how freezing \textbf{ICD-01}--\textbf{ICD-06} and building the synthetic ray simulator (\textbf{WP-0.2}) immediately unlocks the entire fusion, scoring, and WebGPU viewer stack in parallel with hardware bring-up and ML dataset training.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    crit/.style={rectangle, rounded corners=2pt, draw=sunamber, fill=sunamber!10, line width=0.8pt, text width=2.75cm, minimum height=1.2cm, align=center, inner sep=4pt, font=\scriptsize},
+    par/.style={rectangle, rounded corners=2pt, draw=sunblue, fill=sunblue!7, line width=0.65pt, text width=2.75cm, minimum height=1.2cm, align=center, inner sep=4pt, font=\scriptsize},
+    fin/.style={rectangle, rounded corners=2pt, draw=sungreen!85!black, fill=sungreen!8, line width=0.8pt, text width=2.75cm, minimum height=1.2cm, align=center, inner sep=4pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=1.7mm]}, semithick, color=sunnavy},
+    carr/.style={-{Stealth[length=1.8mm]}, thick, color=sunamber}
+]
+    % Column 0
+    \node[crit] (icd) {\textbf{WP-0.1}\\Frozen Schemas\\ICD-01..06};
+
+    % Column 1
+    \node[crit, right=of icd] (sim) {\textbf{WP-0.2}\\Synthetic 3D$\to$2D\\Ray Simulator};
+    \node[par, above=of sim] (ml) {\textbf{WP-0.3 / 0.4}\\Autodistill v3 +\\Train / QAT};
+    \node[par, below=of sim] (hw1) {\textbf{WP-1.1 / 1.2}\\Pod 1 Build +\\DMA-BUF Cap.};
+
+    % Column 2
+    \node[crit, right=of sim] (fus) {\textbf{WP-2.4}\\DLT + Aero EKF\\Fusion Engine};
+    \node[par, above=of fus] (wh) {\textbf{WP-2.6b}\\Audio Whistle\\DSP Module};
+    \node[par, below=of fus] (sync) {\textbf{WP-2.2 / 2.3}\\RF XTR / PTP +\\Zenoh Bus};
+
+    % Column 3
+    \node[crit, right=of fus] (fsm) {\textbf{WP-2.5 / 2.6}\\PARSeq + FIVB\\+ Player Pts FSM};
+    \node[par, above=of fsm] (ui) {\textbf{WP-2.7}\\WebGPU Live UI\\+ KDE Heatmap};
+    \node[par, below=of fsm] (shd) {\textbf{WP-1.4 / 3.3}\\Shard Writer +\\.sunspot Collector};
+
+    % Column 4
+    \node[fin, right=of fsm] (int) {\textbf{Phase 3 Field}\\4-Pod Full Match\\Validation};
+    \node[fin, below=of int] (stu) {\textbf{Phase 4 Studio}\\Pass 1 SMPL +\\Pass 2 4DGS};
+
+    % Clean non-crossing edges
+    \draw[carr] (icd) -- (sim);
+    \draw[arr] (icd.north) |- (ml.west);
+    \draw[arr] (icd.south) |- (hw1.west);
+    \draw[carr] (sim) -- (fus);
+    \draw[carr] (fus) -- (fsm);
+    \draw[carr] (fsm) -- (int);
+
+    % Bottom row straight through
+    \draw[arr] (hw1) -- (sync);
+    \draw[arr] (sync) -- (shd);
+    \draw[arr] (shd) -- (stu);
+    \draw[arr] (shd.north east) -- (int.south west);
+
+    % Top/vertical clean edges
+    \draw[arr] (ml.east) -- ++(0.35,0) |- ($(fus.west)+(-0.35,0.22)$) -- ($(fus.west)+(0,0.22)$);
+    \draw[arr] (wh.south) -| ($(fsm.north west)+(0.4,0)$);
+    \draw[arr] (sync.north) -- (fus.south);
+    \draw[arr] (fsm.north) -- (ui.south);
+    \draw[arr] (ui.east) -| (int.north);
+    \draw[arr] (int.south) -- (stu.north);
+
+    % Legend note
+    \node[font=\tiny\color{sunslate}, below=0.55cm of $(hw1.south)!0.5!(stu.south)$] {Amber border = critical path to live MVP \quad $\vert$ \quad Blue border = parallelizable software/hardware branch \quad $\vert$ \quad Green = integrated milestone};
+\end{tikzpicture}
+}
+\caption{Module dependency DAG demonstrating how \textbf{WP-0.1} and \textbf{WP-0.2} unlock simultaneous development before buying hardware.}
+\label{fig:dep_dag}
+\end{figure}
+
+\subsection{Linear (1-Engineer) vs.\ Parallel (2-Engineer) Execution Swimlanes}
+
+Because small university/startup teams frequently oscillate between solo sprints and two-person collaboration, Figure~\ref{fig:swimlanes} maps exact recommended ordering over an indicative part-time/sprint calendar (24 weeks solo linear vs.\ 14--16 weeks with two concurrent tracks, both accelerated by agentic AI coding tools).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    bar/.style={rectangle, rounded corners=1.5pt, draw=sunnavy, fill=sunlight, line width=0.55pt, minimum height=0.62cm, align=center, inner sep=1.5pt, font=\tiny},
+    bara/.style={bar, draw=sunblue, fill=sunblue!10},
+    barb/.style={bar, draw=sungreen!80!black, fill=sungreen!10},
+    bars/.style={bar, draw=sunamber, fill=sunamber!12},
+    hdr/.style={font=\scriptsize\bfseries\color{sunnavy}, anchor=east}
+]
+    % Axis ticks (Weeks 0..24) at generous 0.72 scale
+    \foreach \w in {0,4,8,12,16,20,24} {
+        \draw[sunborder, thin] (\w*0.72, 0.35) -- (\w*0.72, -3.55);
+        \node[font=\tiny\color{sunslate}] at (\w*0.72, 0.55) {W\w};
+    }
+
+    % Track 1: Solo Engineer Linear
+    \node[hdr] at (-0.25, -0.35) {1-Eng Linear};
+    \node[bars, anchor=west, minimum width=2.12cm] at (0*0.72, -0.35) {P0: ICD+Sim};
+    \node[barb, anchor=west, minimum width=2.12cm] at (3*0.72, -0.35) {P0: ML+QAT};
+    \node[bara, anchor=west, minimum width=2.84cm] at (6*0.72, -0.35) {P1: Pod 1 (G1)};
+    \node[bara, anchor=west, minimum width=2.84cm] at (10*0.72, -0.35) {P2: Sync+Hub (G2)};
+    \node[barb, anchor=west, minimum width=2.84cm] at (14*0.72, -0.35) {P2: 3D+FSM+UI};
+    \node[bars, anchor=west, minimum width=2.12cm] at (18*0.72, -0.35) {P3: 4-Pod (G3)};
+    \node[barb, anchor=west, minimum width=2.12cm] at (21*0.72, -0.35) {P4: 4DGS (G4)};
+
+    % Divider
+    \draw[sunborder, dashed, semithick] (-2.8, -1.05) -- (17.5, -1.05);
+    \node[font=\tiny\color{sunslate}, anchor=west] at (-2.7, -1.28) {2-Engineer Simultaneous Mode ($\sim$15 weeks total):};
+
+    % Track Alpha
+    \node[hdr] at (-0.25, -1.9) {Track Alpha (HW/Edge)};
+    \node[bars, anchor=west, minimum width=1.40cm] at (0*0.72, -1.9) {ICD};
+    \node[bara, anchor=west, minimum width=2.84cm] at (2*0.72, -1.9) {Pod 1 + Shard};
+    \node[bara, anchor=west, minimum width=2.84cm] at (6*0.72, -1.9) {RF/PTP + Hub};
+    \node[bara, anchor=west, minimum width=2.12cm] at (10*0.72, -1.9) {4-Pod + Save};
+    \node[bars, anchor=west, minimum width=1.40cm] at (13*0.72, -1.9) {Soak};
+
+    % Track Beta
+    \node[hdr] at (-0.25, -2.75) {Track Beta (CV/3D/UI)};
+    \node[bars, anchor=west, minimum width=1.40cm] at (0*0.72, -2.75) {ICD};
+    \node[barb, anchor=west, minimum width=2.84cm] at (2*0.72, -2.75) {Sim + Data v3};
+    \node[barb, anchor=west, minimum width=2.84cm] at (6*0.72, -2.75) {DLT+FSM+UI};
+    \node[barb, anchor=west, minimum width=2.12cm] at (10*0.72, -2.75) {OCR+KDE+BA};
+    \node[barb, anchor=west, minimum width=1.40cm] at (13*0.72, -2.75) {4DGS};
+
+    % Gate markers on 2-eng
+    \foreach \x/\lbl in {2.0/G1, 6.0/G2, 10.0/G3, 15.0/G4} {
+        \draw[sunamber, semithick, dotted] (\x*0.72, -1.52) -- (\x*0.72, -3.22);
+        \node[font=\tiny\bfseries\color{sunamber}] at (\x*0.72, -3.38) {\lbl};
+    }
+\end{tikzpicture}
+}
+\caption{Indicative execution schedule comparing a single-engineer linear critical path ($\sim$24 weeks) against two simultaneous tracks accelerated by agentic AI ($\sim$15 weeks). Durations reflect part-time/sprint builder pacing; adjust proportionally to available hours.}
+\label{fig:swimlanes}
+\end{figure}

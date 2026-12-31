@@ -1,0 +1,202 @@
+[
+  {
+    "key": "raspberrypi2024aihatplus",
+    "section": "sec6",
+    "year": 2024,
+    "authors": ["Raspberry Pi Ltd."],
+    "title": "Raspberry Pi AI HAT+ Product Documentation (Hailo-8L 13 TOPS and Hailo-8 26 TOPS)",
+    "venue": "Raspberry Pi Official Hardware Documentation",
+    "url": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html",
+    "summary": "Official specifications for the Raspberry Pi AI HAT+ integrating Hailo-8L (13 INT8 TOPS) and Hailo-8 (26 INT8 TOPS) NPUs over PCIe Gen 3 with native Picamera2 and rpicam-apps integration."
+  },
+  {
+    "key": "nvidia2024jetsonorinnanosuper",
+    "section": "sec6",
+    "year": 2024,
+    "authors": ["NVIDIA Corporation"],
+    "title": "NVIDIA Jetson Orin Nano Super Developer Kit: 67 INT8 TOPS at \\$249 via JetPack 6.1 MAXN Mode",
+    "venue": "NVIDIA Developer Blog",
+    "url": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+    "summary": "Announcement and benchmarks for Jetson Orin Nano Super delivering 67 INT8 TOPS (sparse), 1024 CUDA cores, 32 Tensor cores, 8 GB LPDDR5 at 102 GB/s, and 7-25 W configurable TDP."
+  },
+  {
+    "key": "robinson2025rfdetr",
+    "section": "sec2",
+    "year": 2025,
+    "authors": ["Isaac Robinson", "Peter Robicheaux", "Matvei Popov", "Deva Ramanan", "Neehar Peri"],
+    "title": "RF-DETR: Neural Architecture Search for Real-Time Detection Transformers",
+    "venue": "Roboflow Open-Source Technical Release (Apache 2.0)",
+    "url": "https://github.com/roboflow/rf-detr",
+    "summary": "Real-time NMS-free detection transformer suite under Apache 2.0 (N/S/M/L) reaching 48.4-56.5 AP50:95 on COCO at 2.3-6.8 ms FP16 TensorRT latency on NVIDIA T4, plus RF100-VL domain generalization leadership."
+  },
+  {
+    "key": "ultralytics2024yolo11",
+    "section": "sec2",
+    "year": 2024,
+    "authors": ["Glenn Jocher", "Jing Qiu"],
+    "title": "Ultralytics YOLO11 and Multi-Target Export Benchmarks (TensorRT, OpenVINO, Hailo HEF, RKNN)",
+    "venue": "Ultralytics Official Documentation",
+    "url": "https://docs.ultralytics.com/models/yolo11/",
+    "summary": "Documentation of YOLO11 detection/pose/segmentation models and unified deployment export pipelines to TensorRT engines, INT8 Hailo HEF binaries, and Rockchip RKNN."
+  },
+  {
+    "key": "roboflow2024autodistill",
+    "section": "sec2",
+    "year": 2024,
+    "authors": ["Roboflow"],
+    "title": "Autodistill Grounded SAM 2: Open-Source Zero-Shot Auto-Labeling to Edge Detectors",
+    "venue": "GitHub Open-Source Repository",
+    "url": "https://github.com/autodistill/autodistill-grounded-sam-2",
+    "summary": "Open-source framework combining Grounding DINO text-prompted detection with SAM 2 segmentation to automatically annotate unlabeled video/image datasets for downstream real-time YOLO distillation."
+  },
+  {
+    "key": "roboflow2025trackers",
+    "section": "sec3",
+    "year": 2025,
+    "authors": ["Roboflow"],
+    "title": "roboflow/trackers and Supervision: Apache 2.0 Clean-Room ByteTrack, BoT-SORT, and OC-SORT for Sports Analytics",
+    "venue": "GitHub Open-Source Repository",
+    "url": "https://github.com/roboflow/trackers",
+    "summary": "Detector-agnostic Apache 2.0 Python tracking library supporting ByteTrack, BoT-SORT (with camera motion compensation), OC-SORT, and native integration with Supervision for sports pipelines."
+  },
+  {
+    "key": "raspberrypi2024gscam",
+    "section": "sec5",
+    "year": 2024,
+    "authors": ["Raspberry Pi Ltd."],
+    "title": "Raspberry Pi Global Shutter Camera (Sony IMX296) External Sync (XVS/XHS) and External Trigger (XTR) Documentation",
+    "venue": "Raspberry Pi Official Hardware Documentation",
+    "url": "https://www.raspberrypi.com/documentation/accessories/global-shutter-camera.html",
+    "summary": "Hardware specifications and wiring guide for synchronizing multiple IMX296 global-shutter cameras via XVS/XHS MAS solder pads or external GPIO trigger pulses (XTR) with 14.26 us exposure offset."
+  },
+  {
+    "key": "anipose2021docs",
+    "section": "sec4",
+    "year": 2021,
+    "authors": ["Pierre Karashchuk", "Katie L. Rupp", "Evyn S. Dickinson"],
+    "title": "Anipose Documentation: ChArUco Multi-Camera Calibration and 3D Triangulation Toolkit",
+    "venue": "Open-Source Project Documentation",
+    "url": "https://anipose.readthedocs.io/",
+    "summary": "Python toolkit integrating OpenCV ChArUco multi-camera calibration, RANSAC/bundle-adjusted 3D triangulation, and Viterbi/temporal filtering for markerless pose and object tracking."
+  },
+  {
+    "key": "eclipse2025zenoh",
+    "section": "sec7",
+    "year": 2025,
+    "authors": ["Eclipse Foundation"],
+    "title": "Eclipse Zenoh and rmw_zenoh: Low-Overhead Pub/Sub Middleware for ROS 2 Jazzy and Distributed Edge Robotics",
+    "venue": "Eclipse Zenoh Technical Documentation",
+    "url": "https://zenoh.io/",
+    "summary": "Unified pub/sub, storage, and query protocol adopted as an officially supported ROS 2 RMW layer (rmw_zenoh) eliminating multicast DDS discovery storms over Wi-Fi and WAN links, with shared-memory IPC."
+  },
+  {
+    "key": "eclipse2025iceoryx2",
+    "section": "sec7",
+    "year": 2025,
+    "authors": ["Eclipse Foundation"],
+    "title": "Eclipse iceoryx2: Zero-Copy Lock-Free Shared-Memory IPC in Rust for Robotics",
+    "venue": "Eclipse iceoryx Project Documentation",
+    "url": "https://iceoryx.io/",
+    "summary": "Deterministic zero-copy shared-memory inter-process communication middleware rewritten in Rust with Python/C/C++ bindings and ROS 2 gateway integration for high-bandwidth sensor payloads."
+  },
+  {
+    "key": "nvidia2025deepstream",
+    "section": "sec7",
+    "year": 2025,
+    "authors": ["NVIDIA Corporation"],
+    "title": "NVIDIA DeepStream SDK: Zero-Copy NVMM GStreamer Architecture for Multi-Stream Edge Video Analytics",
+    "venue": "NVIDIA Technical Documentation",
+    "url": "https://docs.nvidia.com/deepstream/",
+    "summary": "GStreamer-based hardware-accelerated video analytics framework keeping decoded frames in NVMM GPU memory across nvstreammux batching, TensorRT nvinfer, nvtracker, and NVENC/RTSP outputs."
+  },
+  {
+    "key": "mediamtx2025docs",
+    "section": "sec7",
+    "year": 2025,
+    "authors": ["MediaMTX Maintainers"],
+    "title": "MediaMTX: Real-Time Media Server Supporting SRT, RTSP, WebRTC (WHIP/WHEP), and LL-HLS",
+    "venue": "Open-Source Project Documentation",
+    "url": "https://mediamtx.org/",
+    "summary": "Zero-dependency Go media router enabling hybrid pipelines that ingest loss-resilient SRT camera streams and egress sub-500 ms WebRTC WHEP playback natively to web browsers."
+  },
+  {
+    "key": "ietf2025moqt",
+    "section": "sec7",
+    "year": 2025,
+    "authors": ["IETF Media Over QUIC Working Group"],
+    "title": "Media over QUIC Transport (MOQT) Working Group Specification",
+    "venue": "IETF Active Working Group Charter and Drafts",
+    "url": "https://datatracker.ietf.org/wg/moq/about/",
+    "summary": "Emerging IETF standard combining WebRTC-class sub-second latency with CDN-scalable pub/sub relay trees over QUIC and WebTransport, eliminating TCP head-of-line blocking."
+  },
+  {
+    "key": "rerun2025docs",
+    "section": "sec8",
+    "year": 2025,
+    "authors": ["Rerun Technologies AB"],
+    "title": "Rerun: Open-Source Multimodal 3D Visualization and Time-Aware Data SDK (Apache 2.0 / MIT)",
+    "venue": "Rerun Official Documentation",
+    "url": "https://rerun.io/docs",
+    "summary": "Rust-based multimodal ECS visualization engine with Python/C++/Rust SDKs and WebAssembly/WebGPU browser viewer for synchronized 3D point clouds, poses, camera feeds, and timelines."
+  },
+  {
+    "key": "foxglove2024mcap",
+    "section": "sec8",
+    "year": 2024,
+    "authors": ["Foxglove Technologies"],
+    "title": "MCAP: Open-Source Modular Container Format for Multimodal Robotics and Telemetry Logging",
+    "venue": "Foxglove Technical Documentation",
+    "url": "https://foxglove.dev/mcap",
+    "summary": "Self-describing, chunked, indexed append-only log format adopted as the default rosbag2 storage backend in ROS 2, enabling low-latency seeking and synchronized multi-sensor replay."
+  },
+  {
+    "key": "threejs2025webgpu",
+    "section": "sec8",
+    "year": 2025,
+    "authors": ["Three.js Contributors"],
+    "title": "Three.js WebGPURenderer, TSL Shading Language, and Native GPU-Sorted Gaussian Splatting",
+    "venue": "Three.js Official Documentation",
+    "url": "https://threejs.org/docs/",
+    "summary": "Browser-native WebGPU rendering pipeline supporting compute shaders, GPU parallel radix sorting for 1M+ Gaussian splats at 60 FPS, and seamless composition with PBR meshes."
+  },
+  {
+    "key": "niantic2024spz",
+    "section": "sec8",
+    "year": 2024,
+    "authors": ["Niantic Labs"],
+    "title": "SPZ: Open-Source Compressed 3D Gaussian Splatting Interchange Format (MIT License)",
+    "venue": "GitHub Open-Source Repository",
+    "url": "https://github.com/nianticlabs/spz",
+    "summary": "Compact quantized column-stream 3DGS format achieving ~10x compression over raw PLY files with ZSTD/gzip compression for mobile and web-based 3D replay delivery."
+  },
+  {
+    "key": "playcanvas2025sog",
+    "section": "sec8",
+    "year": 2025,
+    "authors": ["PlayCanvas"],
+    "title": "SuperSplat and Self-Organizing Gaussians (SOG): Morton-Ordered Web-Ready 3DGS Compression",
+    "venue": "PlayCanvas Engineering Blog",
+    "url": "https://blog.playcanvas.com/",
+    "summary": "Open-source browser 3DGS editor and Morton-ordered GPU-ready SOG compression format reducing raw PLY scene footprints by up to 95% for progressive WebGPU/WebGL streaming."
+  },
+  {
+    "key": "w3c2025webtransport",
+    "section": "sec8",
+    "year": 2025,
+    "authors": ["W3C WebTransport Working Group"],
+    "title": "WebTransport API Specification over HTTP/3 and QUIC",
+    "venue": "W3C Candidate Recommendation",
+    "url": "https://www.w3.org/TR/webtransport/",
+    "summary": "Standardized browser API offering both unreliable QUIC datagrams (eliminating head-of-line blocking for 60 Hz 3D telemetry) and multiplexed reliable streams for discrete match events."
+  },
+  {
+    "key": "ultralytics2025rknn",
+    "section": "sec6",
+    "year": 2025,
+    "authors": ["Ultralytics"],
+    "title": "Rockchip RK3588 (RKNN-Toolkit2) Edge Deployment Guide for Real-Time YOLO Models",
+    "venue": "Ultralytics Official Documentation",
+    "url": "https://docs.ultralytics.com/integrations/rockchip-rknn/",
+    "summary": "Quantization and export workflow targeting Rockchip RK3588 6-TOPS triple-core NPU for low-cost SBC object detection at 40-70+ FPS (INT8 640x640)."
+  }
+]

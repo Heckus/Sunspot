@@ -1,0 +1,112 @@
+\section{Introduction, GEN\,1 Retrospective, and Paradigm Shift}
+\label{sec:intro}
+
+Project Sunspot targets real-time indoor volleyball match intelligence using affordable camera hardware, modern computer vision, and dedicated edge AI compute. Between November 2024 and December 2025, \textbf{Generation 1 (GEN\,1)} completed 389 Git commits validating core hardware bring-up, custom YOLOv8 training, monocular 3D ball localization inside a calibrated $1 \times 1 \times 1$\,m cube, and containerized ROS\,2 Humble middleware. While GEN\,1 demonstrated end-to-end feasibility, its underlying algorithms and systems engineering reflect an earlier generation of ad-hoc prototypes that break down sharply when scaled to a full $18 \times 9$\,m indoor court with 12 moving players, net occlusions, and $25$--$35$\,m/s volleyball spikes.
+
+This literature review surveys \textbf{over 200 verified peer-reviewed papers, arXiv preprints, and open-source engineering releases} (2019--2026) to establish the state-of-the-art foundation for \textbf{Project Sunspot Generation 2 (GEN\,2)}. Rather than merely cataloging recent papers, every section contrasts a specific GEN\,1 bottleneck against contemporary open-source replacements, quantifying gains in spatial accuracy, frame rate, latency, engineering labor, and deployment resilience.
+
+\subsection{Summary of GEN\,1 Baseline and Systemic Limitations}
+
+As documented in the archived GEN\,1 technical retrospective (\code{GEN1/report/GEN1\_Summary\_Report.tex}), the legacy system comprised four developmental phases:
+\begin{enumerate}
+    \item \textbf{Embedded Capture Hardware (\code{Sunspot\_V1.0} $\rightarrow$ \code{Sunspot\_Lite} $\rightarrow$ \code{Sunspot\_V2.0}):} Dual-processor Raspberry Pi + ESP32S3 pan--tilt prototypes suffered power-budget brownouts (3.7\,A ceiling) and unsafe C++ queue races, prompting a pivot to a single Raspberry Pi running Python/\code{Picamera2}, Flask, and raw \code{rgb24} piping into CPU \code{ffmpeg} (\code{libx264}).
+    \item \textbf{Perception \& Dataset Engineering (\code{ComputerVisionResearch/}):} Classical baselines (\code{MOG2} + HSV + 6-state Kalman filter), a $64 \times 64$ Keras/TFLite ball classifier, a frozen MobileNetV2 + 5-conv-layer 100-class jersey OCR pipeline, and custom YOLOv8n/s models trained via manual curation (\code{yolo\_dataset\_manager} React/Fabric.js GUI) reaching \textbf{95.2\% mAP@50} (57.2\% mAP@50-95) for balls and \textbf{99.0\% mAP@50} (92.5\% mAP@50-95) for 7-class cropped actions. The three-tier \textbf{IVIS\,v1} cascade fell back to HSV circular blobs and 3-frame constant-velocity extrapolation.
+    \item \textbf{Monocular 3D Localization (\code{ExtriniscIntrinsicResearch/}):} Six manually clicked corners of a $1 \times 1 \times 1$\,m cube calibrated camera extrinsics via \code{cv2.solvePnP} (\code{SOLVEPNP\_SQPNP}). Metric depth relied solely on the ball's apparent pixel radius $r_{\text{px}}$ using $Z_c = R_{\text{ball}} f_{\text{avg}} / r_{\text{px}}$, yielding quadratic error growth $\left|\partial Z_c / \partial r_{\text{px}}\right| = Z_c^2 / (R_{\text{ball}} f_{\text{avg}})$. At full 18\,m court distance ($f_{\text{avg}}=1500$\,px), a mere 2\,px bounding-box radius error explodes into \textbf{4.11\,m (22.9\%) depth error}.
+    \item \textbf{Middleware \& Visualization (\code{ProjectVersion1/} and \code{WebUi.py}):} A Dockerized ROS\,2 Humble container using \code{rmw\_cyclonedds\_cpp} and source-compiled \code{camera\_ros} capped throughput at roughly \textbf{20\,FPS at $640 \times 640$}. Visualization consisted of JPEG-encoded MJPEG video plus 750\,ms HTTP JSON polling ($\sim$1.3\,Hz) updating a single yellow sphere inside a Three.js wireframe cube.
+\end{enumerate}
+
+\subsection{GEN\,2 Objectives and Candidate Topologies}
+
+Following the updated project roadmap (\code{README.md}), GEN\,2 targets six unified match-intelligence capabilities during live play and post-game review:
+\begin{itemize}
+    \item \textbf{O1 --- 3D Ball Location \& Trajectory:} Continuous, court-referenced 3D tracking through serves, sets, spikes, blocks, and digs.
+    \item \textbf{O2 --- Player Localization:} Real-time court-plane positioning, identity persistence, and team attribution across both 6-player rosters.
+    \item \textbf{O3 --- Live Point \& Score Tracking:} Automated rally segmentation, dead-ball/in-play transitions, and score-state estimation.
+    \item \textbf{O4 --- Serving Team Identification:} Serve event detection and continuous tracking of serving possession.
+    \item \textbf{O5 --- Scored-Point Ground Heatmap:} Landing-zone distribution percentages rendered as 2D/3D spatial heatmaps.
+    \item \textbf{O6 --- Live \& Post-Game 3D Representation:} Interactive 3D court, ball trajectory, and player reconstruction for coaching and tactical review.
+\end{itemize}
+
+To achieve O1--O6, this review frames evidence around two primary architectural topologies evaluated in Section~\ref{sec:roadmap}:
+\begin{itemize}
+    \item \textbf{Topology A --- Multi-Camera Distributed Edge Array:} Two to four synchronized cameras mounted around the court, enabling geometric epipolar triangulation, occlusion resilience at the net, and centimeter-to-decimeter 3D precision across the full $18 \times 9$\,m volume.
+    \item \textbf{Topology B --- Single-Camera High-Resolution Edge Pipeline:} One high-frame-rate, high-resolution camera paired with modern temporal vision models and strong geometric/physical priors (automated court homography, ground-plane foot contact, and aerodynamic ball-flight fitting), trading occlusion robustness and depth certainty for minimal cabling and rapid setup.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.56cm,
+    legacy/.style={rectangle, rounded corners=2pt, draw=sunred!80!black, fill=sunred!6, line width=0.7pt, text width=2.2cm, minimum height=1.45cm, align=center, inner sep=3.5pt, font=\scriptsize},
+    modern/.style={rectangle, rounded corners=2pt, draw=sungreen!85!black, fill=sungreen!7, line width=0.7pt, text width=2.2cm, minimum height=1.45cm, align=center, inner sep=3.5pt, font=\scriptsize},
+    arrL/.style={-{Stealth[length=2mm]}, semithick, color=sunred!75!black},
+    arrM/.style={-{Stealth[length=2mm]}, semithick, color=sungreen!80!black},
+    lbl/.style={font=\scriptsize\bfseries, text width=1.4cm, align=right},
+    slbl/.style={font=\tiny\bfseries\color{sunslate}, text width=2.2cm, align=center}
+]
+    % Row 1: GEN 1
+    \node[lbl, color=sunred!85!black] (l1) {GEN\,1\\(2024--25)};
+    \node[legacy, right=0.35cm of l1] (g1a) {Rolling-Shutter\\Pi HQ / IMX219\\20--30\,FPS, No Sync};
+    \node[legacy, right=of g1a] (g1b) {Manual Label GUI\\YOLOv8 + HSV\\3-Frame Ghost};
+    \node[legacy, right=of g1b] (g1c) {6-pt Cube PnP\\Apparent-Radius\\$O(Z^2)$ Depth};
+    \node[legacy, right=of g1c] (g1d) {CPU RGB24 Pipe\\ROS\,2 Humble DDS\\Flask MJPEG};
+    \node[legacy, right=of g1d] (g1e) {Static Three.js\\1 Yellow Sphere\\750\,ms Poll};
+
+    \draw[arrL] (g1a) -- (g1b);
+    \draw[arrL] (g1b) -- (g1c);
+    \draw[arrL] (g1c) -- (g1d);
+    \draw[arrL] (g1d) -- (g1e);
+
+    % Row 2: GEN 2
+    \node[lbl, color=sungreen!85!black, below=1.65cm of l1] (l2) {GEN\,2\\(SOTA)};
+    \node[modern, right=0.35cm of l2] (g2a) {Global Shutter\\XVS/PTP Sync\\60--120+ FPS};
+    \node[modern, right=of g2a] (g2b) {Auto-Label (SAM\,2)\\RF-DETR / YOLO11\\TrackNet + MOT};
+    \node[modern, right=of g2b] (g2c) {Auto Court Calib\\Multi-View DLT\\+ Drag/Magnus};
+    \node[modern, right=of g2c] (g2d) {Zero-Copy NVMM\\Zenoh / iceoryx2\\WebRTC / SRT};
+    \node[modern, right=of g2d] (g2e) {WebGPU + 3DGS\\SMPL Avatars\\60\,Hz QUIC/FB};
+
+    \draw[arrM] (g2a) -- (g2b);
+    \draw[arrM] (g2b) -- (g2c);
+    \draw[arrM] (g2c) -- (g2d);
+    \draw[arrM] (g2d) -- (g2e);
+
+    % Vertical Shift Arrows
+    \foreach \x/\y in {g1a/g2a, g1b/g2b, g1c/g2c, g1d/g2d, g1e/g2e} {
+        \draw[-{Stealth[length=2mm]}, dashed, thick, color=sunamber] (\x.south) -- (\y.north);
+    }
+
+    % Stage Labels above
+    \node[slbl, above=0.14cm of g1a] {1. SENSING \&\\CAMERA SYNC};
+    \node[slbl, above=0.14cm of g1b] {2. PERCEPTION \&\\AUTO-LABELING};
+    \node[slbl, above=0.14cm of g1c] {3. CALIBRATION \&\\3D GEOMETRY};
+    \node[slbl, above=0.14cm of g1d] {4. EDGE COMPUTE \&\\TRANSPORT};
+    \node[slbl, above=0.14cm of g1e] {5. LIVE 3D\\RENDERING \& UX};
+\end{tikzpicture}
+\caption{End-to-end architectural shift between the archived GEN\,1 proof of concept and the modern open-source GEN\,2 paradigm synthesized across Sections~\ref{sec:detection}--\ref{sec:roadmap}.}
+\label{fig:paradigm_shift}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm}@{}}
+\toprule
+\textbf{System Pillar} & \textbf{GEN\,1 Legacy Approach} & \textbf{GEN\,2 Modern Open-Source Paradigm} & \textbf{Section} \\
+\midrule
+Ball Detection \& Auto-Labeling & Hand-labeled YOLOv8n/s; MOG2/HSV; 3-frame linear ghost & NMS-free YOLO/RT-DETR/RF-DETR; TrackNet/WASB/TOTNet/BlurBall; SAM\,2 + Grounding DINO auto-labeling & Sec.~\ref{sec:detection} \\
+Sports MOT, Pose \& Actions & Ball-only; 5-layer CNN jersey OCR; single-frame 7-class YOLO & ByteTrack/BoT-SORT/SportsMOT; PARSeq OCR; RTMPose/ViTPose/VoxelPose; group activity \& rally graphs & Sec.~\ref{sec:sports_mot} \\
+Calibration \& 3D Geometry & Manual 6-pt $1$\,m$^3$ cube PnP; apparent-radius $O(Z^2)$ depth & Automated PnLCalib/TVCalib court registration; multi-view DLT + bundle adjustment; aerodynamic flight ODE; VGGT/MASt3R & Sec.~\ref{sec:geometry} \\
+Capture \& Camera Sync & Unsynchronized rolling-shutter Pi HQ/IMX219 (20--30\,FPS) & Global-shutter CMOS (IMX296 XVS/XTR); IEEE\,1588 PTP/Genlock; software epipolar sync; event cameras & Sec.~\ref{sec:sync} \\
+Edge Compute \& Optimization & Bare Pi\,4/5 CPU ($\sim$20\,FPS @ $640^2$); unoptimized \code{.pt} & Hailo-8/8L, Jetson Orin Nano Super/NX, RK3588; TensorRT/OpenVINO/HailoRT; INT8 PTQ/QAT \& distillation & Sec.~\ref{sec:edge_ai} \\
+Data Rates \& Middleware & Raw RGB24 $\rightarrow$ CPU x264; Docker ROS\,2 DDS; MJPEG/JSON & Hardware zero-copy DMA-BUF/NVMM (DeepStream); Eclipse Zenoh / iceoryx2; WebRTC/SRT/MoQ; ROI compression & Sec.~\ref{sec:transport} \\
+Live 3D Rendering \& Analytics & Static Three.js cube + sphere @ 1.3\,Hz; RViz2 URDF & WebGPU + Three.js native 3DGS/4DGS; Rerun/Foxglove MCAP; SMPL avatars; WebTransport + FlatBuffers; heatmaps & Sec.~\ref{sec:rendering} \\
+\bottomrule
+\end{tabularx}
+\caption{Taxonomy of the literature review mapping each GEN\,1 limitation to modern open-source GEN\,2 pillars.}
+\label{tab:review_roadmap}
+\end{table}
+
+\begin{takeawaybox}[Key Reading Guide for Developers]
+Every technical section (Sections~\ref{sec:detection}--\ref{sec:rendering}) closes with a \textbf{GEN\,1 vs.\ SOTA comparison table} and concrete \textbf{open-source tool recommendations} so that GEN\,2 Phases~2--4 can build directly on actively maintained, permissively licensed repositories rather than obsolete prototypes.
+\end{takeawaybox}

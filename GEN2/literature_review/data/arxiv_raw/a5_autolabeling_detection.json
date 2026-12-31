@@ -1,0 +1,390 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2612.34564v1",
+      "title": "Each Camera Teaches the Other: Cross-Sensor Feature Prediction for Semi-Supervised Visible-Infrared Perception",
+      "pdf_url": "https://arxiv.org/pdf/2612.34564v1",
+      "summary": "Labeling paired visible and infrared images is slow and costly. Semi-supervised learning eases this burden, yet current frameworks learn from unlabeled pairs only through task predictions such as pseudo-labels, and overlook a simple fact: the two images are pixel-aligned views of the same scene. We propose Cross-Sensor Supervision (CroSS), a training-only objective that turns this alignment into a dense, label-free target. At aligned locations, the features of each sensor learn to predict the teacher's features of the other sensor, whether or not a confident pseudo-label exists there. We show that, when the two sensors' noise is independent given the scene, this objective separates into an irreducible sensor-specific term and a term that only the shared scene content can lower. A complementary contrastive term organizes pseudo-labeled regions by class. Added to three semi-supervised frameworks, CroSS improves semantic segmentation on FMB in every setting, by up to 0.87 points of mean intersection-over-union, and object detection on M3FD by 0.86 points of average precision at 50% overlap, with no change to the deployed network.",
+      "published": "2026-12-21T11:27:35Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Prashant Pandey"
+      ]
+    },
+    {
+      "id": "2612.30551v1",
+      "title": "Controllable Synthetic Data for Data-Efficient Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2612.30551v1",
+      "summary": "The performance of object detectors depends on the availability and diversity of representative training data, which are difficult to obtain in complex real-world environments, especially when observations are scarce or environmental configurations are infrequent. We address data scarcity and diversity from a data-centric perspective through a controllable, training-free pipeline for synthetic object-detection augmentation.   The framework combines structured prompt generation, off-the-shelf image synthesis, and open-vocabulary pseudo-labeling to produce annotated synthetic samples. Through configurable attributes such as environment, weather conditions, object category, and quantity, the approach enables controlled diversification of training data without task-specific fine-tuning of the generative or annotation models.   The approach is evaluated across six heterogeneous detection datasets under full-data and low-data regimes and with multiple detector architectures and capacities. Synthetic augmentation improves detection performance in most settings, including a +9.0 pp increase in AP50 on PASCAL VOC and gains of up to +7.2 pp in AP on Vessels \\& Boats, an industrial maritime dataset. The benefits are particularly pronounced when real training data are scarce: on PASCAL VOC with 1,000 real images, augmentation improves AP50 by up to +35.4 pp, and on Vessels \\& Boats one third of the real images plus synthetic data matches the AP of the full real training set.   We further analyze the synthetic-to-real gap in feature space to investigate why synthetic augmentation is beneficial in some domains but less effective in others. The results suggest that synthetic-data utility depends on both its compatibility with the target distribution and the amount of available real data.",
+      "published": "2026-12-18T11:38:08Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jose R. Pe\u00f1a-Seco",
+        "Jonay Su\u00e1rez-Ram\u00edrez",
+        "Adrian Penate-Sanchez",
+        "Nelson Monz\u00f3n"
+      ]
+    },
+    {
+      "id": "2612.32462v1",
+      "title": "Reliability-Aware Foundation-Model Supervision for Label-Efficient Robotic Perception",
+      "pdf_url": "https://arxiv.org/pdf/2612.32462v1",
+      "summary": "Foundation models are pretrained predominantly on RGB imagery available online, and rarely see the sensing conditions autonomous robots and systems encounter in deployment, such as thermal imaging. We investigate whether off-the-shelf foundation models, such as SAM3, Grounded-SAM2, and YOLO-World, can act as effective automatic annotators for task-specific object detectors, reducing the annotation burden. We use these foundation models as pseudo-label teachers within the Plug-and-Play Active Learning (PPAL) framework, which selects the most informative samples for annotation across a series of active-learning rounds. To determine when their pseudo-labels can be trusted, we introduce an agreement-based reliability mechanism that combines teacher confidence with spatial agreement between the foundation-model teacher and the task-specific student's predictions. The results show that teacher-student agreement helps identify reliable pseudo-labels in RGB images. Although filtering and weighting strategies reduce object detection performance, a budget-aware approach combining pseudo-labels with selective ground-truth replacement achieves performance comparable to GT-PPAL while reducing human annotation effort. We additionally evaluate the framework under an RGB-to-thermal maritime domain shift, where foundation-model pseudo-label quality is substantially lower than on RGB imagery, showing that predictions cannot be assumed to generalize reliably across sensing domains. Overall, our findings highlight the potential of foundation-model pseudo-labels to reduce annotation effort, while emphasizing the importance of preserving informative supervision when applying reliability-aware strategies.",
+      "published": "2026-12-15T06:10:49Z",
+      "comment": "8 pages. Accepted at the 8th Robot Learning Workshop: Is Physical AI Going Zero-Shot? at NeurIPS 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mahra Alhosani",
+        "Mateusz Ochal"
+      ]
+    },
+    {
+      "id": "2612.12868v2",
+      "title": "Beyond Teacher Scores: VLM-based External Verification for Sparsely Annotated Oriented Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2612.12868v2",
+      "summary": "Pseudo-labeling is essential for Sparsely Annotated Oriented Object Detection (SAOOD), but selecting reliable pseudo labels remains challenging. Many existing pipelines determine pseudo-label reliability primarily from confidence or consistency signals produced by the teacher detector. However, objects in remote-sensing imagery vary widely in scale and orientation, and their surrounding context is informative. Even high-confidence predictions can therefore contain incorrect orientations or misaligned boxes. We address this limitation by reformulating pseudo-label selection as an external semantic verification problem rather than a detector-internal confidence estimation problem. Specifically, we propose a two-stage external verification framework. We first adapt CLIP into a detector-external verifier using sparse annotations and then integrate it into a teacher-student pipeline for pseudo-label selection. To support oriented object detection, we further introduce a geometry-aware representation that renders the oriented bounding box and angle direction on a context-aware crop. Based on this representation, the verifier jointly assesses class consistency, orientation correctness, and localization plausibility. By decoupling pseudo-label selection from detector confidence, the proposed method provides richer and more reliable pseudo supervision. Experiments show consistent gains across diverse annotation ratios. These results demonstrate the effectiveness of external semantic verification for robust learning in SAOOD.",
+      "published": "2026-12-08T10:12:40Z",
+      "comment": "Accepted to the 41st AAAI Conference on Artificial Intelligence (AAAI-27)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Chanyeong Park",
+        "Dongyoung Kim",
+        "Hyunsun Park",
+        "Joonki Paik"
+      ]
+    },
+    {
+      "id": "2612.08905v1",
+      "title": "SAMTeacher: Student-Conditioned Online Pseudo-Label Regeneration for Weakly Supervised Camouflaged Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2612.08905v1",
+      "summary": "Weakly supervised camouflaged object detection (WSCOD) reduces reliance on dense masks, but point, box, and scribble annotations do not provide both complete object extents and precise boundaries. The Segment Anything Model (SAM) can convert prompts derived from these annotations into dense masks, yet the domain gap with camouflage scenes may make masks generated solely from annotation-derived prompts unreliable. Offline SAM-assisted WSCOD methods generate pseudo-labels before detector training and keep them fixed, leaving the evolving detector's COD-specific spatial evidence unused. Although this evidence could help condition subsequent pseudo-label generation, the student predictions encoding it may contain segmentation errors and are therefore unreliable as direct training targets. We therefore propose SAMTeacher, an online framework centered on Student-Conditioned Online Pseudo-Label Regeneration (SCPR). After a warm-up using only annotation-derived prompts, each iteration first obtains the student logits. A detached copy of these logits is then passed to the frozen SAM as a mask prompt, together with the annotation-derived prompt. The resulting pseudo-label supervises the original logits from the same forward pass, so the student prediction conditions supervision without serving directly as its own target. PEG distills SAM's image embedding into student features, AFE refines uncertainty-aware decoding, and ADVL regularizes the shared student through a PEG-bypassed auxiliary view. SAM and the auxiliary view are removed at inference. Experiments on three WSCOD benchmarks demonstrate strong performance under point, box, and scribble supervision.",
+      "published": "2026-12-05T13:51:00Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xinglin Han",
+        "Qing Zhang",
+        "Luyang Tian",
+        "Jiayun Wu"
+      ]
+    },
+    {
+      "id": "2612.19127v1",
+      "title": "Solar Radio Burst Detection Based on Multi-Prototype Guided Semi-Supervised DETR",
+      "pdf_url": "https://arxiv.org/pdf/2612.19127v1",
+      "summary": "Real-time detection of solar radio bursts (SRBs) is essential for solar physics research and space weather warning. Labeling spectra from solar radio spectrometers requires domain expertise in astronomy, as burst events exhibit large scale variations, weak signatures, complex noise, and a long-tailed distribution. Current fully supervised models require extensive manual annotation. Semi-supervised models require only limited annotations and are more suitable for this application. But existing semi-supervised object detection (SSOD) frameworks for SRB detection still exhibit insufficient detection accuracy and unstable training.In this paper, we propose a multi-prototype-guided SSOD transformer for SRB detection (Multi-Prototype Guided Semi-Supervised Detection Transformer for Solar Radio Burst, MGSDETR4SRB). It aims to reduce label dependence through multi-dimensional prototype-guided pseudo-label filtering, improving supervision for tail classes and low-quality samples. We design structure-guided prototype consistency learning and uncertainty-based consistency learning, suppress noise propagation, and enhance the recognition accuracy of weak-signal bursts and multi-scale bursts. The model exhibits stable training and achieves high-precision detection of Type II, Type III, Type III s, Type IV, and Type V bursts. Experimental results show that the $mAP_{50}$ of the proposed model reaches 87.9\\%, and the recall increases from 83.3\\% to 91.7\\%. In particular, the detection performance is significantly improved for the tail class Type IV as well as for Type III and Type III s bursts, which are easily confused with noise. The proposed method achieves high-precision SRB detection, providing a useful reference for other astronomical information processing tasks with limited annotated data.",
+      "published": "2026-12-05T12:13:18Z",
+      "comment": "32 pages, 12 figures",
+      "primary_category": "cs.CV",
+      "doi": "10.1007/s11207-026-02786-z",
+      "authors": [
+        "Qiao Cheng",
+        "Hao Zhou",
+        "Hao Wu",
+        "Liang Dong",
+        "Guowu Yuan"
+      ]
+    },
+    {
+      "id": "2612.05262v2",
+      "title": "HieraJEPA: Hierarchical Masked Latent Prediction for Domain-Adaptive Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2612.05262v2",
+      "summary": "Domain-adaptive object detection (DAOD) transfers knowledge from labeled source images to an unlabeled target domain. Pseudo-labels and masked task consistency constrain a detector's outputs without explicitly requiring it to predict latent features throughout its feature hierarchy. To complement these constraints, we introduce HieraJEPA, a hierarchical masked latent prediction approach for DAOD. Separate predictors estimate unmasked exponential moving average (EMA) teacher representations from masked target views at four backbone stages with different spatial resolutions. We then complement fixed-labeler supervision with a teacher-guided sparse detection consistency term, jointly supervising context representations at object and feature levels. Across three benchmarks covering six adaptation settings, HieraJEPA achieves a mean average precision (mAP) of 59.8% on Cityscapes to Foggy Cityscapes and 52.4% on BDD100K Day to Night, and matches or exceeds the strongest compared result in five settings, including three of the four ACDC conditions. Ablations with and without sparse consistency show gains from JEPA. Under matched detection supervision, hierarchical prediction achieves 0.5 to 1.2 points higher mAP than final-stage prediction across all settings.",
+      "published": "2026-12-03T08:46:46Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shuchen Du",
+        "Vlad Hosu",
+        "Jiacheng Li",
+        "Beril Besbinar",
+        "Feiran Li",
+        "Daisuke Iso"
+      ]
+    },
+    {
+      "id": "2612.02039v1",
+      "title": "Point2RBox++: Revisiting Point-Supervised Oriented Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2612.02039v1",
+      "summary": "Driven by the growing need for oriented object detection (OOD), learning from point annotations under a weakly-supervised framework has emerged as a promising alternative to costly and laborious manual labeling. However, due to the absence of angle and scale information inherent to point supervision, existing methods still underperform relative to fully supervised detectors by a substantial margin, which impedes their deployment in real-world applications. Through a thorough and systematic rethinking of point supervision, this paper addresses these challenges from multiple complementary perspectives. From a network architecture perspective, it resolves the label assignment issue arising from the incompatibility between point supervision and FPN layers. From a self-supervision standpoint, it learns angle and scale information without explicit supervisory signals. From a pseudo-labeling viewpoint, it establishes a comprehensive pipeline spanning construction, selection, and utilization, thereby formulating robust supervision tasks. Building upon these components, we present a series of point-supervised oriented object detection frameworks, namely Point2RBox-v2, Point2RBox-v3, and Point2RBox++, each of which progressively enhances the previous one. Collectively, these frameworks are both effective and robust, significantly narrowing the performance gap with fully supervised methods across diverse benchmark datasets.",
+      "published": "2026-12-01T15:32:34Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xue Yang",
+        "Teng Zhang",
+        "Ziqian Fan",
+        "Mingxin Liu",
+        "Peiyuan Zhang",
+        "Fengxiang Wang",
+        "Yue Zhou",
+        "Yi Yu",
+        "Zhihang Zhong",
+        "Zhirui Wang",
+        "Tao Fang",
+        "Yansheng Li"
+      ]
+    },
+    {
+      "id": "2611.32518v1",
+      "title": "HS-OVSeg: Multi-Granularity Open-Vocabulary Semantic Segmentation in Remote Sensing via Heterogeneous Supervision",
+      "pdf_url": "https://arxiv.org/pdf/2611.32518v1",
+      "summary": "Open-vocabulary semantic segmentation (OVSS) enables flexible, text-driven mapping of remote sensing (RS) imagery beyond predefined categories. Despite advances in segmentation foundation models, RS-OVSS remains constrained by the scarcity of large-scale, semantically diverse datasets with accurate pixel-level annotations. Meanwhile, existing RS datasets contain abundant scene- and object-level annotations that offer valuable semantic information but lack precise pixel-wise supervision. To exploit these complementary sources, we propose HS-OVSeg, a unified training framework that integrates heterogeneous scene-, object-, and pixel-level supervision for RS-OVSS. Specifically, we generate pixel-wise pseudo-labels using SAM3, conditioned on scene-level class names and object-level class names with bounding boxes. Combined with ground-truth semantic masks, these pseudo-labels enable joint training across all three annotation granularities through LoRA-based fine-tuning of SAM3. Our unified training spans 20 RS datasets, including 3 scene classification, 4 object detection, and 13 semantic segmentation datasets, with 1,000 images from the 7 classification and detection datasets manually annotated for pixel-level evaluation. HS-OVSeg substantially outperforms existing RS-OVSS models across both the 20 training-source and 5 held-out datasets, demonstrating strong multi-granularity segmentation capabilities under heterogeneous supervision. The code will be publicly available upon publication.",
+      "published": "2026-11-24T12:45:09Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wei Huang",
+        "Chenying Liu",
+        "Xudong Kang",
+        "Xiao Xiang Zhu"
+      ]
+    },
+    {
+      "id": "2611.21223v1",
+      "title": "Oriented Semi-DETR for Semi-Supervised Aerial Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2611.21223v1",
+      "summary": "Semi-supervised object detection has recently been extended to DETR, where oriented boxes introduce an ambiguity that does not arise for axis-aligned boxes: the map from parameters to rectangles is two-to-one, since $(c_x,c_y,w,h,\u03b8)$ and $(c_x,c_y,h,w,\u03b8+\u03c0/2)$ denote the same rotated rectangle. Losses and matching costs are computed from the parameters, so two boxes that coincide in space can be far apart in the metric that drives training. A correctly localized student box is then penalized by the regression loss, and the inflated matching cost leads the Gaussian mixture model (GMM) filter to discard it. We propose Oriented Semi-DETR, which removes this ambiguity wherever a pseudo box enters training. Swap-aligned Target Selection regresses towards the encoding closer to the student prediction. A Swap-invariant Reliability Cost minimizes over the two encodings inside the matching cost, so the filter decides on geometry alone. Swap-aware Pseudo-label Denoising starts denoising earlier, ramps its loss weight linearly, and weights each query by the teacher score and encoding margin. All three are parameter-free and require no additional forward pass. Across all label ratios of DOTA-v2.0, Oriented Semi-DETR outperforms DETR-based supervised and semi-supervised baselines, with the largest gains at the strict IoU threshold.",
+      "published": "2026-11-16T15:09:55Z",
+      "comment": "Submitted to ICASSP 2027",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yuqiu Li",
+        "Jian Xue",
+        "Fan Li",
+        "Ke Lu"
+      ]
+    },
+    {
+      "id": "2611.09170v1",
+      "title": "FIND: Frequency Invariance Disentanglement for Test-Time Adaptation in LiDAR 3D Detection",
+      "pdf_url": "https://arxiv.org/pdf/2611.09170v1",
+      "summary": "LiDAR-based 3D Object Detection (L3OD) is a fundamental 3D perception task, yet its performance is often compromised by domain shifts arising from diverse sensor configurations and environmental conditions. Existing Test-Time Adaptation (TTA) methods primarily leverage self-supervision in the spatial domain, yet they frequently confound semantic content with domain style due to the sparse, non-Euclidean nature of point clouds. To overcome this limitation, we propose FIND (Frequency INvariance Disentanglement), a novel TTA framework that precisely disentangles domain-invariant content from domain-specific interference within the frequency domain. Our methodology utilizes B-Spline fitting to construct locally adaptive filters integrated into a dual-stream architecture: an Invariant Stream extracts robust features to guide pseudo-labeling, while a Specific Stream enforces consistency against domain perturbations. By combining invariance-driven alignment with stability-guided regularization, our approach dynamically extracts robust domain-invariant features while suppressing domain-specific interference. Extensive experiments on cross-dataset adaptation and robust corruption benchmarks demonstrate that FIND significantly outperforms state-of-the-art methods. The source code is publicly available at https://github.com/llldx03/FIND.",
+      "published": "2026-11-06T08:51:47Z",
+      "comment": "Accepted at NeurIPS 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Dongxiao Li",
+        "Zixuan Hu",
+        "Ling-Yu Duan"
+      ]
+    },
+    {
+      "id": "2610.29788v2",
+      "title": "Open-Vocabulary Models and Label Propagation for Uncertainty-aware Pseudo-Labeling of Object Detection Datasets",
+      "pdf_url": "https://arxiv.org/pdf/2610.29788v2",
+      "summary": "Object detection models rely on large-scale annotated datasets that require substantial manual annotation effort. The labeling costs further increase when annotation uncertainty is captured through soft labels, as multiple annotations must be collected for each object. We address this challenge by introducing a semi-supervised framework for the uncertainty-aware annotation of object detection datasets. Our approach leverages open-vocabulary object detectors to generate region proposals and semantically meaningful object representations. Based on these representations, we construct an object-level similarity graph and propagate probabilistic label information. Our framework assigns soft labels to previously unlabeled objects, quantifying both aleatoric and epistemic uncertainty. We evaluate our method on four object detection benchmarks with soft-label annotations and demonstrate that high-quality annotations can be obtained with only a small fraction of manually labeled objects. Furthermore, we show that detectors trained on semi-automatically annotated data achieve performance comparable to models trained on fully manually annotated data. We achieve state-of-the-art downstream detection performance for the task of semi-supervised object detection on the COCO dataset, with 40.5% AP virtually matching the performance of the model trained on fully manually constructed data (40.9%) at only 1% of labeling costs. These results highlight the potential of open-vocabulary models and graph-based label propagation for efficient, accurate and uncertainty-aware pseudo-labeling.",
+      "published": "2026-10-21T14:15:35Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jonathan Klees",
+        "Timo Heller",
+        "Matthias Rottmann"
+      ]
+    },
+    {
+      "id": "2610.29618v1",
+      "title": "FogTTA: Online Test-Time Adaptation for Robust Transformer-based Object Detection in Foggy Weather",
+      "pdf_url": "https://arxiv.org/pdf/2610.29618v1",
+      "summary": "Object detection models for autonomous driving commonly experience substantial performance drops when deployed under adverse weather due to the domain shift between training data and real-world operating conditions. This degradation is especially evident when models trained on clear-weather images encounter foggy environments with reduced visibility and contrast. To address this challenge, we introduce FogTTA, an online test-time adaptation framework designed to improve the robustness of Transformer-based object detectors in fog. Using RF-DETR as the underlying object detector, FogTTA enables real-time adaptation to the streaming target domain without requiring source data or retraining. The framework follows a teacher-student design, where the deployed model serves as the teacher and generates pseudo labels from weakly augmented target inputs. These predictions are subsequently refined through non-maximum suppression and confidence filtering. The student model then learns from strongly augmented target sample using the Varifocal loss to mitigate pseudo-label noise. The teacher is updated via exponential moving averaging to ensure stable and continuous adaptation. Experiments show that FogTTA outperforms prior baselines, delivering improved detection accuracy and stability while maintaining real-time performance.",
+      "published": "2026-10-21T11:57:36Z",
+      "comment": "Published in Proceedings of the 39th Canadian Conference on Artificial Intelligence (Canadian AI 2026), PMLR 318:13-24. Available at https://proceedings.mlr.press/v318/abedi26a.html",
+      "primary_category": "cs.CV",
+      "journal_ref": "Proceedings of the 39th Canadian Conference on Artificial Intelligence, PMLR 318:13-24, 2026",
+      "authors": [
+        "Ali Abedi",
+        "Q. M. Jonathan Wu",
+        "Ning Zhang",
+        "Shiqi Tian"
+      ]
+    },
+    {
+      "id": "2609.18511v1",
+      "title": "Learning from Distributed Eyes: Leveraging Collaborative Perception for Automated Model Adaptation",
+      "pdf_url": "https://arxiv.org/pdf/2609.18511v1",
+      "summary": "In autonomous driving, perception models often struggle to generalize to new environments due to domain shifts. While unsupervised model adaptation offers a feasible solution without labor-intensive manual labeling, existing methods that rely solely on the ego-vehicle's data often lead to inferior pseudo-labeling performance. To address this critical issue, we propose LDE, Learning from Distributed ``Eyes\", a novel framework that transforms collaborative perception (CP) into a source of high-quality supervision for model adaptation. This pseudo-labeling approach is hyperparameter-insensitive and relatively reliable, assuming CP often outperforms single-agent's perception. However, naively implementing this approach encounters (1) the communication bottleneck of sharing rich features under time and bandwidth constraints, (2) the view discrepancy between the CP view and the learner's Field of View (FoV), and (3) the unreliability even in CP-generated labels. To address these issues, we design an adaptation-oriented feature sharing mechanism that selectively transmits the most critical information for adaptation, an FoV filtering method that meticulously eliminates mismatched labels, and a curriculum learning strategy to progressively exploit pseudo labels. Extensive experiments on 3D object detection tasks demonstrate that LDE consistently outperforms both the pre-trained models and state-of-the-art unsupervised adaptation methods.",
+      "published": "2026-09-16T11:44:26Z",
+      "comment": "9 pages, 3 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yanan Ma",
+        "Yihang Tao",
+        "Zhengru Fang",
+        "Zihan Fang",
+        "Yiqin Deng",
+        "Xianhao Chen",
+        "Yuguang Fang"
+      ]
+    },
+    {
+      "id": "2609.18124v1",
+      "title": "Aligned Consensus Teaching for Label-Efficient Oriented Object Detection in Weakly-Aligned Visible-Infrared Imagery",
+      "pdf_url": "https://arxiv.org/pdf/2609.18124v1",
+      "summary": "Visible-infrared object detection (VIOD) detects objects with oriented bounding boxes from paired visible and infrared images. Existing methods depend on costly dual-modality annotations. Semi-supervised learning can reduce this burden, but extending it from single-modal detection to VIOD is challenging. In the practical image-pair-level setting considered here, only a few pairs are labeled in both modalities, while the rest are completely unlabeled. This limited supervision creates three challenges: (i) too few labeled boxes for robust cross-modal alignment; (ii) pseudo-label errors caused by branch-wise misses accumulate during self-training; and (iii) tail-class annotations become critically scarce as the labeling budget decreases. We propose Aligned Consensus Teacher (ACT) for label-efficient VIOD in this setting. Its Cycle-Consistent Region Alignment (CRA) combines cycle consistency and sparse anchors with reliability-weighted regional matching. Cross-Modal Consensus Mean-Teacher (CMC-MT) forms consensus pseudo labels under pair-preserving views to recover branch-wise misses and supervise unlabeled pairs. Text-Guided Cross-Modal Instance Augmentation (TG-CMIA) uses a vision-language scene prior to compose tail-class instance pairs while preserving RGB--IR offsets. To the best of our knowledge, ACT is the first framework to study semi-supervised VIOD under this image-pair-level setting. Experiments on DroneVehicle and VEDAI show consistent gains across annotation ratios. With 10\\% labeled pairs on DroneVehicle, ACT reaches 94.3\\% of the mAP obtained by the same detector under full supervision. Code and models will be available on GitHub to facilitate future work.",
+      "published": "2026-09-16T04:59:37Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qi Ming",
+        "Xiaxin Yuan",
+        "Jiahuan Zhou",
+        "Jiangmeng Li",
+        "Xudong Zhao",
+        "Zhanchao Huang",
+        "Juan Fang",
+        "Shaoguang Huang",
+        "Aleksandra Pizurica"
+      ]
+    },
+    {
+      "id": "2609.04348v2",
+      "title": "Object Concepts Emerge from Motion",
+      "pdf_url": "https://arxiv.org/pdf/2609.04348v2",
+      "summary": "Object-centric visual representations are important for physical-world perception, but existing visual pretraining methods often capture semantic categories without preserving the identity and coherence of individual instances. We present a biologically inspired framework that learns object-centric representations for single images from raw videos. Our approach uses motion boundaries as a source of object-level grouping: off-the-shelf optical flow and clustering produce pseudo-instance masks, which supervise a single-image encoder with pixel-level pairwise metric learning. The framework requires neither human annotations nor camera calibration. We first obtain 195 million pseudo-labeled frames from 7,163 hours of driving and web videos, then expand the supervision to 421 million frames with Motion-Verified Self-Training, which combines model proposals with motion evidence. We train encoders up to Swin-H and distill the learned representations into a family of Swin backbones. Across monocular depth estimation, 3D object detection, 3D occupancy prediction, and end-to-end planning, the resulting models achieve competitive or superior performance relative to supervised and self-supervised pretraining baselines, with particularly strong transfer on geometry- and instance-sensitive tasks. These results show that motion-derived supervision can teach static image encoders to represent visual instances, providing a complementary direction for scalable visual pretraining.",
+      "published": "2026-09-03T18:11:53Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Boshi Li",
+        "Xiaohui Wang",
+        "Xiaoyang Wu",
+        "Zhichao Li",
+        "Ya Yang",
+        "Naiyan Wang"
+      ]
+    },
+    {
+      "id": "2608.20916v1",
+      "title": "Semantically Compatible Knowledge Distillation for Cross-Domain Object Detection with Vision Foundation Models",
+      "pdf_url": "https://arxiv.org/pdf/2608.20916v1",
+      "summary": "Vision foundation models (VFMs) offer strong generalization capabilities for domain-adaptive object detection (DAOD). However, existing VFM-based methods overlook the spatial-scale discrepancy between teacher and student feature maps, resulting in semantic incompatibility that weakens both feature alignment and pseudo-label learning. Moreover, domain shift can cause source-trained VFM teachers to miss target-domain objects, limiting the quality of their pseudo-labels. To address these issues, we propose the Semantic Localization-Enhanced Teacher (SLE-T), a semantically compatible knowledge-distillation framework built around a lightweight SLE Adapter for DINOv2. SLE Adapter injects pretrained local-texture priors into DINOv2 to improve cross-domain recognition and reformulates its features into dense representations that are spatially and semantically compatible with the student detector. SLE-T transfers the resulting teacher knowledge through either pseudo-label learning or feature alignment. We instantiate SLE-T with DINOv2-B and DINOv2-L (the ViT-B and ViT-L variants) and compare them with the larger DINOv2-G teacher. Extensive experiments on three DAOD benchmarks demonstrate that our method achieves state-of-the-art performance, and ablation studies confirm the importance of teacher-student semantic compatibility. Notably, SLE-T with DINOv2-B produces competitive or superior pseudo-labels using approximately one-quarter of the training time of DINOv2-G and substantially less GPU memory, demonstrating efficient VFM knowledge transfer under limited computational resources.",
+      "published": "2026-08-21T09:36:02Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qifeng Zhang",
+        "Ting Xiang",
+        "Zeyuan Bai",
+        "Changjian Chen"
+      ]
+    },
+    {
+      "id": "2608.16632v1",
+      "title": "DRAFE: Domain-Robust Asymmetric Fusion of Heterogeneous Detection Transformers for Cross-City Fine-Grained Traffic Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2608.16632v1",
+      "summary": "Deep learning-based object detectors are fundamental to intelligent transportation systems, enabling traffic monitoring, vehicle analytics, and infrastructure management. However, achieving both fine-grained vehicle recognition and robust cross-city domain generalization remains challenging. We present the Domain-Robust Asymmetric Fusion Ensemble (DRAFE), which combines independently trained LW-DETR and RF-DETR detectors for cross-city fine-grained traffic object detection. DRAFE employs a two-stage training strategy that first pretrains complementary detectors on diverse public traffic datasets using pseudo-label expansion and human-in-the-loop annotation refinement, producing a curated corpus of 6,049 images and 203,619 annotations, before challenge-compliant fine-tuning on the Project Hafnia Track 6 dataset. At inference, DRAFE applies anchor-conditioned class-consistent matching, reliability-weighted coordinate fusion, agreement-aware confidence recalibration, and complementary hypothesis recovery. On AI City Challenge 2026 Track 6, DRAFE achieves 0.4022 mAP, ranks sixth among 25 participating teams, and improves by 0.0553 mAP over a preliminary ensemble evaluated under identical benchmark conditions.",
+      "published": "2026-08-17T14:32:03Z",
+      "comment": "17 pages, 2 figures, 6 tables. Code available at: https://github.com/dyagbobli/VisionOps-Trainer",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Divine Yao Agbobli",
+        "Geoffery Eyram Agorku",
+        "Israel Afriyie",
+        "Kwadwo Amankwah-Nkyi",
+        "Marvin Osei-Kuffour",
+        "Richmond Owusu Duah",
+        "Bright Seglah",
+        "Kelvin Asamoah Terkper",
+        "Kwabena Amoako Adjei"
+      ]
+    },
+    {
+      "id": "2608.14142v1",
+      "title": "PISA: A Pseudo-Individual Source-Domain Feature Adaptation Framework for Test-Time Open-Vocabulary Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2608.14142v1",
+      "summary": "Open-vocabulary object detection test-time adaptation (OVOD-TTA) aims to address the performance degradation that pre-trained base models suffer when encountering image-domain shifts. Existing source-free OVOD-TTA methods rely either on refined test-time information for re-scoring or on pseudo-labels for self-training, leading to significant accuracy degradation when initial predictions are poor. Meanwhile, most conventional source-domain estimation methods recover abstract, sparse representations suitable for the classification task, but fail to capture the dense, concrete features required for detection. To address these issues, we propose PISA, a novel source-free OVOD-TTA method that can be seamlessly integrated into open-vocabulary visual backbones. The core components of our method are the Corruption-Invariant Feature Extractor (CIFE), the Feature Alignment Module (FAM), and a multi-scale alignment framework (BAA). To capture detection-suitable features, we develop CIFE to exploit the invariance of CLIP's visual features across corrupted images, ensuring robustness against various corruptions. We further develop FAM and BAA for the pre-training and adaptation to transform the corruption-invariant features into pseudo-individual source-domain features that are close to the original source-domain features. In this way, dense and concrete pseudo-individual source-domain features are used for supervision instead of unreliable pseudo-label signals. Experiments on the corrupted VOC-C, COCO-C, and LVIS-C benchmarks across three base models demonstrate that PISA substantially improves both the localization precision and the category recognition accuracy of the original models. Notably, PISA achieves state-of-the-art performance without requiring access to source-domain data, surpassing existing methods by 3.92% in AP@50% on COCO-C.",
+      "published": "2026-08-14T09:47:44Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ziyan He",
+        "Xiongtai Yang",
+        "Tao Wang"
+      ]
+    },
+    {
+      "id": "2608.09147v2",
+      "title": "RefineAny3D: Depth Refinement as Semantic Alignment for Monocular 3D Detection",
+      "pdf_url": "https://arxiv.org/pdf/2608.09147v2",
+      "summary": "Monocular 3D object detection spans two regimes: closed-set detectors operating within a fixed category vocabulary, and open-vocabulary detectors that localize arbitrary categories by leveraging depth foundation models for 3D geometry. We find that current depth foundation models, despite their strong zero-shot generalization, lack the object-level precision 3D detection demands: substituting a state-of-the-art depth foundation model for a strong detector's predicted depth degrades accuracy. Rather than pushing detectors or depth models to be more accurate end-to-end, we treat object-level depth refinement as a stand-alone task and present RefineAny3D, a vision-language model that corrects depth without ever predicting a numerical value. Our key insight is that depth error has a direct visual signature in image space: when projected onto the image, a correctly placed box tightly encloses the object, while a too-far box projects too small and a too-close box projects too large. Depth refinement thus reduces to a visual alignment problem rather than a metric regression problem, which we instantiate by extending the VLM's vocabulary with action tokens that replace numerical depth output with categorical decisions, and by supervising the model on a large-scale chain-of-thought dataset that grounds each decision in explicit visual evidence. Applied as a single post-hoc step, RefineAny3D delivers consistent gains across closed-set detectors, open-vocabulary detectors, and 3D auto-labeling tools, and generalizes to novel categories, scenes, and cameras without retraining. Code is available at https://github.com/alanzhangcs/RefineAny3D.",
+      "published": "2026-08-10T05:50:37Z",
+      "comment": "Accepted to NeurIPS 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhihao Zhang",
+        "Gengwei Zhang",
+        "Tianlong Chen",
+        "Xiaoming Liu"
+      ]
+    },
+    {
+      "id": "2607.18700v1",
+      "title": "Decoupled Pipeline with Proposal Reranking and Score Fusion for Positive-Unlabeled Marine Species Detection",
+      "pdf_url": "https://arxiv.org/pdf/2607.18700v1",
+      "summary": "The FathomNetCLEF 2026 competition combines underwater object detection and fine-grained marine species classification under a positive-unlabeled evaluation setting. The provided training labels are sparse, while the hidden test set is out-of-distribution relative to the training imagery, creating both annotation incompleteness and source-shift challenges. We describe DS@GT ARC's multi-stage system developed for this setting while keeping model training restricted to the data provided by the competition. The final private-leaderboard model uses a frozen Megalodon YOLOv8x detector as a class-agnostic proposal generator, combines global and tiled inference with tile-edge filtering, classifies expanded proposal crops with a LoRA-finetuned DINOv3 ViT-H classifier, and ranks predictions using weighted geometric fusion of detector and classifier confidence. This system placed 12th out of 102 teams. A closely related variant added a locally trained TTN-inspired validity head as a light reranking signal, improving public-leaderboard and proxy-evaluation performance but slightly reducing private-leaderboard performance. Across experiments, the strongest lesson was that train-derived validation and detector-only metrics were not reliable enough for model selection. Instead, we used proxy datasets only for validation and comparison, and combined those signals with leaderboard feedback and targeted ablations. These experiments showed that reserving proposal recall, avoiding over-aggressive filtering, and improving downstream ranking were more effective than fine-tuning the detector or directly training on noisy pseudo-labels. Code: https://github.com/dsgt-arc/fathomnetclef-2026.",
+      "published": "2026-07-21T04:35:47Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Robert James Brock",
+        "Sebastian Maximilian Krupa",
+        "Jason Kahei Tam"
+      ]
+    },
+    {
+      "id": "2607.14560v1",
+      "title": "Breaking the Model Forgetting Cycle in Long-Incremental 3D Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2607.14560v1",
+      "summary": "Incremental 3D object detection requires a detector to learn novel object classes while remembering previously learned ones over sequentially arriving data. Previous methods, primarily based on pseudo-labeling, perform reasonably in short-incremental stages but still suffer from severe model forgetting when dealing with long-incremental sequences. We investigate this failure and reveal a detrimental self-reinforcing cycle: data distribution shift of novel classes causes model forgetting on old classes, which further produces accumulated error in pseudo-labeling that exacerbates model degradation. To address this issue, we draw inspiration from the human learning process and propose the \\emph{Learning-Dynamics-driven Memory and Review} (LDMR) framework. LDMR monitors per-class detection quality at periodic training checkpoints and uses these learning-dynamics signals to drive two innovative mechanisms, namely (i) human-like intra-stage review that divides each incremental stage into multiple sub-stages' training and concentrates on remembering the most-forgotten objects, and (ii) scene-aware cross-stage memory evolution that evolves a memory bank to transfer knowledge between two consecutive stages by jointly considering scene learnability and diversity. Extensive experiments across multiple long-incremental protocols on indoor benchmarks SUN RGB-D and ScanNetV2 show that LDMR substantially mitigates the model forgetting and outperforms all baselines by a clear margin. Code is available at https://github.com/qianpeisheng/LDMR.",
+      "published": "2026-07-16T04:39:35Z",
+      "comment": "ECCV 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Peisheng Qian",
+        "Jie Xu",
+        "Xulei Yang",
+        "Na Zhao"
+      ]
+    },
+    {
+      "id": "2606.31834v1",
+      "title": "Real-Time Source-Free Object Detection",
+      "pdf_url": "https://arxiv.org/pdf/2606.31834v1",
+      "summary": "Real-world detectors for autonomous driving, surveillance, and robotics must handle domain-shifts under strict latency and memory constraints, yet existing source-free object detection (SFOD) methods rely on heavyweight architectures that prioritize accuracy alone. We show this trade-off is unnecessary: building on YOLOv10, an NMS-free dual-head detector, we achieve state-of-the-art adaptation accuracy while being faster and more compact. We observe that directly applying vanilla mean-teacher self-training to dual-head detectors leads to suboptimal adaptation performance due to two key factors. First, simple pseudo-label generation strategies, such as using a single head or directly combining high-confidence predictions from both heads, yield suboptimal supervision under domain-shift. We propose DHF (Dual-Head Pseudo-Label Fusion) which selectively admits one-to-one (O2O) and one-to-many (O2M) head predictions, preserving precision and recovering missed objects. Second, we observe domain-shift collapses multi-scale feature discriminability. We propose the use of our MARD (Multi-scale Adaptive Representation Diversification) loss which mitigates this by enforcing detection-aware variance and covariance constraints on multi-scale feature maps. Both modules are training-time only, leaving inference unchanged. Across domain-shift benchmarks, our method, RT-SFOD yields 1.4 to 3.5\\% mAP gains, 1.3$\\times$ higher throughput, with $\\sim$2$\\times$ fewer parameters than prior state-of-the-art SFOD methods, thus advancing the Pareto frontier of the speed-accuracy-model size trade-off. We report main results with YOLOv10, and demonstrate generalizability with additional YOLO- and DETR-based dual-head detectors. Code is available here: https://github.com/Sairam13001/RT-SFOD/",
+      "published": "2026-06-30T15:38:56Z",
+      "comment": "Accepted to ECCV 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sairam VCR",
+        "Varun Gopal",
+        "Poornima Jain",
+        "Vineeth N Balasubramanian",
+        "Muhammad Haris Khan"
+      ]
+    },
+    {
+      "id": "2606.31373v1",
+      "title": "Domain Adaptive Object Detection via Dual-Stream Bilevel-Cycle Optimization",
+      "pdf_url": "https://arxiv.org/pdf/2606.31373v1",
+      "summary": "Cycle self-training (CST) breaks the shared classifier assumption of the standard self-training framework, which is effective for unsupervised domain adaptation and exploits unlabeled target data by training with target pseudo-labels. CST introduces a target classifier and employs an inner-outer loop updating strategy, addressing the issue of unreliable pseudo-labels and enabling pseudo-labels to generalize across domains. Despite its success in image classification, extending CST to object detection faces three main challenges. First, the upper bound of CST in object detection is constrained by three types of unreliable pseudo-labels, such as classification error alone, localization error alone, and their combination. Second, since object detection involves detecting multiple target objects, directly applying CST leads to training insta bility. Third, a wider numerical range of regression coordinates leads to exploding losses. To this end, we apply CST to both classification and regression and propose the Dual-Stream Bilevel-Cycle Optimization framework. Specifically, we construct CST upon Mean Teacher to prevent training instability and use extra normalization to map the regression bounding box into a standardized space, effectively addressing exploding losses. Also, we provide a theoretical derivation of the regression bound. Extensive experiments across four cross domain standard scenarios demonstrate that our framework achieves considerable results.",
+      "published": "2026-06-30T09:05:30Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yannan Chen",
+        "Wei Wang",
+        "Wenqiang Wang",
+        "Ruoyu Chen",
+        "Jiancheng Wang",
+        "Mingbo Yang",
+        "Yaowei Wang",
+        "Xiaochun Cao"
+      ]
+    },
+    {
+      "id": "2606.30875v1",
+      "title": "The Label Imitation Game: Turing Test Network for Zero-Shot Pseudo-Label Pruning",
+      "pdf_url": "https://arxiv.org/pdf/2606.30875v1",
+      "summary": "Foundation model pseudo-labeling - labeling data strictly via zero-shot inference - enables massive scale, but performance is undermined by hallucinations that evade standard thresholds. To eliminate these errors, we introduce the Turing-inspired Label Imitation Game (LIG), a framework that formalizes pseudo-label pruning as an adversarial interrogation. Rather than filtering labels via isolated thresholds, we use the LIG to train a Turing Test Network (TTN), a task-agnostic \"judge\" that evaluates candidate pseudo-labels within a dataset-wide context. Experiments across four diverse datasets demonstrate the TTN's robustness, consistently enhancing label accuracy for three state-of-the-art vision-language models without costly supervision or retraining. Crucially, we demonstrate that learned semantic-contextual logic is a robust alternative to spatial-geometric verification, enabling a unique zero-shot task transfer capability - a TTN trained strictly on image classification datasets can effectively prune complex object detection pseudo-labels. This pruning yields F1-score gains of 28% for the worst-performing baseline categories and 44% with task-specific fine-tuning. Significantly, we also observe Category Revival, where the TTN pruning \"detoxifies\" the training signal for downstream models and enables them to recover from zero recall on transfer-vulnerable classes. The pre-trained TTN models and code are available at https://github.com/voxel51/ttn.",
+      "published": "2026-06-29T20:06:58Z",
+      "comment": "ECCV 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Brent A. Griffin",
+        "Jason J. Corso"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+\section{Interface Control Definitions (ICD-01 through ICD-06)}
+\label{sec:icds}
+
+Freezing interface contracts before writing subsystem implementations is the single highest-leverage systems engineering practice in SUNSPOT GEN~2. All coordinates use the FIVB right-handed Z-up world frame in meters (Document~A Section~1.2), all timestamps use nanoseconds since the synchronized UTC epoch (\code{int64}), and every schema carries a \code{schema\_version: uint16} header to prevent silent incompatibility.
+
+\subsection{Summary of System Interfaces}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ICD ID} & \textbf{Interface Name} & \textbf{Transport} & \textbf{Rate / Size} & \textbf{Producer $\to$ Consumer} \\
+\midrule
+\textbf{ICD-01} & Sync Pulse \& Seq Beacon & RF FSK / PTP / UART & 10\,Hz / 60\,Hz, 16\,B & Hub Sync Master $\to$ Pod RP2040 $\to$ Pi~5 \\
+\textbf{ICD-02} & \code{PodFrameObservation} & Zenoh FlatBuffers & 60\,Hz, $\sim$100\,B/ent & Smart Pod $\to$ Hub Fusion Engine \\
+\textbf{ICD-03} & \code{AudioEvent} & iceoryx2 / MCAP & Event, 48\,B & Hub Audio DSP $\to$ FIVB FSM \& UI \\
+\textbf{ICD-04} & \code{LiveCourtState} \& Override & WebTransport QUIC & 60\,Hz, $\sim$680\,B & Hub $\leftrightarrow$ Tablet WebGPU Client \\
+\textbf{ICD-05} & \code{.sunspot} Bundle Spec & MCAP + MKV + JSON & Post-match archive & Hub Archive Tool $\to$ Home RTX Studio \\
+\textbf{ICD-06} & Replay Assets (Pass 1/2) & Binary + SPZ/SOG & Per-rally chunk & Home RTX Studio $\to$ WebGPU Replay UI \\
+\bottomrule
+\end{tabularx}
+\caption{Master registry of frozen SUNSPOT GEN 2 interface contracts.}
+\label{tab:icd_registry}
+\end{table}
+
+\subsection{Detailed Field Contracts}
+
+\subsubsection{ICD-01: Hardware Sync Beacon and Frame Sequence Latch}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Units} & \textbf{Semantics} \\
+\midrule
+\code{magic} & \code{uint16} & -- & Fixed header \code{0x5350} ("SP") validating packet framing. \\
+\code{sync\_mode} & \code{uint8} & enum & \code{0=HOLDOVER}, \code{1=RF\_FSK}, \code{2=PTP\_LOCKED}. \\
+\code{sync\_seq\_id} & \code{uint32} & counter & Strictly monotonic frame index incremented on every 60\,Hz falling edge. \\
+\code{epoch\_ns} & \code{int64} & ns & Disciplined mid-exposure UTC epoch timestamp (monotonic across rollover). \\
+\code{exp\_us} & \code{uint16} & $\mu$s & Commanded exposure duration (default \code{1200}). \\
+\code{crc16} & \code{uint16} & -- & CCITT checksum protecting UART/RF payload integrity. \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{ICD-01} hardware synchronization packet latched to every DMA-BUF frame handle.}
+\end{table}
+
+\subsubsection{ICD-02: Pod-to-Hub \code{PodFrameObservation} (Zenoh Topic \code{obs60})}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Units} & \textbf{Semantics} \\
+\midrule
+\code{schema\_ver / pod\_id} & \code{uint16 / uint8} & -- & Schema revision (\code{1}) and camera pod slot (\code{1..4}). \\
+\code{sync\_seq\_id / epoch\_ns} & \code{uint32 / int64} & -- / ns & Copied verbatim from \textbf{ICD-01}; primary cross-view join key. \\
+\code{sync\_skew\_us} & \code{int16} & $\mu$s & Measured PLL phase residual against master at trigger instant. \\
+\code{ball\_candidates[]} & struct (max 3) & px, rad & Sub-pixel \code{(u, v)}, heatmap \code{conf}, \code{blur\_angle}, \code{blur\_len}. \\
+\code{players[]} & struct (max 16) & px & \code{local\_track\_id}, bbox \code{(x1,y1,x2,y2)}, class (\code{player/libero/ref}), 17$\times$\code{(u,v,c)} RTMPose keypoints. \\
+\code{jersey\_patch\_jpeg} & optional bytes & JPEG & Throttled ($\le 2$\,Hz/track) $96\times 96$ front/back torso crop for Hub PARSeq. \\
+\code{line\_residual\_px} & \code{float32} & px & Updated every 5\,s; triggers tripod-bump alert when $>2.5$\,px. \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{ICD-02} compact FlatBuffers payload published by each pod over Eclipse Zenoh ($\sim$48\,kbps nominal).}
+\end{table}
+
+\subsubsection{ICD-03: Hub Audio Whistle and Impact Event}
+
+Emitted inside the Central Hub over iceoryx2 shared memory and archived into \code{telemetry.mcap} whenever acoustic triggers fire: \code{event\_ns: int64}, \code{event\_type: enum (WHISTLE\_START, WHISTLE\_END, IMPACT\_SPIKE)}, \code{peak\_freq\_hz: float32}, \code{hnr\_db: float32}, \code{duration\_ms: uint16}, and \code{cnn\_conf: float32}.
+
+\subsubsection{ICD-04: Hub-to-Browser WebTransport Telemetry and Override}
+
+\begin{itemize}
+    \item Unreliable QUIC datagram (\code{LiveCourtFrame}, 60\,Hz, $\sim$680\,B): \code{seq\_id}, \code{epoch\_ns}, \code{fsm\_state}, \code{ball\_pos\_m[3]}, \code{ball\_vel\_mps[3]}, \code{ball\_conf}, \code{players[12]} (global ID, team enum, jersey int, root XYZ, jump height, quantized 17-joint pose offsets in cm relative to root).
+    \item Reliable server-to-client stream (\code{MatchSnapshot}): Set score, sets won, serving team/rotation, per-player points table (\code{ace, kill, blk\_pt, srv\_err, atk\_err, flt\_err, touches}), scored-point landing list $(x, y, \text{zone}, \text{type}, \text{team})$, and calibration/pod health flags.
+    \item Reliable client-to-server stream (\code{CoachOverrideEvent}): carries \code{action} enum (\code{UNDO}, \code{AWARD\_A}, \code{AWARD\_B}, \code{TAG\_CARRY}, \code{TAG\_DOUBLE}, \code{TAG\_NET}, \code{TAG\_FOOT\_FAULT}, \code{SET\_IN}, \code{SET\_OUT}, \code{STAR\_RALLY}), \code{target\_rally\_id} (\code{uint32}), optional \code{player\_id} (\code{int16}), and \code{operator\_ts\_ns} (\code{int64}).
+\end{itemize}
+
+\subsubsection{ICD-05: \code{.sunspot} Court Save Contract}
+
+The directory structure matches Document~A Table~8.1 exactly. Every \code{.mkv} video shard embeds the pod's \code{sync\_seq\_id} and \code{epoch\_ns} inside an elementary stream SEI/user-data metadata track (or sidecar CSV index \code{cam\_XX.pts.csv} with 1:1 row-to-frame correspondence). A bundle is valid for Phase~4 ingestion only if \code{manifest.json} carries \code{"status": "SEALED"} and all listed SHA-256 digests pass.
+
+\subsubsection{ICD-06: At-Home Replay Asset Manifest (\code{replay\_index.json})}
+
+Maps every \code{rally\_id} to: \code{start\_ns}, \code{end\_ns}, \code{score\_before/after}, \code{winner}, \code{terminal\_type}, \code{starred: bool}, \code{pass1\_path} (flat binary track of 60\,Hz SMPL poses + RTS-smoothed ball positions), and optional \code{pass2\_4dgs\_path} (PlayCanvas \code{.sog} or Niantic \code{.spz} chunk sequence + reference to shared \code{venue\_static.sog}). Missing \code{pass2\_4dgs\_path} simply leaves the rally on Pass~1 SMPL playback without error.
+
+\subsection{Schema Evolution and Versioning Rules}
+
+Breaking changes (deleting fields, changing axis sign, altering units) require incrementing \code{schema\_ver} and maintaining a converter test fixture inside \code{tests/fixtures/}. Adding optional trailing FlatBuffers fields is backward-compatible and allowed within the same major version.

@@ -1,0 +1,396 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2602.12758v1",
+      "title": "VineetVC: Adaptive Video Conferencing Under Severe Bandwidth Constraints Using Audio-Driven Talking-Head Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2602.12758v1",
+      "summary": "Intense bandwidth depletion within consumer and constrained networks has the potential to undermine the stability of real-time video conferencing: encoder rate management becomes saturated, packet loss escalates, frame rates deteriorate, and end-to-end latency significantly increases. This work delineates an adaptive conferencing system that integrates WebRTC media delivery with a supplementary audio-driven talking-head reconstruction pathway and telemetry-driven mode regulation. The system consists of a WebSocket signaling service, an optional SFU for multi-party transmission, a browser client capable of real-time WebRTC statistics extraction and CSV telemetry export, and an AI REST service that processes a reference face image and recorded audio to produce a synthesized MP4; the browser can substitute its outbound camera track with the synthesized stream with a median bandwidth of 32.80 kbps. The solution incorporates a bandwidth-mode switching strategy and a client-side mode-state logger.",
+      "published": "2026-02-13T09:37:10Z",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Vineet Kumar Rakesh",
+        "Soumya Mazumdar",
+        "Tapas Samanta",
+        "Hemendra Kumar Pandey",
+        "Amitabha Das",
+        "Sarbajit Pal"
+      ]
+    },
+    {
+      "id": "2309.16869v2",
+      "title": "Vidaptive: Efficient and Responsive Rate Control for Real-Time Video on Variable Networks",
+      "pdf_url": "https://arxiv.org/pdf/2309.16869v2",
+      "summary": "Real-time video streaming relies on rate control mechanisms to adapt video bitrate to network capacity while maintaining high utilization and low delay. However, the current video rate controllers, such as Google Congestion Control (GCC), are very slow to respond to network changes, leading to link under-utilization and latency spikes. While recent delay-based congestion control algorithms promise high efficiency and rapid adaptation to variable conditions, low-latency video applications have been unable to adopt these schemes due to the intertwined relationship between video encoders and rate control in current systems.   This paper introduces Vidaptive, a new rate control mechanism designed for low-latency video applications. Vidaptive decouples packet transmission decisions from encoder output, injecting ``dummy'' padding traffic as needed to treat video streams akin to backlogged flows controlled by a delay-based congestion controller. Vidaptive then adapts the target bitrate of the encoder based on delay measurements to align the video bitrate with the congestion controller's sending rate. Our evaluations atop Google's implementation of WebRTC show that, across a set of cellular traces, Vidaptive achieves ~1.5x higher video bitrate and 1.4 dB higher SSIM, 1.3 dB higher PSNR, and 40% higher VMAF, and it reduces 95th-percentile frame latency by 2.2 s with a slight 17 ms increase in median frame latency.",
+      "published": "2023-09-28T21:56:14Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Pantea Karimi",
+        "Sadjad Fouladi",
+        "Vibhaalakshmi Sivaraman",
+        "Mohammad Alizadeh"
+      ]
+    },
+    {
+      "id": "2507.00623v1",
+      "title": "Remote Rendering for Virtual Reality: performance comparison of multimedia frameworks and protocols",
+      "pdf_url": "https://arxiv.org/pdf/2507.00623v1",
+      "summary": "The increasing complexity of Extended Reality (XR) applications demands substantial processing power and high bandwidth communications, often unavailable on lightweight devices. Remote rendering consists of offloading processing tasks to a remote node with a powerful GPU, delivering the rendered content to the end device. The delivery is usually performed through popular streaming protocols such as Web Real-Time Communications (WebRTC), offering a data channel for interactions, or Dynamic Adaptive Streaming over HTTP (DASH), better suitable for scalability. Moreover, new streaming protocols based on QUIC are emerging as potential replacements for WebRTC and DASH and offer benefits like connection migration, stream multiplexing and multipath delivery. This work describes the integration of the two most popular multimedia frameworks, GStreamer and FFmpeg, with a rendering engine acting as a Remote Renderer, and analyzes their performance when offering different protocols for delivering the rendered content to the end device over WIFI or 5G. This solution constitutes a beyond state-of-the-art testbed to conduct cutting-edge research in the XR field.",
+      "published": "2025-07-01T10:08:20Z",
+      "primary_category": "cs.NI",
+      "doi": "10.1109/MeditCom64437.2025.11104418",
+      "authors": [
+        "Daniel Mej\u00edas",
+        "Inhar Yeregui",
+        "Roberto Viola",
+        "Miguel Fern\u00e1ndez",
+        "Mario Montagud"
+      ]
+    },
+    {
+      "id": "2206.07685v1",
+      "title": "Decentralized WebRCT P2P network using Kademlia",
+      "pdf_url": "https://arxiv.org/pdf/2206.07685v1",
+      "summary": "Web Real-Time Communication (WebRTC) is a new standard and industry effort that extends the web browsing model. For the first time, browsers are able to directly exchange real-time media with other browsers in a peer-to-peer fashion. Before WebRTC was introduced, it was cumbersome to build smooth chat and video applications, users often experience unstable connections, blurry videos, and unclear sounds. WebRTC's peer-to-peer communication paradigm establishes the real-time connection between browsers using the SIP(Session Initiation Protocol) Trapezoid. A wide set of protocols are bundled in WebRTC API, such as connection management, encoding/decoding negotiation, media control, selection and control, firewall and NAT element traversal, etc. However, almost all current WebRTC applications are using centralized signaling infrastructure which brings the problems of scalability, stability, and fault-tolerance. In this paper, I am presenting a decentralized architecture by introducing the Kademlia network into WebRTC to reduce the need for a centralized signaling service for WebRTC.",
+      "published": "2022-06-15T17:33:59Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Ryle Zhou"
+      ]
+    },
+    {
+      "id": "1701.09182v2",
+      "title": "Analysis of challenges faced by WebRTC videoconferencing and a remedial architecture",
+      "pdf_url": "https://arxiv.org/pdf/1701.09182v2",
+      "summary": "Lately, World Wide Web came up with an evolution in the niche of videoconference applications. Latest technologies give browsers a capacity to initiate real-time communications. WebRTC is one of the free and open source projects that aim at providing the users freedom to enjoy real-time communications, and it does so by following and redefining the standards. However, WebRTC is still a new project and it lacks some high-end videoconferencing features such as media mixing, recording of a session and different network conditions adaptation. This paper is an attempt at analyzing the shortcomings and challenges faced by WebRTC and proposing a Multipoint Control Unit or traditional communications entity based architecture as a solution.",
+      "published": "2017-01-01T18:09:08Z",
+      "primary_category": "cs.MM",
+      "journal_ref": "Vol. 14 No. 10 OCTOBER 2016 International Journal of Computer Science and Information Security",
+      "authors": [
+        "Maruf Pasha",
+        "Furrakh Shahzad",
+        "Arslan Ahmad"
+      ]
+    },
+    {
+      "id": "2404.16508v1",
+      "title": "Exploring the Dynamics of Data Transmission in 5G Networks: A Conceptual Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2404.16508v1",
+      "summary": "This conceptual analysis examines the dynamics of data transmission in 5G networks. It addresses various aspects of sending data from cameras and LiDARs installed on a remote-controlled ferry to a land-based control center. The range of topics includes all stages of video and LiDAR data processing from acquisition and encoding to final decoding, all aspects of their transmission and reception via the WebRTC protocol, and all possible types of network problems such as handovers or congestion that could affect the quality of experience for end-users. A series of experiments were conducted to evaluate the key aspects of the data transmission. These include simulation-based reproducible runs and real-world experiments conducted using open-source solutions we developed: \"Gymir5G\" - an OMNeT++-based 5G simulation and \"GstWebRTCApp\" - a GStreamer-based application for adaptive control of media streams over the WebRTC protocol. One of the goals of this study is to formulate the bandwidth and latency requirements for reliable real-time communication and to estimate their approximate values. This goal was achieved through simulation-based experiments involving docking maneuvers in the Bay of Kiel, Germany. The final latency for the entire data processing pipeline was also estimated during the real tests. In addition, a series of simulation-based experiments showed the impact of key WebRTC features and demonstrated the effectiveness of the WebRTC protocol, while the conducted video codec comparison showed that the hardware-accelerated H.264 codec is the best. Finally, the research addresses the topic of adaptive communication, where the traditional congestion avoidance and deep reinforcement learning approaches were analyzed. The comparison in a sandbox scenario shows that the AI-based solution outperforms the WebRTC baseline GCC algorithm in terms of data rates, latency, and packet loss.",
+      "published": "2024-04-25T11:02:54Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Nikita Smirnov",
+        "Sven Tomforde"
+      ]
+    },
+    {
+      "id": "2604.17050v1",
+      "title": "Web-Gewu: A Browser-Based Interactive Playground for Robot Reinforcement Learning",
+      "pdf_url": "https://arxiv.org/pdf/2604.17050v1",
+      "summary": "With the rapid development of embodied intelligence, robotics education faces a dual challenge: high computational barriers and cumbersome environment configuration. Existing centralized cloud simulation solutions incur substantial GPU and bandwidth costs that preclude large-scale deployment, while pure local computing is severely constrained by learners' hardware limitations. To address these issues, we propose \\href{http://47.76.242.88:8080/receiver/index.html}{Web-Gewu}, an interactive robotics education platform built on a WebRTC cloud-edge-client collaborative architecture. The system offloads all physics simulation and reinforcement learning (RL) training to the edge node, while the cloud server acts exclusively as a lightweight signaling relay, enabling extremely low-cost browser-based peer-to-peer (P2P) real-time streaming. Learners can interact with multi-form robots at low end-to-end latency directly in a web browser without any local installation, and simultaneously observe real-time visualization of multi-dimensional monitoring data, including reinforcement learning reward curves. Combined with a predefined robust command communication protocol, Web-Gewu provides a highly scalable, out-of-the-box, and barrier-free teaching infrastructure for embodied intelligence, significantly lowering the barrier to entry for cutting-edge robotics technology.",
+      "published": "2026-04-18T16:08:48Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Kaixuan Chen",
+        "Linqi Ye"
+      ]
+    },
+    {
+      "id": "2309.15951v3",
+      "title": "IEEE 802.11be Wi-Fi 7: Feature Summary and Performance Evaluation",
+      "pdf_url": "https://arxiv.org/pdf/2309.15951v3",
+      "summary": "As emerging applications demand increasingly higher throughput, IEEE standard 802.11be -- Extremely High Throughput (EHT), also known as Wi-Fi 7, was published on July 22, 2025. It can be used to meet the demand for the throughput of 4K/8K videos up to tens of Gbps and low-latency video applications such as virtual reality (VR) and augmented reality (AR). Wi-Fi 7 not only scales Wi-Fi 6 with doubled bandwidth, but also supports real-time applications, which brings revolutionary changes to Wi-Fi. In this article, we start by introducing the main objectives and timeline of Wi-Fi 7 and then list the latest key techniques which promote the performance improvement of Wi-Fi 7. Finally, we validate the most critical objectives of Wi-Fi 7 -- the potential up to 30 Gbps throughput and lower latency. System-level simulation results suggest that by combining the new techniques, Wi-Fi 7 achieves 30 Gbps throughput and lower latency than Wi-Fi 6.",
+      "published": "2023-09-27T19:09:19Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Xiaoqian Liu",
+        "Yuhan Dong",
+        "Yiqing Li",
+        "Yousi Lin",
+        "Ming Gan"
+      ]
+    },
+    {
+      "id": "2602.09500v1",
+      "title": "Camel: Frame-Level Bandwidth Estimation for Low-Latency Live Streaming under Video Bitrate Undershooting",
+      "pdf_url": "https://arxiv.org/pdf/2602.09500v1",
+      "summary": "Low-latency live streaming (LLS) has emerged as a popular web application, with many platforms adopting real-time protocols such as WebRTC to minimize end-to-end latency. However, we observe a counter-intuitive phenomenon: even when the actual encoded bitrate does not fully utilize the available bandwidth, stalling events remain frequent. This insufficient bandwidth utilization arises from the intrinsic temporal variations of real-time video encoding, which cause conventional packet-level congestion control algorithms to misestimate available bandwidth. When a high-bitrate frame is suddenly produced, sending at the wrong rate can either trigger packet loss or increase queueing delay, resulting in playback stalls.   To address these issues, we present Camel, a novel frame-level congestion control algorithm (CCA) tailored for LLS. Our insight is to use frame-level network feedback to capture the true network capacity, immune to the irregular sending pattern caused by encoding. Camel comprises three key modules: the Bandwidth and Delay Estimator and the Congestion Detector, which jointly determine the average sending rate, and the Bursting Length Controller, which governs the emission pattern to prevent packet loss.   We evaluate Camel on both large-scale real-world deployments and controlled simulations. In the real-world platform with 250M users and 2B sessions across 150+ countries, Camel achieves up to a 70.8% increase in 1080P resolution ratio, a 14.4% increase in media bitrate, and up to a 14.1% reduction in stalling ratio. In simulations under undershooting, shallow buffers, and network jitter, Camel outperforms existing congestion control algorithms, with up to 19.8% higher bitrate, 93.0% lower stalling ratio, and 23.9% improvement in bandwidth estimation accuracy.",
+      "published": "2026-02-10T07:56:30Z",
+      "comment": "8 pages, 20 figures, to appear in WWW 2026",
+      "primary_category": "eess.IV",
+      "journal_ref": "Proceedings of the ACM Web Conference 2026 (WWW '26)",
+      "doi": "10.1145/3774904.3792535",
+      "authors": [
+        "Liming Liu",
+        "Zhidong Jia",
+        "Li Jiang",
+        "Wei Zhang",
+        "Lan Xie",
+        "Feng Qian",
+        "Leju Yan",
+        "Bing Yan",
+        "Qiang Ma",
+        "Zhou Sha",
+        "Wei Yang",
+        "Yixuan Ban",
+        "Xinggong Zhang"
+      ]
+    },
+    {
+      "id": "2112.02163v1",
+      "title": "WebRTC-based measurement tool for peer-to-peer applications and preliminary findings with real users",
+      "pdf_url": "https://arxiv.org/pdf/2112.02163v1",
+      "summary": "Direct peer-to-peer (P2P) communication is often used to minimize the end-to-end latency for real-time applications that require accurate synchronization, such as remote musical ensembles. However, there are few studies on the performance of P2P communication between home network environments, thus hindering the deployment of services that require synchronization. In this study, we developed a P2P performance measurement tool using the Web Real-Time Communication (WebRTC) statistics application programming interface. Using this tool, we can easily measure P2P performance between home network environments on a web browser without downloading client applications. We also verified the reliability of round-trip time (RTT) measurements using WebRTC and confirmed that our system could provide the necessary measurement accuracy for RTT and jitter measurements for real-time applications. In addition, we measured the performance of a full mesh topology connection with 10 users in an actual environment in Japan. Consequently, we found that only 66% of the peer connections had a latency of 30 ms or less, which is the minimum requirement for high synchronization applications, such as musical ensembles.",
+      "published": "2021-12-03T21:29:17Z",
+      "comment": "Accepted to 16th Asian Internet Engineering Conference (AINTEC), 2021",
+      "primary_category": "cs.NI",
+      "doi": "10.1145/3497777.3498544",
+      "authors": [
+        "Kosuke Nakagawa",
+        "Manabu Tsukada",
+        "Keiichi Shima",
+        "Hiroshi Esaki"
+      ]
+    },
+    {
+      "id": "2505.22132v1",
+      "title": "Streaming Remote rendering services: Comparison of QUIC-based and WebRTC Protocols",
+      "pdf_url": "https://arxiv.org/pdf/2505.22132v1",
+      "summary": "The proliferation of Extended Reality (XR) applications, requiring high-quality, low-latency media streaming, has driven the demand for efficient remote rendering solutions. This paper focuses on holographic conferencing in virtual environments and their required uplink and downlink media transmission capabilities. By examining Media over QUIC (MoQ), Real-time Transport Protocol (RTP) over QUIC (RoQ), and Web Real-Time Communication (WebRTC), we assess their latency performance over Wi-Fi and 5G networks. Improvements of approximately 30% in latency and 60% in connection startup are expected in QUIC-based protocols compared to WebRTC. The experimental setup transmits a remote-rendered virtual experience using real-time video streaming protocols to provide the content to the participant. Our findings contribute to understanding the maturity of streaming protocols, particularly within open-source frameworks, and evaluate their suitability in supporting latency-sensitive XR applications. The study highlights specific protocol advantages across varied remote rendering scenarios, informing the design of future XR communication solutions.",
+      "published": "2025-05-28T08:57:44Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Daniel Mej\u00edas",
+        "Inhar Yeregui",
+        "\u00c1ngel Mart\u00edn",
+        "Roberto Viola",
+        "Pablo Angueira",
+        "Jon Montalb\u00e1n"
+      ]
+    },
+    {
+      "id": "1901.09177v1",
+      "title": "An Optimized BBR for Multipath Real Time Video Streaming",
+      "pdf_url": "https://arxiv.org/pdf/1901.09177v1",
+      "summary": "The multipath transmission scheme can work as an effective way to provide better quality of experiments to end users. Two key research points in the multipath real time video transmission context are congestion control and packet scheduling. As Utility maximization theory shows, to provide better satisfaction to end users is to provide higher throughput and lower transmission delay. The congestion control is responsible to converge to the maximum available bandwidth and avoid leading the network into congestion. A delay response BBR (Delay-BBR) algorithm optimized for real time video transmission is proposed, and the main idea is to reduce sending rate when the link delay has exceeded certain threshold to let the intermediate routers drain the occupied buffer. It can achieve better transmission delay and lower packet loss rate compared with QUIC-BBR and WebRTC-BBR by experiment. And a packet scheduling algorithm induced from Utility maximization theory works on top of the congestion control algorithm is tested and achieves lower frame delivery delay further compared with benchmark algorithms.",
+      "published": "2019-01-26T08:25:48Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Songyang Zhang",
+        "Weimin Lei"
+      ]
+    },
+    {
+      "id": "2601.14921v1",
+      "title": "Vision-Language Models on the Edge for Real-Time Robotic Perception",
+      "pdf_url": "https://arxiv.org/pdf/2601.14921v1",
+      "summary": "Vision-Language Models (VLMs) enable multimodal reasoning for robotic perception and interaction, but their deployment in real-world systems remains constrained by latency, limited onboard resources, and privacy risks of cloud offloading. Edge intelligence within 6G, particularly Open RAN and Multi-access Edge Computing (MEC), offers a pathway to address these challenges by bringing computation closer to the data source. This work investigates the deployment of VLMs on ORAN/MEC infrastructure using the Unitree G1 humanoid robot as an embodied testbed. We design a WebRTC-based pipeline that streams multimodal data to an edge node and evaluate LLaMA-3.2-11B-Vision-Instruct deployed at the edge versus in the cloud under real-time conditions. Our results show that edge deployment preserves near-cloud accuracy while reducing end-to-end latency by 5\\%. We further evaluate Qwen2-VL-2B-Instruct, a compact model optimized for resource-constrained environments, which achieves sub-second responsiveness, cutting latency by more than half but at the cost of accuracy.",
+      "published": "2026-01-21T12:09:48Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Sarat Ahmad",
+        "Maryam Hafeez",
+        "Syed Ali Raza Zaidi"
+      ]
+    },
+    {
+      "id": "2411.13827v1",
+      "title": "Designing a Secure Device-to-Device File Transfer Mechanism",
+      "pdf_url": "https://arxiv.org/pdf/2411.13827v1",
+      "summary": "Secure, reliable, and fast transfer of files across the Internet is a problem attempted to be solved through many application-layer protocols. In this paper, we aim to design a secure, reliable, opendesign, and performant file transfer protocol that is inspired by the WebRTC protocol stack. Traditionally, transferring files involves a publicly exposed (available on the public network) third-party server that serves the uploaded files to the receiver. Here, the third party server has to bear the storage and bandwidth cost to transfer the files between the two parties. We propose a protocol that uses a relay server to relay the files from the client to the server. A relay server has several advantages over a regular file-hosting server. Firstly, a relay server does not retain the uploaded files, it simply relays them. Secondly, a relay server has a full-duplex communication channel and therefore the receiver is not required to wait for the sender to upload the files completely. In this paper, we study available file transfer approaches and their known flaws. We propose our idea and compare our stack with the WebRTC stack. Finally, we perform empirical analysis and, benchmark our device-to-device transfer approach along with other available options including WebRTC.",
+      "published": "2024-11-21T04:24:37Z",
+      "comment": "7 pages, 3 tables, 3 figures",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Chaitanya Rahalkar",
+        "Anushka Virgaonkar"
+      ]
+    },
+    {
+      "id": "2502.04691v1",
+      "title": "PDStream: Slashing Long-Tail Delay in Interactive Video Streaming via Pseudo-Dual Streaming",
+      "pdf_url": "https://arxiv.org/pdf/2502.04691v1",
+      "summary": "End-to-end (E2E) delay is critical for interactive video streaming (IVS) experiences, but remains unsatisfactory for its long-tail distribution caused by periodic large keyframes. Conventional optimization strategies, such as jitter buffer, bitrate adaptation, and customized encoding, either sacrifice clarity, average delay, or compatibility. To address this issue, we propose PDStream, a novel pseudo-dual streaming algorithm, aimed at minimizing E2E delay while maintaining video clarity. The core idea is to split the two functions, delay-sensitive playback and delay-tolerant reference, on keyframes through dual streaming. Specifically, the playback function is held by a second parallel stream, which comprises much smaller non-keyframes and is allocated more immediate bandwidth for real-time performance. The reference function is ensured by the first stream with keyframe preservation, allocated more subsequent bandwidth to smooth out bursty traffic. Additionally, ``pseudo'' minimizes computational and transmission overheads by restricting dual streams to brief activation only when keyframes appear, supported by corresponding dual-stream bitrate allocation and adaptation to ensure delay and clarity. We implement PDStream on a WebRTC-based IVS testbed with real-world network traces. Results show that PDStream significantly outperforms prior algorithms, reducing average E2E delay by 17.5\\% and slashing its 97th percentile by 33.3\\%, while keeping clarity under varying bandwidth.",
+      "published": "2025-02-07T06:35:50Z",
+      "comment": "IEEE INFOCOM 2025",
+      "primary_category": "cs.MM",
+      "authors": [
+        "Xuedou Xiao",
+        "Yingying Zuo",
+        "Mingxuan Yan",
+        "Kezhong Liu",
+        "Wei Wang"
+      ]
+    },
+    {
+      "id": "2308.03643v1",
+      "title": "Mamba: Bringing Multi-Dimensional ABR to WebRTC",
+      "pdf_url": "https://arxiv.org/pdf/2308.03643v1",
+      "summary": "Contemporary real-time video communication systems, such as WebRTC, use an adaptive bitrate (ABR) algorithm to assure high-quality and low-delay services, e.g., promptly adjusting video bitrate according to the instantaneous network bandwidth. However, target bitrate decisions in the network and bitrate control in the codec are typically incoordinated and simply ignoring the effect of inappropriate resolution and frame rate settings also leads to compromised results in bitrate control, thus devastatingly deteriorating the quality of experience (QoE). To tackle these challenges, Mamba, an end-to-end multi-dimensional ABR algorithm is proposed, which utilizes multi-agent reinforcement learning (MARL) to maximize the user's QoE by adaptively and collaboratively adjusting encoding factors including the quantization parameters (QP), resolution, and frame rate based on observed states such as network conditions and video complexity information in a video conferencing system. We also introduce curriculum learning to improve the training efficiency of MARL. Both the in-lab and real-world evaluation results demonstrate the remarkable efficacy of Mamba.",
+      "published": "2023-08-07T14:47:45Z",
+      "comment": "In Proceedings of the 31st ACM International Conference on Multimedia, October 29-November 3, 2023, Ottawa, ON, Canada. ACM, New York, NY, USA, 9 pages",
+      "primary_category": "cs.MM",
+      "doi": "10.1145/3581783.361191",
+      "authors": [
+        "Yueheng Li",
+        "Zicheng Zhang",
+        "Hao Chen",
+        "Zhan Ma"
+      ]
+    },
+    {
+      "id": "2402.00540v2",
+      "title": "Experimental Evaluation of Interactive Edge/Cloud Virtual Reality Gaming over Wi-Fi using Unity Render Streaming",
+      "pdf_url": "https://arxiv.org/pdf/2402.00540v2",
+      "summary": "Virtual Reality (VR) streaming enables end-users to seamlessly immerse themselves in interactive virtual environments using even low-end devices. However, the quality of the VR experience heavily relies on Wireless Fidelity (Wi-Fi) performance, since it serves as the last hop in the network chain. Our study delves into the intricate interplay between Wi-Fi and VR traffic, drawing upon empirical data and leveraging a Wi-Fi simulator. In this work, we further evaluate Wi-Fi's suitability for VR streaming in terms of the Quality of Service (QoS) it provides. In particular, we employ Unity Render Streaming to remotely stream real-time VR gaming content over Wi-Fi 6 using Web Real-Time Communication (WebRTC), considering a server physically located at the network's edge, near the end user. Our findings demonstrate the system's sustained network performance, showcasing minimal round-trip time (RTT) and jitter at 60 and 90 frames per second (fps). In addition, we uncover the characteristics and patterns of the generated traffic streams, unveiling a distinctive video transmission approach inherent to WebRTC-based services: the systematic packetization of video frames (VFs) and their transmission in discrete batches at regular intervals, regardless of the targeted frame rate. This interval-based transmission strategy maintains consistent video packet delays across video frame rates but leads to increased Wi-Fi airtime consumption. Our results demonstrate that shortening the interval between batches is advantageous, as it enhances Wi-Fi efficiency and reduces delays in delivering complete frames.",
+      "published": "2024-02-01T12:06:41Z",
+      "comment": "17 pages, 26 figures",
+      "primary_category": "cs.NI",
+      "doi": "10.1016/j.comcom.2024.08.001",
+      "authors": [
+        "Miguel Casasnovas",
+        "Costas Michaelides",
+        "Marc Carrascosa-Zamacois",
+        "Boris Bellalta"
+      ]
+    },
+    {
+      "id": "2208.11405v1",
+      "title": "Adaptive QoS of WebRTC for Vehicular Media Communications",
+      "pdf_url": "https://arxiv.org/pdf/2208.11405v1",
+      "summary": "Vehicles shipping sensors for onboard systems are gaining connectivity. This enables information sharing to realize a more comprehensive understanding of the environment. However, peer communication through public cellular networks brings multiple networking hurdles to address, needing in-network systems to relay communications and connect parties that cannot connect directly. Web Real-Time Communication (WebRTC) is a good candidate for media streaming across vehicles as it enables low latency communications, while bringing standard protocols to security handshake, discovering public IPs and transverse Network Address Translation (NAT) systems. However, the end-to-end Quality of Service (QoS) adaptation in an infrastructure where transmission and reception are decoupled by a relay, needs a mechanism to adapt the video stream to the network capacity efficiently. To this end, this paper investigates a mechanism to apply changes on resolution, framerate and bitrate by exploiting the Real Time Transport Control Protocol (RTCP) metrics, such as bandwidth and round-trip time. The solution aims to ensure that the receiving onboard system gets relevant information in time. The impact on end-to-end throughput efficiency and reaction time when applying different approaches to QoS adaptation are analyzed in a real 5G testbed.",
+      "published": "2022-08-24T09:51:59Z",
+      "primary_category": "cs.NI",
+      "journal_ref": "2022 IEEE International Symposium on Broadband Multimedia Systems and Broadcasting (BMSB), 2022, pp. 1-6",
+      "doi": "10.1109/BMSB55706.2022.9828782",
+      "authors": [
+        "\u00c1ngel Mart\u00edn",
+        "Daniel Mej\u00edas",
+        "Zaloa Fern\u00e1ndez",
+        "Roberto Viola",
+        "Josu P\u00e9rez",
+        "Mikel Garc\u00eda",
+        "Gorka Velez",
+        "Jon Montalb\u00e1n",
+        "Pablo Angueira"
+      ]
+    },
+    {
+      "id": "2601.07518v1",
+      "title": "Mon3tr: Monocular 3D Telepresence with Pre-built Gaussian Avatars as Amortization",
+      "pdf_url": "https://arxiv.org/pdf/2601.07518v1",
+      "summary": "Immersive telepresence aims to transform human interaction in AR/VR applications by enabling lifelike full-body holographic representations for enhanced remote collaboration. However, existing systems rely on hardware-intensive multi-camera setups and demand high bandwidth for volumetric streaming, limiting their real-time performance on mobile devices. To overcome these challenges, we propose Mon3tr, a novel Monocular 3D telepresence framework that integrates 3D Gaussian splatting (3DGS) based parametric human modeling into telepresence for the first time. Mon3tr adopts an amortized computation strategy, dividing the process into a one-time offline multi-view reconstruction phase to build a user-specific avatar and a monocular online inference phase during live telepresence sessions. A single monocular RGB camera is used to capture body motions and facial expressions in real time to drive the 3DGS-based parametric human model, significantly reducing system complexity and cost. The extracted motion and appearance features are transmitted at < 0.2 Mbps over WebRTC's data channel, allowing robust adaptation to network fluctuations. On the receiver side, e.g., Meta Quest 3, we develop a lightweight 3DGS attribute deformation network to dynamically generate corrective 3DGS attribute adjustments on the pre-built avatar, synthesizing photorealistic motion and appearance at ~ 60 FPS. Extensive experiments demonstrate the state-of-the-art performance of our method, achieving a PSNR of > 28 dB for novel poses, an end-to-end latency of ~ 80 ms, and > 1000x bandwidth reduction compared to point-cloud streaming, while supporting real-time operation from monocular inputs across diverse scenarios. Our demos can be found at https://mon3tr3d.github.io.",
+      "published": "2026-01-12T13:17:41Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fangyu Lin",
+        "Yingdong Hu",
+        "Zhening Liu",
+        "Yufan Zhuang",
+        "Zehong Lin",
+        "Jun Zhang"
+      ]
+    },
+    {
+      "id": "2609.13986v1",
+      "title": "A Low-Latency Interactive System for Real-Time Video Understanding Based on VLMs",
+      "pdf_url": "https://arxiv.org/pdf/2609.13986v1",
+      "summary": "Vision-language models are extending video understanding from offline clip analysis to continuous interactive streaming, but most research still emphasizes model capability rather than deployable low-latency interaction. This paper presents a unified edge-cloud system for real-time video VLM applications. Lightweight phone, smart glasses, PC, and pseudo-replay clients publish video and speech to a server runtime that provides shared ASR/TTS, session orchestration, backend adaptation, response delivery, and archive-backed measurement. The system integrates six representative video VLM backends with streaming or interaction-oriented capabilities and evaluates them across backend runtime, media transport, client-observed latency, and interaction behavior. With suitable backend selection and the WebRTC path, the tested system reaches approximately 0.9 to 1.0 s to first VLM text and 1.3 to 1.5 s to first non-silent TTS audio, while exposing backend adaptation costs and differences in real-time interaction behavior.",
+      "published": "2026-09-12T14:59:35Z",
+      "comment": "12 pages. Submitted to IBC 2026",
+      "primary_category": "cs.MM",
+      "authors": [
+        "Punan Dai",
+        "Jun Xu",
+        "Bingcong Lu",
+        "Zhengxue Cheng",
+        "Hongwei Hu",
+        "Ronghua Wu",
+        "Li Song"
+      ]
+    },
+    {
+      "id": "2612.30159v1",
+      "title": "BabelFish: Decoupled Transport and Buffering for Full-Duplex Multimodal Serving Over Real WANs",
+      "pdf_url": "https://arxiv.org/pdf/2612.30159v1",
+      "summary": "Full-duplex multimodal models simultaneously listen to user speech, observe camera video, and emit spoken responses on fixed playout intervals of 80 ms to 160 ms. Existing serving engines optimize token throughput inside datacenter networks and leave wide-area delivery to unmodified WebSockets, WebRTC, or client-side jitter buffers. We measure how reliable transport breaks isochronous speech playout over wide-area networks and propose BabelFish, a modular, serving-engine-agnostic architecture built from standard QUIC primitives and client-side playout control. BabelFish removes transport retransmission for real-time audio frames, maps audio and video objects onto independent unidirectional QUIC streams with application-level stall gating, and pairs a reactive client-side adaptive playout buffer with immediate local playout flush on user barge-in. We evaluate BabelFish alongside WebSockets and WebRTC using a real multimodal model, live campus Wi-Fi traces, a five-seed network emulation testbed, and trace-driven discrete-event simulation across 100 real dialogue traces. Our evaluation shows where a decoupled design succeeds and where it breaks structurally. Removing reliable retransmission eliminates the 92.82% playout deadline miss rate and 0.95 to 15.79 s/min of stall observed under packet loss, and BabelFish meets the 160 ms audio budget on clean 10 Mbps links and isolated 200 ms link stalls. Under real WAN bandwidth cliffs, however, unbounded in-flight video streams wedge BabelFish's shared congestion window, causing 15.6 to 120.5 s tail audio delay and zero video recovery after bandwidth returns to 5 Mbps, while realistic jitter pins BabelFish's reactive playout buffer at its 80 ms tick floor with zero compute savings. These failures pinpoint four open cross-layer problems that require co-designing wide-area transport framing with server-side multimodal serving engines.",
+      "published": "2026-12-18T06:47:18Z",
+      "comment": "10 pages (8 pages main text), 4 figures, 1 table. Code, traces, and evaluation scripts: [https://github.com/li-ch/babelfish](https://github.com/li-ch/babelfish)",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Li Chen"
+      ]
+    },
+    {
+      "id": "2506.03166v1",
+      "title": "Video Quality Monitoring for Remote Autonomous Vehicle Control",
+      "pdf_url": "https://arxiv.org/pdf/2506.03166v1",
+      "summary": "The delivery of high-quality, low-latency video streams is critical for remote autonomous vehicle control, where operators must intervene in real time. However, reliable video delivery over Fourth/Fifth-Generation (4G/5G) mobile networks is challenging due to signal variability, mobility-induced handovers, and transient congestion. In this paper, we present a comprehensive blueprint for an integrated video quality monitoring system, tailored to remote autonomous vehicle operation. Our proposed system includes subsystems for data collection onboard the vehicle, video capture and compression, data transmission to edge servers, real-time streaming data management, Artificial Intelligence (AI) model deployment and inference execution, and proactive decision-making based on predicted video quality. The AI models are trained on a hybrid dataset that combines field-trial measurements with synthetic stress segments and covers Long Short-Term Memory (LSTM), Gated Recurrent Unit (GRU), and encoder-only Transformer architectures. As a proof of concept, we benchmark 20 variants from these model classes together with feed-forward Deep Neural Network (DNN) and linear-regression baselines, reporting accuracy and inference latency. Finally, we study the trade-offs between onboard and edge-based inference. We further discuss the use of explainable AI techniques to enhance transparency and accountability during critical remote-control interventions. Our proactive approach to network adaptation and Quality of Experience (QoE) monitoring aims to enhance remote vehicle operation over next-generation wireless networks.",
+      "published": "2025-05-27T21:37:42Z",
+      "comment": "7 pages",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Dimitrios Kafetzis",
+        "Nikos Fotiou",
+        "Savvas Argyropoulos",
+        "Jad Nasreddine",
+        "Iordanis Koutsopoulos"
+      ]
+    },
+    {
+      "id": "2507.20438v1",
+      "title": "Teleoperating Autonomous Vehicles over Commercial 5G Networks: Are We There Yet?",
+      "pdf_url": "https://arxiv.org/pdf/2507.20438v1",
+      "summary": "Remote driving, or teleoperating Autonomous Vehicles (AVs), is a key application that emerging 5G networks aim to support. In this paper, we conduct a systematic feasibility study of AV teleoperation over commercial 5G networks from both cross-layer and end-to-end (E2E) perspectives. Given the critical importance of timely delivery of sensor data, such as camera and LiDAR data, for AV teleoperation, we focus in particular on the performance of uplink sensor data delivery. We analyze the impacts of Physical Layer (PHY layer) 5G radio network factors, including channel conditions, radio resource allocation, and Handovers (HOs), on E2E latency performance. We also examine the impacts of 5G networks on the performance of upper-layer protocols and E2E application Quality-of-Experience (QoE) adaptation mechanisms used for real-time sensor data delivery, such as Real-Time Streaming Protocol (RTSP) and Web Real Time Communication (WebRTC). Our study reveals the challenges posed by today's 5G networks and the limitations of existing sensor data streaming mechanisms. The insights gained will help inform the co-design of future-generation wireless networks, edge cloud systems, and applications to overcome the low-latency barriers in AV teleoperation.",
+      "published": "2025-07-27T23:15:13Z",
+      "comment": "17 pages",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Rostand A. K. Fezeu",
+        "Jason Carpenter",
+        "Rushikesh Zende",
+        "Sree Ganesh Lalitaditya Divakarla",
+        "Nitin Varyani",
+        "Faaiq Bilal",
+        "Steven Sleder",
+        "Nanditha Naik",
+        "Duncan Joly",
+        "Eman Ramadan",
+        "Ajay Kumar Gurumadaiah",
+        "Zhi-Li Zhang"
+      ]
+    },
+    {
+      "id": "2510.16168v1",
+      "title": "WebRTC Metadata and IP Leakage in Modern Browsers: A Cross-Platform Measurement Study",
+      "pdf_url": "https://arxiv.org/pdf/2510.16168v1",
+      "summary": "Web Real-Time Communication (WebRTC) enables real-time peer-to-peer communication, but its Interactive Connectivity Establishment (ICE) process can unintentionally expose internal and public IP addresses as metadata. This paper presents a cross-platform measurement study of WebRTC metadata leakage using current (2025) builds of Chrome, Brave, Firefox, and Tor on desktop and mobile platforms. Experiments were conducted across semi-trusted Wi-Fi and untrusted mobile carrier networks. Results show that Chrome remains the most leakage-prone, disclosing LAN or Carrier-Grade NAT (CGNAT) addresses on mobile and metadata on desktop; Brave avoids direct IP leaks but exposes session-stable mDNS identifiers; Firefox provides strong protection on desktop but leaks internal IPs on Android; and Tor consistently prevents all forms of leakage. We introduce a structured threat model for semi-trusted environments and evaluate the limitations of mDNS obfuscation. Finally, we propose layered mitigation strategies combining browser defaults, institutional safeguards, and user controls. Findings demonstrate that while direct LAN leakage is declining, emerging vectors such as mDNS and CGNAT create persistent privacy risks requiring protocol-level redesign and policy action.",
+      "published": "2025-10-17T19:20:52Z",
+      "comment": "14 pages, 7 figures. This preprint is under review at a Taylor & Francis journal",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Ahmed Fouad Kadhim Koysha",
+        "Aytug Boyaci",
+        "Rafet Akdeniz"
+      ]
+    },
+    {
+      "id": "1905.12959v1",
+      "title": "Orchestrating Service Migration for Low Power MEC-Enabled IoT Devices",
+      "pdf_url": "https://arxiv.org/pdf/1905.12959v1",
+      "summary": "Multi-Access Edge Computing (MEC) is a key enabling technology for Fifth Generation (5G) mobile networks. MEC facilitates distributed cloud computing capabilities and information technology service environment for applications and services at the edges of mobile networks. This architectural modification serves to reduce congestion, latency, and improve the performance of such edge colocated applications and devices. In this paper, we demonstrate how reactive service migration can be orchestrated for low-power MEC-enabled Internet of Things (IoT) devices. Here, we use open-source Kubernetes as container orchestration system. Our demo is based on traditional client-server system from user equipment (UE) over Long Term Evolution (LTE) to the MEC server. As the use case scenario, we post-process live video received over web real-time communication (WebRTC). Next, we integrate orchestration by Kubernetes with S1 handovers, demonstrating MEC-based software defined network (SDN). Now, edge applications may reactively follow the UE within the radio access network (RAN), expediting low-latency. The collected data is used to analyze the benefits of the low-power MEC-enabled IoT device scheme, in which end-to-end (E2E) latency and power requirements of the UE are improved. We further discuss the challenges of implementing such schemes and future research directions therein.",
+      "published": "2019-05-30T11:00:25Z",
+      "primary_category": "cs.NI",
+      "doi": "10.1109/ACCESS.2020.3045563",
+      "authors": [
+        "Jude Okwuibe",
+        "Juuso Haavisto",
+        "Erkki Harjula",
+        "Ijaz Ahmad",
+        "Mika Ylianttila"
+      ]
+    }
+  ]
+}

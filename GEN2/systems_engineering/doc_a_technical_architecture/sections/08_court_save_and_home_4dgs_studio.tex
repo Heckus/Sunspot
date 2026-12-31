@@ -1,0 +1,123 @@
+\section{The \code{.sunspot} Court Save and Layered At-Home 3D/4D Studio}
+\label{sec:home_studio}
+
+The defining innovation of Topology A+ is the clean separation between courtside match execution and home workstation reconstruction via a standardized, self-contained archive directory called a \code{.sunspot} court save.
+
+\subsection{Specification of the \code{.sunspot} Specialised Court Save}
+
+Every recorded match produces a single versioned directory named \code{YYYY-MM-DD\_teamA\_vs\_teamB.sunspot/} (stored on the Hub's removable 2\,TB NVMe drive). All timestamps inside every file reference the exact same PTP/RF synchronized nanosecond UTC epoch.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Archive Entry} & \textbf{Format / Size (90\,m)} & \textbf{Contents \& Role in At-Home Processing} \\
+\midrule
+\code{manifest.json} & JSON ($\sim$8\,kB) & Schema version, match metadata, team rosters, pod serials, sync mode, SHA-256 digests for every file. \\
+\code{calibration/cameras.json} & JSON ($\sim$20\,kB) & Factory ChArUco intrinsics $(K_i, \mathbf{d}_i)$, live \code{PnLCalib} extrinsics $(R_i, \mathbf{t}_i)$, drift history. \\
+\code{telemetry.mcap} & Foxglove MCAP ($\sim$450\,MB)~\cite{foxglove2024mcap} & Indexed 60\,Hz 2D observations, 3D ball EKF states, athlete tracks, PARSeq votes, FIVB events, \code{CoachOverrideEvent}s, starred rally flags. \\
+\code{audio/court\_mic.flac} & Lossless FLAC ($\sim$190\,MB) & Continuous 48\,kHz mono court microphone track synchronized for whistle/impact audit and replay audio. \\
+\code{video/cam\_01..04.mkv} & H.265/H.264 Matroska (68--108\,GB) & High-bitrate (25--40\,Mbps/pod) Intra-refresh 1\,s GOP shards with embedded \code{sync\_seq\_id} side-data per frame. \\
+\code{replay/pass1\_tactical/} & FlatBuffers / Binary ($\sim$180\,MB) & Output slot populated by Home Pass~1: refined ball splines, Faster VoxelPose skeletons, SMPL pose/shape parameters. \\
+\code{replay/pass2\_4dgs/} & SPZ / SOG + JSON (0.5--3.5\,GB) & Output slot populated by Home Pass~2: static venue 3DGS shell + per-rally compressed dynamic 4DGS chunks. \\
+\bottomrule
+\end{tabularx}
+\caption{Directory layout and typical 90-minute match footprint of a \code{.sunspot} court save bundle.}
+\label{tab:sunspot_bundle}
+\end{table}
+
+\subsubsection{Automated Post-Match Shard Collection}
+
+During live play, video shards remain strictly on each pod's local USB~3.2 SSD so Wi-Fi airtime stays clear for 60\,Hz analytics. When the operator presses Finish Match:
+\begin{enumerate}
+    \item The Hub issues a reliable Zenoh \code{shard\_ctrl/finalize} command telling all pods to flush encoder buffers, close \code{.mkv} headers, and emit local SHA-256 digests.
+    \item The Hub's collector spawns parallel resumable chunk transfers over the fastest available interface (Wi-Fi 6E aggregated $\sim$180\,MB/s pulls 68--108\,GB in roughly 6--10 minutes; 1\,GbE PoE pulls smoothly at 110\,MB/s in 11--17 minutes). Note: operators in a rush can also unplug the pods' USB~3.2 SSDs directly and drag them onto the home workstation in under 2 minutes.
+    \item Once all SHA-256 checksums match, the Hub writes \code{SEALED} into \code{manifest.json} and shows a green Eject Ready indicator. Interrupted transfers resume seamlessly from the last verified 64\,MB chunk.
+\end{enumerate}
+
+\subsection{Layered Dual-Mode At-Home RTX Workstation Pipeline}
+
+The home processing studio targets a single consumer flagship GPU workstation—an NVIDIA RTX 4090 (24\,GB VRAM) or RTX 5090 (32\,GB VRAM) paired with 64\,GB system RAM and 4\,TB NVMe scratch space. During early project phases before investing in local workstation capital, the exact same Dockerized pipeline executes on rented cloud RTX 4090 instances ($\sim$A\$0.70--A\$1.20/hr). Figure~\ref{fig:home_studio_pipe} outlines the two sequential output layers.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.6cm,
+    inb/.style={rectangle, rounded corners=2pt, draw=sunnavy, fill=sunlight, line width=0.7pt, text width=2.4cm, align=center, inner sep=4pt, font=\scriptsize},
+    p1/.style={rectangle, rounded corners=2pt, draw=sunblue, fill=sunblue!7, line width=0.75pt, text width=2.75cm, align=center, inner sep=4pt, font=\scriptsize},
+    p2/.style={rectangle, rounded corners=2pt, draw=sungreen!85!black, fill=sungreen!7, line width=0.75pt, text width=2.75cm, align=center, inner sep=4pt, font=\scriptsize},
+    outb/.style={rectangle, rounded corners=2pt, draw=sunamber, fill=sunamber!8, line width=0.75pt, text width=2.4cm, align=center, inner sep=4pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, color=sunnavy}
+]
+    \node[inb] (bun) {\textbf{.sunspot Bundle}\\4$\times$ H.265 \code{.mkv}\\+ \code{telemetry.mcap}\\+ SHA-256 check};
+
+    % Pass 1 row
+    \node[p1, right=0.85cm of bun, yshift=1.35cm] (ba) {\textbf{Global Refine}\\VGGT seed check +\\bundle adjustment\\($<0.5$\,px reproj.)};
+    \node[p1, right=of ba] (vp) {\textbf{Pass 1: 3D Pose}\\Faster VoxelPose\\+ temporal SMPL\\(all 12 players)};
+    \node[p1, right=of vp] (spl) {\textbf{Ball Physics Opt.}\\Bidirectional aero\\RTS smoother +\\final stat audit};
+    \node[outb, right=of spl] (o1) {\textbf{Fast Tactical Twin}\\Ready in $\sim$10\,min\\Full 90-min match\\(scrub instantly)};
+
+    % Pass 2 row
+    \node[p2, right=0.85cm of bun, yshift=-1.35cm] (bg) {\textbf{Static Venue 3DGS}\\Dynamic masked out\\1 bake / match\\($\sim$3--4\,min)};
+    \node[p2, right=of bg] (trim) {\textbf{Rally Queue}\\Prune 70\% dead-ball\\Starred rallies first\\($\sim$22--28\,min active)};
+    \node[p2, right=of trim] (fg) {\textbf{Pass 2: 4DGS}\\4C4D / Instant4D\\+ HumanGS priors\\per active rally};
+    \node[outb, right=of fg] (o2) {\textbf{SPZ / SOG Studio}\\90--95\% compressed\\WebGPU bullet-time\\free-viewpoint};
+
+    \draw[arr] (bun.east) -- ++(0.32,0) |- (ba.west);
+    \draw[arr] (ba.east) -- (vp.west);
+    \draw[arr] (vp.east) -- (spl.west);
+    \draw[arr] (spl.east) -- (o1.west);
+
+    \draw[arr] (bun.east) -- ++(0.32,0) |- (bg.west);
+    \draw[arr] (bg.east) -- (trim.west);
+    \draw[arr] (trim.east) -- (fg.west);
+    \draw[arr] (fg.east) -- (o2.west);
+    \draw[arr, dashed] (ba.south) -- (bg.north) node[midway, right, font=\tiny] {refined $P_i$};
+\end{tikzpicture}
+}
+\caption{Layered dual-mode at-home RTX workstation pipeline delivering an instant tactical 3D twin (Pass~1) followed by progressive photorealistic 4DGS replay chunks (Pass~2).}
+\label{fig:home_studio_pipe}
+\end{figure}
+
+\subsubsection{Pass 1: Fast Tactical 3D Twin (approx.\ 10 Minutes per Full Match)}
+
+Pass~1 exploits offline non-causal context unavailable during live play:
+\begin{enumerate}
+    \item Global calibration refinement: Samples 40 multi-view keyframes spanning the entire match to run sparse bundle adjustment (seeded by PnLCalib and optional VGGT~\cite{wang2025vggt} sanity checks for subtle lens-breathing compensation), driving median reprojection error below 0.5\,px.
+    \item Multi-view 3D skeletal lifting (Faster VoxelPose): Using full-resolution decoded shards, offline 2D pose heatmaps from all four cameras fuse directly inside an orthographic 3D volumetric grid via Faster VoxelPose~\cite{ye2022faster}—eliminating epipolar matching ambiguity during triple blocks and dense net scrambles.
+    \item Temporally smooth SMPL fitting: Per-frame 3D joints fit parametric SMPL human body templates constrained by fixed player bone lengths and temporal smoothness, giving coaches clean limb orientation, elbow drop height, spike contact elevation, and blocker penetration depth.
+    \item Bidirectional ballistic smoothing: Every active rally runs a forward-backward Rauch--Tung--Striebel (RTS) aerodynamic smoother over Equation~\eqref{eq:aero_flight}, tightening 3D ball trajectory noise further below 2.0\,cm RMSE and re-checking close line-call touches.
+\end{enumerate}
+
+\subsubsection{Pass 2: Photorealistic 4D Gaussian Splatting Studio}
+
+While Pass~1 becomes playable within $\sim$10 minutes, Pass~2 executes asynchronously in a prioritized background queue:
+\begin{enumerate}
+    \item Static venue 3DGS shell: Masks out moving athletes using SAM~2~\cite{ravi2024sam} foreground masks over 60 background frames to train a single crisp static 3D Gaussian Splatting shell~\cite{kerbl20233d} of the court floor, net, stands, and banners (3--4 minutes once per match/venue).
+    \item Dead-ball pruning and rally prioritization: Consumes exact \code{RALLY\_IN\_PLAY} intervals from \code{telemetry.mcap}. Approximately 70\% of raw match duration is discarded. Rallies tagged with \code{STARRED} by the coach, close line calls, or long multi-touch rallies enter the top of the queue so highlight replays finish first.
+    \item Sparse-view dynamic 4DGS synthesis: Each queued rally (average 7--9 seconds of action) trains dynamic foreground Gaussians using sparse 4-camera 4C4D~\cite{zhou20264c4d} and Instant4D~\cite{luo2025instant4d} pipelines augmented by HumanGS~\cite{chatterjee2026human} athlete priors to prevent floating artifacts during rapid jumps. The crisp Pass~1 ball trajectory composites deterministically as an analytical sphere/ribbon (guaranteeing zero vanishing-ball blur even during 35\,m/s spikes!).
+    \item Compression to web-streamable assets: Raw multi-hundred-MB PLY sequences compress into Morton-ordered, GPU-friendly PlayCanvas SOG or Niantic SPZ formats~\cite{niantic2024spz,playcanvas2025sog}, cutting payload footprints by 90--95\% (Table~\ref{tab:rtx_budget}).
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm} r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Processing Stage (90-min Match)} & \textbf{RTX 4090 Est.} & \textbf{RTX 5090 Est.} & \textbf{Output Size} & \textbf{Availability} \\
+\midrule
+Ingest, Decode Check \& Global BA & 1.8\,min & 1.3\,min & $<1$\,MB & Prerequisite \\
+Pass 1: Faster VoxelPose + SMPL & 7.2\,min & 4.5\,min & $\sim$160\,MB & Playable immediately after Pass 1 \\
+Pass 1: RTS Aero Ball Smoother & 0.4\,min & 0.3\,min & $\sim$20\,MB & Included with Pass 1 (~9.5\,min total) \\
+Pass 2: Static Venue 3DGS Shell & 3.5\,min & 2.2\,min & $\sim$45\,MB & Once per match / reused per venue \\
+Pass 2: Per-Rally 4DGS (avg 8\,s clip) & 45--90\,s/rally & 25--55\,s/rally & 18--35\,MB/rally & Top 10 highlights ready in $\sim$12\,min \\
+Pass 2: Full Match (~180 active rallies) & 2.5--4.0\,hr & 1.4--2.3\,hr & $\sim$3.2\,GB SPZ/SOG & Unattended overnight batch \\
+\bottomrule
+\end{tabularx}
+\caption{Estimated compute times and compressed storage footprint for layered at-home processing of a 4-camera 90-minute match (estimates validated in \textbf{TC-16} and \textbf{TC-17}).}
+\label{tab:rtx_budget}
+\end{table}

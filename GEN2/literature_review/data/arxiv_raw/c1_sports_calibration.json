@@ -1,0 +1,456 @@
+{
+  "status": "success",
+  "results_count": 30,
+  "papers": [
+    {
+      "id": "2404.09807v1",
+      "title": "A Universal Protocol to Benchmark Camera Calibration for Sports",
+      "pdf_url": "https://arxiv.org/pdf/2404.09807v1",
+      "summary": "Camera calibration is a crucial component in the realm of sports analytics, as it serves as the foundation to extract 3D information out of the broadcast images. Despite the significance of camera calibration research in sports analytics, progress is impeded by outdated benchmarking criteria. Indeed, the annotation data and evaluation metrics provided by most currently available benchmarks strongly favor and incite the development of sports field registration methods, i.e. methods estimating homographies that map the sports field plane to the image plane. However, such homography-based methods are doomed to overlook the broader capabilities of camera calibration in bridging the 3D world to the image. In particular, real-world non-planar sports field elements (such as goals, corner flags, baskets, ...) and image distortion caused by broadcast camera lenses are out of the scope of sports field registration methods. To overcome these limitations, we designed a new benchmarking protocol, named ProCC, based on two principles: (1) the protocol should be agnostic to the camera model chosen for a camera calibration method, and (2) the protocol should fairly evaluate camera calibration methods using the reprojection of arbitrary yet accurately known 3D objects. Indirectly, we also provide insights into the metric used in SoccerNet-calibration, which solely relies on image annotation data of viewed 3D objects as ground truth, thus implementing our protocol. With experiments on the World Cup 2014, CARWC, and SoccerNet datasets, we show that our benchmarking protocol provides fairer evaluations of camera calibration methods. By defining our requirements for proper benchmarking, we hope to pave the way for a new stage in camera calibration for sports applications with high accuracy standards.",
+      "published": "2024-04-15T14:03:31Z",
+      "comment": "12 pages, 5 figures, 4 tables",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/cvprw63382.2024.00338",
+      "authors": [
+        "Floriane Magera",
+        "Thomas Hoyoux",
+        "Olivier Barnich",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2209.07795v1",
+      "title": "KaliCalib: A Framework for Basketball Court Registration",
+      "pdf_url": "https://arxiv.org/pdf/2209.07795v1",
+      "summary": "Tracking the players and the ball in team sports is key to analyse the performance or to enhance the game watching experience with augmented reality. When the only sources for this data are broadcast videos, sports-field registration systems are required to estimate the homography and re-project the ball or the players from the image space to the field space. This paper describes a new basketball court registration framework in the context of the MMSports 2022 camera calibration challenge. The method is based on the estimation by an encoder-decoder network of the positions of keypoints sampled with perspective-aware constraints. The regression of the basket positions and heavy data augmentation techniques make the model robust to different arenas. Ablation studies show the positive effects of our contributions on the challenge test set. Our method divides the mean squared error by 4.7 compared to the challenge baseline.",
+      "published": "2022-09-16T08:52:29Z",
+      "comment": "Accepted at ACM MMSports 2022 (5th International ACM Workshop on Multimedia Content Analysis in Sports)",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3552437.3555701",
+      "authors": [
+        "Adrien Maglo",
+        "Astrid Orcesi",
+        "Quoc Cuong Pham"
+      ]
+    },
+    {
+      "id": "2404.08401v5",
+      "title": "PnLCalib: Sports Field Registration via Points and Lines Optimization",
+      "pdf_url": "https://arxiv.org/pdf/2404.08401v5",
+      "summary": "Camera calibration in broadcast sports videos presents numerous challenges for accurate sports field registration due to multiple camera angles, varying camera parameters, and frequent occlusions of the field. Traditional search-based methods depend on initial camera pose estimates, which can struggle in non-standard positions and dynamic environments. In response, we propose an optimization-based calibration pipeline that leverages a 3D soccer field model and a predefined set of keypoints to overcome these limitations. Our method also introduces a novel refinement module that improves initial calibration by using detected field lines in a non-linear optimization process. This approach outperforms existing techniques in both multi-view and single-view 3D camera calibration tasks, while maintaining competitive performance in homography estimation. Extensive experimentation on real-world soccer datasets, including SoccerNet-Calibration, WorldCup 2014, and TS-WorldCup, highlights the robustness and accuracy of our method across diverse broadcast scenarios. Our approach offers significant improvements in camera calibration precision and reliability.",
+      "published": "2024-04-12T11:15:15Z",
+      "comment": "Extended version of \"No Bells, Just Whistles: Sports Field Registration Leveraging Geometric Properties\"",
+      "primary_category": "cs.CV",
+      "journal_ref": "Computer Vision and Image Understanding, Volume 267, April 2026, 104712",
+      "doi": "10.1016/j.cviu.2026.104712",
+      "authors": [
+        "Marc Guti\u00e9rrez-P\u00e9rez",
+        "Antonio Agudo"
+      ]
+    },
+    {
+      "id": "2207.11709v2",
+      "title": "TVCalib: Camera Calibration for Sports Field Registration in Soccer",
+      "pdf_url": "https://arxiv.org/pdf/2207.11709v2",
+      "summary": "Sports field registration in broadcast videos is typically interpreted as the task of homography estimation, which provides a mapping between a planar field and the corresponding visible area of the image. In contrast to previous approaches, we consider the task as a camera calibration problem. First, we introduce a differentiable objective function that is able to learn the camera pose and focal length from segment correspondences (e.g., lines, point clouds), based on pixel-level annotations for segments of a known calibration object. The calibration module iteratively minimizes the segment reprojection error induced by the estimated camera parameters. Second, we propose a novel approach for 3D sports field registration from broadcast soccer images. Compared to the typical solution, which subsequently refines an initial estimation, our solution does it in one step. The proposed method is evaluated for sports field registration on two datasets and achieves superior results compared to two state-of-the-art approaches.",
+      "published": "2022-07-24T10:31:25Z",
+      "comment": "Accepted for publication at WACV'23",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jonas Theiner",
+        "Ralph Ewerth"
+      ]
+    },
+    {
+      "id": "2304.04437v1",
+      "title": "Monocular 3D Human Pose Estimation for Sports Broadcasts using Partial Sports Field Registration",
+      "pdf_url": "https://arxiv.org/pdf/2304.04437v1",
+      "summary": "The filming of sporting events projects and flattens the movement of athletes in the world onto a 2D broadcast image. The pixel locations of joints in these images can be detected with high validity. Recovering the actual 3D movement of the limbs (kinematics) of the athletes requires lifting these 2D pixel locations back into a third dimension, implying a certain scene geometry. The well-known line markings of sports fields allow for the calibration of the camera and for determining the actual geometry of the scene. Close-up shots of athletes are required to extract detailed kinematics, which in turn obfuscates the pertinent field markers for camera calibration. We suggest partial sports field registration, which determines a set of scene-consistent camera calibrations up to a single degree of freedom. Through joint optimization of 3D pose estimation and camera calibration, we demonstrate the successful extraction of 3D running kinematics on a 400m track. In this work, we combine advances in 2D human pose estimation and camera calibration via partial sports field registration to demonstrate an avenue for collecting valid large-scale kinematic datasets. We generate a synthetic dataset of more than 10k images in Unreal Engine 5 with different viewpoints, running styles, and body types, to show the limitations of existing monocular 3D HPE methods. Synthetic data and code are available at https://github.com/tobibaum/PartialSportsFieldReg_3DHPE.",
+      "published": "2023-04-10T07:41:44Z",
+      "comment": "accept at \"9th International Workshop on Computer Vision in Sports (CVsports) at CVPR 2023\"",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tobias Baumgartner",
+        "Stefanie Klatt"
+      ]
+    },
+    {
+      "id": "1607.05947v3",
+      "title": "Color Homography Color Correction",
+      "pdf_url": "https://arxiv.org/pdf/1607.05947v3",
+      "summary": "Homographies -- a mathematical formalism for relating image points across different camera viewpoints -- are at the foundations of geometric methods in computer vision and are used in geometric camera calibration, image registration, and stereo vision and other tasks. In this paper, we show the surprising result that colors across a change in viewing condition (changing light color, shading and camera) are also related by a homography. We propose a new color correction method based on color homography. Experiments demonstrate that solving the color homography problem leads to more accurate calibration.",
+      "published": "2016-07-20T13:39:16Z",
+      "comment": "Accepted by Color Imaging Conference 2016",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Graham D. Finlayson",
+        "Han Gong",
+        "Robert B. Fisher"
+      ]
+    },
+    {
+      "id": "2609.15227v1",
+      "title": "Closed-form Bayesian homography estimation from noisy point correspondences",
+      "pdf_url": "https://arxiv.org/pdf/2609.15227v1",
+      "summary": "While homographies are fundamental to many computer vision tasks, the majority of conventional estimation techniques provide only point estimates without directly quantifying uncertainty introduced by noisy observations. Uncertainty, though, propagates to subsequent processing steps such as camera calibration and 3D reconstruction and is particularly relevant in safety-critical and socially relevant fields including medical imaging, autonomous driving, and defense. We present a fast Bayesian formulation for homography estimation from point correspondences that explicitly incorporates measurement uncertainty and prior knowledge while providing a posterior distribution over the homography parameters. A closed-form solution of the posterior mean of the homography is derived in homogeneous coordinates and supplemented by an iterative Bayesian approach to handle non-linearities. Synthetic experiments demonstrate the applicability to projective transformations and show improved estimation accuracy over DLT under varying noise conditions. Image stitching experiments further demonstrate applicability to real image correspondences while additionally providing uncertainty information.",
+      "published": "2026-09-14T08:47:20Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hanne Beuter",
+        "Sebastian Dorn"
+      ]
+    },
+    {
+      "id": "2404.12694v1",
+      "title": "ESC: Evolutionary Stitched Camera Calibration in the Wild",
+      "pdf_url": "https://arxiv.org/pdf/2404.12694v1",
+      "summary": "This work introduces a novel end-to-end approach for estimating extrinsic parameters of cameras in multi-camera setups on real-life sports fields. We identify the source of significant calibration errors in multi-camera environments and address the limitations of existing calibration methods, particularly the disparity between theoretical models and actual sports field characteristics. We propose the Evolutionary Stitched Camera calibration (ESC) algorithm to bridge this gap. It consists of image segmentation followed by evolutionary optimization of a novel loss function, providing a unified and accurate multi-camera calibration solution with high visual fidelity. The outcome allows the creation of virtual stitched views from multiple video sources, being as important for practical applications as numerical accuracy. We demonstrate the superior performance of our approach compared to state-of-the-art methods across diverse real-life football fields with varying physical characteristics.",
+      "published": "2024-04-19T07:50:13Z",
+      "comment": "Accepted for IEEE CEC 2024",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Grzegorz Rype\u015b\u0107",
+        "Grzegorz Kurzejamski"
+      ]
+    },
+    {
+      "id": "2107.02524v2",
+      "title": "Depth-Aware Multi-Grid Deep Homography Estimation with Contextual Correlation",
+      "pdf_url": "https://arxiv.org/pdf/2107.02524v2",
+      "summary": "Homography estimation is an important task in computer vision applications, such as image stitching, video stabilization, and camera calibration. Traditional homography estimation methods heavily depend on the quantity and distribution of feature correspondences, leading to poor robustness in low-texture scenes. The learning solutions, on the contrary, try to learn robust deep features but demonstrate unsatisfying performance in the scenes with low overlap rates. In this paper, we address these two problems simultaneously by designing a contextual correlation layer (CCL). The CCL can efficiently capture the long-range correlation within feature maps and can be flexibly used in a learning framework. In addition, considering that a single homography can not represent the complex spatial transformation in depth-varying images with parallax, we propose to predict multi-grid homography from global to local. Moreover, we equip our network with a depth perception capability, by introducing a novel depth-aware shape-preserved loss. Extensive experiments demonstrate the superiority of our method over state-of-the-art solutions in the synthetic benchmark dataset and real-world dataset. The codes and models will be available at https://github.com/nie-lang/Multi-Grid-Deep-Homography.",
+      "published": "2021-07-06T10:33:12Z",
+      "comment": "Accepted by IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/TCSVT.2021.3125736",
+      "authors": [
+        "Lang Nie",
+        "Chunyu Lin",
+        "Kang Liao",
+        "Shuaicheng Liu",
+        "Yao Zhao"
+      ]
+    },
+    {
+      "id": "2504.10106v1",
+      "title": "SoccerNet-v3D: Leveraging Sports Broadcast Replays for 3D Scene Understanding",
+      "pdf_url": "https://arxiv.org/pdf/2504.10106v1",
+      "summary": "Sports video analysis is a key domain in computer vision, enabling detailed spatial understanding through multi-view correspondences. In this work, we introduce SoccerNet-v3D and ISSIA-3D, two enhanced and scalable datasets designed for 3D scene understanding in soccer broadcast analysis. These datasets extend SoccerNet-v3 and ISSIA by incorporating field-line-based camera calibration and multi-view synchronization, enabling 3D object localization through triangulation. We propose a monocular 3D ball localization task built upon the triangulation of ground-truth 2D ball annotations, along with several calibration and reprojection metrics to assess annotation quality on demand. Additionally, we present a single-image 3D ball localization method as a baseline, leveraging camera calibration and ball size priors to estimate the ball's position from a monocular viewpoint. To further refine 2D annotations, we introduce a bounding box optimization technique that ensures alignment with the 3D scene representation. Our proposed datasets establish new benchmarks for 3D soccer scene understanding, enhancing both spatial and temporal analysis in sports analytics. Finally, we provide code to facilitate access to our annotations and the generation pipelines for the datasets.",
+      "published": "2025-04-14T11:15:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Marc Guti\u00e9rrez-P\u00e9rez",
+        "Antonio Agudo"
+      ]
+    },
+    {
+      "id": "2301.03039v1",
+      "title": "Equivalence of Two Expressions of Principal Line",
+      "pdf_url": "https://arxiv.org/pdf/2301.03039v1",
+      "summary": "Geometry-based camera calibration using principal line is more precise and robust than calibration using optimization approaches; therefore, several researches try to re-derive the principal line from different views of 2D projective geometry to increase alternatives of the calibration process. In this report, algebraical equivalence of two expressions of principal line, one derived w.r.t homography and the other using for two sets of orthogonal vanishing points, is proved. Moreover, the extension of the second expression to incorporate infinite vanishing point is carried out with simple mathematics.",
+      "published": "2023-01-08T13:17:49Z",
+      "comment": "5 pages, 3 figures, 47 equations",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Cheng-Yen Hsu",
+        "Hsin-Yi Chen",
+        "Jen-Hui Chuang"
+      ]
+    },
+    {
+      "id": "2611.00031v1",
+      "title": "Monocular Badminton Speed Estimation with Air Drag and Court Geometry",
+      "pdf_url": "https://arxiv.org/pdf/2611.00031v1",
+      "summary": "A single camera cannot distinguish between a slowly moving object nearby and a rapidly moving object in the distance without additional information. For a shuttlecock, air drag provides a strong deceleration cue that can be combined with known court geometry. We fit a gravity-and-drag trajectory to smartphone video and compare a free monocular fit with a fit constrained to cross the net plane. Camera calibration uses court lines, and the trajectory is fitted to observed shuttle positions and frame timestamps by robust nonlinear least squares. We evaluated 51 badminton shots from two recording sessions, spanning drop shots, drives, half-smashes and smashes. The net-plane fit reduced the median absolute speed difference from a drag-based stereo reference from 13.3% to 8.6%. A second reference, obtained by differentiating triangulated positions without a drag model, also gave a smaller median difference for the net-plane fit. The results support combining court geometry with flight dynamics for badminton speed estimation from a single camera.",
+      "published": "2026-10-05T22:09:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Diwen Huang",
+        "Sarvesh Madullapalli",
+        "Ishan Pendyala",
+        "Oliver Chen",
+        "Kevin Li",
+        "William Wang"
+      ]
+    },
+    {
+      "id": "2209.09987v1",
+      "title": "MARIO: Modular and Extensible Architecture for Computing Visual Statistics in RoboCup SPL",
+      "pdf_url": "https://arxiv.org/pdf/2209.09987v1",
+      "summary": "This technical report describes a modular and extensible architecture for computing visual statistics in RoboCup SPL (MARIO), presented during the SPL Open Research Challenge at RoboCup 2022, held in Bangkok (Thailand). MARIO is an open-source, ready-to-use software application whose final goal is to contribute to the growth of the RoboCup SPL community. MARIO comes with a GUI that integrates multiple machine learning and computer vision based functions, including automatic camera calibration, background subtraction, homography computation, player + ball tracking and localization, NAO robot pose estimation and fall detection. MARIO has been ranked no. 1 in the Open Research Challenge.",
+      "published": "2022-09-20T20:45:56Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Domenico D. Bloisi",
+        "Andrea Pennisi",
+        "Cristian Zampino",
+        "Flavio Biancospino",
+        "Francesco Laus",
+        "Gianluca Di Stefano",
+        "Michele Brienza",
+        "Rocchina Romano"
+      ]
+    },
+    {
+      "id": "2208.08190v1",
+      "title": "DeepSportradar-v1: Computer Vision Dataset for Sports Understanding with High Quality Annotations",
+      "pdf_url": "https://arxiv.org/pdf/2208.08190v1",
+      "summary": "With the recent development of Deep Learning applied to Computer Vision, sport video understanding has gained a lot of attention, providing much richer information for both sport consumers and leagues. This paper introduces DeepSportradar-v1, a suite of computer vision tasks, datasets and benchmarks for automated sport understanding. The main purpose of this framework is to close the gap between academic research and real world settings. To this end, the datasets provide high-resolution raw images, camera parameters and high quality annotations. DeepSportradar currently supports four challenging tasks related to basketball: ball 3D localization, camera calibration, player instance segmentation and player re-identification. For each of the four tasks, a detailed description of the dataset, objective, performance metrics, and the proposed baseline method are provided. To encourage further research on advanced methods for sport understanding, a competition is organized as part of the MMSports workshop from the ACM Multimedia 2022 conference, where participants have to develop state-of-the-art methods to solve the above tasks. The four datasets, development kits and baselines are publicly available.",
+      "published": "2022-08-17T09:55:02Z",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3552437.3555699",
+      "authors": [
+        "Gabriel Van Zandycke",
+        "Vladimir Somers",
+        "Maxime Istasse",
+        "Carlo Del Don",
+        "Davide Zambrano"
+      ]
+    },
+    {
+      "id": "2410.07401v1",
+      "title": "Enhancing Soccer Camera Calibration Through Keypoint Exploitation",
+      "pdf_url": "https://arxiv.org/pdf/2410.07401v1",
+      "summary": "Accurate camera calibration is essential for transforming 2D images from camera sensors into 3D world coordinates, enabling precise scene geometry interpretation and supporting sports analytics tasks such as player tracking, offside detection, and performance analysis. However, obtaining a sufficient number of high-quality point pairs remains a significant challenge for both traditional and deep learning-based calibration methods. This paper introduces a multi-stage pipeline that addresses this challenge by leveraging the structural features of the football pitch. Our approach significantly increases the number of usable points for calibration by exploiting line-line and line-conic intersections, points on the conics, and other geometric features. To mitigate the impact of imperfect annotations, we employ data fitting techniques. Our pipeline utilizes deep learning for keypoint and line detection and incorporates geometric constraints based on real-world pitch dimensions. A voter algorithm iteratively selects the most reliable keypoints, further enhancing calibration accuracy. We evaluated our approach on the largest football broadcast camera calibration dataset available, and secured the top position in the SoccerNet Camera Calibration Challenge 2023 [arXiv:2309.06006], which demonstrates the effectiveness of our method in real-world scenarios. The project code is available at https://github.com/NikolasEnt/soccernet-calibration-sportlight .",
+      "published": "2024-10-09T20:01:14Z",
+      "comment": "7th ACM International Workshop on Multimedia Content Analysis in Sports",
+      "primary_category": "cs.CV",
+      "journal_ref": "In Proceedings of the 7th ACM International Workshop on Multimedia Content Analysis in Sports (MMSports '24). Association for Computing Machinery, New York, NY, USA (2024) 65-73",
+      "doi": "10.1145/3689061.3689074",
+      "authors": [
+        "Nikolay S. Falaleev",
+        "Ruilong Chen"
+      ]
+    },
+    {
+      "id": "2608.16785v1",
+      "title": "Calibration-Free Vehicle Speed Estimation: A Monocular Keypoint-Template Approach",
+      "pdf_url": "https://arxiv.org/pdf/2608.16785v1",
+      "summary": "This paper proposes a calibration-free framework for reliably and effectively estimating vehicle speeds from monocular videos, without relying on roadway features, camera calibration, or roadway-feature-based reference objects. The proposed framework estimates vehicle speeds using a 36-keypoint vehicle template and a homography matrix updated at each frame. A YOLO-based keypoint detection module is trained on diverse datasets, and two estimation strategies are compared: keypoint-only tracking and warped optical flow with dense spatial aggregation. Speed is estimated by projecting displacements into metric space using the homography, with validation conducted on over 400 video clips from roadside and overhead datasets, covering speeds from 30 to 100 mph. The method achieves reliable speed estimation on the VS13 and BrnoCompSpeed datasets, with the warped optical flow method delivering MAEs of 15.0% and 9.7%, respectively, and 77.9% and 93.1% of estimates falling within +/-20% error. After applying a 10% trim to remove edge-of-frame outliers, performance improves to MAEs of 11.7% and 7.6%, with within-+/-20% accuracy increasing to 85.3% and 95.4%. This work addresses key limitations of existing vision-based approaches and enables low-cost and efficient speed enforcement using portable devices such as dashcams and smartphones, thereby supporting citizen-based enforcement programs for traffic safety.",
+      "published": "2026-08-17T16:39:06Z",
+      "comment": "19 pages, 7 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Gaofeng Su",
+        "Keya Li",
+        "Raja Sengupta",
+        "Kara M. Kockelman"
+      ]
+    },
+    {
+      "id": "2412.18785v1",
+      "title": "Simultaneously Recovering Multi-Person Meshes and Multi-View Cameras with Human Semantics",
+      "pdf_url": "https://arxiv.org/pdf/2412.18785v1",
+      "summary": "Dynamic multi-person mesh recovery has broad applications in sports broadcasting, virtual reality, and video games. However, current multi-view frameworks rely on a time-consuming camera calibration procedure. In this work, we focus on multi-person motion capture with uncalibrated cameras, which mainly faces two challenges: one is that inter-person interactions and occlusions introduce inherent ambiguities for both camera calibration and motion capture; the other is that a lack of dense correspondences can be used to constrain sparse camera geometries in a dynamic multi-person scene. Our key idea is to incorporate motion prior knowledge to simultaneously estimate camera parameters and human meshes from noisy human semantics. We first utilize human information from 2D images to initialize intrinsic and extrinsic parameters. Thus, the approach does not rely on any other calibration tools or background features. Then, a pose-geometry consistency is introduced to associate the detected humans from different views. Finally, a latent motion prior is proposed to refine the camera parameters and human motions. Experimental results show that accurate camera parameters and human motions can be obtained through a one-step reconstruction. The code are publicly available at~\\url{https://github.com/boycehbz/DMMR}.",
+      "published": "2024-12-25T05:35:30Z",
+      "comment": "TCSVT. arXiv admin note: text overlap with arXiv:2110.10355",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/TCSVT.2023.3328371",
+      "authors": [
+        "Buzhen Huang",
+        "Jingyi Ju",
+        "Yuan Shu",
+        "Yangang Wang"
+      ]
+    },
+    {
+      "id": "2308.09209v1",
+      "title": "GPU Accelerated Color Correction and Frame Warping for Real-time Video Stitching",
+      "pdf_url": "https://arxiv.org/pdf/2308.09209v1",
+      "summary": "Traditional image stitching focuses on a single panorama frame without considering the spatial-temporal consistency in videos. The straightforward image stitching approach will cause temporal flicking and color inconstancy when it is applied to the video stitching task. Besides, inaccurate camera parameters will cause artifacts in the image warping. In this paper, we propose a real-time system to stitch multiple video sequences into a panoramic video, which is based on GPU accelerated color correction and frame warping without accurate camera parameters. We extend the traditional 2D-Matrix (2D-M) color correction approach and a present spatio-temporal 3D-Matrix (3D-M) color correction method for the overlap local regions with online color balancing using a piecewise function on global frames. Furthermore, we use pairwise homography matrices given by coarse camera calibration for global warping followed by accurate local warping based on the optical flow. Experimental results show that our system can generate highquality panorama videos in real time.",
+      "published": "2023-08-17T23:28:39Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Lu Yang",
+        "Zhenglun Kong",
+        "Ting Li",
+        "Xinyi Bai",
+        "Zhiye Lin",
+        "Hong Cheng"
+      ]
+    },
+    {
+      "id": "2504.10035v2",
+      "title": "TT3D: Table Tennis 3D Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2504.10035v2",
+      "summary": "Sports analysis requires processing large amounts of data, which is time-consuming and costly. Advancements in neural networks have significantly alleviated this burden, enabling highly accurate ball tracking in sports broadcasts. However, relying solely on 2D ball tracking is limiting, as it depends on the camera's viewpoint and falls short of supporting comprehensive game analysis. To address this limitation, we propose a novel approach for reconstructing precise 3D ball trajectories from online table tennis match recordings. Our method leverages the underlying physics of the ball's motion to identify the bounce state that minimizes the reprojection error of the ball's flying trajectory, hence ensuring an accurate and reliable 3D reconstruction. A key advantage of our approach is its ability to infer ball spin without relying on human pose estimation or racket tracking, which are often unreliable or unavailable in broadcast footage. We developed an automated camera calibration method capable of reliably tracking camera movements. Additionally, we adapted an existing 3D pose estimation model, which lacks depth motion capture, to accurately track player movements. Together, these contributions enable the full 3D reconstruction of a table tennis rally.",
+      "published": "2025-04-14T09:37:47Z",
+      "comment": "Accepted to CVSport 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Andreas Ziegler",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2607.22731v1",
+      "title": "Calibration-Free 3D Multi-Camera People Tracking for Indoor Environment",
+      "pdf_url": "https://arxiv.org/pdf/2607.22731v1",
+      "summary": "Multi-Camera People Tracking (MCPT) traditionally relies on precise intrinsic and extrinsic camera calibration to project 2D detections into a unified 3D world coordinate system.However, manual calibration constitutes a major bottleneck in large-scale dataset generation from unconstrained video archives.  This work proposes a unified calibration-free 3D MCPT framework that infers geometric structure directly from visual data using deep foundation models.  The system integrates anchor-free detection (YOLOX), robust tracking (BoT-SORT), omni-scale appearance embedding (OsNet), pose estimation (HRNet via MMPose), and transformer-based geometric reconstruction using the Visual Geometry Grounded Transformer (VGGT). A pose-guided 3D lifting strategy projects head keypoints onto a reconstructed manifold, eliminating dependence on ground-plane homography. Global identity association is formulated as hierarchical agglomerative clustering under a joint appearance-geometry cost with strict velocity gating. Evaluation on the AI City Challenge 2024 demonstrates a HOTA score of 53.13% without access to ground-truth calibration matrices, establishing a strong baseline for purely vision-based 3D tracking.",
+      "published": "2026-07-22T09:16:10Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "The 15th Conference on Information Technology and its Applications (CITA2026), Jul 2026, Ha Long, Vietnam",
+      "authors": [
+        "Ponleur Veng",
+        "Dominique Vaufreydaz",
+        "Phutphalla Kong"
+      ]
+    },
+    {
+      "id": "2009.05983v1",
+      "title": "Calibration Venus: An Interactive Camera Calibration Method Based on Search Algorithm and Pose Decomposition",
+      "pdf_url": "https://arxiv.org/pdf/2009.05983v1",
+      "summary": "In many scenarios where cameras are applied, such as robot positioning and unmanned driving, camera calibration is one of the most important pre-work. The interactive calibration method based on the plane board is becoming popular in camera calibration field due to its repeatability and operation advantages. However, the existing methods select suggestions from a fixed dataset of pre-defined poses based on subjective experience, which leads to a certain degree of one-sidedness. Moreover, they does not give users clear instructions on how to place the board in the specified pose.",
+      "published": "2020-09-13T12:12:10Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wentai Lei",
+        "Mengdi Xu",
+        "Feifei Hou",
+        "Wensi Jiang"
+      ]
+    },
+    {
+      "id": "2108.06432v2",
+      "title": "Soccer line mark segmentation and classification with stochastic watershed transform",
+      "pdf_url": "https://arxiv.org/pdf/2108.06432v2",
+      "summary": "Augmented reality applications are beginning to change the way sports are broadcast, providing richer experiences and valuable insights to fans. The first step of augmented reality systems is camera calibration, possibly based on detecting the line markings of the playing field. Most existing proposals for line detection rely on edge detection and Hough transform, but radial distortion and extraneous edges cause inaccurate or spurious detections of line markings. We propose a novel strategy to automatically and accurately segment and classify line markings. First, line points are segmented thanks to a stochastic watershed transform that is robust to radial distortions, since it makes no assumptions about line straightness, and is unaffected by the presence of players or the ball. The line points are then linked to primitive structures (straight lines and ellipses) thanks to a very efficient procedure that makes no assumptions about the number of primitives that appear in each image. The strategy has been tested on a new and public database composed by 60 annotated images from matches in five stadiums. The results obtained have proven that the proposed strategy is more robust and accurate than existing approaches, achieving successful line mark detection even in challenging conditions.",
+      "published": "2021-08-14T00:51:12Z",
+      "comment": "18 pages, 11 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Daniel Berj\u00f3n",
+        "Carlos Cuevas",
+        "Narciso Garc\u00eda"
+      ]
+    },
+    {
+      "id": "2212.03239v2",
+      "title": "Perspective Fields for Single Image Camera Calibration",
+      "pdf_url": "https://arxiv.org/pdf/2212.03239v2",
+      "summary": "Geometric camera calibration is often required for applications that understand the perspective of the image. We propose perspective fields as a representation that models the local perspective properties of an image. Perspective Fields contain per-pixel information about the camera view, parameterized as an up vector and a latitude value. This representation has a number of advantages as it makes minimal assumptions about the camera model and is invariant or equivariant to common image editing operations like cropping, warping, and rotation. It is also more interpretable and aligned with human perception. We train a neural network to predict Perspective Fields and the predicted Perspective Fields can be converted to calibration parameters easily. We demonstrate the robustness of our approach under various scenarios compared with camera calibration-based methods and show example applications in image compositing.",
+      "published": "2022-12-06T18:59:50Z",
+      "comment": "CVPR 2023 Camera Ready. Project Page https://jinlinyi.github.io/PerspectiveFields/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Linyi Jin",
+        "Jianming Zhang",
+        "Yannick Hold-Geoffroy",
+        "Oliver Wang",
+        "Kevin Matzen",
+        "Matthew Sticha",
+        "David F. Fouhey"
+      ]
+    },
+    {
+      "id": "2501.14510v1",
+      "title": "Deep-BrownConrady: Prediction of Camera Calibration and Distortion Parameters Using Deep Learning and Synthetic Data",
+      "pdf_url": "https://arxiv.org/pdf/2501.14510v1",
+      "summary": "This research addresses the challenge of camera calibration and distortion parameter prediction from a single image using deep learning models. The main contributions of this work are: (1) demonstrating that a deep learning model, trained on a mix of real and synthetic images, can accurately predict camera and lens parameters from a single image, and (2) developing a comprehensive synthetic dataset using the AILiveSim simulation platform. This dataset includes variations in focal length and lens distortion parameters, providing a robust foundation for model training and testing. The training process predominantly relied on these synthetic images, complemented by a small subset of real images, to explore how well models trained on synthetic data can perform calibration tasks on real-world images. Traditional calibration methods require multiple images of a calibration object from various orientations, which is often not feasible due to the lack of such images in publicly available datasets. A deep learning network based on the ResNet architecture was trained on this synthetic dataset to predict camera calibration parameters following the Brown-Conrady lens model. The ResNet architecture, adapted for regression tasks, is capable of predicting continuous values essential for accurate camera calibration in applications such as autonomous driving, robotics, and augmented reality.   Keywords: Camera calibration, distortion, synthetic data, deep learning, residual networks (ResNet), AILiveSim, horizontal field-of-view, principal point, Brown-Conrady Model.",
+      "published": "2025-01-24T14:12:04Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Faiz Muhammad Chaudhry",
+        "Jarno Ralli",
+        "Jerome Leudet",
+        "Fahad Sohrab",
+        "Farhad Pakdaman",
+        "Pierre Corbani",
+        "Moncef Gabbouj"
+      ]
+    },
+    {
+      "id": "2107.06749v3",
+      "title": "Dynamic Event Camera Calibration",
+      "pdf_url": "https://arxiv.org/pdf/2107.06749v3",
+      "summary": "Camera calibration is an important prerequisite towards the solution of 3D computer vision problems. Traditional methods rely on static images of a calibration pattern. This raises interesting challenges towards the practical usage of event cameras, which notably require image change to produce sufficient measurements. The current standard for event camera calibration therefore consists of using flashing patterns. They have the advantage of simultaneously triggering events in all reprojected pattern feature locations, but it is difficult to construct or use such patterns in the field. We present the first dynamic event camera calibration algorithm. It calibrates directly from events captured during relative motion between camera and calibration pattern. The method is propelled by a novel feature extraction mechanism for calibration patterns, and leverages existing calibration tools before optimizing all parameters through a multi-segment continuous-time formulation. As demonstrated through our results on real data, the obtained calibration method is highly convenient and reliably calibrates from data sequences spanning less than 10 seconds.",
+      "published": "2021-07-14T14:52:58Z",
+      "comment": "accepted in the 2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Kun Huang",
+        "Yifu Wang",
+        "Laurent Kneip"
+      ]
+    },
+    {
+      "id": "2208.12300v2",
+      "title": "A Deep Perceptual Measure for Lens and Camera Calibration",
+      "pdf_url": "https://arxiv.org/pdf/2208.12300v2",
+      "summary": "Image editing and compositing have become ubiquitous in entertainment, from digital art to AR and VR experiences. To produce beautiful composites, the camera needs to be geometrically calibrated, which can be tedious and requires a physical calibration target. In place of the traditional multi-image calibration process, we propose to infer the camera calibration parameters such as pitch, roll, field of view, and lens distortion directly from a single image using a deep convolutional neural network. We train this network using automatically generated samples from a large-scale panorama dataset, yielding competitive accuracy in terms of standard `2 error. However, we argue that minimizing such standard error metrics might not be optimal for many applications. In this work, we investigate human sensitivity to inaccuracies in geometric camera calibration. To this end, we conduct a large-scale human perception study where we ask participants to judge the realism of 3D objects composited with correct and biased camera calibration parameters. Based on this study, we develop a new perceptual measure for camera calibration and demonstrate that our deep calibration network outperforms previous single-image based calibration methods both on standard metrics as well as on this novel perceptual measure. Finally, we demonstrate the use of our calibration network for several applications, including virtual object insertion, image retrieval, and compositing. A demonstration of our approach is available at https://lvsn.github.io/deepcalib .",
+      "published": "2022-08-25T18:40:45Z",
+      "comment": "12 pages, 12 figures, project page (including live demo) available at https://lvsn.github.io/deepcalib. arXiv admin note: text overlap with arXiv:1712.01259",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yannick Hold-Geoffroy",
+        "Dominique Pich\u00e9-Meunier",
+        "Kalyan Sunkavalli",
+        "Jean-Charles Bazin",
+        "Fran\u00e7ois Rameau",
+        "Jean-Fran\u00e7ois Lalonde"
+      ]
+    },
+    {
+      "id": "2309.03640v1",
+      "title": "Context-Aware 3D Object Localization from Single Calibrated Images: A Study of Basketballs",
+      "pdf_url": "https://arxiv.org/pdf/2309.03640v1",
+      "summary": "Accurately localizing objects in three dimensions (3D) is crucial for various computer vision applications, such as robotics, autonomous driving, and augmented reality. This task finds another important application in sports analytics and, in this work, we present a novel method for 3D basketball localization from a single calibrated image. Our approach predicts the object's height in pixels in image space by estimating its projection onto the ground plane within the image, leveraging the image itself and the object's location as inputs. The 3D coordinates of the ball are then reconstructed by exploiting the known projection matrix. Extensive experiments on the public DeepSport dataset, which provides ground truth annotations for 3D ball location alongside camera calibration information for each image, demonstrate the effectiveness of our method, offering substantial accuracy improvements compared to recent work. Our work opens up new possibilities for enhanced ball tracking and understanding, advancing computer vision in diverse domains. The source code of this work is made publicly available at \\url{https://github.com/gabriel-vanzandycke/deepsport}.",
+      "published": "2023-09-07T11:14:02Z",
+      "comment": "5 pages, 4 figures, MMSports'23, in proceedings of the 6th International Workshop on Multimedia Content Analysis in Sports (MMSports '23), October 29, 2023, Ottawa, ON, Canada",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3606038.3616173",
+      "authors": [
+        "Marcello Davide Caio",
+        "Gabriel Van Zandycke",
+        "Christophe De Vleeschouwer"
+      ]
+    },
+    {
+      "id": "2412.01721v1",
+      "title": "BroadTrack: Broadcast Camera Tracking for Soccer",
+      "pdf_url": "https://arxiv.org/pdf/2412.01721v1",
+      "summary": "Camera calibration and localization, sometimes simply named camera calibration, enables many applications in the context of soccer broadcasting, for instance regarding the interpretation and analysis of the game, or the insertion of augmented reality graphics for storytelling or refereeing purposes. To contribute to such applications, the research community has typically focused on single-view calibration methods, leveraging the near-omnipresence of soccer field markings in wide-angle broadcast views, but leaving all temporal aspects, if considered at all, to general-purpose tracking or filtering techniques. Only a few contributions have been made to leverage any domain-specific knowledge for this tracking task, and, as a result, there lacks a truly performant and off-the-shelf camera tracking system tailored for soccer broadcasting, specifically for elevated tripod-mounted cameras around the stadium. In this work, we present such a system capable of addressing the task of soccer broadcast camera tracking efficiently, robustly, and accurately, outperforming by far the most precise methods of the state-of-the-art. By combining the available open-source soccer field detectors with carefully designed camera and tripod models, our tracking system, BroadTrack, halves the mean reprojection error rate and gains more than 15% in terms of Jaccard index for camera calibration on the SoccerNet dataset. Furthermore, as the SoccerNet dataset videos are relatively short (30 seconds), we also present qualitative results on a 20-minute broadcast clip to showcase the robustness and the soundness of our system.",
+      "published": "2024-12-02T17:10:52Z",
+      "comment": "12 pages, 4 figures, 3 tables, 60 references",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/wacv61041.2025.00602",
+      "authors": [
+        "Floriane Magera",
+        "Thomas Hoyoux",
+        "Olivier Barnich",
+        "Marc Van Droogenbroeck"
+      ]
+    },
+    {
+      "id": "2403.11909v2",
+      "title": "RoGUENeRF: A Robust Geometry-Consistent Universal Enhancer for NeRF",
+      "pdf_url": "https://arxiv.org/pdf/2403.11909v2",
+      "summary": "Recent advances in neural rendering have enabled highly photorealistic 3D scene reconstruction and novel view synthesis. Despite this progress, current state-of-the-art methods struggle to reconstruct high frequency detail, due to factors such as a low-frequency bias of radiance fields and inaccurate camera calibration. One approach to mitigate this issue is to enhance images post-rendering. 2D enhancers can be pre-trained to recover some detail but are agnostic to scene geometry and do not easily generalize to new distributions of image degradation. Conversely, existing 3D enhancers are able to transfer detail from nearby training images in a generalizable manner, but suffer from inaccurate camera calibration and can propagate errors from the geometry into rendered images. We propose a neural rendering enhancer, RoGUENeRF, which exploits the best of both paradigms. Our method is pre-trained to learn a general enhancer while also leveraging information from nearby training images via robust 3D alignment and geometry-aware fusion. Our approach restores high-frequency textures while maintaining geometric consistency and is also robust to inaccurate camera calibration. We show that RoGUENeRF substantially enhances the rendering quality of a wide range of neural rendering baselines, e.g. improving the PSNR of MipNeRF360 by 0.63dB and Nerfacto by 1.34dB on the real world 360v2 dataset.",
+      "published": "2024-03-18T16:11:42Z",
+      "comment": "Accepted to ECCV 2024. Project Page: https://sib1.github.io/projects/roguenerf/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sibi Catley-Chandar",
+        "Richard Shaw",
+        "Gregory Slabaugh",
+        "Eduardo Perez-Pellitero"
+      ]
+    },
+    {
+      "id": "2203.04661v1",
+      "title": "Creating Realistic Ground Truth Data for the Evaluation of Calibration Methods for Plenoptic and Conventional Cameras",
+      "pdf_url": "https://arxiv.org/pdf/2203.04661v1",
+      "summary": "Camera calibration methods usually consist of capturing images of known calibration patterns and using the detected correspondences to optimize the parameters of the assumed camera model. A meaningful evaluation of these methods relies on the availability of realistic synthetic data. In previous works concerned with conventional cameras the synthetic data was mainly created by rendering perfect images with a pinhole camera and subsequently adding distortions and aberrations to the renderings and correspondences according to the assumed camera model. This method can bias the evaluation since not every camera perfectly complies with an assumed model. Furthermore, in the field of plenoptic camera calibration there is no synthetic ground truth data available at all. We address these problems by proposing a method based on backward ray tracing to create realistic ground truth data that can be used for an unbiased evaluation of calibration methods for both types of cameras.",
+      "published": "2022-03-09T11:58:00Z",
+      "comment": "9 pages, 8 figures. Accepted at 3DV 2019",
+      "primary_category": "cs.CV",
+      "journal_ref": "2019 International Conference on 3D Vision (3DV). IEEE, 2019",
+      "doi": "10.1109/3DV.2019.00055",
+      "authors": [
+        "Tim Michels",
+        "Arne Petersen",
+        "Reinhard Koch"
+      ]
+    }
+  ]
+}

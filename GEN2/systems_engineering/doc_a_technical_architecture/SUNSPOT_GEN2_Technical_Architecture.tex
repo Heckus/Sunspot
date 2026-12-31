@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.85cm, headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  doi=true,
+  isbn=false,
+  url=true,
+  eprint=true,
+  maxbibnames=5,
+  minbibnames=3,
+  dashed=false
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage[hidelinks, colorlinks=true, linkcolor=sunnavy, citecolor=sunblue, urlcolor=sunamber]{hyperref}
+
+% ============================================================
+% Restrained Theme Colors
+% ============================================================
+\definecolor{sunnavy}{HTML}{1B365D}
+\definecolor{sunblue}{HTML}{2C5F8A}
+\definecolor{sunamber}{HTML}{C86D1F}
+\definecolor{sunslate}{HTML}{4A5568}
+\definecolor{sunlight}{HTML}{F4F6F9}
+\definecolor{sunborder}{HTML}{CBD5E0}
+\definecolor{sungreen}{HTML}{276749}
+\definecolor{sunred}{HTML}{9B2C2C}
+
+% ============================================================
+% Subtle Structural Note Box (used sparingly)
+% ============================================================
+\newtcolorbox{specnote}[1][]{
+  enhanced,
+  breakable,
+  colback=sunlight,
+  colframe=sunborder,
+  colbacktitle=sunnavy,
+  coltitle=white,
+  boxrule=0.5pt,
+  leftrule=2.5pt,
+  arc=1.5pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\small\bfseries,
+  title={#1}
+}
+
+% ============================================================
+% Header / Footer & Clean Plain-Text Typography
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{sunslate}{Project SUNSPOT \textbar{} GEN 2 Technical Architecture (Topology A+)}}
+\fancyhead[R]{\small\textcolor{sunslate}{Document A \textbar{} Rev 1.0}}
+\fancyfoot[C]{\small\textcolor{sunslate}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2pt}
+\setlength{\emergencystretch}{2em}
+
+% Inline identifier helper (monospaced, plain)
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+
+% Bibliography formatting
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\renewcommand*{\bibfont}{\footnotesize}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+% --- Title Page ---
+\begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{1.1cm}
+    \begin{center}
+        {\color{sunamber}\rule{\textwidth}{2.2pt}}\\[0.55cm]
+        {\small\scshape\textcolor{sunblue}{Project SUNSPOT \textbar{} Generation 2 Systems Engineering Package \textbar{} Document A}}\\[0.45cm]
+        {\Huge\bfseries\textcolor{sunnavy}{Topology A+ Technical Architecture}}\\[0.35cm]
+        {\LARGE\textcolor{sunnavy}{Product Specification and End-to-End Engineering Design\\for Real-Time Indoor Volleyball Match Intelligence\\and Post-Match 4D Replay}}\\[0.45cm]
+        {\large\textcolor{sunslate}{Hybrid Wireless/PoE Smart Camera Pods, Split Edge AI Perception,\\Synchronized Court Save Archives, and Layered Workstation 3D/4D Reconstruction}}\\[0.55cm]
+        {\color{sunnavy}\rule{\textwidth}{0.9pt}}\\[1.0cm]
+
+        \begin{minipage}{0.93\textwidth}
+            \colorbox{sunlight}{%
+                \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+                    \vspace{0.35cm}
+                    \textbf{\textcolor{sunnavy}{Executive Summary}}\\[0.3em]
+                    \small
+                    This specification defines the complete product design and technical architecture of Project SUNSPOT Generation 2 (Topology A+), expanding the Phase 1 literature review into an executable engineering baseline. The system splits match intelligence cleanly across two cooperating environments. Courtside, two to four stand- or wall-mounted Hybrid Smart Camera Pods operate either wirelessly on battery with sub-50\,$\mu$s RF hardware shutter triggering and Wi-Fi 6E telemetry, or over a single Cat6 PoE+ cable with sub-10\,$\mu$s IEEE 1588 PTP synchronization. Running 2D detection, temporal ball heatmap tracking, and 2D pose locally on each pod reduces live wireless payloads to roughly 50\,kbps per camera (0.20\,Mbps total across four pods via Eclipse Zenoh), isolating 60\,Hz live tracking from congested gymnasium Wi-Fi. A compact Central Portable Edge Hub fuses multi-view geometry, aerodynamic ball-flight priors, player jersey identity, and court-microphone whistle cues to deliver live scoring, points-per-player attribution, scored-point landing heatmaps, a simplified 3D court viewer over WebTransport and WebGPU within 35\,ms, and a one-tap coach override for non-visual referee calls. Simultaneously, each pod records high-bitrate video shards to local solid-state storage, compiled post-match into a verified \code{.sunspot} court save bundle. At home, a high-end RTX workstation processes the archive in two layers: a fast Pass~1 (~10 minutes) producing refined Faster VoxelPose and SMPL kinematic avatars for every rally, followed by a queued Pass~2 reconstructing photorealistic dynamic 4D Gaussian Splatting (4C4D / Instant4D with HumanGS) compressed into SPZ or SOG web-streamable assets for interactive free-viewpoint playback.
+                    \vspace{0.35cm}
+                }%
+            }
+        \end{minipage}
+
+        \vfill
+
+        \begin{minipage}{0.94\textwidth}
+        \small
+        \begin{tabularx}{\linewidth}{@{}l X@{}}
+            \toprule
+            \textbf{Document ID} & SUNSPOT-GEN2-DOC-A (Rev 1.0) \\
+            \textbf{Solution Branch} & Topology A+ (Hybrid Smart-Pod Array + At-Home RTX 3D/4D Studio) \\
+            \textbf{Domain Anchor} & FIVB Indoor Volleyball ($18 \times 9$\,m court, 3\,m free zone, 10\,m ceiling envelope, 6v6) \\
+            \textbf{Upstream Baseline} & \code{GEN2/literature\_review/GEN2\_Literature\_Review.tex} (243 verified references) \\
+            \textbf{Companion Documents} & Document B (Development Plan \& Test Manual); Deliverable C (QUT Pitch Deck) \\
+            \textbf{Currency Convention} & Australian dollars (A\$) with US dollar (US\$) equivalents at 1\,USD = 1.54\,AUD \\
+            \textbf{Software License Policy} & Permissive commercial-safe core (Apache 2.0 / MIT / BSD); no AGPL runtime dependencies \\
+            \bottomrule
+        \end{tabularx}
+        \end{minipage}
+        \vspace{0.85cm}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+
+% ============================================================
+% Modular Technical Chapters
+% ============================================================
+\input{sections/01_product_vision_and_requirements}
+\input{sections/02_system_architecture_and_compute_trade}
+\input{sections/03_smart_camera_pod_and_sync_engineering}
+\input{sections/04_central_edge_hub_and_network_fabric}
+\input{sections/05_live_perception_and_dataset_factory}
+\input{sections/06_calibration_3d_fusion_and_aerodynamics}
+\input{sections/07_match_intelligence_and_player_scoring}
+\input{sections/08_court_save_and_home_4dgs_studio}
+\input{sections/09_webgpu_live_and_replay_interfaces}
+\input{sections/10_bom_packaging_and_risk_register}
+
+% ============================================================
+% References
+% ============================================================
+\newpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

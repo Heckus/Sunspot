@@ -1,0 +1,65 @@
+{
+  "status": "success",
+  "results_count": 4,
+  "papers": [
+    {
+      "id": "2401.17185v1",
+      "title": "Multi-Camera Asynchronous Ball Localization and Trajectory Prediction with Factor Graphs and Human Poses",
+      "pdf_url": "https://arxiv.org/pdf/2401.17185v1",
+      "summary": "The rapid and precise localization and prediction of a ball are critical for developing agile robots in ball sports, particularly in sports like tennis characterized by high-speed ball movements and powerful spins. The Magnus effect induced by spin adds complexity to trajectory prediction during flight and bounce dynamics upon contact with the ground. In this study, we introduce an innovative approach that combines a multi-camera system with factor graphs for real-time and asynchronous 3D tennis ball localization. Additionally, we estimate hidden states like velocity and spin for trajectory prediction. Furthermore, to enhance spin inference early in the ball's flight, where limited observations are available, we integrate human pose data using a temporal convolutional network (TCN) to compute spin priors within the factor graph. This refinement provides more accurate spin priors at the beginning of the factor graph, leading to improved early-stage hidden state inference for prediction. Our result shows the trained TCN can predict the spin priors with RMSE of 5.27 Hz. Integrating TCN into the factor graph reduces the prediction error of landing positions by over 63.6% compared to a baseline method that utilized an adaptive extended Kalman filter.",
+      "published": "2024-01-30T17:13:29Z",
+      "comment": "Accepted by ICRA 2024",
+      "primary_category": "cs.RO",
+      "journal_ref": "2024 IEEE International Conference on Robotics and Automation (ICRA), Yokohama, Japan, 2024, pp. 13695-13702",
+      "doi": "10.1109/ICRA57147.2024.10610631",
+      "authors": [
+        "Qingyu Xiao",
+        "Zulfiqar Zaidi",
+        "Matthew Gombolay"
+      ]
+    },
+    {
+      "id": "2108.12578v1",
+      "title": "Rolling spinners on the water surface",
+      "pdf_url": "https://arxiv.org/pdf/2108.12578v1",
+      "summary": "Angular momentum of spinning bodies leads to their remarkable interactions with fields, waves, fluids, and solids. Orbiting celestial bodies, balls in sports, liquid droplets above a hot plate, nanoparticles in optical fields, and spinning quantum particles exhibit nontrivial rotational dynamics. Here, we report self-guided propulsion of magnetic fast-spinning particles on a liquid surface in the presence of a solid boundary. Above some critical spinning frequency (higher rotational Reynolds numbers), such particles generate localized 3D vortices and form composite 'spinner-vortex' quasi-particles with nontrivial, yet robust dynamics. Such spinner-vortices are attracted and dynamically trapped near the boundaries, propagating along the wall of any shape similarly to 'liquid wheels'. The propulsion velocity and the distance to the wall are controlled by the angular velocity of the spinner via the balance between the Magnus and wall-repulsion forces. Our results offer a new type of surface vehicles and provide a powerful tool to manipulate spinning objects in fluids.",
+      "published": "2021-08-28T05:22:21Z",
+      "comment": "10 pages, 5 figures",
+      "primary_category": "physics.flu-dyn",
+      "journal_ref": "Science Advances 7, no. 16, eabd4632 (2021)",
+      "doi": "10.1126/sciadv.abd4632",
+      "authors": [
+        "Jean-Baptiste Gorce",
+        "Konstantin Y. Bliokh",
+        "Hua Xia",
+        "Nicolas Francois",
+        "Horst Punzmann",
+        "Michael Shats"
+      ]
+    },
+    {
+      "id": "1112.3886v1",
+      "title": "Microgravity and Dissipative Granular Gas in a vibrated container: a gas with an asymmetric speed distribution in the vibration direction, but with a null mean speed everywhere",
+      "pdf_url": "https://arxiv.org/pdf/1112.3886v1",
+      "summary": "The main topic of this paper (part 4) is the interpretation of data from extended simulations published in previous Poudres & Grains (see P&G 17, #1 to #18) concerning the dynamics of N equal-size spheres in a 3d rectangular cell excited along Oz in 0 gravity.(N=100, 500, 1000, 1200, 2000, 3000, 4000, 4500). Different Oz excitation kinds have been used (symmetric and non symmetric bi-parabolic, symmetric and non symmetric saw teeth, thermal wall). No rotation is included, dissipation is introduced via a restitution coefficient e= -V'n/Vn, where V'n and Vn are the relative ball speed along normal to ball centres after and before collision. It is proved that the local speed distribution along z is fundamentally dissymmetric in most part of the cell while the mean local speed is 0. This demonstrates the inability of a model based on a thermal bath (with a single local temperature) to describe this dissipative-granular-gas-system, even when assuming that this temperature varies in space. The other (1-3) parts sum up few results obtained in the very low density regime.",
+      "published": "2011-12-16T16:33:33Z",
+      "primary_category": "physics.flu-dyn",
+      "journal_ref": "Poudres & Grains 2010",
+      "authors": [
+        "P. Evesque"
+      ]
+    },
+    {
+      "id": "2007.13191v1",
+      "title": "PDE Evolutions for M-Smoothers in One, Two, and Three Dimensions",
+      "pdf_url": "https://arxiv.org/pdf/2007.13191v1",
+      "summary": "Local M-smoothers are interesting and important signal and image processing techniques with many connections to other methods. In our paper we derive a family of partial differential equations (PDEs) that result in one, two, and three dimensions as limiting processes from M-smoothers which are based on local order-$p$ means within a ball the radius of which tends to zero. The order $p$ may take any nonzero value $>-1$, allowing also negative values. In contrast to results from the literature, we show in the space-continuous case that mode filtering does not arise for $p \\to 0$, but for $p \\to -1$. Extending our filter class to $p$-values smaller than $-1$ allows to include e.g. the classical image sharpening flow of Gabor. The PDEs we derive in 1D, 2D, and 3D show large structural similarities. Since our PDE class is highly anisotropic and may contain backward parabolic operators, designing adequate numerical methods is difficult. We present an $L^\\infty$-stable explicit finite difference scheme that satisfies a discrete maximum--minimum principle, offers excellent rotation invariance, and employs a splitting into four fractional steps to allow larger time step sizes. Although it approximates parabolic PDEs, it consequently benefits from stabilisation concepts from the numerics of hyperbolic PDEs. Our 2D experiments show that the PDEs for $p<1$ are of specific interest: Their backward parabolic term creates favourable sharpening properties, while they appear to maintain the strong shape simplification properties of mean curvature motion.",
+      "published": "2020-07-26T18:09:01Z",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Martin Welk",
+        "Joachim Weickert"
+      ]
+    }
+  ]
+}

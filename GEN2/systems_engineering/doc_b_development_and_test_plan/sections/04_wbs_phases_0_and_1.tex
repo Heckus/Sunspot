@@ -1,0 +1,60 @@
+\section{Work Breakdown Structure: Phase 0 (A\$0 Foundation) and Phase 1 (Single Pod)}
+\label{sec:wbs_01}
+
+Each Work Package (WP) is scoped cleanly for one human engineer assisted by agentic AI coding tools, typically requiring 1--3 focused sessions (150--400 lines per PR). Table columns specify owner track (\code{A} = Alpha Hardware/Edge, \code{B} = Beta CV/3D/UI, \code{S} = Shared), prerequisite WPs, parallelizability, and exact exit criteria.
+
+\subsection{Phase 0 — Zero-Hardware Simulation, Schemas, and Dataset v3 (Spend: A\$0)}
+
+Goal: Retire software, schema, and model-compilation risks completely before spending a single dollar on hardware.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{WP ID} & \textbf{Title} & \textbf{Track} & \textbf{Prereq.} & \textbf{Deliverables \& Key Steps} & \textbf{Exit Criterion} \\
+\midrule
+\textbf{WP-0.1} & Monorepo \& Frozen ICD Schemas & S & None & Create repo structure (Table~\ref{tab:monorepo_layout}); write FlatBuffers for \textbf{ICD-01}--\textbf{ICD-04}, JSON schemas for \textbf{ICD-05}/\textbf{06}; add automated codegen for Rust/C++, Py, TS. & Clean build generating typed bindings across all 3 languages; zero lint warnings. \\
+\textbf{WP-0.2} & Synthetic Multi-Cam Ray Simulator & B & WP-0.1 & Build FIVB court physics simulator (inspired by VolleyBots~\cite{xu2025volleybots}): 12 moving players, parabolic drag/Magnus ball rallies, 4 virtual IMX296 4\,mm cameras projecting pixel coords + configurable jitter/occlusion/dropouts into \code{.mcap}. & Generates 20 labeled rally fixtures covering serves, spikes, blocks, outs, and occlusions. \\
+\textbf{WP-0.3} & Autodistill Dataset v3 Factory & B & None (parallel) & Assemble offline scripts using Grounding DINO + SAM~2 + ViTPose~\cite{liu2023grounding,ravi2024sam,xu2022vitpose} over public/recorded volleyball matches + GEN~1 archive clips; add physics-consistency outlier filter and Rerun review viewer. & $\ge 3{,}000$ auto-labeled full-court frames exported; manual spot-audit $\ge 95\%$ clean boxes. \\
+\textbf{WP-0.4} & Model Training, QAT \& Hailo Profile & B & WP-0.3 & Fine-tune Apache~2.0 RF-DETR-Nano, 3-frame WASB/TOTNet ball tracker (with BlurBall streak head), and fine-tuned RTMPose-s; run QAT; compile test HEF (Hailo Dataflow Compiler) and TensorRT FP16/INT8 engines. & Ball recall $\ge 92\%$, player AP@50 $\ge 95\%$, combined pod budget $\le 12$\,ms (\textbf{TC-02}). \\
+\textbf{WP-0.5} & Replay Harness \& Rerun Bridge & S & WP-0.1, WP-0.2 & Build CLI runner ingesting \code{.mcap} fixtures and pushing 2D/3D overlays, court wireframes, and sync skew plots into Rerun.io~\cite{rerun2025docs}. & Deterministic replay of 30\,s fixture in $<5$\,s wall time; Rerun inspection verified. \\
+\textbf{WP-0.6} & CI Suite \& Core Unit Tests & S & WP-0.1, WP-0.2 & Set up automated CI running schema codegen, coordinate-transform round-trip tests, TS viewer compile, and initial \textbf{TC-01} synthetic unit suite. & Green CI run in $<3$\,min on every commit. \\
+\bottomrule
+\end{tabularx}
+\caption{Phase 0 Work Packages (\textbf{WP-0.1}--\textbf{WP-0.6}) — A\$0 hardware spend.}
+\label{tab:wbs_p0}
+\end{table}
+
+\begin{gatenote}[Gate G1 Sign-Off Checklist (Authorizes Pod 1 Purchase: A\$550 / US\$357)]
+Before ordering Pod~1 hardware: (1) all schemas \textbf{ICD-01}--\textbf{ICD-06} compile cleanly across Rust/C++, Python, and TypeScript; (2) \textbf{TC-01} passes 100\% on synthetic fixtures; and (3) \textbf{TC-02} confirms target models compile and meet $\le 12$\,ms budget on either Hailo-8 HEF (baseline) or Jetson Orin Nano TensorRT (documented contingency).
+\end{gatenote}
+
+\subsection{Phase 1 — Single-Pod Hardware Bring-Up and Topology B Fallback (+A\$550)}
+
+Goal: Validate physical sensor optics, LED-flicker exposure, zero-copy DMA-BUF capture, local SSD shard writing, and automated court registration on one pod before duplicating hardware.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{WP ID} & \textbf{Title} & \textbf{Track} & \textbf{Prereq.} & \textbf{Deliverables \& Key Steps} & \textbf{Exit Criterion} \\
+\midrule
+\textbf{WP-1.1} & Pod 1 Bench Assembly \& Optics & A & Gate G1 & Assemble Pi~5 + Hailo-8 AI HAT+ + IMX296 GS + 4.0\,mm CS lens + USB~3.2 SSD; run one-time ChArUco intrinsic calibration via Anipose~\cite{anipose2021docs}; save $(K, \mathbf{d})$ JSON; set manual back-focus. & Intrinsic reproj. error $\le 0.35$\,px; sharp ball edges at 12\,m test distance. \\
+\textbf{WP-1.2} & Zero-Copy 60\,Hz Capture Pipeline & A & WP-1.1 & Implement \code{libcamera} DMA-BUF ring buffer fixed at $1456\times 1088$@60, 1.2\,ms global-shutter exposure (plus 2.0\,ms flicker preset); solder/verify \code{XTR} pin response using RP2040 bench pulse generator. & 60.00\,FPS sustained for 30\,min, zero frame drops, LED flicker variance $<5\%$. \\
+\textbf{WP-1.3} & On-Pod HailoRT / TRT Runner & A & WP-0.4, WP-1.2 & Wire RF-DETR-Nano + WASB/TOTNet + batched RTMPose-s onto DMA-BUF handles; emit \textbf{ICD-02} FlatBuffers locally and to \code{.mcap} test file. & End-to-end pod inference $\le 12.0$\,ms P95; thermal core $<72^\circ$C (\textbf{TC-03}). \\
+\textbf{WP-1.4} & Local NVMe PTS-Locked Shard Writer & A & WP-1.2 & Pin multi-threaded NEON \code{libx264} ultrafast (1\,s GOP Intra-refresh, 25--35\,Mbps) to 2 isolated A76 cores writing \code{cam\_01.mkv} + \code{pts.csv} sidecar to USB~3.2 SSD. & Zero frame drops over 60\,min soak; shard decodes cleanly frame-by-frame. \\
+\textbf{WP-1.5} & Single-Cam PnLCalib Auto-Reg. & B & WP-0.4, WP-1.1 & Integrate PnLCalib~\cite{rez2024pnlcalib} against static FIVB court lines on real gymnasium test clip; add 5\,s drift residual monitor. & Median court line reprojection $\le 1.5$\,px without manual clicks (\textbf{TC-04}). \\
+\textbf{WP-1.6} & Topology B Single-Cam Fallback & B & WP-1.3, WP-1.5 & Wire foot-point homography + single-camera aerodynamic ODE ball lift~\cite{huang2026monocular} so Pod~1 delivers immediate portable coaching stats standalone. & Valid 2D player map + parabolic rally arc generated from 1-pod gym clip. \\
+\bottomrule
+\end{tabularx}
+\caption{Phase 1 Work Packages (\textbf{WP-1.1}--\textbf{WP-1.6}) — incremental +A\$550 / US\$357 spend.}
+\label{tab:wbs_p1}
+\end{table}
+
+\begin{gatenote}[Gate G2 Sign-Off Checklist (Authorizes Pod 2 + Hub Purchase: +A\$1,700 / US\$1,103)]
+Pod~1 must pass \textbf{TC-03} (sustained 60\,Hz capture + inference + local shard write with $<0.5\%$ drops and $<72^\circ$C silicon) and \textbf{TC-04} (zero-cube PnLCalib court registration $\le 1.5$\,px on real indoor court footage). Note: If simultaneous 1080p60 shard encoding saturates Pi~5 CPU, lock shard resolution to 720p60@25\,Mbps (or swap to RK3588 co-processor) before duplicating hardware.
+\end{gatenote}

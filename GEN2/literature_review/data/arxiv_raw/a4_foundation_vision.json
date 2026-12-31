@@ -1,0 +1,437 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2408.00714v2",
+      "title": "SAM 2: Segment Anything in Images and Videos",
+      "pdf_url": "https://arxiv.org/pdf/2408.00714v2",
+      "summary": "We present Segment Anything Model 2 (SAM 2), a foundation model towards solving promptable visual segmentation in images and videos. We build a data engine, which improves model and data via user interaction, to collect the largest video segmentation dataset to date. Our model is a simple transformer architecture with streaming memory for real-time video processing. SAM 2 trained on our data provides strong performance across a wide range of tasks. In video segmentation, we observe better accuracy, using 3x fewer interactions than prior approaches. In image segmentation, our model is more accurate and 6x faster than the Segment Anything Model (SAM). We believe that our data, model, and insights will serve as a significant milestone for video segmentation and related perception tasks. We are releasing our main model, dataset, as well as code for model training and our demo.",
+      "published": "2024-08-01T17:00:08Z",
+      "comment": "Website: https://ai.meta.com/sam2",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nikhila Ravi",
+        "Valentin Gabeur",
+        "Yuan-Ting Hu",
+        "Ronghang Hu",
+        "Chaitanya Ryali",
+        "Tengyu Ma",
+        "Haitham Khedr",
+        "Roman R\u00e4dle",
+        "Chloe Rolland",
+        "Laura Gustafson",
+        "Eric Mintun",
+        "Junting Pan",
+        "Kalyan Vasudev Alwala",
+        "Nicolas Carion",
+        "Chao-Yuan Wu",
+        "Ross Girshick",
+        "Piotr Doll\u00e1r",
+        "Christoph Feichtenhofer"
+      ]
+    },
+    {
+      "id": "2408.03286v2",
+      "title": "Biomedical SAM 2: Segment Anything in Biomedical Images and Videos",
+      "pdf_url": "https://arxiv.org/pdf/2408.03286v2",
+      "summary": "Medical image segmentation and video object segmentation are essential for diagnosing and analyzing diseases by identifying and measuring biological structures. Recent advances in natural domain have been driven by foundation models like the Segment Anything Model 2 (SAM-2). To explore the performance of SAM-2 in biomedical applications, we designed three evaluation pipelines for single-frame 2D image segmentation, multi-frame 3D image segmentation and multi-frame video segmentation with varied prompt designs, revealing SAM-2's limitations in medical contexts. Consequently, we developed BioSAM-2, an enhanced foundation model optimized for biomedical data based on SAM-2. Our experiments show that BioSAM-2 not only surpasses the performance of existing state-of-the-art foundation models but also matches or even exceeds specialist models, demonstrating its efficacy and potential in the medical domain.",
+      "published": "2024-08-06T16:34:04Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhiling Yan",
+        "Weixiang Sun",
+        "Rong Zhou",
+        "Zhengqing Yuan",
+        "Kai Zhang",
+        "Yiwei Li",
+        "Tianming Liu",
+        "Quanzheng Li",
+        "Xiang Li",
+        "Lifang He",
+        "Lichao Sun"
+      ]
+    },
+    {
+      "id": "2406.19057v2",
+      "title": "Segment Anything Model for automated image data annotation: empirical studies using text prompts from Grounding DINO",
+      "pdf_url": "https://arxiv.org/pdf/2406.19057v2",
+      "summary": "Grounding DINO and the Segment Anything Model (SAM) have achieved impressive performance in zero-shot object detection and image segmentation, respectively. Together, they have a great potential to revolutionize applications in zero-shot semantic segmentation or data annotation. Yet, in specialized domains like medical image segmentation, objects of interest (e.g., organs, tissues, and tumors) may not fall in existing class names. To address this problem, the referring expression comprehension (REC) ability of Grounding DINO is leveraged to detect arbitrary targets by their language descriptions. However, recent studies have highlighted severe limitation of the REC framework in this application setting owing to its tendency to make false positive predictions when the target is absent in the given image. And, while this bottleneck is central to the prospect of open-set semantic segmentation, it is still largely unknown how much improvement can be achieved by studying the prediction errors. To this end, we perform empirical studies on six publicly available datasets across different domains and reveal that these errors consistently follow a predictable pattern and can, thus, be mitigated by a simple strategy. Specifically, we show that false positive detections with appreciable confidence scores generally occupy large image areas and can usually be filtered by their relative sizes. More importantly, we expect these observations to inspire future research in improving REC-based detection and automated segmentation. Meanwhile, we evaluate the performance of SAM on multiple datasets from various specialized domains and report significant improvements in segmentation performance and annotation time savings over manual approaches.",
+      "published": "2024-06-27T10:08:29Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fuseini Mumuni",
+        "Alhassan Mumuni"
+      ]
+    },
+    {
+      "id": "2408.06305v1",
+      "title": "From SAM to SAM 2: Exploring Improvements in Meta's Segment Anything Model",
+      "pdf_url": "https://arxiv.org/pdf/2408.06305v1",
+      "summary": "The Segment Anything Model (SAM), introduced to the computer vision community by Meta in April 2023, is a groundbreaking tool that allows automated segmentation of objects in images based on prompts such as text, clicks, or bounding boxes. SAM excels in zero-shot performance, segmenting unseen objects without additional training, stimulated by a large dataset of over one billion image masks. SAM 2 expands this functionality to video, leveraging memory from preceding and subsequent frames to generate accurate segmentation across entire videos, enabling near real-time performance. This comparison shows how SAM has evolved to meet the growing need for precise and efficient segmentation in various applications. The study suggests that future advancements in models like SAM will be crucial for improving computer vision technology.",
+      "published": "2024-08-12T17:17:35Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Athulya Sundaresan Geetha",
+        "Muhammad Hussain"
+      ]
+    },
+    {
+      "id": "2408.00874v2",
+      "title": "Medical SAM 2: Segment medical images as video via Segment Anything Model 2",
+      "pdf_url": "https://arxiv.org/pdf/2408.00874v2",
+      "summary": "Medical image segmentation plays a pivotal role in clinical diagnostics and treatment planning, yet existing models often face challenges in generalization and in handling both 2D and 3D data uniformly. In this paper, we introduce Medical SAM 2 (MedSAM-2), a generalized auto-tracking model for universal 2D and 3D medical image segmentation. The core concept is to leverage the Segment Anything Model 2 (SAM2) pipeline to treat all 2D and 3D medical segmentation tasks as a video object tracking problem. To put it into practice, we propose a novel \\emph{self-sorting memory bank} mechanism that dynamically selects informative embeddings based on confidence and dissimilarity, regardless of temporal order. This mechanism not only significantly improves performance in 3D medical image segmentation but also unlocks a \\emph{One-Prompt Segmentation} capability for 2D images, allowing segmentation across multiple images from a single prompt without temporal relationships. We evaluated MedSAM-2 on five 2D tasks and nine 3D tasks, including white blood cells, optic cups, retinal vessels, mandibles, coronary arteries, kidney tumors, liver tumors, breast cancer, nasopharynx cancer, vestibular schwannoma, mediastinal lymph nodules, cerebral artery, inferior alveolar nerve, and abdominal organs, comparing it against state-of-the-art (SOTA) models in task-tailored, general and interactive segmentation settings. Our findings demonstrate that MedSAM-2 surpasses a wide range of existing models and updates new SOTA on several benchmarks. The code is released on the project page: https://supermedintel.github.io/Medical-SAM2/.",
+      "published": "2024-08-01T18:49:45Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jiayuan Zhu",
+        "Abdullah Hamdi",
+        "Yunli Qi",
+        "Yueming Jin",
+        "Junde Wu"
+      ]
+    },
+    {
+      "id": "2408.07931v2",
+      "title": "Surgical SAM 2: Real-time Segment Anything in Surgical Video by Efficient Frame Pruning",
+      "pdf_url": "https://arxiv.org/pdf/2408.07931v2",
+      "summary": "Surgical video segmentation is a critical task in computer-assisted surgery and is vital for enhancing surgical quality and patient outcomes. Recently, the Segment Anything Model 2 (SAM2) framework has shown superior advancements in image and video segmentation. However, SAM2 struggles with efficiency due to the high computational demands of processing high-resolution images and complex and long-range temporal dynamics in surgical videos. To address these challenges, we introduce Surgical SAM 2 (SurgSAM2), an advanced model to utilize SAM2 with an Efficient Frame Pruning (EFP) mechanism, to facilitate real-time surgical video segmentation. The EFP mechanism dynamically manages the memory bank by selectively retaining only the most informative frames, reducing memory usage and computational cost while maintaining high segmentation accuracy. Our extensive experiments demonstrate that SurgSAM2 significantly improves both efficiency and segmentation accuracy compared to the vanilla SAM2. Remarkably, SurgSAM2 achieves a 3$\\times$ FPS compared with SAM2, while also delivering state-of-the-art performance after fine-tuning with lower-resolution data. These advancements establish SurgSAM2 as a leading model for surgical video analysis, making real-time surgical video segmentation in resource-constrained environments a reality. Our source code is available at https://github.com/jinlab-imvr/Surgical-SAM-2.",
+      "published": "2024-08-15T04:59:12Z",
+      "comment": "Accepted by NeurIPS 2024 Workshop AIM-FM",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Haofeng Liu",
+        "Erli Zhang",
+        "Junde Wu",
+        "Mingxuan Hong",
+        "Yueming Jin"
+      ]
+    },
+    {
+      "id": "2304.02643v1",
+      "title": "Segment Anything",
+      "pdf_url": "https://arxiv.org/pdf/2304.02643v1",
+      "summary": "We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation. Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting images. The model is designed and trained to be promptable, so it can transfer zero-shot to new image distributions and tasks. We evaluate its capabilities on numerous tasks and find that its zero-shot performance is impressive -- often competitive with or even superior to prior fully supervised results. We are releasing the Segment Anything Model (SAM) and corresponding dataset (SA-1B) of 1B masks and 11M images at https://segment-anything.com to foster research into foundation models for computer vision.",
+      "published": "2023-04-05T17:59:46Z",
+      "comment": "Project web-page: https://segment-anything.com",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Alexander Kirillov",
+        "Eric Mintun",
+        "Nikhila Ravi",
+        "Hanzi Mao",
+        "Chloe Rolland",
+        "Laura Gustafson",
+        "Tete Xiao",
+        "Spencer Whitehead",
+        "Alexander C. Berg",
+        "Wan-Yen Lo",
+        "Piotr Doll\u00e1r",
+        "Ross Girshick"
+      ]
+    },
+    {
+      "id": "2306.12156v1",
+      "title": "Fast Segment Anything",
+      "pdf_url": "https://arxiv.org/pdf/2306.12156v1",
+      "summary": "The recently proposed segment anything model (SAM) has made a significant influence in many computer vision tasks. It is becoming a foundation step for many high-level tasks, like image segmentation, image caption, and image editing. However, its huge computation costs prevent it from wider applications in industry scenarios. The computation mainly comes from the Transformer architecture at high-resolution inputs. In this paper, we propose a speed-up alternative method for this fundamental task with comparable performance. By reformulating the task as segments-generation and prompting, we find that a regular CNN detector with an instance segmentation branch can also accomplish this task well. Specifically, we convert this task to the well-studied instance segmentation task and directly train the existing instance segmentation method using only 1/50 of the SA-1B dataset published by SAM authors. With our method, we achieve a comparable performance with the SAM method at 50 times higher run-time speed. We give sufficient experimental results to demonstrate its effectiveness. The codes and demos will be released at https://github.com/CASIA-IVA-Lab/FastSAM.",
+      "published": "2023-06-21T10:08:29Z",
+      "comment": "Technical Report. The code is released at https://github.com/CASIA-IVA-Lab/FastSAM",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xu Zhao",
+        "Wenchao Ding",
+        "Yongqi An",
+        "Yinglong Du",
+        "Tao Yu",
+        "Min Li",
+        "Ming Tang",
+        "Jinqiao Wang"
+      ]
+    },
+    {
+      "id": "2304.13000v4",
+      "title": "Segment anything, from space?",
+      "pdf_url": "https://arxiv.org/pdf/2304.13000v4",
+      "summary": "Recently, the first foundation model developed specifically for image segmentation tasks was developed, termed the \"Segment Anything Model\" (SAM). SAM can segment objects in input imagery based on cheap input prompts, such as one (or more) points, a bounding box, or a mask. The authors examined the \\textit{zero-shot} image segmentation accuracy of SAM on a large number of vision benchmark tasks and found that SAM usually achieved recognition accuracy similar to, or sometimes exceeding, vision models that had been trained on the target tasks. The impressive generalization of SAM for segmentation has major implications for vision researchers working on natural imagery. In this work, we examine whether SAM's performance extends to overhead imagery problems and help guide the community's response to its development. We examine SAM's performance on a set of diverse and widely studied benchmark tasks. We find that SAM does often generalize well to overhead imagery, although it fails in some cases due to the unique characteristics of overhead imagery and its common target objects. We report on these unique systematic failure cases for remote sensing imagery that may comprise useful future research for the community.",
+      "published": "2023-04-25T17:14:36Z",
+      "comment": "Work accepted at WACV 2024, this is only a pre-print, please go to WACV website for the official version",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Simiao Ren",
+        "Francesco Luzi",
+        "Saad Lahrichi",
+        "Kaleb Kassaw",
+        "Leslie M. Collins",
+        "Kyle Bradbury",
+        "Jordan M. Malof"
+      ]
+    },
+    {
+      "id": "2406.20081v1",
+      "title": "Segment Anything without Supervision",
+      "pdf_url": "https://arxiv.org/pdf/2406.20081v1",
+      "summary": "The Segmentation Anything Model (SAM) requires labor-intensive data labeling. We present Unsupervised SAM (UnSAM) for promptable and automatic whole-image segmentation that does not require human annotations. UnSAM utilizes a divide-and-conquer strategy to \"discover\" the hierarchical structure of visual scenes. We first leverage top-down clustering methods to partition an unlabeled image into instance/semantic level segments. For all pixels within a segment, a bottom-up clustering method is employed to iteratively merge them into larger groups, thereby forming a hierarchical structure. These unsupervised multi-granular masks are then utilized to supervise model training. Evaluated across seven popular datasets, UnSAM achieves competitive results with the supervised counterpart SAM, and surpasses the previous state-of-the-art in unsupervised segmentation by 11% in terms of AR. Moreover, we show that supervised SAM can also benefit from our self-supervised labels. By integrating our unsupervised pseudo masks into SA-1B's ground-truth masks and training UnSAM with only 1% of SA-1B, a lightly semi-supervised UnSAM can often segment entities overlooked by supervised SAM, exceeding SAM's AR by over 6.7% and AP by 3.9% on SA-1B.",
+      "published": "2024-06-28T17:47:32Z",
+      "comment": "Code: https://github.com/frank-xwang/UnSAM",
+      "primary_category": "cs.CV",
+      "authors": [
+        "XuDong Wang",
+        "Jingfeng Yang",
+        "Trevor Darrell"
+      ]
+    },
+    {
+      "id": "2603.14382v2",
+      "title": "StAR: Segment Anything Reasoner",
+      "pdf_url": "https://arxiv.org/pdf/2603.14382v2",
+      "summary": "As AI systems are being integrated more rapidly into diverse and complex real-world environments, the ability to perform holistic reasoning over an implicit query and an image to localize a target is becoming increasingly important. However, recent reasoning segmentation methods fail to sufficiently elicit the visual reasoning capabilities of the base mode. In this work, we present Segment Anything Reasoner (StAR), a comprehensive framework that refines the design space from multiple perspectives-including parameter-tuning scheme, reward functions, learning strategies and answer format-and achieves substantial improvements over recent baselines. In addition, for the first time, we successfully introduce parallel test-time scaling to the segmentation task, pushing the performance boundary even further. To extend the scope and depth of reasoning covered by existing benchmark, we also construct the ReasonSeg-X, which compactly defines reasoning types and includes samples that require deeper reasoning. Leveraging this dataset, we train StAR with a rollout-expanded selective-tuning approach to activate the base model's latent reasoning capabilities, and establish a rigorous benchmark for systematic, fine-grained evaluation of advanced methods. With only 5k training samples, StAR achieves significant gains over its base counterparts across extensive benchmarks, demonstrating that our method effectively brings dormant reasoning competence to the surface.",
+      "published": "2026-03-15T13:43:34Z",
+      "comment": "ECCV 2026 / Code: https://github.com/ysj9909/StAR",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Seokju Yun",
+        "Dongheon Lee",
+        "Noori Bae",
+        "Jaesung Jun",
+        "Chanseul Cho",
+        "Youngmin Ro"
+      ]
+    },
+    {
+      "id": "2502.00408v2",
+      "title": "Segment Anything for Histopathology",
+      "pdf_url": "https://arxiv.org/pdf/2502.00408v2",
+      "summary": "Nucleus segmentation is an important analysis task in digital pathology. However, methods for automatic segmentation often struggle with new data from a different distribution, requiring users to manually annotate nuclei and retrain data-specific models. Vision foundation models (VFMs), such as the Segment Anything Model (SAM), offer a more robust alternative for automatic and interactive segmentation. Despite their success in natural images, a foundation model for nucleus segmentation in histopathology is still missing. Initial efforts to adapt SAM have shown some success, but did not yet introduce a comprehensive model for diverse segmentation tasks. To close this gap, we introduce PathoSAM, a VFM for nucleus segmentation, based on training SAM on a diverse dataset. Our extensive experiments show that it is the new state-of-the-art model for automatic and interactive nucleus instance segmentation in histopathology. We also demonstrate how it can be adapted for other segmentation tasks, including semantic nucleus segmentation. For this task, we show that it yields results better than popular methods, while not yet beating the state-of-the-art, CellViT. Our models are open-source and compatible with popular tools for data annotation. We also provide scripts for whole-slide image segmentation. Our code and models are publicly available at https://github.com/computational-cell-analytics/patho-sam.",
+      "published": "2025-02-01T11:59:04Z",
+      "comment": "Published in MIDL 2025",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Titus Griebel",
+        "Anwai Archit",
+        "Constantin Pape"
+      ]
+    },
+    {
+      "id": "2503.06261v1",
+      "title": "Segment Anything, Even Occluded",
+      "pdf_url": "https://arxiv.org/pdf/2503.06261v1",
+      "summary": "Amodal instance segmentation, which aims to detect and segment both visible and invisible parts of objects in images, plays a crucial role in various applications including autonomous driving, robotic manipulation, and scene understanding. While existing methods require training both front-end detectors and mask decoders jointly, this approach lacks flexibility and fails to leverage the strengths of pre-existing modal detectors. To address this limitation, we propose SAMEO, a novel framework that adapts the Segment Anything Model (SAM) as a versatile mask decoder capable of interfacing with various front-end detectors to enable mask prediction even for partially occluded objects. Acknowledging the constraints of limited amodal segmentation datasets, we introduce Amodal-LVIS, a large-scale synthetic dataset comprising 300K images derived from the modal LVIS and LVVIS datasets. This dataset significantly expands the training data available for amodal segmentation research. Our experimental results demonstrate that our approach, when trained on the newly extended dataset, including Amodal-LVIS, achieves remarkable zero-shot performance on both COCOA-cls and D2SA benchmarks, highlighting its potential for generalization to unseen scenarios.",
+      "published": "2025-03-08T16:14:57Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wei-En Tai",
+        "Yu-Lin Shih",
+        "Cheng Sun",
+        "Yu-Chiang Frank Wang",
+        "Hwann-Tzong Chen"
+      ]
+    },
+    {
+      "id": "2311.15776v2",
+      "title": "Stable Segment Anything Model",
+      "pdf_url": "https://arxiv.org/pdf/2311.15776v2",
+      "summary": "The Segment Anything Model (SAM) achieves remarkable promptable segmentation given high-quality prompts which, however, often require good skills to specify. To make SAM robust to casual prompts, this paper presents the first comprehensive analysis on SAM's segmentation stability across a diverse spectrum of prompt qualities, notably imprecise bounding boxes and insufficient points. Our key finding reveals that given such low-quality prompts, SAM's mask decoder tends to activate image features that are biased towards the background or confined to specific object parts. To mitigate this issue, our key idea consists of calibrating solely SAM's mask attention by adjusting the sampling locations and amplitudes of image features, while the original SAM model architecture and weights remain unchanged. Consequently, our deformable sampling plugin (DSP) enables SAM to adaptively shift attention to the prompted target regions in a data-driven manner, facilitated by our effective robust training strategy (RTS). During inference, dynamic routing plugin (DRP) is proposed that toggles SAM between the deformable and regular grid sampling modes, conditioned on the input prompt quality. Thus, our solution, termed Stable-SAM, offers several advantages: 1) improved SAM's segmentation stability across a wide range of prompt qualities, while 2) retaining SAM's powerful promptable segmentation efficiency and generality, with 3) minimal learnable parameters (0.08 M) and fast adaptation (by 1 training epoch). Extensive experiments across multiple datasets validate the effectiveness and advantages of our approach, underscoring Stable-SAM as a more robust solution for segmenting anything. Codes will be released upon acceptance. https://github.com/fanq15/Stable-SAM",
+      "published": "2023-11-27T12:51:42Z",
+      "comment": "Smaller file size for the easy access. Codes will be released upon acceptance. https://github.com/fanq15/Stable-SAM",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qi Fan",
+        "Xin Tao",
+        "Lei Ke",
+        "Mingqiao Ye",
+        "Yuan Zhang",
+        "Pengfei Wan",
+        "Zhongyuan Wang",
+        "Yu-Wing Tai",
+        "Chi-Keung Tang"
+      ]
+    },
+    {
+      "id": "2311.10245v1",
+      "title": "Segment Anything in Defect Detection",
+      "pdf_url": "https://arxiv.org/pdf/2311.10245v1",
+      "summary": "Defect detection plays a crucial role in infrared non-destructive testing systems, offering non-contact, safe, and efficient inspection capabilities. However, challenges such as low resolution, high noise, and uneven heating in infrared thermal images hinder comprehensive and accurate defect detection. In this study, we propose DefectSAM, a novel approach for segmenting defects on highly noisy thermal images based on the widely adopted model, Segment Anything (SAM)\\cite{kirillov2023segany}. Harnessing the power of a meticulously curated dataset generated through labor-intensive lab experiments and valuable prompts from experienced experts, DefectSAM surpasses existing state-of-the-art segmentation algorithms and achieves significant improvements in defect detection rates. Notably, DefectSAM excels in detecting weaker and smaller defects on complex and irregular surfaces, reducing the occurrence of missed detections and providing more accurate defect size estimations. Experimental studies conducted on various materials have validated the effectiveness of our solutions in defect detection, which hold significant potential to expedite the evolution of defect detection tools, enabling enhanced inspection capabilities and accuracy in defect identification.",
+      "published": "2023-11-17T00:28:19Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Bozhen Hu",
+        "Bin Gao",
+        "Cheng Tan",
+        "Tongle Wu",
+        "Stan Z. Li"
+      ]
+    },
+    {
+      "id": "2408.09085v1",
+      "title": "Segment Anything with Multiple Modalities",
+      "pdf_url": "https://arxiv.org/pdf/2408.09085v1",
+      "summary": "Robust and accurate segmentation of scenes has become one core functionality in various visual recognition and navigation tasks. This has inspired the recent development of Segment Anything Model (SAM), a foundation model for general mask segmentation. However, SAM is largely tailored for single-modal RGB images, limiting its applicability to multi-modal data captured with widely-adopted sensor suites, such as LiDAR plus RGB, depth plus RGB, thermal plus RGB, etc. We develop MM-SAM, an extension and expansion of SAM that supports cross-modal and multi-modal processing for robust and enhanced segmentation with different sensor suites. MM-SAM features two key designs, namely, unsupervised cross-modal transfer and weakly-supervised multi-modal fusion, enabling label-efficient and parameter-efficient adaptation toward various sensor modalities. It addresses three main challenges: 1) adaptation toward diverse non-RGB sensors for single-modal processing, 2) synergistic processing of multi-modal data via sensor fusion, and 3) mask-free training for different downstream tasks. Extensive experiments show that MM-SAM consistently outperforms SAM by large margins, demonstrating its effectiveness and robustness across various sensors and data modalities.",
+      "published": "2024-08-17T03:45:40Z",
+      "comment": "Project page: https://xiaoaoran.github.io/projects/MM-SAM",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Aoran Xiao",
+        "Weihao Xuan",
+        "Heli Qi",
+        "Yun Xing",
+        "Naoto Yokoya",
+        "Shijian Lu"
+      ]
+    },
+    {
+      "id": "2509.09943v1",
+      "title": "Segment Anything for Cell Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2509.09943v1",
+      "summary": "Tracking cells and detecting mitotic events in time-lapse microscopy image sequences is a crucial task in biomedical research. However, it remains highly challenging due to dividing objects, low signal-tonoise ratios, indistinct boundaries, dense clusters, and the visually similar appearance of individual cells. Existing deep learning-based methods rely on manually labeled datasets for training, which is both costly and time-consuming. Moreover, their generalizability to unseen datasets remains limited due to the vast diversity of microscopy data. To overcome these limitations, we propose a zero-shot cell tracking framework by integrating Segment Anything 2 (SAM2), a large foundation model designed for general image and video segmentation, into the tracking pipeline. As a fully-unsupervised approach, our method does not depend on or inherit biases from any specific training dataset, allowing it to generalize across diverse microscopy datasets without finetuning. Our approach achieves competitive accuracy in both 2D and large-scale 3D time-lapse microscopy videos while eliminating the need for dataset-specific adaptation.",
+      "published": "2025-09-12T03:19:35Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhu Chen",
+        "Mert Edg\u00fc",
+        "Er Jin",
+        "Johannes Stegmaier"
+      ]
+    },
+    {
+      "id": "2306.01567v2",
+      "title": "Segment Anything in High Quality",
+      "pdf_url": "https://arxiv.org/pdf/2306.01567v2",
+      "summary": "The recent Segment Anything Model (SAM) represents a big leap in scaling up segmentation models, allowing for powerful zero-shot capabilities and flexible prompting. Despite being trained with 1.1 billion masks, SAM's mask prediction quality falls short in many cases, particularly when dealing with objects that have intricate structures. We propose HQ-SAM, equipping SAM with the ability to accurately segment any object, while maintaining SAM's original promptable design, efficiency, and zero-shot generalizability. Our careful design reuses and preserves the pre-trained model weights of SAM, while only introducing minimal additional parameters and computation. We design a learnable High-Quality Output Token, which is injected into SAM's mask decoder and is responsible for predicting the high-quality mask. Instead of only applying it on mask-decoder features, we first fuse them with early and final ViT features for improved mask details. To train our introduced learnable parameters, we compose a dataset of 44K fine-grained masks from several sources. HQ-SAM is only trained on the introduced detaset of 44k masks, which takes only 4 hours on 8 GPUs. We show the efficacy of HQ-SAM in a suite of 10 diverse segmentation datasets across different downstream tasks, where 8 out of them are evaluated in a zero-shot transfer protocol. Our code and pretrained models are at https://github.com/SysCV/SAM-HQ.",
+      "published": "2023-06-02T14:23:59Z",
+      "comment": "NeurIPS 2023. We propose HQ-SAM to upgrade SAM for high-quality zero-shot segmentation. Github: https://github.com/SysCV/SAM-HQ",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Lei Ke",
+        "Mingqiao Ye",
+        "Martin Danelljan",
+        "Yifan Liu",
+        "Yu-Wing Tai",
+        "Chi-Keung Tang",
+        "Fisher Yu"
+      ]
+    },
+    {
+      "id": "2507.01828v2",
+      "title": "Autoadaptive Medical Segment Anything Model",
+      "pdf_url": "https://arxiv.org/pdf/2507.01828v2",
+      "summary": "Medical image segmentation is a key task in the imaging workflow, influencing many image-based decisions. Traditional, fully-supervised segmentation models rely on large amounts of labeled training data, typically obtained through manual annotation, which can be an expensive, time-consuming, and error-prone process. This signals a need for accurate, automatic, and annotation-efficient methods of training these models. We propose ADA-SAM (automated, domain-specific, and adaptive segment anything model), a novel multitask learning framework for medical image segmentation that leverages class activation maps from an auxiliary classifier to guide the predictions of the semi-supervised segmentation branch, which is based on the Segment Anything (SAM) framework. Additionally, our ADA-SAM model employs a novel gradient feedback mechanism to create a learnable connection between the segmentation and classification branches by using the segmentation gradients to guide and improve the classification predictions. We validate ADA-SAM on real-world clinical data collected during rehabilitation trials, and demonstrate that our proposed method outperforms both fully-supervised and semi-supervised baselines by double digits in limited label settings. Our code is available at: https://github.com/tbwa233/ADA-SAM.",
+      "published": "2025-07-02T15:44:32Z",
+      "comment": "11 pages, 2 figures, 3 tables",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Tyler Ward",
+        "Meredith K. Owen",
+        "O'Kira Coleman",
+        "Brian Noehren",
+        "Abdullah-Al-Zubaer Imran"
+      ]
+    },
+    {
+      "id": "2404.02067v1",
+      "title": "Red-Teaming Segment Anything Model",
+      "pdf_url": "https://arxiv.org/pdf/2404.02067v1",
+      "summary": "Foundation models have emerged as pivotal tools, tackling many complex tasks through pre-training on vast datasets and subsequent fine-tuning for specific applications. The Segment Anything Model is one of the first and most well-known foundation models for computer vision segmentation tasks. This work presents a multi-faceted red-teaming analysis that tests the Segment Anything Model against challenging tasks: (1) We analyze the impact of style transfer on segmentation masks, demonstrating that applying adverse weather conditions and raindrops to dashboard images of city roads significantly distorts generated masks. (2) We focus on assessing whether the model can be used for attacks on privacy, such as recognizing celebrities' faces, and show that the model possesses some undesired knowledge in this task. (3) Finally, we check how robust the model is to adversarial attacks on segmentation masks under text prompts. We not only show the effectiveness of popular white-box attacks and resistance to black-box attacks but also introduce a novel approach - Focused Iterative Gradient Attack (FIGA) that combines white-box approaches to construct an efficient attack resulting in a smaller number of modified pixels. All of our testing methods and analyses indicate a need for enhanced safety measures in foundation models for image segmentation.",
+      "published": "2024-04-02T16:07:50Z",
+      "comment": "CVPR 2024 - The 4th Workshop of Adversarial Machine Learning on Computer Vision: Robustness of Foundation Models",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Krzysztof Jankowski",
+        "Bartlomiej Sobieski",
+        "Mateusz Kwiatkowski",
+        "Jakub Szulc",
+        "Michal Janik",
+        "Hubert Baniecki",
+        "Przemyslaw Biecek"
+      ]
+    },
+    {
+      "id": "2304.12306v3",
+      "title": "Segment Anything in Medical Images",
+      "pdf_url": "https://arxiv.org/pdf/2304.12306v3",
+      "summary": "Medical image segmentation is a critical component in clinical practice, facilitating accurate diagnosis, treatment planning, and disease monitoring. However, existing methods, often tailored to specific modalities or disease types, lack generalizability across the diverse spectrum of medical image segmentation tasks. Here we present MedSAM, a foundation model designed for bridging this gap by enabling universal medical image segmentation. The model is developed on a large-scale medical image dataset with 1,570,263 image-mask pairs, covering 10 imaging modalities and over 30 cancer types. We conduct a comprehensive evaluation on 86 internal validation tasks and 60 external validation tasks, demonstrating better accuracy and robustness than modality-wise specialist models. By delivering accurate and efficient segmentation across a wide spectrum of tasks, MedSAM holds significant potential to expedite the evolution of diagnostic tools and the personalization of treatment plans.",
+      "published": "2023-04-24T17:56:12Z",
+      "primary_category": "eess.IV",
+      "journal_ref": "Nature Communications 15, 654 (2024)",
+      "doi": "10.1038/s41467-024-44824-z",
+      "authors": [
+        "Jun Ma",
+        "Yuting He",
+        "Feifei Li",
+        "Lin Han",
+        "Chenyu You",
+        "Bo Wang"
+      ]
+    },
+    {
+      "id": "2306.02094v1",
+      "title": "Segment Anything Meets Semantic Communication",
+      "pdf_url": "https://arxiv.org/pdf/2306.02094v1",
+      "summary": "In light of the diminishing returns of traditional methods for enhancing transmission rates, the domain of semantic communication presents promising new frontiers. Focusing on image transmission, this paper explores the application of foundation models, particularly the Segment Anything Model (SAM) developed by Meta AI Research, to improve semantic communication. SAM is a promptable image segmentation model that has gained attention for its ability to perform zero-shot segmentation tasks without explicit training or domain-specific knowledge. By employing SAM's segmentation capability and lightweight neural network architecture for semantic coding, we propose a practical approach to semantic communication. We demonstrate that this approach retains critical semantic features, achieving higher image reconstruction quality and reducing communication overhead. This practical solution eliminates the resource-intensive stage of training a segmentation model and can be applied to any semantic coding architecture, paving the way for real-world applications.",
+      "published": "2023-06-03T11:54:56Z",
+      "comment": "Submitted to MILCOM 23",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shehbaz Tariq",
+        "Brian Estadimas Arfeto",
+        "Chaoning Zhang",
+        "Hyundong Shin"
+      ]
+    },
+    {
+      "id": "2307.01197v2",
+      "title": "Segment Anything Meets Point Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2307.01197v2",
+      "summary": "The Segment Anything Model (SAM) has established itself as a powerful zero-shot image segmentation model, enabled by efficient point-centric annotation and prompt-based models. While click and brush interactions are both well explored in interactive image segmentation, the existing methods on videos focus on mask annotation and propagation. This paper presents SAM-PT, a novel method for point-centric interactive video segmentation, empowered by SAM and long-term point tracking. SAM-PT leverages robust and sparse point selection and propagation techniques for mask generation. Compared to traditional object-centric mask propagation strategies, we uniquely use point propagation to exploit local structure information agnostic to object semantics. We highlight the merits of point-based tracking through direct evaluation on the zero-shot open-world Unidentified Video Objects (UVO) benchmark. Our experiments on popular video object segmentation and multi-object segmentation tracking benchmarks, including DAVIS, YouTube-VOS, and BDD100K, suggest that a point-based segmentation tracker yields better zero-shot performance and efficient interactions. We release our code that integrates different point trackers and video segmentation benchmarks at https://github.com/SysCV/sam-pt.",
+      "published": "2023-07-03T17:58:01Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Frano Raji\u010d",
+        "Lei Ke",
+        "Yu-Wing Tai",
+        "Chi-Keung Tang",
+        "Martin Danelljan",
+        "Fisher Yu"
+      ]
+    },
+    {
+      "id": "2401.08787v1",
+      "title": "Segment Anything Model Can Not Segment Anything: Assessing AI Foundation Model's Generalizability in Permafrost Mapping",
+      "pdf_url": "https://arxiv.org/pdf/2401.08787v1",
+      "summary": "This paper assesses trending AI foundation models, especially emerging computer vision foundation models and their performance in natural landscape feature segmentation. While the term foundation model has quickly garnered interest from the geospatial domain, its definition remains vague. Hence, this paper will first introduce AI foundation models and their defining characteristics. Built upon the tremendous success achieved by Large Language Models (LLMs) as the foundation models for language tasks, this paper discusses the challenges of building foundation models for geospatial artificial intelligence (GeoAI) vision tasks. To evaluate the performance of large AI vision models, especially Meta's Segment Anything Model (SAM), we implemented different instance segmentation pipelines that minimize the changes to SAM to leverage its power as a foundation model. A series of prompt strategies was developed to test SAM's performance regarding its theoretical upper bound of predictive accuracy, zero-shot performance, and domain adaptability through fine-tuning. The analysis used two permafrost feature datasets, ice-wedge polygons and retrogressive thaw slumps because (1) these landform features are more challenging to segment than manmade features due to their complicated formation mechanisms, diverse forms, and vague boundaries; (2) their presence and changes are important indicators for Arctic warming and climate change. The results show that although promising, SAM still has room for improvement to support AI-augmented terrain mapping. The spatial and domain generalizability of this finding is further validated using a more general dataset EuroCrop for agricultural field mapping. Finally, we discuss future research directions that strengthen SAM's applicability in challenging geospatial domains.",
+      "published": "2024-01-16T19:10:09Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wenwen Li",
+        "Chia-Yu Hsu",
+        "Sizhe Wang",
+        "Yezhou Yang",
+        "Hyunho Lee",
+        "Anna Liljedahl",
+        "Chandi Witharana",
+        "Yili Yang",
+        "Brendan M. Rogers",
+        "Samantha T. Arundel",
+        "Matthew B. Jones",
+        "Kenton McHenry",
+        "Patricia Solis"
+      ]
+    },
+    {
+      "id": "2306.03908v1",
+      "title": "SAM3D: Segment Anything in 3D Scenes",
+      "pdf_url": "https://arxiv.org/pdf/2306.03908v1",
+      "summary": "In this work, we propose SAM3D, a novel framework that is able to predict masks in 3D point clouds by leveraging the Segment-Anything Model (SAM) in RGB images without further training or finetuning. For a point cloud of a 3D scene with posed RGB images, we first predict segmentation masks of RGB images with SAM, and then project the 2D masks into the 3D points. Later, we merge the 3D masks iteratively with a bottom-up merging approach. At each step, we merge the point cloud masks of two adjacent frames with the bidirectional merging approach. In this way, the 3D masks predicted from different frames are gradually merged into the 3D masks of the whole 3D scene. Finally, we can optionally ensemble the result from our SAM3D with the over-segmentation results based on the geometric information of the 3D scenes. Our approach is experimented with ScanNet dataset and qualitative results demonstrate that our SAM3D achieves reasonable and fine-grained 3D segmentation results without any training or finetuning of SAM.",
+      "published": "2023-06-06T17:59:51Z",
+      "comment": "Technical Report. The code is released at https://github.com/Pointcept/SegmentAnything3D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunhan Yang",
+        "Xiaoyang Wu",
+        "Tong He",
+        "Hengshuang Zhao",
+        "Xihui Liu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+=== SEC2 (39) ===
+  he2024comprehens           | 2024 | 2411.18871   | Comprehensive Performance Evaluation of YOLOv11, YOLOv10, YOLOv9, YOLOv8 and YOLOv5 on Objec
+  sapkota2025ultralytic      | 2025 | 2510.09653   | Ultralytics YOLO Evolution: An Overview of YOLO27, YOLO26, YOLO11, YOLOv8, and YOLOv5 Object
+  sapkota2026optimizing      | 2026 | 2608.23636   | Optimizing YOLO27, YOLO26, YOLO11, and YOLOv8 for Fine-Grained Small-Object Detection and Se
+  oguine2026yolo26           | 2026 | 2605.24831   | YOLO26 vs. YOLOv8: A Comprehensive Architectural Benchmark of Next-Generation Real-Time Obje
+  nguyen2026performanc       | 2026 | 2606.12066   | Performance Analysis of YOLOv11 and YOLOv8 for Mixed Traffic Object Detection under Adverse 
+  gossard2025blurball        | 2025 | 2509.18387   | BlurBall: Joint Ball and Motion Blur Estimation for Table Tennis Ball Tracking
+  jegham2024yolo             | 2024 | 2411.00201   | YOLO Evolution: A Comprehensive Benchmark and Architectural Review of YOLOv12, YOLO11, and T
+  hidayatullah2025yolov8     | 2025 | 2501.13400   | YOLOv8 to YOLO11: A Comprehensive Architecture In-depth Comparative Review
+  ravi2024sam                | 2024 | 2408.00714   | SAM 2: Segment Anything in Images and Videos
+  geetha2024sam              | 2024 | 2408.06305   | From SAM to SAM 2: Exploring Improvements in Meta's Segment Anything Model
+  wang2024yolov9             | 2024 | 2402.13616   | YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information
+  alimov2024domain           | 2024 | 2412.12349   | Domain Generalization in Autonomous Driving: Evaluating YOLOv8s, RT-DETR, and YOLO-NAS with 
+  zhang2026rt                | 2026 | 2610.09502   | RT-DETR-World: Transferring Rich LLM Semantics to Real-Time Open-Vocabulary Detection
+  cheng2024yolo              | 2024 | 2401.17270   | YOLO-World: Real-Time Open-Vocabulary Object Detection
+  liu2022monotrack           | 2022 | 2204.01899   | MonoTrack: Shuttle trajectory reconstruction from monocular badminton video
+  tian2025yolov12            | 2025 | 2502.12524   | YOLOv12: Attention-Centric Real-Time Object Detectors
+  wang2024yolov10            | 2024 | 2405.14458   | YOLOv10: Real-Time End-to-End Object Detection
+  baghbanbashi2024quantizing | 2024 | 2407.04943   | Quantizing YOLOv7: A Comprehensive Study
+  peng2024fine               | 2024 | 2410.13842   | D-FINE: Redefine Regression Task in DETRs as Fine-grained Distribution Refinement
+  wang2025yolov7             | 2025 | 2502.07179   | Improved YOLOv7 model for insulator defect detection
+  kadvani2026pillardetr      | 2026 | 2606.01757   | PillarDETR: YOLO-Backbone and RT-DETR Head for Real-Time 3D Object Detection
+  zhao2023detrs              | 2023 | 2304.08069   | DETRs Beat YOLOs on Real-time Object Detection
+  xu2025totnet               | 2025 | 2508.09650   | TOTNet: Occlusion-Aware Temporal Tracking for Robust Ball Detection in Sports Videos
+  wen2020se                  | 2020 | 2007.13866   | se(3)-TrackNet: Data-driven 6D Pose Tracking by Calibrating Image Residuals in Synthetic Dom
+  wang2024mamba              | 2024 | 2409.08513   | Mamba-YOLO-World: Marrying YOLO-World with Mamba for Open-Vocabulary Detection
+  liu2023grounding           | 2023 | 2303.05499   | Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection
+  xiao2023florence           | 2023 | 2311.06242   | Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks
+  oquab2023dinov2            | 2023 | 2304.07193   | DINOv2: Learning Robust Visual Features without Supervision
+  wu2022yolox                | 2022 | 2208.13040   | YOLOX-PAI: An Improved YOLOX, Stronger and Faster than YOLOv6
+  pham2022road               | 2022 | 2211.00091   | Road Damages Detection and Classification with YOLOv7
+  huang2024deim              | 2024 | 2412.04234   | DEIM: DETR with Improved Matching for Fast Convergence
+  ge2021yolox                | 2021 | 2107.08430   | YOLOX: Exceeding YOLO Series in 2021
+  nguyen2026enhancing        | 2026 | 2612.20065   | Enhancing RT-DETR Efficiency with Mixture of Experts Approach and Matrix Decomposition
+  shufang2025rt              | 2025 | 2509.09157   | RT-DETR++ for UAV Object Detection
+  robinson2025rf             | 2025 | 2511.09554   | RF-DETR: Neural Architecture Search for Real-Time Detection Transformers
+  barboza2026benchmarki      | 2026 | 2605.08136   | Benchmarking ResNet Backbones in RT-DETR: Impact of Depth and Regularization under environme
+  robinson2025rfdetr         | 2025 | WEB          | RF-DETR: Neural Architecture Search for Real-Time Detection Transformers
+  ultralytics2024yolo11      | 2024 | WEB          | Ultralytics YOLO11 and Multi-Target Export Benchmarks (TensorRT, OpenVINO, Hailo HEF, RKNN)
+  roboflow2024autodistill    | 2024 | WEB          | Autodistill Grounded SAM 2: Open-Source Zero-Shot Auto-Labeling to Edge Detectors
+=== SEC3 (37) ===
+  maggiolino2023oc           | 2023 | 2302.11813   | Deep OC-SORT: Multi-Pedestrian Tracking by Adaptive Re-Identification
+  ye2022faster               | 2022 | 2207.10955   | Faster VoxelPose: Real-time 3D Human Pose Estimation by Orthographic Projection
+  chen2025strong             | 2025 | 2503.17237   | Strong Baseline: Multi-UAV Tracking via YOLOv12 with BoT-SORT-ReID
+  rawat2026soccernet         | 2026 | 2606.09679   | SoccerNet 2026 Player-Centric Ball-Action Spotting:Retraining and Post-Processing Extensions
+  cioppa2021camera           | 2021 | 2104.09333   | Camera Calibration and Player Localization in SoccerNet-v2 and Investigation of their Repres
+  tu2020voxelpose            | 2020 | 2004.06239   | VoxelPose: Towards Multi-Camera 3D Human Pose Estimation in Wild Environment
+  cioppa2026soccernet        | 2026 | 2607.07320   | SoccerNet 2026 Challenges Results
+  cui2023sportsmot           | 2023 | 2304.05170   | SportsMOT: A Large Multi-Object Tracking Dataset in Multiple Sports Scenes
+  krishnan2026hat            | 2026 | 2607.08896   | HAT Super-Resolution and a PARSeq+CLIP4STR Voting Ensemble for Extreme In-the-Wild License P
+  cioppa2023soccernet        | 2023 | 2309.06006   | SoccerNet 2023 Challenges Results
+  cioppa2022soccernet        | 2022 | 2204.06918   | SoccerNet-Tracking: Multiple Object Tracking Dataset and Benchmark in Soccer Videos
+  ge2020soccernet            | 2020 | 2011.13367   | SoccerNet-v2: A Dataset and Benchmarks for Holistic Understanding of Broadcast Soccer Videos
+  altawijri2026soccernet     | 2026 | 2606.28389   | SoccerNet 2026 Player-Centric Ball Action Spotting: Per-Player Attention with Agreement-Base
+  ma2023adaptive             | 2023 | 2312.01650   | Adaptive Confidence Threshold for ByteTrack in Multi-Object Tracking
+  jiang2023rtmpose           | 2023 | 2303.07399   | RTMPose: Real-Time Multi-Person Pose Estimation based on MMPose
+  xu2022vitpose              | 2022 | 2204.12484   | ViTPose: Simple Vision Transformer Baselines for Human Pose Estimation
+  yang2022second             | 2022 | 2211.13481   | The Second-place Solution for CVPR 2022 SoccerNet Tracking Challenge
+  giancola2025soccernet      | 2025 | 2508.19182   | SoccerNet 2025 Challenges Results
+  dalal2025action            | 2025 | 2504.12021   | Action Anticipation from SoccerNet Football Video Broadcasts
+  golovkin2025broadcast      | 2025 | 2504.06357   | From Broadcast to Minimap: Achieving State-of-the-Art SoccerNet Game State Reconstruction
+  giancola2022soccernet      | 2022 | 2210.02365   | SoccerNet 2022 Challenges Results
+  wang2023boosted            | 2023 | 2306.05772   | A Boosted Model Ensembling Approach to Ball Action Spotting in Videos: The Runner-Up Solutio
+  wheller2026bytetrax        | 2026 | 2609.37801   | ByteTraX: Enhancing the ByteTrack Architecture with Optimised Thresholding
+  cioppa2024soccernet        | 2024 | 2409.10587   | SoccerNet 2024 Challenges Results
+  zhang2021bytetrack         | 2021 | 2110.06864   | ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+  gautam2024soccernet        | 2024 | 2405.07354   | SoccerNet-Echoes: A Soccer Game Audio Commentary Dataset
+  somers2024soccernet        | 2024 | 2404.11335   | SoccerNet Game State Reconstruction: End-to-End Athlete Tracking and Identification on a Min
+  stanojevi2024boosttrack    | 2024 | 2408.13003   | BoostTrack++: using tracklet information to detect more objects in multiple object tracking
+  bautista2022scene          | 2022 | 2207.06966   | Scene Text Recognition with Permuted Autoregressive Sequence Models
+  shitrit2023soccernet       | 2023 | 2308.16651   | SoccerNet 2023 Tracking Challenge -- 3rd place MOT4MOT Team Technical Report
+  aharon2022bot              | 2022 | 2206.14651   | BoT-SORT: Robust Associations Multi-Pedestrian Tracking
+  du2022strongsort           | 2022 | 2202.13514   | StrongSORT: Make DeepSORT Great Again
+  bompani2026mr2             | 2026 | 2605.15423   | MR2-ByteTrack: CNN and Transformer-based Video Object Detection for AI-augmented Embedded Vi
+  bompani2024resolution      | 2024 | 2404.11488   | Multi-resolution Rescored ByteTrack for Video Object Detection on Ultra-low-power Embedded S
+  shang2023stage             | 2023 | 2310.13097   | A Multi-Stage Temporal Convolutional Network for Volleyball Jumps Classification Using a Wai
+  xu2025volleybots           | 2025 | 2502.01932   | VolleyBots: A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic
+  roboflow2025trackers       | 2025 | WEB          | roboflow/trackers and Supervision: Apache 2.0 Clean-Room ByteTrack, BoT-SORT, and OC-SORT fo
+=== SEC4 (33) ===
+  wu2025evaluation           | 2025 | 2507.14798   | An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks
+  zhang2025review            | 2025 | 2507.08448   | Review of Feed-forward 3D Reconstruction: From DUSt3R to VGGT
+  theiner2022tvcalib         | 2022 | 2207.11709   | TVCalib: Camera Calibration for Sports Field Registration in Soccer
+  rez2024pnlcalib            | 2024 | 2404.08401   | PnLCalib: Sports Field Registration via Points and Lines Optimization
+  maglo2022kalicalib         | 2022 | 2209.07795   | KaliCalib: A Framework for Basketball Court Registration
+  hu2026courtnet             | 2026 | 2612.25695   | CourtNet: From Basketball Broadcast to Tactic Recognition
+  huang2026monocular         | 2026 | 2611.00031   | Monocular Badminton Speed Estimation with Air Drag and Court Geometry
+  nguyen2026sfe              | 2026 | 2609.36929   | SFE-VGGT: Source-Free VGGT Distillation for Event-Based Monocular Depth Estimation
+  deng2025vggt               | 2025 | 2507.16443   | VGGT-Long: Chunk it, Loop it, Align it -- Pushing VGGT's Limits on Kilometer-scale Long RGB 
+  wang2023dust3r             | 2023 | 2312.14132   | DUSt3R: Geometric 3D Vision Made Easy
+  mandal2026vggt             | 2026 | 2604.06830   | VGGT-SLAM++
+  sun2026vggt                | 2026 | 2603.12655   | VGGT-World: Transforming VGGT into an Autoregressive Geometry World Model
+  li2025speedy               | 2025 | 2503.10017   | Speedy MASt3R
+  leroy2024grounding         | 2024 | 2406.09756   | Grounding Image Matching in 3D with MASt3R
+  li2024megasam              | 2024 | 2412.04463   | MegaSaM: Accurate, Fast, and Robust Structure and Motion from Casual Dynamic Videos
+  murai2024mast3r            | 2024 | 2412.12392   | MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors
+  rez2025soccernet           | 2025 | 2504.10106   | SoccerNet-v3D: Leveraging Sports Broadcast Replays for 3D Scene Understanding
+  chen2025easi3r             | 2025 | 2503.24391   | Easi3R: Estimating Disentangled Motion from DUSt3R Without Training
+  sung2026gpa                | 2026 | 2610.37000   | GPA-VGGT: Geometry-Preserving Acceleration of VGGT
+  wang2026vggt               | 2026 | 2605.15195   | VGGT-$Ω$
+  xu2026vggt                 | 2026 | 2602.19735   | VGGT-MPR: VGGT-Enhanced Multimodal Place Recognition in Autonomous Driving Environments
+  park2026diversity          | 2026 | 2607.01885   | Diversity-aware View Partitioning for Scalable VGGT
+  srinivasan2026does         | 2026 | 2610.35806   | Does VGGT Know What It Does Not Know?
+  wang2025vggt               | 2025 | 2503.11651   | VGGT: Visual Geometry Grounded Transformer
+  sun2025avggt               | 2025 | 2512.02541   | AVGGT: Rethinking Global Attention for Accelerating VGGT
+  duisterhof2024mast3r       | 2024 | 2409.19152   | MASt3R-SfM: a Fully-Integrated Solution for Unconstrained Structure-from-Motion
+  magera2025can              | 2025 | 2504.20052   | Can Geometry Save Central Views for Sports Field Registration?
+  baumgartner2023monocular   | 2023 | 2304.04437   | Monocular 3D Human Pose Estimation for Sports Broadcasts using Partial Sports Field Registra
+  ponglertnapako2025where    | 2025 | 2506.05763   | Where Is The Ball: 3D Ball Trajectory Estimation From 2D Monocular Tracking
+  citraro2020camera          | 2020 | 2003.14109   | Real-Time Camera Pose Estimation for Sports Fields
+  jiang2019optimizing        | 2019 | 1909.08034   | Optimizing Through Learned Errors for Accurate Sports Field Registration
+  xiao2024camera             | 2024 | 2401.17185   | Multi-Camera Asynchronous Ball Localization and Trajectory Prediction with Factor Graphs and
+  anipose2021docs            | 2021 | WEB          | Anipose Documentation: ChArUco Multi-Camera Calibration and 3D Triangulation Toolkit
+=== SEC5 (25) ===
+  kim2014comments            | 2014 | 1404.1311    | Comments on "IEEE 1588 Clock Synchronization using Dual Slave Clocks in a Slave"
+  zhang2020frame             | 2020 | 2007.03891   | Single-Frame based Deep View Synchronization for Unsynchronized Multi-Camera Surveillance
+  kase2025locating           | 2025 | 2506.08327   | Locating Tennis Ball Impact on the Racket in Real Time Using an Event Camera
+  ghosh2026ptp               | 2026 | 2612.04149   | In-Network PTP: Offloading IEEE-1588 to SmartNIC for Heterogeneous Cloud Environments
+  yang2026camera             | 2026 | 2604.17567   | Multi-Camera Self-Calibration in Sports Motion Capture: Leveraging Human and Stick Poses
+  romero2026reproducib       | 2026 | 2612.15574   | A Reproducible Multi-Camera Framework for Synchronized Video Acquisition, Calibration, 3D Hu
+  gossard2024table           | 2024 | 2404.09870   | Table tennis ball spin estimation with an event camera
+  albu2010energy             | 2010 | 1012.2096    | An Energy-efficient Clock Synchronization Protocol for Wireless Sensor Networks
+  kreiser20261000            | 2026 | 2606.25620   | 1000 Rallies: An Event-Camera Dataset and Real-Time Learned Ball-State Estimation for Roboti
+  cladera2024evmapper        | 2024 | 2409.18120   | EvMAPPER: High Altitude Orthomapping with Event Cameras
+  finkenzeller2024ptpsec     | 2024 | 2401.10664   | PTPsec: Securing the Precision Time Protocol Against Time Delay Attacks Using Cyclic Path As
+  pedretti2018nanosecond     | 2018 | 1806.04586   | Nanoseconds Timing System Based on IEEE 1588 FPGA Implementation
+  muglikar2024event          | 2024 | 2404.11511   | Event Cameras Meet SPADs for High-Speed, Low-Bandwidth Imaging
+  hu2026event                | 2026 | 2606.26780   | Event-based Gaze Control System for Accurate Real-time Spin Estimation in Professional Ball 
+  hayashi2025basketlida      | 2025 | 2508.15299   | BasketLiDAR: The First LiDAR-Camera Multimodal Dataset for Professional Basketball MOT
+  guruswamy2015minimax       | 2015 | 1503.00080   | Minimax Optimum Estimators for Phase Synchronization in IEEE 1588
+  karthik2020robust          | 2020 | 2002.10858   | Robust Clock Skew and Offset Estimation for IEEE 1588 in the Presence of Unexpected Determin
+  bian2025asynchrono         | 2025 | 2512.15055   | Asynchronous Event Stream Noise Filtering for High-frequency Structure Deformation Measureme
+  durvasula2023evconv        | 2023 | 2303.04670   | EvConv: Fast CNN Inference on Event Camera Inputs For High-Speed Robot Perception
+  wang2022global             | 2022 | 2204.00974   | Neural Global Shutter: Learn to Restore Video from a Rolling Shutter Camera with Global Rese
+  karthik2018minimax         | 2018 | 1806.09009   | Minimax Optimum Clock Skew and Offset Estimators for IEEE 1588
+  shrestha2026online         | 2026 | 2609.18363   | Online Multi-Camera 3D Tracking via ID Prediction over Recurrent Sparse Queries
+  albl2020two                | 2020 | 2006.01964   | From two rolling shutters to one global shutter
+  zhang2023neuromorph        | 2023 | 2301.06648   | Neuromorphic High-Frequency 3D Dancing Pose Estimation in Dynamic Environment
+  raspberrypi2024gscam       | 2024 | WEB          | Raspberry Pi Global Shutter Camera (Sony IMX296) External Sync (XVS/XHS) and External Trigge
+=== SEC6 (31) ===
+  sabaghian2025compressio    | 2025 | 2509.12918   | A Novel Compression Framework for YOLOv8: Achieving Real-Time Aerial Object Detection on Edg
+  somtochukwu2026industrial  | 2026 | 2606.07659   | Real-Time Industrial Defect Detection on Edge Hardware Using Fine-Tuned YOLOv8: A Systematic
+  lu2024samedge              | 2024 | 2409.14784   | SAMEdge: An Edge-cloud Video Analytics Architecture for the Segment Anything Model
+  gamage2026frame            | 2026 | 2605.00146   | Real-Time Frame- and Event-based Object Detection with Spiking Neural Networks on Edge Neuro
+  samson2026lightweigh       | 2026 | 2601.03290   | Lightweight Transformer Architectures for Edge Devices in Real-Time Applications
+  sharma2026trea             | 2026 | 2605.07321   | TREA: Low-precision Time-Multiplexed, Resource-Efficient Edge Accelerator for Object Detecti
+  sander2025accelerati       | 2025 | 2501.15014   | On Accelerating Edge AI: Optimizing Resource-Constrained Environments
+  sali2025fpga               | 2025 | 2509.04153   | Real Time FPGA Based CNNs for Detection, Classification, and Tracking in Autonomous Systems:
+  m2026edge                  | 2026 | 2605.26119   | Edge AI Deployment Beyond Models: A BSP-Aware Systems Framework for Industrial Embedded Plat
+  roy2026jetson              | 2026 | 2608.17874   | Jetson-ORB-SLAM3: Accuracy-Preserving GPU Implementation for Edge Computing Devices
+  wu2026yolof                | 2026 | 2610.39408   | YOLOF-MLD: A Multi-Level Distillation Framework for Efficient Object Detection
+  aalishah2025edgenavmam     | 2025 | 2510.14946   | EdgeNavMamba: Mamba Optimized Object Detection for Energy Efficient Edge Devices
+  sharif2026decoder          | 2026 | 2603.09624   | Decoder-Free Distillation for Quantized Image Restoration
+  gazzaz2021croesus          | 2021 | 2201.00063   | Croesus: Multi-Stage Processing and Transactions for Video-Analytics in Edge-Cloud Systems
+  ahn2023performanc          | 2023 | 2303.05016   | Performance Characterization of using Quantization for DNN Inference on Edge Devices: Extend
+  karjol2026edge             | 2026 | 2604.26857   | Edge AI for Automotive Vulnerable Road User Safety: Deployable Detection via Knowledge Disti
+  cui2025wd                  | 2025 | 2506.09098   | WD-DETR: Wavelet Denoising-Enhanced Real-Time Object Detection Transformer for Robot Percept
+  byun2025chip               | 2025 | 2505.00757   | Efficient On-Chip Implementation of 4D Radar-Based 3D Object Detection on Hailo-8L
+  sakib2025csrap             | 2025 | 2508.04976   | CSRAP: Enhanced Canvas Attention Scheduling for Real-Time Mission Critical Perception
+  zhang2025hardware          | 2025 | 2512.00017   | Hardware-Aware DNN Compression for Homogeneous Edge Devices
+  xing2026enhanced           | 2026 | 2609.19964   | Enhanced Knowledge Distillation for Detection Transformer via Teacher Prediction Refinement
+  alqahtani2025ecore         | 2025 | 2507.06011   | ECORE: Energy-Conscious Optimized Routing for Deep Learning Models at the Edge
+  mandal2026mitigating       | 2026 | 2601.10582   | Mitigating GIL Bottlenecks in Edge AI Systems
+  wang2026when               | 2026 | 2609.03378   | When Depth Hurts: Reliability-Aware Geometry Distillation for Depth-Free RGB-D Salient Objec
+  liu2026edgecrafte          | 2026 | 2603.18739   | EdgeCrafter: Compact ViTs for Edge Dense Prediction via Task-Specialized Distillation
+  shukla2026explainabi       | 2026 | 2602.14040   | Explainability-Inspired Layer-Wise Pruning of Deep Neural Networks for Efficient Object Dete
+  ghasemzadeh2026auriganet   | 2026 | 2602.10660   | AurigaNet: A Real-Time Multi-Task Network for Enhanced Urban Driving Perception
+  fernandez2026benchmarki    | 2026 | 2607.11356   | Benchmarking Edge Inference Strategies for Deep Learning Models in Industrial Machine Vision
+  raspberrypi2024aihatplus   | 2024 | WEB          | Raspberry Pi AI HAT+ Product Documentation (Hailo-8L 13 TOPS and Hailo-8 26 TOPS)
+  nvidia2024jetsonorinnanosuper | 2024 | WEB          | NVIDIA Jetson Orin Nano Super Developer Kit: 67 INT8 TOPS at $249 via JetPack 6.1 MAXN Mode
+  ultralytics2025rknn        | 2025 | WEB          | Rockchip RK3588 (RKNN-Toolkit2) Edge Deployment Guide for Real-Time YOLO Models
+=== SEC7 (31) ===
+  liu2026camel               | 2026 | 2602.09500   | Camel: Frame-Level Bandwidth Estimation for Low-Latency Live Streaming under Video Bitrate U
+  as2025streaming            | 2025 | 2505.22132   | Streaming Remote rendering services: Comparison of QUIC-based and WebRTC Protocols
+  zhang2023comparison        | 2023 | 2309.07496   | Comparison of Middlewares in Edge-to-Edge and Edge-to-Cloud Communication for Distributed RO
+  aso2025ros                 | 2025 | 2506.16882   | ROS 2 Agnocast: Supporting Unsized Message Types for True Zero-Copy Publish/Subscribe IPC
+  chovet2024performanc       | 2024 | 2407.03091   | Performance Comparison of ROS2 Middlewares for Multi-robot Mesh Networks in Planetary Explor
+  dard2022ros2               | 2022 | 2201.00393   | ros2_tracing: Multipurpose Low-Overhead Framework for Real-Time Tracing of ROS 2
+  lee2026three               | 2026 | 2607.01304   | The Three Dimensions of ROS 2 Middleware
+  dai2026latency             | 2026 | 2609.13986   | A Low-Latency Interactive System for Real-Time Video Understanding Based on VLMs
+  lee2025probabilis          | 2025 | 2508.10413   | Probabilistic Latency Analysis of the Data Distribution Service in ROS 2
+  eimon2025roi               | 2025 | 2512.09258   | ROI-Packing: Efficient Region-Based Compression for Machine Vision
+  he2025faster               | 2025 | 2510.11448   | A Faster and More Reliable Middleware for Autonomous Driving Systems
+  li2023roi                  | 2023 | 2305.07783   | ROI-based Deep Image Compression with Swin Transformers
+  ranjan2026meta             | 2026 | 2601.21011   | Meta-ROS: A Next-Generation Middleware Architecture for Adaptive and Scalable Robotic System
+  aso2026ipc                 | 2026 | 2605.04226   | ipc_shared_ptr: A Publish/Subscribe-Aware Smart Pointer for Cross-Process Object Lifetime Ma
+  yan2025detvpcc             | 2025 | 2502.04804   | DetVPCC: RoI-based Point Cloud Sequence Compression for 3D Object Detection
+  kwok2024hprm               | 2024 | 2412.01799   | HPRM: High-Performance Robotic Middleware for Intelligent Autonomous Systems
+  kronauer2021latency        | 2021 | 2101.02074   | Latency Analysis of ROS2 Multi-Node Systems
+  yang2026semantic           | 2026 | 2611.09118   | Semantic Extraction Framework for Goal-Oriented V2X Communication Supporting Safe Intersecti
+  ichnowski2022fogros2       | 2022 | 2205.09778   | FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2
+  n2022adaptive              | 2022 | 2208.11405   | Adaptive QoS of WebRTC for Vehicular Media Communications
+  schott2026ros2             | 2026 | 2608.25102   | ROS2 Connect: A new ROS2 over WAN Solution
+  lee2025optimizing          | 2025 | 2508.11366   | Optimizing ROS 2 Communication for Wireless Robotic Systems
+  yang2023view               | 2023 | 2302.11810   | A novel efficient Multi-view traffic-related object detection framework
+  chen2024edge               | 2024 | 2402.18927   | Edge Computing Enabled Real-Time Video Analysis via Adaptive Spatial-Temporal Semantic Filte
+  wang2018tzc                | 2018 | 1810.00556   | TZC: Efficient Inter-Process Communication for Robotics Middleware with Partial Serializatio
+  shakarji2019cue            | 2019 | 1907.01176   | Multi-Cue Vehicle Detection for Semantic Video Compression In Georegistered Aerial Videos
+  eclipse2025zenoh           | 2025 | WEB          | Eclipse Zenoh and rmw_zenoh: Low-Overhead Pub/Sub Middleware for ROS 2 Jazzy and Distributed
+  eclipse2025iceoryx2        | 2025 | WEB          | Eclipse iceoryx2: Zero-Copy Lock-Free Shared-Memory IPC in Rust for Robotics
+  nvidia2025deepstream       | 2025 | WEB          | NVIDIA DeepStream SDK: Zero-Copy NVMM GStreamer Architecture for Multi-Stream Edge Video Ana
+  mediamtx2025docs           | 2025 | WEB          | MediaMTX: Real-Time Media Server Supporting SRT, RTSP, WebRTC (WHIP/WHEP), and LL-HLS
+  ietf2025moqt               | 2025 | WEB          | Media over QUIC Transport (MOQT) Working Group Specification
+=== SEC8 (38) ===
+  wu20234d                   | 2023 | 2310.08528   | 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering
+  li2025garad                | 2025 | 2502.03228   | GARAD-SLAM: 3D GAussian splatting for Real-time Anti Dynamic SLAM
+  wei2025no                  | 2025 | 2507.21572   | No Redundancy, No Stall: Lightweight Streaming 3D Gaussian Splatting for Real-time Rendering
+  kerbl20233d                | 2023 | 2308.04079   | 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+  zhou20264c4d               | 2026 | 2604.04063   | 4C4D: 4 Camera 4D Gaussian Splatting
+  xu2024event                | 2024 | 2411.16180   | Event-boosted Deformable 3D Gaussians for Dynamic Scene Reconstruction
+  chao2026reparametr         | 2026 | 2609.03897   | Reparametrizing 3D Gaussian Splatting for Real-Time Palette-based Color and Luminance Editin
+  yang2023deformable         | 2023 | 2309.13101   | Deformable 3D Gaussians for High-Fidelity Monocular Dynamic Scene Reconstruction
+  thomas2026gausslite        | 2026 | 2606.30809   | GaussLite: Online Task-Conditioned 3D Gaussian Splatting for Real-Time Robotic Mapping
+  gao2026fast4dgs            | 2026 | 2612.21437   | Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes
+  schulz2026tac              | 2026 | 2612.44502   | TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting
+  luiten2023dynamic          | 2023 | 2308.09713   | Dynamic 3D Gaussians: Tracking by Persistent Dynamic View Synthesis
+  labe2024dgd                | 2024 | 2405.19321   | DGD: Dynamic 3D Gaussians Distillation
+  chen2026progressiv         | 2026 | 2612.33815   | Progressive 4D Gaussian Splatting for Dynamic Scene Rendering
+  li2025skinninggs           | 2025 | 2506.21632   | SkinningGS: Editable Dynamic Human Scene Reconstruction Using Gaussian Splatting Based on a 
+  zhao2024topology           | 2024 | 2408.09665   | Topology-aware Human Avatars with Semantically-guided Gaussian Splatting
+  chen2025alias              | 2025 | 2511.18367   | Alias-free 4D Gaussian Splatting
+  li2024ggrt                 | 2024 | 2403.10147   | GGRt: Towards Pose-free Generalizable 3D Gaussian Splatting in Real-time
+  li20254d                   | 2025 | 2503.16710   | 4D Gaussian Splatting SLAM
+  luo2025instant4d           | 2025 | 2510.01119   | Instant4D: 4D Gaussian Splatting in Minutes
+  prospero2024gst            | 2024 | 2409.04196   | GST: Precise 3D Human Body from a Single Image with Gaussian Splatting Transformers
+  zhang2024dynamic           | 2024 | 2410.18912   | Dynamic 3D Gaussian Tracking for Graph-Based Neural Dynamics Modeling
+  chatterjee2026human        | 2026 | 2604.10259   | Real-Time Human Reconstruction and Animation using Feed-Forward Gaussian Splatting
+  ren2023dreamgauss          | 2023 | 2312.17142   | DreamGaussian4D: Generative 4D Gaussian Splatting
+  lee2026compact             | 2026 | 2612.40687   | Compact and Unified Feed-Forward 4D Gaussian Splatting
+  zhu2026spend               | 2026 | 2612.32499   | Spend Bits Where the Renderer Looks: Observability-Guided Rate-Distortion Optimization for D
+  yuan2025animatable         | 2025 | 2505.00421   | Real-Time Animatable 2DGS-Avatars with Detail Enhancement from Monocular Videos
+  li2026dygs                 | 2026 | 2612.37418   | DyGS-Dataset: A High-Fidelity and Temporal-stable Dynamic 3DGS Dataset
+  wang20264d                 | 2026 | 2612.47094   | 4D Reconstruction of Badminton Rallies from Monocular Video through Impact and Swing Dynamic
+  lee2026coordinate          | 2026 | 2612.27421   | Coordinate-Reshaped Triplane Video Representation for Dynamic Gaussian Splatting Compression
+  lin2026human               | 2026 | 2603.15433   | Real-Time Human Frontal View Synthesis from a Single Image
+  kim2026instantgs           | 2026 | 2612.29510   | InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training
+  rerun2025docs              | 2025 | WEB          | Rerun: Open-Source Multimodal 3D Visualization and Time-Aware Data SDK (Apache 2.0 / MIT)
+  foxglove2024mcap           | 2024 | WEB          | MCAP: Open-Source Modular Container Format for Multimodal Robotics and Telemetry Logging
+  threejs2025webgpu          | 2025 | WEB          | Three.js WebGPURenderer, TSL Shading Language, and Native GPU-Sorted Gaussian Splatting
+  niantic2024spz             | 2024 | WEB          | SPZ: Open-Source Compressed 3D Gaussian Splatting Interchange Format (MIT License)
+  playcanvas2025sog          | 2025 | WEB          | SuperSplat and Self-Organizing Gaussians (SOG): Morton-Ordered Web-Ready 3DGS Compression
+  w3c2025webtransport        | 2025 | WEB          | WebTransport API Specification over HTTP/3 and QUIC

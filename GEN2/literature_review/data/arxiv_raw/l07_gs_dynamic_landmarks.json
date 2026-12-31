@@ -1,0 +1,87 @@
+{
+  "status": "success",
+  "results_count": 5,
+  "papers": [
+    {
+      "id": "2310.08528v3",
+      "title": "4D Gaussian Splatting for Real-Time Dynamic Scene Rendering",
+      "pdf_url": "https://arxiv.org/pdf/2310.08528v3",
+      "summary": "Representing and rendering dynamic scenes has been an important but challenging task. Especially, to accurately model complex motions, high efficiency is usually hard to guarantee. To achieve real-time dynamic scene rendering while also enjoying high training and storage efficiency, we propose 4D Gaussian Splatting (4D-GS) as a holistic representation for dynamic scenes rather than applying 3D-GS for each individual frame. In 4D-GS, a novel explicit representation containing both 3D Gaussians and 4D neural voxels is proposed. A decomposed neural voxel encoding algorithm inspired by HexPlane is proposed to efficiently build Gaussian features from 4D neural voxels and then a lightweight MLP is applied to predict Gaussian deformations at novel timestamps. Our 4D-GS method achieves real-time rendering under high resolutions, 82 FPS at an 800$\\times$800 resolution on an RTX 3090 GPU while maintaining comparable or better quality than previous state-of-the-art methods. More demos and code are available at https://guanjunwu.github.io/4dgs/.",
+      "published": "2023-10-12T17:21:41Z",
+      "comment": "CVPR 2024. Project page: https://guanjunwu.github.io/4dgs/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Guanjun Wu",
+        "Taoran Yi",
+        "Jiemin Fang",
+        "Lingxi Xie",
+        "Xiaopeng Zhang",
+        "Wei Wei",
+        "Wenyu Liu",
+        "Qi Tian",
+        "Xinggang Wang"
+      ]
+    },
+    {
+      "id": "2309.13101v2",
+      "title": "Deformable 3D Gaussians for High-Fidelity Monocular Dynamic Scene Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2309.13101v2",
+      "summary": "Implicit neural representation has paved the way for new approaches to dynamic scene reconstruction and rendering. Nonetheless, cutting-edge dynamic neural rendering methods rely heavily on these implicit representations, which frequently struggle to capture the intricate details of objects in the scene. Furthermore, implicit methods have difficulty achieving real-time rendering in general dynamic scenes, limiting their use in a variety of tasks. To address the issues, we propose a deformable 3D Gaussians Splatting method that reconstructs scenes using 3D Gaussians and learns them in canonical space with a deformation field to model monocular dynamic scenes. We also introduce an annealing smoothing training mechanism with no extra overhead, which can mitigate the impact of inaccurate poses on the smoothness of time interpolation tasks in real-world datasets. Through a differential Gaussian rasterizer, the deformable 3D Gaussians not only achieve higher rendering quality but also real-time rendering speed. Experiments show that our method outperforms existing methods significantly in terms of both rendering quality and speed, making it well-suited for tasks such as novel-view synthesis, time interpolation, and real-time rendering.",
+      "published": "2023-09-22T16:04:02Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ziyi Yang",
+        "Xinyu Gao",
+        "Wen Zhou",
+        "Shaohui Jiao",
+        "Yuqing Zhang",
+        "Xiaogang Jin"
+      ]
+    },
+    {
+      "id": "2407.05023v1",
+      "title": "SurgicalGaussian: Deformable 3D Gaussians for High-Fidelity Surgical Scene Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2407.05023v1",
+      "summary": "Dynamic reconstruction of deformable tissues in endoscopic video is a key technology for robot-assisted surgery. Recent reconstruction methods based on neural radiance fields (NeRFs) have achieved remarkable results in the reconstruction of surgical scenes. However, based on implicit representation, NeRFs struggle to capture the intricate details of objects in the scene and cannot achieve real-time rendering. In addition, restricted single view perception and occluded instruments also propose special challenges in surgical scene reconstruction. To address these issues, we develop SurgicalGaussian, a deformable 3D Gaussian Splatting method to model dynamic surgical scenes. Our approach models the spatio-temporal features of soft tissues at each time stamp via a forward-mapping deformation MLP and regularization to constrain local 3D Gaussians to comply with consistent movement. With the depth initialization strategy and tool mask-guided training, our method can remove surgical instruments and reconstruct high-fidelity surgical scenes. Through experiments on various surgical videos, our network outperforms existing method on many aspects, including rendering quality, rendering speed and GPU usage. The project page can be found at https://surgicalgaussian.github.io.",
+      "published": "2024-07-06T09:31:30Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Weixing Xie",
+        "Junfeng Yao",
+        "Xianpeng Cao",
+        "Qiqin Lin",
+        "Zerui Tang",
+        "Xiao Dong",
+        "Xiaohu Guo"
+      ]
+    },
+    {
+      "id": "2308.09713v1",
+      "title": "Dynamic 3D Gaussians: Tracking by Persistent Dynamic View Synthesis",
+      "pdf_url": "https://arxiv.org/pdf/2308.09713v1",
+      "summary": "We present a method that simultaneously addresses the tasks of dynamic scene novel-view synthesis and six degree-of-freedom (6-DOF) tracking of all dense scene elements. We follow an analysis-by-synthesis framework, inspired by recent work that models scenes as a collection of 3D Gaussians which are optimized to reconstruct input images via differentiable rendering. To model dynamic scenes, we allow Gaussians to move and rotate over time while enforcing that they have persistent color, opacity, and size. By regularizing Gaussians' motion and rotation with local-rigidity constraints, we show that our Dynamic 3D Gaussians correctly model the same area of physical space over time, including the rotation of that space. Dense 6-DOF tracking and dynamic reconstruction emerges naturally from persistent dynamic view synthesis, without requiring any correspondence or flow as input. We demonstrate a large number of downstream applications enabled by our representation, including first-person view synthesis, dynamic compositional scene synthesis, and 4D video editing.",
+      "published": "2023-08-18T17:59:21Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jonathon Luiten",
+        "Georgios Kopanas",
+        "Bastian Leibe",
+        "Deva Ramanan"
+      ]
+    },
+    {
+      "id": "2410.18912v1",
+      "title": "Dynamic 3D Gaussian Tracking for Graph-Based Neural Dynamics Modeling",
+      "pdf_url": "https://arxiv.org/pdf/2410.18912v1",
+      "summary": "Videos of robots interacting with objects encode rich information about the objects' dynamics. However, existing video prediction approaches typically do not explicitly account for the 3D information from videos, such as robot actions and objects' 3D states, limiting their use in real-world robotic applications. In this work, we introduce a framework to learn object dynamics directly from multi-view RGB videos by explicitly considering the robot's action trajectories and their effects on scene dynamics. We utilize the 3D Gaussian representation of 3D Gaussian Splatting (3DGS) to train a particle-based dynamics model using Graph Neural Networks. This model operates on sparse control particles downsampled from the densely tracked 3D Gaussian reconstructions. By learning the neural dynamics model on offline robot interaction data, our method can predict object motions under varying initial configurations and unseen robot actions. The 3D transformations of Gaussians can be interpolated from the motions of control particles, enabling the rendering of predicted future object states and achieving action-conditioned video prediction. The dynamics model can also be applied to model-based planning frameworks for object manipulation tasks. We conduct experiments on various kinds of deformable materials, including ropes, clothes, and stuffed animals, demonstrating our framework's ability to model complex shapes and dynamics. Our project page is available at https://gs-dynamics.github.io.",
+      "published": "2024-10-24T17:02:52Z",
+      "comment": "Project Page: https://gs-dynamics.github.io",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Mingtong Zhang",
+        "Kaifeng Zhang",
+        "Yunzhu Li"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+\section{Automated Court Registration, 3D Multi-View Fusion, and Aerodynamics}
+\label{sec:calib_3d}
+
+Once synchronized 2D detections and athlete keypoints arrive at the Central Hub tagged with identical \code{sync\_seq\_id} values, the 3D fusion engine lifts them into metric FIVB court coordinates. This chapter documents the exact mathematical models eliminating GEN~1's $1 \times 1 \times 1$\,m physical cube and quadratic apparent-radius depth error.
+
+\subsection{Automated Court Registration and Intrinsic Calibration}
+
+Each Smart Pod's full projection matrix is $P_i = K_i [R_i \mid \mathbf{t}_i] \in \mathbb{R}^{3\times 4}$, where $K_i$ encodes focal lengths $(f_x, f_y)$ and principal point $(c_x, c_y)$ alongside Brown--Conrady radial/tangential distortion coefficients $\mathbf{d}_i = (k_1, k_2, p_1, p_2, k_3)$.
+
+\begin{itemize}
+    \item One-time factory intrinsic calibration: Each camera+lens assembly is calibrated once per lens mount using an automated ChArUco board workflow wrapped by Anipose~\cite{anipose2021docs}. Intrinsics $(K_i, \mathbf{d}_i)$ persist inside flash memory keyed by lens serial number. Re-calibration is required only after replacing or refocusing the CS-mount optic.
+    \item Zero-cube extrinsic registration (PnLCalib): On match day, each pod captures 30 clean static frames before warm-up (or during any timeout) and executes PnLCalib~\cite{rez2024pnlcalib}, detecting both court-line intersections (corners, attack-line tees, centerline endpoints, net antenna bases) and continuous painted line segments. Because FIVB indoor courts obey fixed metric coordinates (Section~\ref{sec:vision_req}), solving the joint point-and-line PnL objective minimizes reprojection distance over all visible lines simultaneously, remaining resilient even when spectators or referee stands occlude one corner.
+    \item Tripod-bump drift monitor: Every 5 seconds, the pod runs a fast residual check comparing live detected painted court lines against the projected CAD court wireframe. If the median perpendicular line residual exceeds $2.5$\,px for 10 consecutive checks (indicating a tripod kick or wall-rail vibration), the Hub flags a calibration warning and automatically triggers re-registration at the next dead-ball pause.
+\end{itemize}
+
+\subsection{Multi-View Ball Triangulation and Error Scaling}
+
+Given $N \in \{2, 3, 4\}$ synchronized undistorted ball observations $\mathbf{u}_i = (u_i, v_i, 1)^\top$ matching the same \code{sync\_seq\_id}, an initial 3D position $\mathbf{X}_w^{(0)}$ is computed via SVD-based Direct Linear Transformation (DLT) solving $\mathbf{u}_i \times (P_i \tilde{\mathbf{X}}_w) = \mathbf{0}$ over every pair/subset of visible cameras, selecting the RANSAC consensus hypothesis with smallest reprojection error. This seed is immediately refined by minimizing the Huber-weighted nonlinear reprojection objective:
+\begin{equation}
+    \min_{\mathbf{X}_w \in \mathbb{R}^3} \sum_{i=1}^{N} \rho_{\delta}\!\left(\left\| \pi(P_i, \mathbf{X}_w) - \mathbf{u}_i \right\|_2^2\right),
+    \label{eq:huber_dlt}
+\end{equation}
+using 3--5 Gauss--Newton iterations with Huber threshold $\delta = 2.0$\,px, rejecting outlier false positives (such as white ceiling reflectors or players' shoes).
+
+Comparing first-order depth error between a cross-court baseline $B \in [9, 18]$\,m and GEN~1's monocular ball radius $R_{\text{ball}} = 0.105$\,m highlights a $85\times$ to $170\times$ geometric lever-arm gain:
+\begin{equation}
+    \sigma_{Z,\text{stereo}} \approx \frac{Z^2}{f_{\text{px}} \cdot B}\,\sigma_u
+    \qquad \text{vs.} \qquad
+    \sigma_{Z,\text{GEN\,1}} = \frac{Z^2}{f_{\text{px}} \cdot R_{\text{ball}}}\,\sigma_r.
+    \label{eq:lever_arm}
+\end{equation}
+Figure~\ref{fig:topo_a_plus_depth} plots Equation~\eqref{eq:lever_arm} for the baseline IMX296 4.0\,mm lens ($f_{\text{px}} = 1159$\,px), comparing GEN~1, a 2-pod diagonal deployment ($B = 11.0$\,m), and a 4-pod corner array ($B_{\text{eff}} = 15.0$\,m, $\sigma_u = 0.5$\,px sub-pixel heatmap accuracy).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.84\textwidth,
+    height=5.6cm,
+    xlabel={Slant Distance from Camera $Z$ (m)},
+    ylabel={First-Order Depth Uncertainty $\sigma_Z$ (m) [log scale]},
+    ymode=log,
+    xmin=3, xmax=22,
+    ymin=0.004, ymax=10,
+    grid=both,
+    major grid style={line width=0.3pt, draw=sunborder},
+    minor grid style={line width=0.15pt, draw=sunborder!50},
+    legend pos=north west,
+    legend style={font=\scriptsize, draw=sunborder, fill=white, fill opacity=0.92},
+    tick label style={font=\footnotesize},
+    label style={font=\small\color{sunnavy}},
+    every axis plot/.append style={thick}
+]
+    % GEN 1: R=0.105m, f=1500px, dr=2px
+    \addplot[sunred, mark=triangle*, mark size=1.8pt, domain=3:22, samples=20] {x*x * 2.0 / (0.105 * 1500)};
+    \addlegendentry{GEN 1 Apparent Radius ($R=0.105$\,m, $f=1500$\,px, $\Delta r=2$\,px)}
+
+    % 2-Pod Diagonal: B=11m, f=1159px, sigma_u=0.7px
+    \addplot[sunamber, mark=square*, mark size=1.7pt, domain=3:22, samples=20] {x*x * 0.7 / (11.0 * 1159)};
+    \addlegendentry{2-Pod Diagonal MVP ($B=11$\,m, IMX296 4\,mm, $\sigma_u=0.7$\,px)}
+
+    % 4-Pod Corner Array: B_eff=15m, f=1159px, sigma_u=0.5px
+    \addplot[sungreen, mark=*, mark size=1.7pt, domain=3:22, samples=20] {x*x * 0.5 / (15.0 * 1159)};
+    \addlegendentry{4-Pod Topology A+ ($B_{\text{eff}}=15$\,m, IMX296 4\,mm, $\sigma_u=0.5$\,px)}
+
+    % Requirement line: 0.035m
+    \draw[dashed, sunnavy, line width=0.6pt] (axis cs:3,0.035) -- (axis cs:22,0.035);
+    \node[font=\tiny\color{sunnavy}, anchor=south west] at (axis cs:3.2,0.037) {SYS-REQ-01 target: 3.5\,cm RMSE};
+
+    % Ball radius line: 0.105m
+    \draw[dotted, sunslate, line width=0.6pt] (axis cs:3,0.105) -- (axis cs:22,0.105);
+    \node[font=\tiny\color{sunslate}, anchor=south west] at (axis cs:3.2,0.112) {Ball radius: 10.5\,cm};
+\end{axis}
+\end{tikzpicture}
+\caption{Analytical depth-error scaling across full indoor court slant ranges (3--22\,m), confirming sub-3.5\,cm precision for Topology A+ using 4.0\,mm IMX296 pods.}
+\label{fig:topo_a_plus_depth}
+\end{figure}
+
+\subsection{Aerodynamic Ball-Flight Filter and Occlusion Bridging}
+
+Between athlete touches, the volleyball follows a continuous aerodynamic ODE combining gravity, quadratic air drag, and spin-induced Magnus lift:
+\begin{equation}
+    \ddot{\mathbf{X}}_w = \mathbf{g}
+    - \frac{\rho_{\text{air}} C_D A}{2 m_{\text{ball}}}\,\|\dot{\mathbf{X}}_w\|\,\dot{\mathbf{X}}_w
+    + \frac{\rho_{\text{air}} C_L A}{2 m_{\text{ball}}}\,\|\dot{\mathbf{X}}_w\|^2\,\frac{\boldsymbol{\omega} \times \dot{\mathbf{X}}_w}{\|\boldsymbol{\omega} \times \dot{\mathbf{X}}_w\|},
+    \label{eq:aero_flight}
+\end{equation}
+with $\mathbf{g} = [0, 0, -9.807]^\top$\,m/s$^2$, $\rho_{\text{air}} \approx 1.20$\,kg/m$^3$ (20$^\circ$C sea-level Brisbane gyms), cross-section $A = \pi R_{\text{ball}}^2 = 0.0346$\,m$^2$, baseline drag coefficient $C_D \approx 0.50$ (subcritical/drag-crisis switch tuned dynamically by velocity), and spin vector $\boldsymbol{\omega}$ estimated directly during curved flight.
+
+\begin{itemize}
+    \item Live tracking state vector: An Error-State Extended Kalman Filter (ES-EKF) tracks the 9-state vector $\mathbf{s} = [\mathbf{X}_w, \dot{\mathbf{X}}_w, \boldsymbol{\omega}]^\top$ at 60\,Hz (with continuous-time RK4 prediction supporting 120--240\,Hz browser interpolation).
+    \item Single-camera visibility updates: Even when only one pod sees the ball during a triple block or net pass, its 2D bearing ray $\mathbf{u}_i$ enters the EKF directly as a projective reprojection measurement rather than discarding the frame—eliminating triangulation dropouts and bridging occlusions up to 400\,ms smoothly~\cite{xiao2024camera}.
+    \item Impact reset detection: When the Mahalanobis innovation residual between measured triangulated position and aerodynamic prediction exceeds $\chi^2_{0.99}$ across two consecutive frames (or coincides with a court-mic impact spike within $\pm 30$\,ms), the filter immediately flags a \code{CONTACT\_CANDIDATE}, inflates velocity covariance to capture instantaneous spike direction changes, and resets $\boldsymbol{\omega}$.
+    \item Single-pod fallback (Topology B): If only one camera pod is active, gravity + court-frame homography fixes absolute scale inside Equation~\eqref{eq:aero_flight}, allowing parabolic trajectory recovery between touches using Volley3D-style priors~\cite{huang2026monocular,boussouf2026volley3d}.
+\end{itemize}
+
+\subsection{Multi-View Athlete Tracking, Team Attribution, and Jersey Voting}
+
+To deliver \textbf{SYS-REQ-04} (all 12 players localized with stable IDs, team affiliation, and jersey numbers) without running heavy 3D volumetric networks live on the portable Hub:
+\begin{enumerate}
+    \item Ground-plane projection: Each pod's detected ankle/toe midpoint $\mathbf{u}_{\text{foot}}$ intersects the known floor plane $Z_w = 0$ via the inverse court homography $H_i^{-1}$, yielding an immediate metric court coordinate $(x_f, y_f)$ per camera. When a player jumps, ray triangulation of the hip/shoulder keypoints across $\ge 2$ views prevents floor-projection drift and measures jump height directly.
+    \item Cross-camera association: A lightweight global tracker clusters foot/hip rays across pods using epipolar/3D Mahalanobis gating and Hungarian assignment, updating persistent 3D tracklets via Apache~2.0 ByteTrack / BoT-SORT~\cite{zhang2021bytetrack,aharon2022bot,roboflow2025trackers}.
+    \item Unsupervised team and libero clustering: During warm-up (first 200 tracked frames), torso-crop color histograms (Lab/HSV space) concatenated with compact frozen DINOv2 embeddings~\cite{oquab2023dinov2} cluster players into two primary team kits (Team A, Team B) plus up to two outlier contrast kits (liberos) assigned by court-side occupancy ($X_w < 9$\,m vs.\ $X_w > 9$\,m).
+    \item Bayesian PARSeq jersey number accumulator: Whenever a pod transmits a clean front/back torso patch, the Hub executes PARSeq~\cite{bautista2022scene} on Orin CUDA cores (batch latency $<1.5$\,ms, throttled per track). Rather than trusting any single blurred digit read, each tracklet maintains a Dirichlet/Bayesian posterior over valid roster digits $\{0\text{--}99\}$, weighted by OCR character confidence, crop pixel height, and torso frontality. Once posterior probability exceeds 0.90, the jersey ID locks (while still rejecting duplicate digits within the same team).
+\end{enumerate}

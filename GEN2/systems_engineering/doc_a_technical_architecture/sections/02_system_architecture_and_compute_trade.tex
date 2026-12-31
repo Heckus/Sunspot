@@ -1,0 +1,161 @@
+\section{End-to-End Architecture and Split-Compute Trade Study}
+\label{sec:arch_trade}
+
+A central systems-engineering decision for any distributed multi-camera sports tracker is where pixel-level neural inference executes. This chapter establishes the complete Topology A+ block architecture and quantifies why placing dedicated INT8 neural accelerators directly inside each camera pod (split edge perception) decisively outperforms streaming raw or compressed live video to a central courtside GPU over wireless links.
+
+\subsection{Dual-Environment Topology A+ Architecture}
+
+Figure~\ref{fig:top_a_plus_arch} depicts the end-to-end physical and logical architecture spanning both the courtside live environment and the at-home RTX replay studio. Inside the gymnasium, control and telemetry traffic stay strictly separated from high-bitrate archival video. Each camera pod operates as a semi-autonomous sensing appliance: it freezes frames on a synchronized global shutter pulse, copies frame buffers via zero-copy DMA into both its local neural accelerator and its local solid-state shard recorder, and emits only structured 2D detections, ball heatmaps, and athlete keypoints upstream over Eclipse Zenoh~\cite{eclipse2025zenoh}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.9cm,
+    pod/.style={rectangle, rounded corners=2.5pt, draw=sunnavy, fill=sunlight, line width=0.7pt, text width=3.5cm, align=left, inner sep=4.5pt, font=\scriptsize},
+    hub/.style={rectangle, rounded corners=2.5pt, draw=sunblue, fill=sunblue!7, line width=0.8pt, text width=4.3cm, align=left, inner sep=5pt, font=\scriptsize},
+    sync/.style={rectangle, rounded corners=2.5pt, draw=sunamber, fill=sunamber!8, line width=0.75pt, text width=3.1cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    ws/.style={rectangle, rounded corners=2.5pt, draw=sungreen!85!black, fill=sungreen!6, line width=0.8pt, text width=4.45cm, align=left, inner sep=5pt, font=\scriptsize},
+    ui/.style={rectangle, rounded corners=2.5pt, draw=sunslate, fill=white, line width=0.7pt, text width=3.3cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, semithick, color=sunnavy},
+    sarr/.style={-{Stealth[length=1.8mm]}, dashed, semithick, color=sunamber},
+    aarr/.style={-{Stealth[length=2mm]}, semithick, color=sungreen!80!black},
+    grp/.style={draw=sunborder, rounded corners=4pt, line width=0.7pt, dashed, inner sep=10pt}
+]
+    % Pods (Left)
+    \node[pod] (p1) {\textbf{Smart Pod 1 (NW Corner)}\\IMX296 GS, 4.0\,mm CS lens\\Pi 5 + Hailo-8 (26 TOPS)\\USB3 NVMe Shard SSD\\65\,W PD Bat / 802.3at PoE+};
+    \node[pod, below=0.38cm of p1] (p2) {\textbf{Smart Pod 2 (SE Corner)}\\IMX296 GS, 4.0\,mm CS lens\\Pi 5 + Hailo-8 (26 TOPS)\\USB3 NVMe Shard SSD\\65\,W PD Bat / 802.3at PoE+};
+    \node[pod, below=0.38cm of p2] (p34) {\textbf{Smart Pods 3 \& 4 (NE / SW)}\\Identical hardware stack\\4-corner occlusion closure\\Local H.265 25--40\,Mbps\\PTS-locked \code{.mkv} shards};
+
+    % Sync Master above Pods
+    \node[sync, above=0.65cm of p1] (syncbox) {\textbf{Dual Sync Master}\\RF Pulse (\code{XTR}, $<50\,\mu$s)\\or PoE IEEE 1588 PTP ($<10\,\mu$s)};
+
+    % Central Hub (Center)
+    \node[hub, right=1.85cm of p2] (hub) {\textbf{Central Portable Edge Hub}\\Jetson Orin Nano Super / NX\\5-port GbE PoE+ switch\\Dedicated 6\,GHz Wi-Fi 6E AP\\Court Boundary Mic (USB ADC)\\2\,TB Removable NVMe\\[3pt]
+        \textit{Live 60\,Hz Processes:}\\
+        $\bullet$ PnLCalib court registration\\
+        $\bullet$ Multi-view DLT + aero EKF\\
+        $\bullet$ ByteTrack + PARSeq voting\\
+        $\bullet$ Whistle spectrogram spotter\\
+        $\bullet$ FIVB + Player Points FSM\\
+        $\bullet$ Foxglove MCAP logger};
+
+    % Live UI (Top Right)
+    \node[ui, above right=-0.1cm and 1.7cm of hub] (tablet) {\textbf{Courtside WebGPU UI}\\Three.js WebGPURenderer\\60\,Hz score \& point cards\\Simplified 3D court + arcs\\KDE Zones 1--6 heatmap\\1-tap referee override};
+
+    % Court Save Archive (Bottom Right, cleanly separated)
+    \node[sync, draw=sunnavy, fill=white, below=1.65cm of tablet, text width=3.4cm] (save) {\textbf{.sunspot Court Save}\\MCAP telemetry + calib\\4$\times$ H.265 \code{.mkv} shards\\Audio + override ledger\\SHA-256 manifest};
+
+    % Home RTX Studio (Below save)
+    \node[ws, below=0.95cm of save, anchor=north] (rtx) {\textbf{At-Home RTX 4090/5090 Studio}\\[2pt]
+        \textit{Pass 1 ($\sim$10\,min, Full Match):}\\
+        $\bullet$ VGGT / global BA refine\\
+        $\bullet$ Faster VoxelPose + SMPL\\
+        $\bullet$ Bidirectional aero ball spline\\[3pt]
+        \textit{Pass 2 (Queued Active Rallies):}\\
+        $\bullet$ Static gym 3DGS shell\\
+        $\bullet$ Dead-ball trim + star queue\\
+        $\bullet$ 4C4D / Instant4D + HumanGS\\
+        $\bullet$ SPZ / SOG web compression};
+
+    % Replay Viewer (Clean gap left of RTX)
+    \node[ui, left=2.05cm of rtx, text width=3.3cm] (replay) {\textbf{Free-Viewpoint Replay}\\Same WebGPU client\\Instant Pass 1 SMPL scrub\\Hot-swap Pass 2 4DGS\\Bullet-time orbit + stats};
+
+    % Background groups
+    \begin{scope}[on background layer]
+        \node[grp, fit=(syncbox)(p1)(p2)(p34)(hub)(tablet), label={[font=\scriptsize\bfseries, color=sunnavy, anchor=south west]above left:COURTSIDE LIVE ENVIRONMENT (60\,Hz, $\le 35$\,ms latency)}] {};
+        \node[grp, draw=sungreen!70!black, fit=(save)(rtx)(replay), label={[font=\scriptsize\bfseries, color=sungreen!80!black, anchor=north]below:POST-MATCH ARCHIVE \& AT-HOME 3D/4D STUDIO}] {};
+    \end{scope}
+
+    % Connections
+    \draw[sarr] (syncbox.south) -- (p1.north);
+    \draw[sarr] (syncbox.east) -| ($(p1.east)+(0.35,0)$) |- (p2.east);
+    \draw[sarr] ($(p1.east)+(0.35,0)$) |- (p34.east);
+    \draw[sarr] (syncbox.east) -| (hub.north) node[pos=0.25, above, font=\tiny\color{sunamber}] {PTP / seq sync};
+
+    \draw[arr] (p1.east) -- ++(0.75,0) |- (hub.west);
+    \draw[arr] (p2.east) -- node[above, font=\tiny\color{sunnavy}, fill=white, inner sep=1pt] {Zenoh 50\,kbps} (hub.west);
+    \draw[arr] (p34.east) -- ++(0.75,0) |- (hub.west);
+
+    \draw[arr] (hub.east) -- ++(0.65,0) |- (tablet.west) node[pos=0.72, above, font=\tiny\color{sunnavy}] {WebTransport};
+    \draw[arr] (tablet.south) -- ++(0,-0.32) -| ($(hub.east)+(0.65,0)$) node[pos=0.22, below, font=\tiny\color{sunslate}, fill=white, inner sep=1pt] {1-tap override};
+
+    \draw[arr, dashed] (hub.east) ++(0,-1.85) -| ($(save.west)+(-0.45,0)$) -- node[above, font=\tiny\color{sunslate}, fill=white, inner sep=1pt] {shard pull} (save.west);
+    \draw[aarr] (save.south) -- (rtx.north) node[midway, right, font=\tiny\color{sungreen!80!black}] {NVMe / Upload};
+    \draw[aarr] (rtx.west) -- (replay.east) node[midway, above, font=\tiny\color{sungreen!80!black}, fill=white, inner sep=1pt] {SMPL + SPZ/SOG};
+\end{tikzpicture}
+}
+\caption{SUNSPOT GEN 2 (Topology A+) end-to-end architecture separating 60\,Hz live telemetry (courtside) from high-bitrate archival recording and dual-mode RTX reconstruction (at home).}
+\label{fig:top_a_plus_arch}
+\end{figure}
+
+\subsection{Why Split Edge Perception Beats Centralized Wireless Video}
+
+During design exploration, an explicit cost-versus-speed question arises: is it better to place cheap camera pods with no AI compute that stream H.265 video to a single powerful central hub, or to put an NPU accelerator inside every camera pod and send compact 2D coordinates wirelessly? Table~\ref{tab:split_vs_central} compares both approaches quantitatively across a four-camera array operating at 60\,FPS.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Option 1: Centralized Video (Thin Pods + Heavy Hub)} & \textbf{Option 2: Split Perception (Pi 5 + Hailo-8 Pods + Orin Hub)} & \textbf{Option 3: Unified GPU Pods (Orin Nano Super Pods)} \\
+\midrule
+Live Wireless Load (4 Cams) & 48--80\,Mbps continuous H.265 (severe stall risk in crowded gyms) & 0.20\,Mbps FlatBuffers metadata (plus optional 2\,Mbps UI preview) & 0.20\,Mbps FlatBuffers metadata (plus optional 2\,Mbps UI preview) \\
+Extra Encode-Net-Decode Latency & +18 to +45\,ms (GOP buffering, Wi-Fi ARQ, NVDEC queue) & 0\,ms on live tracking path (2D inference runs pre-encode) & 0\,ms on live tracking path (2D inference runs pre-encode) \\
+Per-Pod Inference Compute & None (all 4 streams share 1 central GPU) & 26\,INT8 TOPS dedicated per camera (104\,TOPS aggregate)~\cite{raspberrypi2024aihatplus} & 67\,INT8 TOPS* CUDA/TensorRT per camera~\cite{nvidia2024jetsonorinnanosuper} \\
+Model Operator Flexibility & High (full CUDA/TensorRT on hub) & Moderate (INT8 HEF only; verified CNN/DETR/RTMPose ops) & Highest (arbitrary PyTorch, TensorRT FP16/INT8, CUDA kernels) \\
+Video Shard Encoding (for Save) & Encode once, send twice if wireless drop occurs & Pi 5 CPU/NEON H.264/H.265 (no HW encoder; watch CPU load) & Jetson Orin Nano lacks HW NVENC; Orin NX adds HW NVENC \\
+Estimated 4-Pod + Hub BOM (A\$) & $\sim$A\$2,650 (4 thin pods + AGX Orin / SFF RTX hub) & $\sim$A\$2,650 (4$\times$ A\$475 pods + A\$750 Orin Nano hub/switch) & $\sim$A\$3,150 (4$\times$ A\$600 pods + A\$750 hub/switch) \\
+Scaling to 4+ Cameras & Hub saturates; requires GPU upgrade at 4--6 cams & Linear scaling; adding a pod adds its own compute & Linear scaling; highest thermal draw ($\sim$15--25\,W/pod) \\
+Single-Pod Standalone Value & Unusable without central hub & Full Topology B single-cam unit on its own & Full Topology B single-cam unit on its own \\
+\bottomrule
+\end{tabularx}
+\caption{Quantitative trade comparing centralized live video decoding against split edge perception across 4 cameras at 60\,FPS (*NVIDIA sparse INT8 TOPS).}
+\label{tab:split_vs_central}
+\end{table}
+
+\begin{specnote}[Architectural Selection — Split Edge Perception Baseline with Unified-GPU Upgrade Path]
+Option~2 (Raspberry Pi~5 + Hailo-8 26\,TOPS Smart Pods + Jetson Orin Nano Super Central Hub) is selected as the primary Topology A+ baseline for wireless-first portability, linear compute scaling, sub-15\,W battery efficiency, and 0.20\,Mbps live telemetry immunity~\cite{raspberrypi2024aihatplus,nvidia2024jetsonorinnanosuper}. Because the Hailo-8 executes strictly quantized INT8 graphs and the Pi~5 lacks dedicated hardware video encoding, Document~A also maintains strict hardware-abstraction parity with Option~3 (Orin Nano Super or RK3588 co-processor) if benchmark test \textbf{TC-02} flags unsupported transformer layers in RF-DETR-Nano or \textbf{TC-03} reveals CPU thermal saturation during simultaneous 1080p60 local shard encoding.
+\end{specnote}
+
+\subsection{Why Offloading 4D Gaussian Splatting to the Home Workstation Works}
+
+Reconstructing photorealistic 4D Gaussian Splatting (4DGS) live at 60\,Hz across four moving cameras demands multi-gigabyte VRAM bandwidth and iterative gradient optimization well outside any portable battery-powered hub~\cite{wu20234d,zhou20264c4d}. Conversely, tactical coaching during a live set requires low latency, accurate ball trajectories, scores, player attribution, and landing zones—not photorealistic rendering of bleachers.
+
+Decoupling the system at the \code{.sunspot} boundary exploits three structural properties of indoor volleyball:
+\begin{enumerate}
+    \item Live coaching needs numbers and vectors, not pixels: Transmitting 12 athlete skeletons plus one ball vector at 60\,Hz takes under 50\,kbps per camera and renders cleanly on any tablet GPU in under 8\,ms.
+    \item Matches are roughly 70\% dead-ball downtime: Typical indoor volleyball sets spend 18--24 seconds between rallies for substitutions, towel wipes, and serve preparation. Pruning dead-ball spans shrinks a 90-minute match save to 22--28 minutes of active rally reconstruction—cutting home GPU time by over 3$\times$ with zero loss of coaching value.
+    \item Static gym backgrounds change almost never: Baking one high-resolution 3DGS venue shell per match lets Pass~2 optimize strictly the dynamic athletes and volleyball inside the playing volume~\cite{zhou20264c4d,chatterjee2026human}.
+\end{enumerate}
+
+\subsection{Software Subsystem Layering and Licensing Compliance}
+
+To honor \textbf{SYS-REQ-18}, every live and post-match software component in the production pipeline avoids AGPL-3.0 runtime dependencies (excluding Ultralytics YOLO weights from shipped artifacts, though retaining them strictly as optional offline research baselines). Table~\ref{tab:license_stack} summarizes the clean commercial-safe stack.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pipeline Layer} & \textbf{Selected Component} & \textbf{License} & \textbf{Role in Topology A+} \\
+\midrule
+Dataset Auto-Labeling & Grounding DINO + SAM~2 + ViTPose~\cite{liu2023grounding,ravi2024sam,xu2022vitpose} & Apache 2.0 & Offline Dataset v3 factory (never runs live) \\
+2D Object Detection & RF-DETR-Nano / Small~\cite{robinson2025rfdetr} & Apache 2.0 & Players, referee, net antennas, court anchors \\
+Temporal Ball Tracker & WASB / TOTNet + BlurBall cues~\cite{tarashima2023widely,xu2025totnet,gossard2025blurball} & Open / Permissive* & 3-frame heatmap ball center + streak vector \\
+2D Athlete Pose & RTMPose-s (SimCC / ONNX / HEF)~\cite{jiang2023rtmpose} & Apache 2.0 & 17-keypoint live wrist/ankle/hip estimation \\
+Multi-Object Tracking & \code{roboflow/trackers} (ByteTrack / BoT-SORT)~\cite{roboflow2025trackers} & Apache 2.0 & Identity persistence without AGPL coupling \\
+Jersey Number OCR & PARSeq autoregressive STR~\cite{bautista2022scene} & Apache 2.0 & Triggered crop OCR + Bayesian frame voting \\
+Court Calibration & PnLCalib + OpenCV/Anipose ChArUco~\cite{rez2024pnlcalib,anipose2021docs} & MIT / Apache 2.0 & Auto line+point registration \& lens intrinsics \\
+Messaging \& IPC & Eclipse Zenoh + iceoryx2~\cite{eclipse2025zenoh,eclipse2025iceoryx2} & Apache 2.0 / EPL 2.0 & Pod-to-hub pub/sub \& zero-copy shared memory \\
+Telemetry \& Logging & FlatBuffers + Foxglove MCAP~\cite{foxglove2024mcap} & Apache 2.0 / MIT & Schema-locked 60\,Hz packets \& match archives \\
+Live Transport \& Debug & WebTransport + MediaMTX + Rerun.io~\cite{w3c2025webtransport,mediamtx2025docs,rerun2025docs} & MIT / Apache 2.0 & Sub-50\,ms UI datagrams \& dev visualization \\
+Live / Replay 3D UI & Three.js WebGPURenderer~\cite{threejs2025webgpu} & MIT & Browser-native live court, heatmaps \& replay \\
+4DGS Web Compression & Niantic SPZ / PlayCanvas SOG~\cite{niantic2024spz,playcanvas2025sog} & MIT & 90--95\% splat compression for web playback \\
+\bottomrule
+\end{tabularx}
+\caption{Commercial-safe core software stack (*verify repository license before shipping any academic weights; re-train custom heads on proprietary Dataset v3 where required).}
+\label{tab:license_stack}
+\end{table}

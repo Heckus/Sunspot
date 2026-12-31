@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.85cm, headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks, colorlinks=true, linkcolor=sunnavy, citecolor=sunnavy, urlcolor=sunamber]{hyperref}
+
+% ============================================================
+% Theme Colors
+% ============================================================
+\definecolor{sunnavy}{HTML}{1B365D}
+\definecolor{sunblue}{HTML}{2C5F8A}
+\definecolor{sunamber}{HTML}{C86D1F}
+\definecolor{sunslate}{HTML}{4A5568}
+\definecolor{sunlight}{HTML}{F4F6F9}
+\definecolor{sunborder}{HTML}{CBD5E0}
+\definecolor{sungreen}{HTML}{276749}
+
+% ============================================================
+% Header / Footer & Typography
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{sunslate}{\textbf{Project Sunspot} \textbar{} Generation 1 Technical Summary Report}}
+\fancyhead[R]{\small\textcolor{sunslate}{Nov 2024 -- Dec 2025}}
+\fancyfoot[C]{\small\textcolor{sunslate}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0.36em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2pt}
+
+% Helper command for inline code identifiers
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+% --- Custom Title Block ---
+\begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{1.5cm}
+    \begin{center}
+        {\color{sunamber}\rule{\textwidth}{2.5pt}}\\[0.6cm]
+        {\small\scshape\textcolor{sunblue}{Project Sunspot \textbar{} Engineering Archive \& Technical Retrospective}}\\[0.5cm]
+        {\Huge\bfseries\textcolor{sunnavy}{Generation 1 Summary Report}}\\[0.45cm]
+        {\Large\textcolor{sunslate}{Embedded Edge Hardware, Custom Computer Vision,\\Monocular 3D Ball Localization, and ROS\,2 Architecture\\for Live Indoor Volleyball Tracking}}\\[0.6cm]
+        {\color{sunnavy}\rule{\textwidth}{1.0pt}}\\[1.6cm]
+
+        \begin{minipage}{0.88\textwidth}
+            \colorbox{sunlight}{%
+                \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+                    \vspace{0.3cm}
+                    \textbf{\textcolor{sunnavy}{Abstract}}\\[0.25em]
+                    This report documents the design, implementation, quantitative evaluation, and architectural lessons of \textbf{Project Sunspot Generation 1 (GEN\,1)}, developed across 389 Git commits between November 2024 and December 2025. GEN\,1 investigated low-cost, portable edge-hardware and computer vision pipelines for tracking live indoor volleyball matches. Work progressed through four distinct engineering phases: (1)~multi-threaded C++ Raspberry Pi and ESP32S3 pan--tilt camera hardware (\code{Sunspot\_V1.0}) evolving into streamlined Python/\code{Picamera2} streaming appliances (\code{Sunspot\_Lite} and \code{Sunspot\_V2.0}); (2)~custom dataset engineering and deep-learning model training spanning TensorFlow/TFLite classifiers, custom \code{YOLOv8} volleyball ball and 7-class action detectors (reaching \textbf{95.2\% mAP@50} for balls and \textbf{99.0\% mAP@50} for actions), and the three-tier \textbf{IVIS\,v1} hybrid tracker; (3)~a monocular 3D ball-localization proof of concept inside a calibrated $1\times 1\times 1\text{ m}$ reference cube using 6-point \code{solvePnP} and apparent-radius depth estimation with a live Flask/Three.js dashboard; and (4)~containerized \textbf{ROS\,2 Humble} integration on Raspberry Pi\,5. Finally, an analytical depth-error sensitivity study demonstrates why apparent-radius monocular ranging scales poorly to full $18\times 9\text{ m}$ courts ($O(Z^2)$ error growth), directly motivating the transition to \textbf{Project Sunspot Generation 2 (GEN\,2)}.
+                    \vspace{0.3cm}
+                }%
+            }
+        \end{minipage}
+
+        \vfill
+
+        \begin{minipage}{0.92\textwidth}
+        \small
+        \begin{tabularx}{\linewidth}{@{}l X@{}}
+            \toprule
+            \textbf{Archive Location} & \code{GEN 1/} (repository root archive) \\
+            \textbf{Development Span} & November 2024 -- December 2025 (389 commits) \\
+            \textbf{Primary Platforms} & Raspberry Pi 4/5, Seeed XIAO ESP32S3, Linux Workstation \\
+            \textbf{Core Software Stack} & C++, Python, OpenCV, PyTorch/YOLOv8, TensorFlow/TFLite, Flask/Three.js, ROS\,2 Humble \\
+            \textbf{Key PoC Outcome} & Real-time 3D ball localization in a calibrated $1\times 1\times 1\text{ m}$ volume \\
+            \bottomrule
+        \end{tabularx}
+        \end{minipage}
+        \vspace{1.2cm}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% Section 1: Executive Summary & Evolution
+% ============================================================
+\section{Executive Summary and Chronological Evolution}
+
+Project Sunspot began with the goal of building a self-contained, affordable hardware-and-software appliance capable of capturing indoor volleyball footage on edge hardware and extracting structured spatial data in real time. Rather than attempting full-court match analytics from day one, GEN\,1 iterated rapidly across hardware bring-up, wireless field deployment, custom dataset creation, object detection, camera calibration, and robotics middleware.
+
+Across 389 commits, the codebase matured through four overlapping phases archived verbatim inside \code{GEN 1/}:
+
+\begin{enumerate}
+    \item \textbf{Phase 1 -- Embedded Hardware \& Operating Software (Nov 2024 -- Apr 2025):} Exploration of a dual-processor architecture (\code{Sunspot\_V1.0}) pairing a Raspberry Pi with a Seeed XIAO ESP32S3 microcontroller, followed by consolidation onto a single Raspberry Pi running Python, \code{Picamera2}, sysfs hardware PWM, Flask, and \code{ffmpeg} (\code{Sunspot\_Lite} and \code{Sunspot\_V2.0}).
+    \item \textbf{Phase 2 -- Computer Vision, Dataset Engineering \& Model Training (Jun -- Dec 2025):} Progression from classical color/motion tracking and TFLite prototypes (\code{version1/}) to custom \code{YOLOv8} training, interactive annotation tools, and the hybrid \textbf{IVIS\,v1} detector (\code{version2/}) under \code{ComputerVisionResearch/}.
+    \item \textbf{Phase 3 -- Monocular 3D Localization Proof of Concept (May -- Jul 2025):} Intrinsic/extrinsic calibration utilities (\code{CameraCalibration+Extras}) and a complete single-camera 3D volleyball tracker operating inside a physical $1\times 1\times 1\text{ m}$ cube with live Three.js visualization (\code{ExtriniscIntrinsicResearch}, demonstrated in \code{Python\_demo.mp4}).
+    \item \textbf{Phase 4 -- Containerized ROS\,2 Humble Integration (Jul 2025):} Migration of the PoC pipeline into six modular ROS\,2 nodes running inside Docker/Distrobox on Raspberry Pi\,5 with CycloneDDS and RViz2 court visualization (\code{ProjectVersion1}).
+\end{enumerate}
+
+Figure~\ref{fig:evolution} illustrates how the seven GEN\,1 repository directories connect into the final proof-of-concept pipeline.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.9cm,
+    box/.style={
+        rectangle, rounded corners=3pt, draw=sunnavy, line width=0.8pt,
+        fill=sunlight, text width=3.8cm, align=center, inner sep=6pt, font=\footnotesize
+    },
+    arr/.style={-{Stealth[length=2.4mm]}, thick, color=sunblue}
+]
+    % Phase 1
+    \node[box] (v1) {\textbf{\code{Sunspot\_V1.0}}\\C++ Multi-thread OS\\+ ESP32S3 MCU\\(2 Servos, 12 LEDs)};
+    \node[box, below=0.55cm of v1] (lite) {\textbf{\code{Sunspot\_Lite}}\\Python Monolith\\Picamera2 + Flask + AP};
+    \node[box, below=0.55cm of lite] (v2) {\textbf{\code{Sunspot\_V2.0}}\\Modular Python + FFmpeg\\Court-Line Prototype};
+
+    % Phase 2
+    \node[box, right=1.0cm of v1] (cv1) {\textbf{\code{CV Research v1}}\\TF/TFLite Ball \& Jersey\\MOG2 + HSV + Kalman};
+    \node[box, below=0.55cm of cv1] (cv2) {\textbf{\code{CV Research v2}}\\Custom YOLOv8n/s/m\\React Dataset Manager\\Physics Labeler + IVIS\,v1};
+
+    % Phase 3
+    \node[box, right=1.0cm of cv1] (cal) {\textbf{\code{CameraCalib+Extras}}\\Laplacian Focus Assist\\Checkerboard Intrinsics\\INA219 Telemetry};
+    \node[box, below=0.55cm of cal] (exin) {\textbf{\code{ExtrinsicIntrinsic}}\\6-pt $1\times1\times1$\,m \code{solvePnP}\\Apparent-Radius 3D\\Flask + Three.js UI};
+
+    % Phase 4
+    \node[box, below=0.75cm of exin, fill=sunnavy!8] (ros) {\textbf{\code{ProjectVersion1}}\\Docker ROS\,2 Humble\\Custom \code{libcamera}\\6 Nodes + Court URDF};
+
+    % Arrows
+    \draw[arr] (v1) -- (lite);
+    \draw[arr] (lite) -- (v2);
+    \draw[arr] (cv1) -- (cv2);
+    \draw[arr] (cal) -- (exin);
+    \draw[arr] (cv2.east) -- (exin.west);
+    \draw[arr] (v2.east) -- ++(0.35,0) |- ($(cv2.south)-(0,0.42)$) -| ($(ros.west)-(0.35,0)$) -- (ros.west);
+    \draw[arr] (exin) -- (ros);
+
+    % Phase Labels
+    \node[above=0.18cm of v1, font=\scriptsize\bfseries\color{sunamber}] {PHASE 1: HARDWARE};
+    \node[above=0.18cm of cv1, font=\scriptsize\bfseries\color{sunamber}] {PHASE 2: VISION \& AI};
+    \node[above=0.18cm of cal, font=\scriptsize\bfseries\color{sunamber}] {PHASE 3: 3D PoC};
+    \node[below=0.18cm of ros, font=\scriptsize\bfseries\color{sunamber}] {PHASE 4: ROS\,2};
+\end{tikzpicture}
+\caption{Chronological evolution and dataflow across the seven GEN\,1 repository subsystems.}
+\label{fig:evolution}
+\end{figure}
+
+Table~\ref{tab:dir_summary} maps each archived directory in \code{GEN 1/} to its technical role and final status.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Archived Directory / File} & \textbf{Primary Engineering Role} & \textbf{GEN\,1 Outcome} \\
+\midrule
+\code{Sunspot\_V1.0/} & C++ multi-threaded Pi OS (\code{OS\_v1.0}) + Seeed XIAO ESP32S3 firmware (\code{Microcontroller}) & Retired (power/race bugs) \\
+\code{Sunspot\_Lite/} & Single-file Python \code{Picamera2} + Flask + Wi-Fi AP (\code{toggle.sh}) + hardware PWM & Working field recorder \\
+\code{Sunspot\_V2.0/} & Modular Python appliance, \code{ffmpeg} H.264 recording, Canny/Hough court lines & Stable base architecture \\
+\code{ComputerVisionResearch/version1/} & Keras/TFLite 64$\times$64 ball CNN, \code{SJN-210k} jersey OCR, MOG2/HSV/Kalman tracker & Baseline prototypes \\
+\code{ComputerVisionResearch/version2/} & \code{YOLOv8} training runs, React/Fabric.js manager, physics labeler, IVIS\,v1 & Best ball/action models \\
+\code{CameraCalibration+Extras/} & Checkerboard PDF, Laplacian focus assist, calibration, headless camera, \code{INA219} & Reusable utility suite \\
+\code{ExtriniscIntrinsicResearch/} & 6-point $1\times1\times1$\,m cube \code{solvePnP}, apparent-radius 3D, Three.js dashboard & Core 3D PoC achieved \\
+\code{ProjectVersion1/} & Dockerized ROS\,2 Humble, custom \code{libcamera}/\code{camera\_ros}, 6 nodes, RViz2 court & $\sim$20\,FPS @ 640$\times$640 \\
+\code{Python\_demo.mp4} & Recorded demonstration video (74.2\,MB) of the Python 3D tracker & Visual milestone artifact \\
+\bottomrule
+\end{tabularx}
+\caption{Inventory of GEN\,1 subsystems archived under \code{GEN 1/}.}
+\label{tab:dir_summary}
+\end{table}
+
+% ============================================================
+% Section 2: Hardware & Embedded Systems Evolution
+% ============================================================
+\section{Edge Hardware and Embedded Systems Evolution}
+
+\subsection{Sunspot V1.0: Dual-Processor C++ and ESP32S3 Prototype}
+
+The initial architecture split compute and real-time physical I/O between two processors:
+\begin{itemize}
+    \item \textbf{Host Single-Board Computer (Raspberry Pi, \code{OS\_v1.0}):} A CMake-built multi-threaded C++ application launching six concurrent \code{std::thread} workers (\code{VideoCapture}, \code{VideoProcessing}, \code{Serial}, \code{Battery}, \code{USB}, and \code{Monitoring}). Frames were ingested via GStreamer \code{libcamerasrc} into \code{cv::UMat} buffers, passed through a custom thread-safe \code{FrameQueue}, and processed using OpenCV's frontal-face Haar cascade (\code{haarcascade\_frontalface\_default.xml}) as a placeholder target detector for closed-loop angular error calculation.
+    \item \textbf{Companion Microcontroller (Seeed XIAO ESP32S3, \code{Microcontroller}):} PlatformIO/Arduino firmware driving two pan--tilt servos ($\theta, \beta \in [-90^\circ, 90^\circ]$ on pins \code{D4}/\code{D5}), three banks of addressable NeoPixels (12 LEDs total across \code{D8}--\code{D10}: status, battery bar, and button indicators), three capacitive touch buttons (\code{T2}--\code{T4}), and a three-way analog mode switch (\code{A0}).
+\end{itemize}
+
+The two processors exchanged line-delimited ASCII frames over UART (\code{/dev/ttyAMA0}, 115200\,baud) parsed via \code{std::regex} on the Pi at 500\,ms status intervals:
+\begin{align*}
+    \text{Pi} \to \text{MCU:}\quad &\texttt{\footnotesize PI-THETA:<$\Delta\theta$>BETA:<$\Delta\beta$>LED0:<color>BAT:<pct>} \\
+    \text{MCU} \to \text{Pi:}\quad &\texttt{\footnotesize MC-THETA:<$\theta$>BETA:<$\beta$>LED0:<color>BAT:<pct>MODE:<m>INPUT:<bbb>}
+\end{align*}
+
+\textbf{Key Failure Modes Encountered:} Git engineering logs document two fundamental issues that led to retiring V1.0:
+\begin{enumerate}
+    \item \textbf{Power Budget Ceiling:} The battery/UPS supply was limited to 3.7\,A total. Under load, the Raspberry Pi drew roughly 3.0\,A, leaving only $\sim$0.7\,A for 12 NeoPixels, two servos, and the ESP32S3 ($\sim$100\,mA). Simultaneous servo actuation and LED updates caused voltage sag and hard Pi shutdowns right after thread initialization.
+    \item \textbf{Concurrency \& Video Writer Instability:} Unsafe \code{std::queue} sharing between capture, writing, and processing threads introduced intermittent race conditions and sped-up recorded videos whenever write cadence fell behind frame capture.
+\end{enumerate}
+
+\subsection{Sunspot Lite and Sunspot V2.0: Pure-Python Raspberry Pi Appliance}
+
+To eliminate the dual-processor complexity, serial latency, and excess peripheral current draw, development pivoted to a single Raspberry Pi running Python (\code{Sunspot\_Lite/Recording.py}, 2,167 lines), subsequently refactored into modular components in \code{Sunspot\_V2.0} (\code{main.py}, \code{config.py}, \code{camera\_manager.py}, \code{hardware\_manager.py}, \code{web\_ui.py}, and \code{cv\_functions.py}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Peripheral / Interface} & \textbf{Pin / Bus} & \textbf{Function in \code{Sunspot\_V2.0}} \\
+\midrule
+INA219 Power Sensor & I2C-1, \code{0x41} (SDA GPIO\,2, SCL GPIO\,3) & 3S LiPo telemetry (9.0\,V--12.6\,V range), 16\,V/5\,A calibration \\
+Recording Trigger Switch & GPIO\,17 (Pin 11, \code{gpiozero}) & Hardware start/stop toggle with 0.1\,s debounce \\
+Pan/Tilt Servo (Single Axis) & GPIO\,12 (Pin 32, \code{pwmchip0/pwm0}) & Direct Linux sysfs PWM (50\,Hz, 0.5--2.5\,ms, smoothed steps) \\
+Primary Camera (\code{Cam0}) & CSI-0 (\code{Picamera2}) & HQ Camera modes up to $4056\times 3040$@10\,FPS, $1920\times 1080$@30\,FPS, $1332\times 990$@60\,FPS \\
+Secondary Camera (\code{Cam1}) & CSI-1 (\code{Picamera2}, optional) & IMX219 NoIR w/ \code{imx219\_noir.json} tuning ($640\times 480$@30\,FPS) \\
+Field Networking & \code{toggle.sh} + Flask (\code{:8000}) & Boot-time Wi-Fi AP mode with UI-triggered disable/reboot \\
+\bottomrule
+\end{tabularx}
+\caption{Consolidated Raspberry Pi hardware and interface architecture in \code{Sunspot\_V2.0}.}
+\label{tab:v2_hardware}
+\end{table}
+
+\textbf{Resolved Engineering Bottlenecks:}
+\begin{itemize}
+    \item \textbf{USB Write-Speed Frame Acceleration:} Using \code{cv2.VideoWriter} directly against USB flash storage dropped frames during I/O bursts, causing playback to appear sped up (e.g., 2$\times$ real time). \code{Sunspot\_V2.0} replaced OpenCV's writer with a dedicated thread piping raw \code{rgb24} frames into external \code{ffmpeg} (\code{libx264}, \code{ultrafast} preset, \code{yuv420p}, 10\,Mbps).
+    \item \textbf{Headless Field Operation:} \code{toggle.sh} allowed the Pi to boot directly into a local Wi-Fi Access Point running the Flask dashboard, so a phone or laptop could adjust exposure, AWB, ISO, resolution, and servo angle courtside without external infrastructure.
+    \item \textbf{Early Court-Line Detection:} \code{cv\_functions.py} implemented a classical court-line pipeline combining lens undistortion, Gaussian blur ($5\times 5$), Canny edge detection (thresholds 50/150), Probabilistic Hough Transform (\code{HoughLinesP}), and orientation filtering (horizontal tolerance $\pm 15^\circ$; angled sidelines $20^\circ$--$80^\circ$).
+\end{itemize}
+
+% ============================================================
+% Section 3: Computer Vision & Custom Model Training
+% ============================================================
+\section{Computer Vision, Dataset Tooling, and Model Benchmarks}
+
+\subsection{Version 1: Classical Tracking and TensorFlow/TFLite Experiments}
+
+The first wave of computer vision research (\code{ComputerVisionResearch/version1/}) explored lightweight models suitable for edge deployment alongside classical tracking filters:
+\begin{itemize}
+    \item \textbf{Custom Ball Classifier CNN (\code{train\_ball\_model.py}):} A 3-block sequential Keras CNN ($32 \rightarrow 64 \rightarrow 128$ $3\times 3$ filters with $2\times 2$ max-pooling, Dense-128, Dropout 0.5, 2-class softmax) trained on $64\times 64$ RGB crops from the \code{YijU\_459K} directory and quantized via \code{TFLiteConverter} (\code{Optimize.DEFAULT}) to \code{ball\_detector.tflite}.
+    \item \textbf{Jersey Number Localization \& OCR (\code{train\_models.py}):} A two-stage pipeline trained on \code{SJN-210k} ($224\times 224$ inputs): (a) a frozen \code{MobileNetV2} backbone with a 4-layer MLP regression head (\code{MSE} loss, sigmoid output) predicting normalized jersey bounding boxes, and (b) a 5-conv-layer 100-class multi-digit CNN classifier, both exported to \code{.tflite}.
+    \item \textbf{Hybrid Tracker (\code{applydetection.py}):} Combined off-the-shelf \code{YOLOv8m} (COCO class 32, \code{sports ball}, conf $\ge 0.3$), \code{MOG2} background subtraction (\code{history=25, varThreshold=40}), yellow HSV color filtering ($H \in [18,23]$, $S \in [152,255]$, $V \in [71,207]$), and a 6-state OpenCV \code{KalmanFilter} with state vector $[x, y, \dot{x}, \dot{y}, w, h]^\top$ and IoU gating (\code{BALL\_IOU\_THRESHOLD=0.1}).
+\end{itemize}
+
+\subsection{Version 2: Custom Dataset Engineering Tooling}
+
+Early YOLOv8 training exposed severe annotation noise—including roughly 1,000 mislabeled background images—prompting a bespoke data-engineering suite in \code{version2/}:
+\begin{itemize}
+    \item \textbf{\code{COCOdatasetextractor.py} \& \code{smartdatasetmerger.py}:} Scripts to pull target COCO categories, remap disparate class IDs into a unified master ontology, prefix filenames to prevent collisions, and emit consolidated \code{data.yaml} manifests.
+    \item \textbf{\code{yolo\_dataset\_manager} (React + TypeScript + Express + Fabric.js):} A local web app with virtualized grid views (\code{react-window}) across train/val/test splits, flagging/deletion, analytics, Fabric.js box editing, and live \code{.pt} testing via \code{run\_yolo.py}.
+    \item \textbf{Physics-Assisted Video Labeler (\code{create\_dataset\_from\_video.py}):} An OpenCV labeling GUI with square-locked boxes, \code{modeln\_ball2.pt} proposals, yellow circular blob fallback, and a momentum predictor corrected whenever the operator edits a box.
+    \item \textbf{\code{trainyolo.py}:} A configurable Ultralytics training wrapper offering \code{none}, \code{light}, \code{medium}, and \code{heavy} augmentation presets.
+\end{itemize}
+
+\subsection{Custom YOLOv8 Training Results}
+
+Four completed training runs with preserved \code{results.csv} telemetry are archived under \code{modeltraining/runs/} in \code{version2/}. (Note: the raw training datasets reside on an external workstation and are not stored in this repository.) All runs used input size $640\times 640$ with \code{optimizer=auto}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l l c c r c c c c@{}}
+\toprule
+\textbf{Run / Exported Weights} & \textbf{Arch.} & \textbf{Ep.} & \textbf{Batch} & \textbf{Time (h)} & \textbf{Prec.} & \textbf{Rec.} & \textbf{mAP@50} & \textbf{mAP@50-95} \\
+\midrule
+\code{modeln\_ball2} & YOLOv8n & 50 & 8 & 5.36 & 95.4\% & 87.1\% & 92.6\% & 52.1\% \\
+\quad\textit{(peak across epochs)} & & & & & \textit{95.7\%} & \textit{87.3\%} & \textit{92.8\%} & \textit{52.1\%} \\
+\addlinespace[2pt]
+\code{models\_ball3} & YOLOv8s & 50 & 8 & 10.64 & 91.9\% & 87.3\% & 91.6\% & 49.6\% \\
+\quad\textit{(peak across epochs)} & & & & & \textit{93.9\%} & \textit{87.9\%} & \textit{91.6\%} & \textit{49.6\%} \\
+\addlinespace[2pt]
+\code{yolov8s\_light\_aug\_e100}$^\dagger$ & YOLOv8s & 61* & 10 & 49.31 & 94.9\% & 91.4\% & 95.2\% & 57.2\% \\
+\quad\textit{(peak across epochs)} & & & & & \textit{96.2\%} & \textit{91.8\%} & \textit{95.2\%} & \textit{57.2\%} \\
+\addlinespace[2pt]
+\code{modeln\_volleyballactions1}$^\ddagger$ & YOLOv8n & 50 & 8 & 8.46 & 96.7\% & 97.1\% & 99.0\% & 92.5\% \\
+\quad\textit{(peak across epochs)} & & & & & \textit{97.0\%} & \textit{97.1\%} & \textit{99.0\%} & \textit{92.5\%} \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative validation metrics from GEN\,1 custom YOLOv8 training runs ($640\times 640$).\\
+{\footnotesize $^\dagger$Saved as \code{models\_ball4.pt} and deployed in \code{ExtriniscIntrinsicResearch}; trained on \code{mergedballdatasetC} with light augmentation and stopped manually at epoch 61 after plateauing. $^\ddagger$7 action classes: \code{Defense-Move}, \code{attack}, \code{block}, \code{reception}, \code{service}, \code{setting}, and \code{stand}.}}
+\label{tab:yolo_metrics}
+\end{table}
+
+As shown in Table~\ref{tab:yolo_metrics}, dataset curation (\code{mergedballdatasetA} $\rightarrow$ \code{mergedballdatasetC}) and light augmentation produced a \textbf{+2.5 percentage point} gain in mAP@50 (92.6\% $\rightarrow$ 95.2\%) and a \textbf{+5.1 pp} gain in mAP@50-95 (52.1\% $\rightarrow$ 57.2\%) over \code{modeln\_ball2}, while improving recall by +4.3\,pp—crucial for fast-moving, partially blurred volleyballs. In addition, the 7-class action detector (\code{modeln\_volleyballactions1}) demonstrated strong feasibility for recognizing individual volleyball actions in cropped/broadcast-style frames, achieving \textbf{99.0\% mAP@50} and \textbf{92.5\% mAP@50-95}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../ComputerVisionResearch/version2/modeltraining/runs/modeln_ball2/results.png}
+    \caption{\code{modeln\_ball2} training and validation curves (50 epochs).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../ComputerVisionResearch/version2/modeltraining/runs/models_ball3/results.png}
+    \caption{\code{models\_ball3} training and validation curves (50 epochs).}
+\end{subfigure}
+\\[0.4cm]
+\begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../ComputerVisionResearch/version2/modeltraining/runs/modeln_ball2/PR_curve.png}
+    \caption{\code{modeln\_ball2} PR curve (final \code{best.pt} legend reports 0.925 mAP@0.5; \code{results.csv} peaks at 92.8\%).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../ComputerVisionResearch/version2/modeltraining/runs/modeln_volleyballactions1/confusion_matrix_normalized.png}
+    \caption{\code{modeln\_volleyballactions1} normalized confusion matrix (7 classes).}
+\end{subfigure}
+\caption{Archived diagnostic plots from GEN\,1 custom YOLOv8 training runs.}
+\label{fig:yolo_plots}
+\end{figure}
+
+\subsection{IVIS v1: Hybrid Volleyball Identification Cascade}
+
+To handle frames where motion blur or occlusion breaks single-frame neural detection, \code{ivis\_v1.py} (\textit{QUTVC Intelligent Volleyball Identification System}) packaged a three-tier sequential cascade executed by \code{run\_ivis.py}:
+\begin{enumerate}
+    \item \textbf{Tier 1 -- YOLOv8 Detector:} Runs custom ball weights (default \code{conf=0.5}) and selects the highest-confidence bounding box (\code{source='yolo'}, blue overlay).
+    \item \textbf{Tier 2 -- Smart Color/Motion Fallback (\code{ColorBlobDetector}):} Invoked only when Tier 1 misses. Applies \code{MOG2} (\code{history=500, varThreshold=50}), yellow HSV thresholding ($H \in [18,40], S,V \in [100,255]$), $11\times 11$ morphological closing, area bounds $[100, 20000]\text{ px}^2$, and a circularity check $\text{area} / (\pi r^2) \ge 0.60$, outputting a square box with 20\% padding (\code{source='color'}, yellow overlay).
+    \item \textbf{Tier 3 -- Bounded Momentum Prediction (\code{MomentumTracker}):} If both visual detectors fail, applies constant-velocity linear extrapolation $(x_t + (x_t - x_{t-1}),\, y_t + (y_t - y_{t-1}))$ strictly capped at \code{max\_ghost\_frames=3} to prevent indefinite trajectory drift (\code{source='physics'}, purple overlay).
+\end{enumerate}
+
+% ============================================================
+% Section 4: Monocular 3D Localization Proof of Concept
+% ============================================================
+\section{Monocular 3D Ball Localization Proof of Concept}
+
+The standalone 3D PoC in \code{ExtriniscIntrinsicResearch/} translated 2D \code{models\_ball4.pt} detections from a single calibrated camera into real-time metric 3D coordinates inside a $1\times 1\times 1\text{ m}$ cube.
+
+\subsection{Intrinsic and 6-Point Extrinsic Camera Calibration}
+
+\begin{enumerate}
+    \item \textbf{Focus Optimization (\code{focus\_assist.py}):} Extracted the Y-luminance plane from \code{YUV420} frames and displayed the variance of the discrete Laplacian $\operatorname{Var}(\nabla^2 I)$ in real time so manual C-mount/M12 lenses could be focused precisely before calibration.
+    \item \textbf{Intrinsic Calibration (\code{camera\_calibration.py}):} Captured 30 frames of a $10\times 7$ checkerboard (20\,mm square size) to solve the camera intrinsic matrix $K$ and lens distortion coefficients $\mathbf{d}$, saved to \code{camera\_calibration\_data.npz}.
+    \item \textbf{6-Point Extrinsic Calibration (\code{main.py}):} An operator clicked six known corners of the physical $1\times 1\times 1\text{ m}$ cube: four bottom corners $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(0,1,0)$ and two rear top corners $(0,1,1)$, $(1,1,1)$. Camera pose $(\mathbf{r}, \mathbf{t})$ was computed via \code{cv2.solvePnP(..., SOLVEPNP\_SQPNP)}, validated by L2 reprojection error and projected coordinate axes, and persisted to \code{camera\_extrinsic\_data.npz}. The archived calibration pose recorded:
+    \[
+        \mathbf{r} = \begin{bmatrix} 1.864 & 0.116 & -0.097 \end{bmatrix}^\top\text{ rad}, \qquad
+        \mathbf{t} = \begin{bmatrix} -0.973 & 0.648 & 3.376 \end{bmatrix}^\top\text{ m}, \qquad
+        \|\mathbf{t}\|_2 \approx 3.57\text{ m}.
+    \]
+\end{enumerate}
+
+\subsection{Pinhole Apparent-Radius 3D Position Estimation}
+
+Without stereo disparity or multi-view triangulation, \code{CvFunctions.py} recovered metric depth using the known regulation indoor volleyball radius $R_{\text{ball}} = 0.105\text{ m}$ ($21\text{ cm}$ diameter). Given a YOLO bounding box $(x_1, y_1, x_2, y_2)$ with confidence $> 0.65$, the image center $(u, v)$ and mean apparent radius $r_{\text{px}}$ were computed as:
+\begin{equation}
+    u = \frac{x_1 + x_2}{2}, \qquad
+    v = \frac{y_1 + y_2}{2}, \qquad
+    r_{\text{px}} = \frac{(x_2 - x_1) + (y_2 - y_1)}{4}.
+\end{equation}
+Using the average focal length $f_{\text{avg}} = (f_x + f_y) / 2$ from $K$ and undistorted center coordinates $(u', v')$ via \code{cv2.undistortPoints}, the camera-frame coordinates $\mathbf{P}_c = [X_c, Y_c, Z_c]^\top$ were estimated by:
+\begin{equation}
+    Z_c = \frac{R_{\text{ball}} \cdot f_{\text{avg}}}{r_{\text{px}}}, \qquad
+    X_c = \frac{u' - c_x}{f_x}\,Z_c, \qquad
+    Y_c = \frac{v' - c_y}{f_y}\,Z_c.
+    \label{eq:pinhole_depth}
+\end{equation}
+Finally, converting $\mathbf{r}$ to rotation matrix $R = \operatorname{Rodrigues}(\mathbf{r}) \in SO(3)$, the ball's position in the $1\times 1\times 1\text{ m}$ world frame $\mathbf{P}_w$ was obtained via the inverse rigid transform:
+\begin{equation}
+    \mathbf{P}_w = R^\top \left( \mathbf{P}_c - \mathbf{t} \right).
+\end{equation}
+
+\subsection{Real-Time Web Dashboard (\texorpdfstring{\code{WebUi.py}}{WebUi.py})}
+
+A threaded Flask server on port \code{8000} exposed three endpoints: an HTML/ES6 dashboard (\code{/}), a JPEG-encoded MJPEG annotated video feed (\code{/video\_feed}, quality 75, capped at 20\,FPS), and a polled telemetry API (\code{/status\_json}, 750\,ms interval). On the client side, **Three.js** with \code{OrbitControls} rendered the calibrated $1\times 1\times 1\text{ m}$ wireframe volume, red corner fiducials, RGB world axes, and a 0.105\,m-radius yellow volleyball mesh updated live from $\mathbf{P}_w$. This end-to-end PoC is captured in \code{GEN 1/Python\_demo.mp4}.
+
+% ============================================================
+% Section 5: ROS 2 Humble Containerization
+% ============================================================
+\section{ROS\,2 Humble Containerization}
+
+To prepare the architecture for scalable multi-sensor robotics integration, \code{ProjectVersion1} wrapped the tracker inside \textbf{ROS\,2 Humble} running on a Raspberry Pi\,5 host.
+
+\subsection{Containerization and \texorpdfstring{\code{libcamera}}{libcamera} Integration}
+
+Initial attempts using \code{distrobox} with \code{arm64v8/ros:humble-ros-base} hit severe dependency friction: \code{numpy<2} version mismatches, I2C permissions inside Ubuntu containers, and missing host \code{libcamera} support for Pi\,5 cameras. The final \code{Dockerfile} resolved this by compiling both Raspberry Pi's \code{libcamera} fork and \code{christianrauch/camera\_ros} from source inside the container (single-worker build for RAM safety), configured with \code{rmw\_cyclonedds\_cpp} and privileged host device mounts (\code{/dev/video*}, \code{/dev/media*}, \code{/dev/dri}, \code{/dev/i2c-*}, \code{/dev/gpiomem}). In testing, this achieved approximately \textbf{20\,FPS at $640\times 640$} via \code{camera\_ros}.
+
+\subsection{Modular Node Graph and Visualization}
+
+Six Python ROS\,2 nodes were implemented in \code{ros2\_ws/src/ball\_tracker}:
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Node} & \textbf{Subscribes} & \textbf{Publishes} & \textbf{Role} \\
+\midrule
+\code{camera\_node} & -- & \code{image\_raw}, \code{camera\_info} & Custom \code{Picamera2} alternative to C++ \code{camera\_ros} \\
+\code{detection\_node} & \code{image\_raw} & \code{detections\_2d}, \code{image\_detections} & YOLOv8 inference; dynamic \code{conf\_thresh} parameter \\
+\code{calculation\_node} & \code{detections\_2d}, \code{camera\_info} & \code{ball\_pose}, \code{ball\_marker} & Implements Eq.~\eqref{eq:pinhole_depth}; RViz2 yellow sphere marker \\
+\code{extrinsic\_calib\_node} & \code{image\_raw}, \code{camera\_info} & YAML file & 6-pt \code{solvePnP} (\code{ITERATIVE}) calibration utility \\
+\code{battery\_monitor\_node} & I2C-1 (\code{0x42}) & \code{battery\_state} & 2S Li-Ion UPS telemetry (6.0--8.4\,V) at 0.5\,Hz \\
+\code{frame\_saver\_node} & \code{image\_raw} & Disk (JPEG) & Optional dataset capture to mounted USB storage \\
+\bottomrule
+\end{tabularx}
+\caption{Node-level architecture of the GEN\,1 ROS\,2 \code{ball\_tracker} package.}
+\label{tab:ros2_nodes}
+\end{table}
+
+Launch files provided conditional intrinsic calibration (\code{ball\_tracker\_launch.py}), high-FPS \code{best\_effort} / \code{depth=1} QoS streaming (\code{high\_fps\_camera.launch.py}), and RViz2 court rendering (\code{display\_court.launch.py}) loading \code{urdf/court.urdf} and Collada 3D meshes (\code{Untitled.dae}, \code{model.dae}).
+
+\textit{Note on Incomplete Integration:} Although \code{extrinsic\_calibration\_node.py} persisted \code{rvec} and \code{tvec} to \code{extrinsics.yaml}, \code{calculation\_node.py} published 3D positions in the camera frame without broadcasting the static TF2 transform into the \code{court\_link} world frame.
+
+% ============================================================
+% Section 6: Critical Evaluation & Bridge to GEN 2
+% ============================================================
+\section{Critical Evaluation, Error Analysis, and Bridge to GEN\,2}
+
+\subsection{Monocular Depth-Error Sensitivity Analysis}
+
+The defining mathematical limitation of GEN\,1's monocular 3D method is its reliance on apparent pixel radius $r_{\text{px}}$. Differentiating Equation~\eqref{eq:pinhole_depth} with respect to $r_{\text{px}}$ yields:
+\begin{equation}
+    \left|\frac{\partial Z_c}{\partial r_{\text{px}}}\right| = \frac{R_{\text{ball}} \cdot f_{\text{avg}}}{r_{\text{px}}^2} = \frac{Z_c^2}{R_{\text{ball}} \cdot f_{\text{avg}}}.
+    \label{eq:depth_sensitivity}
+\end{equation}
+Because depth uncertainty grows \textbf{quadratically with distance} ($O(Z_c^2)$), even minor bounding-box jitter, motion-blur elongation, or partial occlusion becomes catastrophic at full indoor court scale ($18\text{ m} \times 9\text{ m}$). Table~\ref{tab:depth_error} evaluates Equation~\eqref{eq:depth_sensitivity} for $R_{\text{ball}} = 0.105\text{ m}$ and an illustrative 1080p focal length of $f_{\text{avg}} = 1500\text{ px}$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+\textbf{True Depth $Z_c$ (m)} & \textbf{Radius $r_{\text{px}}$ (px)} & \textbf{$|\partial Z_c/\partial r_{\text{px}}|$ (m/px)} & \textbf{$\Delta Z$ for $\Delta r = 2$\,px (m)} & \textbf{Rel. Error} \\
+\midrule
+2.0 & 78.8 & 0.025 & 0.051 & 2.5\% \\
+3.5 \textit{(GEN\,1 cube)} & 45.0 & 0.078 & 0.156 & 4.4\% \\
+6.0 & 26.2 & 0.229 & 0.457 & 7.6\% \\
+10.0 & 15.8 & 0.635 & 1.270 & 12.7\% \\
+15.0 & 10.5 & 1.429 & 2.857 & 19.0\% \\
+18.0 \textit{(full court)} & 8.8 & 2.057 & 4.114 & 22.9\% \\
+\bottomrule
+\end{tabular}
+\caption{First-order depth error from bounding-box radius jitter ($R_{\text{ball}}=0.105$\,m, illustrative $f_{\text{avg}}=1500$\,px).}
+\label{tab:depth_error}
+\end{table}
+
+At the 3.5\,m distance of the GEN\,1 $1\times 1\times 1\text{ m}$ test box, a 2\,px radius error produced only $\sim$15.6\,cm of depth error—sufficient for proof-of-concept validation. At the far end of an 18\,m court, the same 2\,px error explodes to \textbf{4.11\,m (22.9\%)}, rendering apparent-radius ranging unusable for automated in/out line calls or landing heatmaps.
+
+\subsection{Systemic Gaps Identified in GEN\,1}
+
+\begin{itemize}
+    \item \textbf{Single-Entity Scope:} GEN\,1 tracked only the ball. Multi-player localization, team attribution, player--ball interaction, serving team identification, rally segmentation, and score tracking remained unimplemented.
+    \item \textbf{Manual Calibration Fragility:} Clicking six corners of a physical $1\times 1\times 1\text{ m}$ cube is impractical for match-day deployment across full-size gymnasiums; GEN\,2 requires automated court-line/keypoint homography or rapid multi-camera calibration.
+    \item \textbf{Motion Blur \& Shutter Constraints:} Standard rolling-shutter Pi cameras at 20--30\,FPS severely streak fast volleyball spikes ($25\text{--}35\text{ m/s}$), distorting apparent bounding-box radii and causing missed detections.
+    \item \textbf{Heavy Dataset Labor:} Hand-curating and merging datasets via custom GUIs required tens of hours of manual work and 5--49\,h GPU/CPU training runs. Modern foundation auto-labelers and faster detector families drastically reduce this cost.
+    \item \textbf{Deployment Overhead:} Full ROS\,2 containerization introduced significant build/maintenance overhead ($\sim$20\,FPS ceiling @ 640$\times$640) before basic multi-view geometry was solved.
+\end{itemize}
+
+\subsection{Foundation Carried Forward into GEN\,2}
+
+Despite its architectural limits, GEN\,1 established critical engineering assets and hard-won domain knowledge for \textbf{Sunspot GEN\,2}:
+\begin{itemize}
+    \item Verified Raspberry Pi camera capture, focus-assist, headless AP networking, and \code{ffmpeg} encoding patterns.
+    \item Custom \code{YOLOv8} ball and 7-class volleyball action weights (and external training dataset on the home workstation) serving as quantitative baselines for GEN\,2 benchmarking.
+    \item Confirmed viability of Three.js for lightweight, browser-native interactive 3D match visualization.
+    \item Clear mathematical proof that full-court 3D localization must move away from raw apparent-radius depth toward \textbf{multi-camera triangulation} and/or \textbf{physics- and court-geometry-constrained monocular reconstruction}, accelerated by modern edge AI hardware and contemporary vision models.
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{center}
+    {\color{sunborder}\rule{0.5\textwidth}{0.6pt}}\\[0.25cm]
+    {\footnotesize\textcolor{sunslate}{End of GEN\,1 Technical Summary Report \textbar{} Project Sunspot Archive}}
+\end{center}
+
+\end{document}

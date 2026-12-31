@@ -1,0 +1,420 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2604.17567v1",
+      "title": "Multi-Camera Self-Calibration in Sports Motion Capture: Leveraging Human and Stick Poses",
+      "pdf_url": "https://arxiv.org/pdf/2604.17567v1",
+      "summary": "Multi-camera systems are widely employed in sports to capture the 3D motion of athletes and equipment, yet calibrating their extrinsic parameters remains costly and labor-intensive. We introduce an efficient, tool-free method for multi-camera extrinsic calibration tailored to sports involving stick-like implements (e.g., golf clubs, bats, hockey sticks). Our approach jointly exploits two complementary cues from synchronized multi-camera videos: (i) human body keypoints with unknown metric scale and (ii) a rigid stick-like implement of known length. We formulate a three-stage optimization pipeline that refines camera extrinsics, reconstructs human and stick trajectories, and resolves global scale via the stick-length constraint. Our method achieves accurate extrinsic calibration without dedicated calibration tools. To benchmark this task, we present the first dataset for multi-camera self-calibration in stick-based sports, consisting of synthetic sequences across four sports categories with 3 to 10 cameras. Comprehensive experiments demonstrate that our method delivers SOTA performance, achieving low rotation and translation errors. Our project page: https://fandulu.github.io/sport_stick_multi_cam_calib/.",
+      "published": "2026-04-19T18:16:17Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fan Yang",
+        "Changsoo Jung",
+        "Ryosuke Kawamura",
+        "Hon Yung Wong"
+      ]
+    },
+    {
+      "id": "2007.03891v3",
+      "title": "Single-Frame based Deep View Synchronization for Unsynchronized Multi-Camera Surveillance",
+      "pdf_url": "https://arxiv.org/pdf/2007.03891v3",
+      "summary": "Multi-camera surveillance has been an active research topic for understanding and modeling scenes. Compared to a single camera, multi-cameras provide larger field-of-view and more object cues, and the related applications are multi-view counting, multi-view tracking, 3D pose estimation or 3D reconstruction, etc. It is usually assumed that the cameras are all temporally synchronized when designing models for these multi-camera based tasks. However, this assumption is not always valid,especially for multi-camera systems with network transmission delay and low frame-rates due to limited network bandwidth, resulting in desynchronization of the captured frames across cameras. To handle the issue of unsynchronized multi-cameras, in this paper, we propose a synchronization model that works in conjunction with existing DNN-based multi-view models, thus avoiding the redesign of the whole model. Under the low-fps regime, we assume that only a single relevant frame is available from each view, and synchronization is achieved by matching together image contents guided by epipolar geometry. We consider two variants of the model, based on where in the pipeline the synchronization occurs, scene-level synchronization and camera-level synchronization. The view synchronization step and the task-specific view fusion and prediction step are unified in the same framework and trained in an end-to-end fashion. Our view synchronization models are applied to different DNNs-based multi-camera vision tasks under the unsynchronized setting, including multi-view counting and 3D pose estimation, and achieve good performance compared to baselines.",
+      "published": "2020-07-08T04:39:38Z",
+      "comment": "Accepted to IEEE TNNLS",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Qi Zhang",
+        "Antoni B. Chan"
+      ]
+    },
+    {
+      "id": "2103.15501v1",
+      "title": "Structure of Multiple Mirror System from Kaleidoscopic Projections of Single 3D Point",
+      "pdf_url": "https://arxiv.org/pdf/2103.15501v1",
+      "summary": "This paper proposes a novel algorithm of discovering the structure of a kaleidoscopic imaging system that consists of multiple planar mirrors and a camera. The kaleidoscopic imaging system can be recognized as the virtual multi-camera system and has strong advantages in that the virtual cameras are strictly synchronized and have the same intrinsic parameters. In this paper, we focus on the extrinsic calibration of the virtual multi-camera system. The problems to be solved in this paper are two-fold. The first problem is to identify to which mirror chamber each of the 2D projections of mirrored 3D points belongs. The second problem is to estimate all mirror parameters, i.e., normals, and distances of the mirrors. The key contribution of this paper is to propose novel algorithms for these problems using a single 3D point of unknown geometry by utilizing a kaleidoscopic projection constraint, which is an epipolar constraint on mirror reflections. We demonstrate the performance of the proposed algorithm of chamber assignment and estimation of mirror parameters with qualitative and quantitative evaluations using synthesized and real data.",
+      "published": "2021-03-29T11:12:15Z",
+      "comment": "Accepted to IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Kosuke Takahashi",
+        "Shohei Nobuhara"
+      ]
+    },
+    {
+      "id": "2609.18582v1",
+      "title": "On-the-Fly Homographies Calibration for Multi-Camera Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2609.18582v1",
+      "summary": "Precise multi-camera tracking traditionally relies on rigorous 3D site calibration, yet this requirement is often operationally impossible in large-scale deployments. Privacy regulations frequently prohibit recording video for offline calibration; limited bandwidth precludes synchronizing high-resolution streams from hundreds of cameras; and covering immense physical sites with calibration targets is logistically infeasible. We present a multi-camera homography calibration system designed to overcome these barriers through \"on-the-fly\" geometric refinement. Starting from coarse manual homographies, we introduce a centroid-based projection optimization (PO) that continuously aligns the ground-plane geometry using live detection streams. Because PO operates asynchronously on already-transmitted, lightweight metadata, it adds zero computational latency to the real-time tracker. This allows the system to adapt automatically to camera movements or environmental changes without human intervention. This optimized geometry feeds a multi-camera bird's-eye-view (BEV) tracker that fuses detections and unifies trajectories across zones. Crucially, by operating strictly on live anonymous metadata, our solution ensures a privacy-safe, zero-overhead, and resilient tracking pipeline that maintains global consistency in dynamic environments where static, recorded-video calibration is impossible.",
+      "published": "2026-09-16T12:41:55Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "David Voihanski",
+        "Mor Sinai",
+        "Ben Zion Bobrovsky"
+      ]
+    },
+    {
+      "id": "2512.05171v1",
+      "title": "Two-Stage Camera Calibration Method for Multi-Camera Systems Using Scene Geometry",
+      "pdf_url": "https://arxiv.org/pdf/2512.05171v1",
+      "summary": "Calibration of multi-camera systems is a key task for accurate object tracking. However, it remains a challenging problem in real-world conditions, where traditional methods are not applicable due to the lack of accurate floor plans, physical access to place calibration patterns, or synchronized video streams. This paper presents a novel two-stage calibration method that overcomes these limitations. In the first stage, partial calibration of individual cameras is performed based on an operator's annotation of natural geometric primitives (parallel, perpendicular, and vertical lines, or line segments of equal length). This allows estimating key parameters (roll, pitch, focal length) and projecting the camera's Effective Field of View (EFOV) onto the horizontal plane in a base 3D coordinate system. In the second stage, precise system calibration is achieved through interactive manipulation of the projected EFOV polygons. The operator adjusts their position, scale, and rotation to align them with the floor plan or, in its absence, using virtual calibration elements projected onto all cameras in the system. This determines the remaining extrinsic parameters (camera position and yaw). Calibration requires only a static image from each camera, eliminating the need for physical access or synchronized video. The method is implemented as a practical web service. Comparative analysis and demonstration videos confirm the method's applicability, accuracy, and flexibility, enabling the deployment of precise multi-camera tracking systems in scenarios previously considered infeasible.",
+      "published": "2025-12-04T16:47:39Z",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Aleksandr Abramov"
+      ]
+    },
+    {
+      "id": "2610.02580v1",
+      "title": "Physical AI Smart Spaces: A Large-Scale Benchmark for Multi-Camera 3D Perception in Smart Spaces",
+      "pdf_url": "https://arxiv.org/pdf/2610.02580v1",
+      "summary": "Physical AI Smart Spaces is, to the best of our knowledge, the first benchmark to simultaneously provide large-scale, multi-class, and multi-camera 3D perception data for indoor smart spaces. It contains over 280 hours of synchronized 1080p footage captured by nearly 1,800 cameras in warehouses, hospitals, retail venues, and similar settings, together with automatic annotations for multi-camera identities, 2D bounding boxes, 3D bounding boxes, camera calibration, and depth where available. The benchmark spans Isaac Sim synthetic generation, Cosmos Transfer appearance augmentation, and real-world Sim2Real evaluation. For the real-world target, we include two warehouse deployments with time-synchronized streams, automatic VGGT-based calibration, and a 3D labeling interface that projects world-frame 3D boxes into each view for cross-camera verification. We describe the dataset scope, annotation and calibration schema, generation workflow, benchmark protocols, and official evaluation system, which standardizes submission format, and leaderboard reporting. A central contribution is a 3D instantiation of Higher Order Tracking Accuracy (HOTA), extending the usual 2D box-based tracking evaluation to 3D locations and 3D boxes. We further report empirical baselines from the AI City Challenge leaderboards, showing how methods evolve from person-only 3D location tracking to multi-class 3D box tracking under realistic smart-space constraints. The release is available at https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces.",
+      "published": "2026-10-01T23:21:19Z",
+      "comment": "Accepted at NeurIPS 2026, Evaluations & Datasets Track (poster)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yuxing Wang",
+        "Yizhou Wang",
+        "Anqi Li",
+        "Shuo Wang",
+        "Sameer Satish Pusegaonkar",
+        "Haoquan Liang",
+        "Jiajun Li",
+        "Shenxin Jiang",
+        "Jianhe Yuan",
+        "Shangru Li",
+        "Tongwei Dai",
+        "Zihao Chen",
+        "David C. Anastasiu",
+        "Sujit Biswas",
+        "Xunlei Wu",
+        "Zheng Tang"
+      ]
+    },
+    {
+      "id": "2508.15299v1",
+      "title": "BasketLiDAR: The First LiDAR-Camera Multimodal Dataset for Professional Basketball MOT",
+      "pdf_url": "https://arxiv.org/pdf/2508.15299v1",
+      "summary": "Real-time 3D trajectory player tracking in sports plays a crucial role in tactical analysis, performance evaluation, and enhancing spectator experience. Traditional systems rely on multi-camera setups, but are constrained by the inherently two-dimensional nature of video data and the need for complex 3D reconstruction processing, making real-time analysis challenging. Basketball, in particular, represents one of the most difficult scenarios in the MOT field, as ten players move rapidly and complexly within a confined court space, with frequent occlusions caused by intense physical contact.   To address these challenges, this paper constructs BasketLiDAR, the first multimodal dataset in the sports MOT field that combines LiDAR point clouds with synchronized multi-view camera footage in a professional basketball environment, and proposes a novel MOT framework that simultaneously achieves improved tracking accuracy and reduced computational cost. The BasketLiDAR dataset contains a total of 4,445 frames and 3,105 player IDs, with fully synchronized IDs between three LiDAR sensors and three multi-view cameras. We recorded 5-on-5 and 3-on-3 game data from actual professional basketball players, providing complete 3D positional information and ID annotations for each player. Based on this dataset, we developed a novel MOT algorithm that leverages LiDAR's high-precision 3D spatial information. The proposed method consists of a real-time tracking pipeline using LiDAR alone and a multimodal tracking pipeline that fuses LiDAR and camera data. Experimental results demonstrate that our approach achieves real-time operation, which was difficult with conventional camera-only methods, while achieving superior tracking performance even under occlusion conditions. The dataset is available upon request at: https://sites.google.com/keio.jp/keio-csg/projects/basket-lidar",
+      "published": "2025-08-21T06:40:51Z",
+      "comment": "Accepted to MMSports",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ryunosuke Hayashi",
+        "Kohei Torimi",
+        "Rokuto Nagata",
+        "Kazuma Ikeda",
+        "Ozora Sako",
+        "Taichi Nakamura",
+        "Masaki Tani",
+        "Yoshimitsu Aoki",
+        "Kentaro Yoshioka"
+      ]
+    },
+    {
+      "id": "2609.01899v3",
+      "title": "TAPVid-MV: A Benchmark for Tracking Any Point in 3D Across Multiple Views",
+      "pdf_url": "https://arxiv.org/pdf/2609.01899v3",
+      "summary": "Multi-camera rigs are ubiquitous in robotics, AR/VR, and autonomous driving because multiple viewpoints resolve depth ambiguity and mitigate occlusion. Existing point-tracking benchmarks, however, focus on a single video or static multi-camera rigs. None test long-term 3D point tracking across several synchronized views under camera motion. We introduce TAPVid-MV (Tracking Any Point in Video across Multiple Views), the first benchmark for this setting. It contains a curated set of 228 sequences, 964 calibrated camera streams, and 64,811 point tracks across seven subsets spanning indoor and outdoor domains, from robotics and human activity to driving and synthetic procedural scenes. We obtain these trajectories using dataset-specific auxiliary modalities: sensor depth, LiDAR, SLAM and SfM points, human meshes, posed object meshes, and simulation. Every sequence and trajectory is visually verified by human annotators. Across more than 30 baselines, no method comes close to solving the task. Surprisingly, existing multi-view point trackers do not consistently outperform monocular point trackers. By evaluating reconstruction and tracking on the same sequences, TAPVid-MV separates correspondence errors from geometry errors, revealing that geometry recovery is a primary bottleneck for 3D point tracking. Our released annotations also support monocular 2D and 3D point tracking, future-trajectory prediction, and 4D reconstruction. Project page: https://tapvidmv.github.io/",
+      "published": "2026-09-01T21:58:51Z",
+      "comment": "3DV 2027. 40 pages (including supplementary material). Project page: https://tapvidmv.github.io/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Skanda Koppula",
+        "Frano Rajic",
+        "Abdullah Faiz Ur Rahman",
+        "Yi Yang",
+        "Ignacio Rocco",
+        "Jeet Thakwani",
+        "Rishabh Kabra",
+        "Andrew Zisserman",
+        "Joao Carreira",
+        "Siyu Tang",
+        "Carl Doersch",
+        "Gabriel Brostow"
+      ]
+    },
+    {
+      "id": "2210.08737v1",
+      "title": "Temporal and Contextual Transformer for Multi-Camera Editing of TV Shows",
+      "pdf_url": "https://arxiv.org/pdf/2210.08737v1",
+      "summary": "The ability to choose an appropriate camera view among multiple cameras plays a vital role in TV shows delivery. But it is hard to figure out the statistical pattern and apply intelligent processing due to the lack of high-quality training data. To solve this issue, we first collect a novel benchmark on this setting with four diverse scenarios including concerts, sports games, gala shows, and contests, where each scenario contains 6 synchronized tracks recorded by different cameras. It contains 88-hour raw videos that contribute to the 14-hour edited videos. Based on this benchmark, we further propose a new approach temporal and contextual transformer that utilizes clues from historical shots and other views to make shot transition decisions and predict which view to be used. Extensive experiments show that our method outperforms existing methods on the proposed multi-camera editing benchmark.",
+      "published": "2022-10-17T04:11:23Z",
+      "comment": "Extended Abstract of ECCV 2022 Workshop on AI for Creative Video Editing and Understanding",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Anyi Rao",
+        "Xuekun Jiang",
+        "Sichen Wang",
+        "Yuwei Guo",
+        "Zihao Liu",
+        "Bo Dai",
+        "Long Pang",
+        "Xiaoyu Wu",
+        "Dahua Lin",
+        "Libiao Jin"
+      ]
+    },
+    {
+      "id": "2609.34302v3",
+      "title": "CAT-Free: Calibration-, Annotation-, and Target-Training-Free Multi-View BEV Pedestrian Detection and Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2609.34302v3",
+      "summary": "Multi-camera pedestrian detection and tracking often require camera calibration, position annotations, and target-scene training. CAT-Free removes all three requirements and uses only synchronized RGB video. From this video, CAT-Free estimates camera poses and the ground plane. With the estimated poses and ground plane, CAT-Free triangulates detections across cameras and links pedestrian positions into tracks. However, camera errors and mismatched detections produce false positions. Two geometric filters remove these false positions: one rejects unstable estimates, and the other rejects positions off the ground. Both filter thresholds are estimated from the unlabeled video. Without calibration, annotations, or target-scene training, CAT-Free achieves 89.2, 84.1, and 76.1 MODA on WildTrack, MultiviewX, and GMVD. CAT-Free is also less affected by camera errors than methods that assume known camera parameters, and it outperforms a domain adaptation method without any adaptation.",
+      "published": "2026-09-28T04:47:05Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Taigo Sakai",
+        "Hiroki Kouno",
+        "Naoki Kato",
+        "Kazuhiro Hotta"
+      ]
+    },
+    {
+      "id": "2611.37946v1",
+      "title": "Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes",
+      "pdf_url": "https://arxiv.org/pdf/2611.37946v1",
+      "summary": "Accurate 4D reconstruction from a few cameras offers a flexible way to reconstruct dynamic scenes for spatial measurement and robotic interaction. Cameras may be stationary, moving, or mixed, with unknown calibration, making joint recovery of camera parameters and evolving scene geometry in a shared coordinate frame essential. Recent feed-forward models make dense reconstruction from dynamic multi-camera video increasingly accessible, but plausible predictions alone do not ensure geometric consistency. Optimization-based methods further refine dynamic multi-camera reconstructions, yet substantial errors remain in camera estimation and scene geometry. We introduce Jojo4D, a robust framework for reconstructing dynamic scenes from as few as two synchronized, uncalibrated cameras. Starting from feed-forward estimates, Jojo4D jointly refines camera intrinsics, poses, and sparse geometry through robust bundle adjustment on tracks built from dense matches. These tracks exploit complementary constraints: synchronized views constrain static and moving surfaces alike, while stationary points connect observations across time. With the refined cameras fixed, we triangulate reliable anchors and align feed-forward point maps to them, extending reconstruction into regions without reliable matches. To assess both camera recovery and dense reconstruction, we establish a unified benchmark under a common protocol across seven real and synthetic datasets with varying camera counts and motion. Jojo4D substantially reduces camera estimation errors and delivers higher average dense-reconstruction F1 scores than feed-forward and optimization-based baselines. Project page available at https://ethz-vlg.github.io/jojo4d/.",
+      "published": "2026-11-27T18:59:01Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Johannes Weidenfeller",
+        "Frano Raji\u010d",
+        "Dante Boeri",
+        "Sergey Prokudin",
+        "Siyu Tang"
+      ]
+    },
+    {
+      "id": "2312.15858v1",
+      "title": "Learning Online Policies for Person Tracking in Multi-View Environments",
+      "pdf_url": "https://arxiv.org/pdf/2312.15858v1",
+      "summary": "In this paper, we introduce MVSparse, a novel and efficient framework for cooperative multi-person tracking across multiple synchronized cameras. The MVSparse system is comprised of a carefully orchestrated pipeline, combining edge server-based models with distributed lightweight Reinforcement Learning (RL) agents operating on individual cameras. These RL agents intelligently select informative blocks within each frame based on historical camera data and detection outcomes from neighboring cameras, significantly reducing computational load and communication overhead. The edge server aggregates multiple camera views to perform detection tasks and provides feedback to the individual agents. By projecting inputs from various perspectives onto a common ground plane and applying deep detection models, MVSparse optimally leverages temporal and spatial redundancy in multi-view videos. Notably, our contributions include an empirical analysis of multi-camera pedestrian tracking datasets, the development of a multi-camera, multi-person detection pipeline, and the implementation of MVSparse, yielding impressive results on both open datasets and real-world scenarios. Experimentally, MVSparse accelerates overall inference time by 1.88X and 1.60X compared to a baseline approach while only marginally compromising tracking accuracy by 2.27% and 3.17%, respectively, showcasing its promising potential for efficient multi-camera tracking applications.",
+      "published": "2023-12-26T02:57:11Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Keivan Nalaie",
+        "Rong Zheng"
+      ]
+    },
+    {
+      "id": "2403.20225v1",
+      "title": "MTMMC: A Large-Scale Real-World Multi-Modal Camera Tracking Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2403.20225v1",
+      "summary": "Multi-target multi-camera tracking is a crucial task that involves identifying and tracking individuals over time using video streams from multiple cameras. This task has practical applications in various fields, such as visual surveillance, crowd behavior analysis, and anomaly detection. However, due to the difficulty and cost of collecting and labeling data, existing datasets for this task are either synthetically generated or artificially constructed within a controlled camera network setting, which limits their ability to model real-world dynamics and generalize to diverse camera configurations. To address this issue, we present MTMMC, a real-world, large-scale dataset that includes long video sequences captured by 16 multi-modal cameras in two different environments - campus and factory - across various time, weather, and season conditions. This dataset provides a challenging test-bed for studying multi-camera tracking under diverse real-world complexities and includes an additional input modality of spatially aligned and temporally synchronized RGB and thermal cameras, which enhances the accuracy of multi-camera tracking. MTMMC is a super-set of existing datasets, benefiting independent fields such as person detection, re-identification, and multiple object tracking. We provide baselines and new learning setups on this dataset and set the reference scores for future studies. The datasets, models, and test server will be made publicly available.",
+      "published": "2024-03-29T15:08:37Z",
+      "comment": "Accepted on CVPR 2024",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sanghyun Woo",
+        "Kwanyong Park",
+        "Inkyu Shin",
+        "Myungchul Kim",
+        "In So Kweon"
+      ]
+    },
+    {
+      "id": "2603.28760v1",
+      "title": "SHOW3D: Capturing Scenes of 3D Hands and Objects in the Wild",
+      "pdf_url": "https://arxiv.org/pdf/2603.28760v1",
+      "summary": "Accurate 3D understanding of human hands and objects during manipulation remains a significant challenge for egocentric computer vision. Existing hand-object interaction datasets are predominantly captured in controlled studio settings, which limits both environmental diversity and the ability of models trained on such data to generalize to real-world scenarios. To address this challenge, we introduce a novel marker-less multi-camera system that allows for nearly unconstrained mobility in genuinely in-the-wild conditions, while still having the ability to generate precise 3D annotations of hands and objects. The capture system consists of a lightweight, back-mounted, multi-camera rig that is synchronized and calibrated with a user-worn VR headset. For 3D ground-truth annotation of hands and objects, we develop an ego-exo tracking pipeline and rigorously evaluate its quality. Finally, we present SHOW3D, the first large-scale dataset with 3D annotations that show hands interacting with objects in diverse real-world environments, including outdoor settings. Our approach significantly reduces the fundamental trade-off between environmental realism and accuracy of 3D annotations, which we validate with experiments on several downstream tasks. show3d-dataset.github.io",
+      "published": "2026-03-30T17:58:27Z",
+      "comment": "CVPR 2026",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Patrick Rim",
+        "Kevin Harris",
+        "Braden Copple",
+        "Shangchen Han",
+        "Xu Xie",
+        "Ivan Shugurov",
+        "Sizhe An",
+        "He Wen",
+        "Alex Wong",
+        "Tomas Hodan",
+        "Kun He"
+      ]
+    },
+    {
+      "id": "1903.06811v3",
+      "title": "Multi-camera calibration with pattern rigs, including for non-overlapping cameras: CALICO",
+      "pdf_url": "https://arxiv.org/pdf/1903.06811v3",
+      "summary": "This paper describes CALICO, a method for multi-camera calibration suitable for challenging contexts: stationary and mobile multi-camera systems, cameras without overlapping fields of view, and non-synchronized cameras. Recent approaches are roughly divided into infrastructure- and pattern-based. Infrastructure-based approaches use the scene's features to calibrate, while pattern-based approaches use calibration patterns. Infrastructure-based approaches are not suitable for stationary camera systems, and pattern-based approaches may constrain camera placement because shared fields of view or extremely large patterns are required.   CALICO is a pattern-based approach, where the multi-calibration problem is formulated using rigidity constraints between patterns and cameras. We use a {\\it pattern rig}: several patterns rigidly attached to each other or some structure. We express the calibration problem as that of algebraic and reprojection error minimization problems. Simulated and real experiments demonstrate the method in a variety of settings. CALICO compared favorably to Kalibr. Mean reconstruction accuracy error was $\\le 0.71$ mm for real camera rigs, and $\\le 1.11$ for simulated camera rigs. Code and data releases are available at \\cite{tabb_amy_2019_3520866} and \\url{https://github.com/amy-tabb/calico}.",
+      "published": "2019-03-15T21:35:13Z",
+      "comment": "11 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Amy Tabb",
+        "Henry Medeiros",
+        "Mitchell J. Feldmann",
+        "Thiago T. Santos"
+      ]
+    },
+    {
+      "id": "2005.00282v1",
+      "title": "Multi-Camera Trajectory Forecasting: Pedestrian Trajectory Prediction in a Network of Cameras",
+      "pdf_url": "https://arxiv.org/pdf/2005.00282v1",
+      "summary": "We introduce the task of multi-camera trajectory forecasting (MCTF), where the future trajectory of an object is predicted in a network of cameras. Prior works consider forecasting trajectories in a single camera view. Our work is the first to consider the challenging scenario of forecasting across multiple non-overlapping camera views. This has wide applicability in tasks such as re-identification and multi-target multi-camera tracking. To facilitate research in this new area, we release the Warwick-NTU Multi-camera Forecasting Database (WNMF), a unique dataset of multi-camera pedestrian trajectories from a network of 15 synchronized cameras. To accurately label this large dataset (600 hours of video footage), we also develop a semi-automated annotation method. An effective MCTF model should proactively anticipate where and when a person will re-appear in the camera network. In this paper, we consider the task of predicting the next camera a pedestrian will re-appear after leaving the view of another camera, and present several baseline approaches for this. The labeled database is available online: https://github.com/olly-styles/Multi-Camera-Trajectory-Forecasting.",
+      "published": "2020-05-01T09:28:32Z",
+      "comment": "CVPR 2020 Precognition workshop",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Olly Styles",
+        "Tanaya Guha",
+        "Victor Sanchez",
+        "Alex Kot"
+      ]
+    },
+    {
+      "id": "2101.06562v3",
+      "title": "Asynchronous Multi-View SLAM",
+      "pdf_url": "https://arxiv.org/pdf/2101.06562v3",
+      "summary": "Existing multi-camera SLAM systems assume synchronized shutters for all cameras, which is often not the case in practice. In this work, we propose a generalized multi-camera SLAM formulation which accounts for asynchronous sensor observations. Our framework integrates a continuous-time motion model to relate information across asynchronous multi-frames during tracking, local mapping, and loop closing. For evaluation, we collected AMV-Bench, a challenging new SLAM dataset covering 482 km of driving recorded using our asynchronous multi-camera robotic platform. AMV-Bench is over an order of magnitude larger than previous multi-view HD outdoor SLAM datasets, and covers diverse and challenging motions and environments. Our experiments emphasize the necessity of asynchronous sensor modeling, and show that the use of multiple cameras is critical towards robust and accurate SLAM in challenging outdoor scenes. For additional information, please see the project website at: https://www.cs.toronto.edu/~ajyang/amv-slam",
+      "published": "2021-01-17T00:50:01Z",
+      "comment": "25 pages, 23 figures, 13 tables",
+      "primary_category": "cs.RO",
+      "journal_ref": "Published at ICRA 2021",
+      "authors": [
+        "Anqi Joyce Yang",
+        "Can Cui",
+        "Ioan Andrei B\u00e2rsan",
+        "Raquel Urtasun",
+        "Shenlong Wang"
+      ]
+    },
+    {
+      "id": "2609.18363v1",
+      "title": "Online Multi-Camera 3D Tracking via ID Prediction over Recurrent Sparse Queries",
+      "pdf_url": "https://arxiv.org/pdf/2609.18363v1",
+      "summary": "Online multi camera 3D tracking must maintain scene global identities across synchronized views, yet query-based trackers carry these identities only implicitly in the instance bank, where they fragment upon query interruption. We present an online architecture that recovers association accuracy by predicting IDs explicitly over recurrent sparse queries. An outside-in Sparse4D detector fuses calibrated views into world frame 3D detections while propagating a sparse query bank, and a causal MOTIP ID decoder associates detections against a finite trajectory memory. We adapt MOTIP's relative-ID prediction and recycled slot runtime to globally fused 3D observations, and introduce metric spatial gating and proximity based newborn recovery. On the official 2026 AI City Challenge Track 1 test set, our method raises HOTA from 29.63 with native instance bank identities to 38.01, primarily through an AssA increase from 20.83 to 31.10, and ranks third on the public leaderboard. Full-sequence validation over all 9,000 frames of each scene shows that decoupled ID training improves HOTA over native identities, whereas continuing detector training alongside the detached ID objective produces scene-dependent gains and losses.",
+      "published": "2026-09-16T09:21:25Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Pragyan Shrestha",
+        "Haruto Nakayama",
+        "Atom Scott"
+      ]
+    },
+    {
+      "id": "2611.05801v1",
+      "title": "WayPOP: A Panoramic Open-Set Panoptic Tracking Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2611.05801v1",
+      "summary": "Holistic perception for autonomous agents requires reliably segmenting and associating scene elements across time and camera views, including objects outside a fixed semantic taxonomy. Existing open-set panoptic benchmarks focus on individual images or views, while panoramic tracking benchmarks assume closed-set taxonomies. Consequently, these benchmarks do not evaluate whether unknown objects can be consistently segmented and tracked across synchronized multi-camera sequences. We introduce WayPOP, a panoramic open-set panoptic tracking benchmark built on real Waymo PVPS sequences augmented with diverse out-of-taxonomy 3D assets from Objaverse. Inserted objects are placed at fixed locations in the 3D scene and rendered using calibrated vehicle-mounted cameras as the ego vehicle and surrounding traffic move, providing temporally and cross-view consistent panoptic annotations and auxiliary LiDAR range observations. WayPOP contains approximately 670 curated assets instantiated as 980 unique unknown-object tracks, yielding 53,452 unknown-object mask annotations across 21,300 camera images. Our evaluation protocol defines a hierarchy of tasks from view-independent open-set panoptic segmentation to full panoramic open-set panoptic tracking, using known/unknown PQ and (w)STQ metrics. We benchmark representative open-set and open-vocabulary segmentation methods with temporal and cross-camera association. Our results reveal substantial limitations of current methods in truly open-set scenarios, highlighting robust unknown-object localization and identity association across time and views as major open challenges.",
+      "published": "2026-11-04T01:16:49Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rohit Mohan",
+        "Maximilian Luz",
+        "Swarnava Chowdhury",
+        "Yao Lu",
+        "Florian Drews",
+        "Thomas N\u00fcrnberg",
+        "Yakov Miron",
+        "Federico Tombari",
+        "Stefano Gasperini",
+        "Abhinav Valada"
+      ]
+    },
+    {
+      "id": "2509.19129v2",
+      "title": "KAMERA: Enhancing Aerial Surveys of Ice-associated Seals in Arctic Environments",
+      "pdf_url": "https://arxiv.org/pdf/2509.19129v2",
+      "summary": "We introduce KAMERA: a comprehensive system for multi-camera, multi-spectral synchronization and real-time detection of seals and polar bears. Utilized in aerial surveys for ice-associated seals in the Bering, Chukchi, and Beaufort seas around Alaska, KAMERA provides up to an 80% reduction in dataset processing time over previous methods. Our rigorous calibration and hardware synchronization enable using multiple spectra for object detection. All collected data are annotated with metadata so they can be easily referenced later. All imagery and animal detections from a survey are mapped onto a world plane for accurate surveyed area estimates and quick assessment of survey results. We hope KAMERA will inspire other mapping and detection efforts in the scientific community, with all software, models, and schematics fully open-sourced.",
+      "published": "2025-09-23T15:15:37Z",
+      "comment": "10 pages, 9 figures, 4 tables. Code: https://github.com/Kitware/kamera",
+      "primary_category": "cs.CV",
+      "journal_ref": "2025 IEEE/CVF International Conference on Computer Vision Workshops (ICCVW), 2025, pp. 2183-2192",
+      "doi": "10.1109/ICCVW69036.2025.00228",
+      "authors": [
+        "Adam Romlein",
+        "Benjamin X. Hou",
+        "Yuval Boss",
+        "Cynthia L. Christman",
+        "Stacie Koslovsky",
+        "Erin E. Moreland",
+        "Jason Parham",
+        "Anthony Hoogs"
+      ]
+    },
+    {
+      "id": "2109.05975v3",
+      "title": "Balancing the Budget: Feature Selection and Tracking for Multi-Camera Visual-Inertial Odometry",
+      "pdf_url": "https://arxiv.org/pdf/2109.05975v3",
+      "summary": "We present a multi-camera visual-inertial odometry system based on factor graph optimization which estimates motion by using all cameras simultaneously while retaining a fixed overall feature budget. We focus on motion tracking in challenging environments, such as narrow corridors, dark spaces with aggressive motions, and abrupt lighting changes. These scenarios cause traditional monocular or stereo odometry to fail. While tracking motion with extra cameras should theoretically prevent failures, it leads to additional complexity and computational burden. To overcome these challenges, we introduce two novel methods to improve multi-camera feature tracking. First, instead of tracking features separately in each camera, we track features continuously as they move from one camera to another. This increases accuracy and achieves a more compact factor graph representation. Second, we select a fixed budget of tracked features across the cameras to reduce back-end optimization time. We have found that using a smaller set of informative features can maintain the same tracking accuracy. Our proposed method was extensively tested using a hardware-synchronized device consisting of an IMU and four cameras (a front stereo pair and two lateral) in scenarios including: an underground mine, large open spaces, and building interiors with narrow stairs and corridors. Compared to stereo-only state-of-the-art visual-inertial odometry methods, our approach reduces the drift rate, relative pose error, by up to 80% in translation and 39% in rotation.",
+      "published": "2021-09-13T13:53:09Z",
+      "comment": "Video at https://youtu.be/cLWeAT72e0U",
+      "primary_category": "cs.RO",
+      "journal_ref": "IEEE Robotics and Automation Letters ( Volume: 7, Issue: 2, April 2022)",
+      "doi": "10.1109/LRA.2021.3137910",
+      "authors": [
+        "Lintong Zhang",
+        "David Wisth",
+        "Marco Camurri",
+        "Maurice Fallon"
+      ]
+    },
+    {
+      "id": "2603.23089v2",
+      "title": "A Synchronized Audio-Visual Multi-View Capture System",
+      "pdf_url": "https://arxiv.org/pdf/2603.23089v2",
+      "summary": "Multi-view capture systems have been an important tool in research for recording human motion under controlling conditions. Most existing systems are specified around video streams and provide little or no support for audio acquisition and rigorous audio-video alignment, despite both being essential for studying conversational interaction where timing at the level of turn-taking, overlap, and prosody matters. In this technical report, we describe an audio-visual multi-view capture system that addresses this gap by treating synchronized audio and synchronized video as first-class signals. The system combines a multi-camera pipeline with multi-channel microphone recording under a unified timing architecture and provides a practical workflow for calibration, acquisition, and quality control that supports repeatable recordings at scale. We quantify synchronization performance in deployment and show that the resulting recordings are temporally consistent enough to support fine-grained analysis and data-driven modeling of conversation behavior.",
+      "published": "2026-03-24T11:32:49Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiangwei Shi",
+        "Gara Dorta",
+        "Ruud de Jong",
+        "Ojas Shirekar",
+        "Chirag Raman"
+      ]
+    },
+    {
+      "id": "1708.01069v2",
+      "title": "Video-rate computational super-resolution and integral imaging at longwave-infrared wavelengths",
+      "pdf_url": "https://arxiv.org/pdf/1708.01069v2",
+      "summary": "We report the first computational super-resolved, multi-camera integral imaging at long-wave infrared (LWIR) wavelengths. A synchronized array of FLIR Lepton cameras was assembled, and computational super-resolution and integral-imaging reconstruction employed to generate video with light-field imaging capabilities, such as 3D imaging and recognition of partially obscured objects, while also providing a four-fold increase in effective pixel count. This approach to high-resolution imaging enables a fundamental reduction in the track length and volume of an imaging system, while also enabling use of low-cost lens materials.",
+      "published": "2017-08-03T09:31:54Z",
+      "comment": "Supplementary multimedia material in http://dx.doi.org/10.6084/m9.figshare.5303020",
+      "primary_category": "physics.optics",
+      "authors": [
+        "Miguel A. Preciado",
+        "Guillem Carles",
+        "Andrew R. Harvey"
+      ]
+    },
+    {
+      "id": "1903.09254v4",
+      "title": "CityFlow: A City-Scale Benchmark for Multi-Target Multi-Camera Vehicle Tracking and Re-Identification",
+      "pdf_url": "https://arxiv.org/pdf/1903.09254v4",
+      "summary": "Urban traffic optimization using traffic cameras as sensors is driving the need to advance state-of-the-art multi-target multi-camera (MTMC) tracking. This work introduces CityFlow, a city-scale traffic camera dataset consisting of more than 3 hours of synchronized HD videos from 40 cameras across 10 intersections, with the longest distance between two simultaneous cameras being 2.5 km. To the best of our knowledge, CityFlow is the largest-scale dataset in terms of spatial coverage and the number of cameras/videos in an urban environment. The dataset contains more than 200K annotated bounding boxes covering a wide range of scenes, viewing angles, vehicle models, and urban traffic flow conditions. Camera geometry and calibration information are provided to aid spatio-temporal analysis. In addition, a subset of the benchmark is made available for the task of image-based vehicle re-identification (ReID). We conducted an extensive experimental evaluation of baselines/state-of-the-art approaches in MTMC tracking, multi-target single-camera (MTSC) tracking, object detection, and image-based ReID on this dataset, analyzing the impact of different network architectures, loss functions, spatio-temporal models and their combinations on task effectiveness. An evaluation server is launched with the release of our benchmark at the 2019 AI City Challenge (https://www.aicitychallenge.org/) that allows researchers to compare the performance of their newest techniques. We expect this dataset to catalyze research in this field, propel the state-of-the-art forward, and lead to deployed traffic optimization(s) in the real world.",
+      "published": "2019-03-21T22:03:25Z",
+      "comment": "Accepted for oral presentation at CVPR 2019 with review ratings of 2 strong accepts and 1 accept (work done during an internship at NVIDIA)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zheng Tang",
+        "Milind Naphade",
+        "Ming-Yu Liu",
+        "Xiaodong Yang",
+        "Stan Birchfield",
+        "Shuo Wang",
+        "Ratnesh Kumar",
+        "David Anastasiu",
+        "Jenq-Neng Hwang"
+      ]
+    },
+    {
+      "id": "2612.15574v1",
+      "title": "A Reproducible Multi-Camera Framework for Synchronized Video Acquisition, Calibration, 3D Human Pose Reconstruction, and Markerless Gait Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2612.15574v1",
+      "summary": "Quantitative gait analysis provides objective measures of human locomotion that are useful in biomechanics, rehabilitation, mobility assessment, and movement research. Conventional three-dimensional motion-capture systems provide accurate measurements but require specialized laboratory infrastructure, calibrated capture volumes, reflective markers, and dedicated hardware. We present a reproducible markerless multi-camera framework that integrates synchronized video acquisition, camera calibration, two-dimensional human pose estimation, confidence-aware multi-view triangulation, three-dimensional reconstruction, temporal quality control, and quantitative gait analysis within a single traceable workflow. The current implementation uses two USB cameras and preserves intermediate calibration, timing, keypoint-confidence, and reprojection information so that errors can be localized across the measurement chain rather than assessed only from the final 3D skeleton. We evaluated the system at the camera-calibration, temporal-synchronization, geometric-reconstruction, human-pose-reconstruction, and gait-analysis levels. Intrinsic calibration produced sub-pixel reprojection errors, software-level temporal correspondence remained within one nominal frame for all analyzed pairs, and level walking produced a continuous metric 3D trajectory from which preliminary spatiotemporal gait variables were extracted. A stair-descent trial provided an additional physical-scale diagnostic. The principal contribution is the reproducible integration and staged validation of the complete acquisition-to-gait-analysis pipeline, providing a practical basis for extensions involving additional cameras, inertial sensors, and more complex locomotor tasks.",
+      "published": "2026-09-22T16:46:58Z",
+      "comment": "28 pages, 12 figures, 13 tables",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sergio Mejia-Romero",
+        "Joseph Paul Nemargut"
+      ]
+    }
+  ]
+}

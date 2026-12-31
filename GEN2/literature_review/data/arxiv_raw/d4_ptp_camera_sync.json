@@ -1,0 +1,350 @@
+{
+  "status": "success",
+  "results_count": 20,
+  "papers": [
+    {
+      "id": "1806.09009v1",
+      "title": "Minimax Optimum Clock Skew and Offset Estimators for IEEE 1588",
+      "pdf_url": "https://arxiv.org/pdf/1806.09009v1",
+      "summary": "This paper addresses the problem of clock skew and offset estimation for the IEEE 1588 precision time protocol. Built on the classical two-way message exchange scheme, IEEE 1588 is a prominent synchronization protocol for packet switched networks. It is employed in various applications including cellular base station synchronization in 4G long-term evaluation backhaul networks, substation synchronization in electrical grid networks and industrial control. Due to the presence of random queuing delays in a packet switched network, the recovery of clock skew and offset from the received packet timestamps can be viewed as a statistical estimation problem. Recently, assuming perfect clock skew information, minimax optimum clock offset estimators were developed for IEEE 1588. Building on this work, we develop minimax optimum clock skew and offset estimators for IEEE 1588 in this paper. Simulation results indicate the proposed minimax estimators exhibit a lower mean square estimation error than the estimators available in the literature for various network scenarios.",
+      "published": "2018-06-23T17:35:03Z",
+      "primary_category": "eess.SP",
+      "authors": [
+        "Anantha K. Karthik",
+        "Rick S. Blum"
+      ]
+    },
+    {
+      "id": "1710.05798v3",
+      "title": "Requirements for Secure Clock Synchronization",
+      "pdf_url": "https://arxiv.org/pdf/1710.05798v3",
+      "summary": "This paper establishes a fundamental theory of secure clock synchronization. Accurate clock synchronization is the backbone of systems managing power distribution, financial transactions, telecommunication operations, database services, etc. Some clock synchronization (time transfer) systems, such as the Global Navigation Satellite Systems (GNSS), are based on one-way communication from a master to a slave clock. Others, such as the Network Transport Protocol (NTP), and the IEEE 1588 Precision Time Protocol (PTP), involve two-way communication between the master and slave. This paper shows that all one-way time transfer protocols are vulnerable to replay attacks that can potentially compromise timing information. A set of conditions for secure two-way clock synchronization is proposed and proved to be necessary and sufficient. It is shown that IEEE 1588 PTP, although a two-way synchronization protocol, is not compliant with these conditions, and is therefore insecure. Requirements for secure IEEE 1588 PTP are proposed, and a second example protocol is offered to illustrate the range of compliant systems.",
+      "published": "2017-10-16T16:00:45Z",
+      "comment": "14 pages, 9 figures, accepted for publication in IEEE Journal of Selected Topics in Signal Processing",
+      "primary_category": "cs.CR",
+      "doi": "10.1109/JSTSP.2018.2835772",
+      "authors": [
+        "Lakshay Narula",
+        "Todd Humphreys"
+      ]
+    },
+    {
+      "id": "2612.04149v1",
+      "title": "In-Network PTP: Offloading IEEE-1588 to SmartNIC for Heterogeneous Cloud Environments",
+      "pdf_url": "https://arxiv.org/pdf/2612.04149v1",
+      "summary": "Precise time synchronization is critical for dis- tributed cloud systems and data center applications, yet re- mains challenging in heterogeneous environments. Existing IEEE 1588 Precision Time Protocol (PTP) implementations rely on a hybrid architecture that combines hardware timestamping with software-based control loops, introducing non-deterministic delays between when timestamps are generated, offsets computed, and then clock is corrected. These delays can span thousands of clock cycles, causing the computed offset to become stale and limiting achievable synchronization accuracy. Furthermore, this latency is often exacerbated in heterogeneous cloud environments due to additional virtualization and orchestration layers. In this work, we present a SmartNIC architecture for in-network PTP processing, that moves the entire synchronization loop, including timestamping, packet processing, offset computation, and PTP Hardware Clock (PHC) control, into the dataplane. Our design integrates a P4-programmable pipeline with custom RTL modules enabling low-latency and deterministic clock synchronization while remaining compatible with IEEE-1588 PTP. We implement our design on an FPGA-based platform and evaluate it on a heterogeneous cloud testbed; demonstrating up to 99.992% or 12,650x reduction in client-side PTP processing latency, up to 20.2x faster convergence time & improved synchronization accuracy.",
+      "published": "2026-12-02T16:48:50Z",
+      "comment": "14th IEEE International Conference on Cloud Networking",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Shaun Ghosh",
+        "Pavani Kuppili",
+        "Miriam Leeser",
+        "Michael Zink"
+      ]
+    },
+    {
+      "id": "1012.2096v1",
+      "title": "An Energy-efficient Clock Synchronization Protocol for Wireless Sensor Networks",
+      "pdf_url": "https://arxiv.org/pdf/1012.2096v1",
+      "summary": "The behavior of Wireless Sensor Networks (WSN) is nowadays widely analyzed. One of the most important issues is related to their energy consumption, as this has a major impact on the network lifetime. Another important application requirement is to ensure data sensing synchronization, which leads to additional energy consumption as a high number of messages is sent and received at each node. Our proposal consists in implementing a combined synchronization protocol based on the IEEE 1588 standard that was designed for wired networks and the PBS (Pairwise Broadcast Synchronization) protocol that was designed for sensor networks, as none of them is able to provide the needed synchronization accuracy for our application on its own. The main goals of our new synchronization protocol are: to ensure the accuracy of local clocks up to a tenth of a microsecond and to provide an important energy saving. Our results obtained using NS-2 (Network Simulator) show that the performance of our solution (IEEE 1588-PBS) matches our application requirements with regard to the synchronization, with a significant improvement in energy saving.",
+      "published": "2010-12-09T19:45:06Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Roxana Albu",
+        "Yann Labit",
+        "Gayraud Thierry",
+        "Berthou Pascal"
+      ]
+    },
+    {
+      "id": "1609.06771v1",
+      "title": "Simulation of the IEEE 1588 Precision Time Protocol in OMNeT++",
+      "pdf_url": "https://arxiv.org/pdf/1609.06771v1",
+      "summary": "Real-time systems rely on a distributed global time base. As any physical clock device suffers from noise, it is necessary to provide some kind of clock synchronization to establish such a global time base. Different clock synchronization methods have been invented for individual application domains. The Precision Time Protocol (PTP), which is specified in IEEE 1588, is another interesting option. It targets local networks, where it is acceptable to assume small amounts of hardware support, and promises sub-microsecond precision. PTP provides many different implementation and configuration options, and thus the Design Space Exploration (DSE) is challenging. In this paper we discuss the implementation of realistic clock noise and its synchronization via PTP in OMNeT++. The components presented in this paper are intended to assist engineers with the configuration of PTP networks.",
+      "published": "2016-09-21T22:43:29Z",
+      "comment": "Published in: A. Foerster, V. Vesely, A. Virdis, M. Kirsche (Eds.), Proc. of the 3rd OMNeT++ Community Summit, Brno University of Technology - Czech Republic - September 15-16, 2016",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Wolfgang Wallner"
+      ]
+    },
+    {
+      "id": "1908.08009v1",
+      "title": "Network Time Synchronization of the Readout Electronics for a New Radioactive Gas Detection System",
+      "pdf_url": "https://arxiv.org/pdf/1908.08009v1",
+      "summary": "In systems with multiple radiation detectors, time synchronization of the data collected from different detectors is essential to reconstruct multi-detector events such as scattering and coincidences. In cases where the number of detectors exceeds the readout channels in a single data acquisition electronics module, multiple modules have to be synchronized, which is traditionally accomplished by distributing clocks and triggers via dedicated connections. To eliminate this added cabling complexity in the case of a new radioactive gas detection system prototype under development at the French Atomic Energy Commission, we implemented time synchronization between multiple XIA Pixie-Net detector readout modules through the existing Ethernet network, based on the IEEE 1588 precision time protocol. The detector system is dedicated to the measurement of radioactive gases at low activity and consists of eight large silicon pixels and two NaI(Tl) detectors, instrumented with a total of three 4-channel Pixie-Net modules. Detecting NaI(Tl)/silicon coincidences will make it possible to identify each radioisotope present in the sample. To allow these identifications at low activities, the Pixie-Net modules must be synchronized to a precision well below the targeted coincidence window of 500-1000 ns. Being equipped with an Ethernet PHY compatible with IEEE 1588 and synchronous Ethernet that outputs a locally generated but system-wide synchronized clock, the Pixie-Net can operate its analog to digital converters and digital processing circuitry with that clock and match time stamps for captured data across the three modules. Depending on the network configuration and synchronization method, the implementation is capable to achieve timing precisions between 300 ns and 200 ps.",
+      "published": "2019-08-21T17:34:01Z",
+      "primary_category": "physics.ins-det",
+      "doi": "10.1109/TNS.2018.2885488",
+      "authors": [
+        "Wolfgang Hennig",
+        "Vincent Thomas",
+        "Shawn Hoover",
+        "Olivier Delaune"
+      ]
+    },
+    {
+      "id": "2610.39898v1",
+      "title": "Ambisonics: Introducing an Accessible, Distributed Approach",
+      "pdf_url": "https://arxiv.org/pdf/2610.39898v1",
+      "summary": "This paper presents an accessible, distributed approach to higher order ambisonics using a network of low-cost microcontroller-based devices. Leveraging recent advances in embedded computing, networked audio, and precise time synchronization, the system offers an alternative to conventional centralized architectures that typically require expensive multichannel interfaces and high-performance digital signal processing hardware. The proposed architecture combines an audio plugin for soundfield design with a modular network of ambisonics processing units, which, exploiting the parallelisable nature of ambisonics decoding, are each responsible for a subset of loudspeaker outputs. Synchronization is achieved through the IEEE 1588 Precision Time Protocol, complemented by adaptive clock correction to maintain sub-microsecond alignment between devices. A third-order ambisonics implementation demonstrates the viability of the approach, with potential scalability to higher orders and larger arrays. Overall, this work contributes to the development of frugal, distributed solutions for immersive audio, expanding access to ambisonics-based systems for a wide range of applications.",
+      "published": "2026-10-29T12:08:12Z",
+      "primary_category": "cs.SD",
+      "journal_ref": "SMC 2026 - 23rd Sound and Music Computing Conference, Nov 2026, Zagreb, Croatia",
+      "authors": [
+        "Thomas A Rushton",
+        "Romain Michon",
+        "Tanguy Risset",
+        "Clemens Wegener",
+        "Pierre Lecomte"
+      ]
+    },
+    {
+      "id": "2510.06421v1",
+      "title": "Breaking Precision Time: OS Vulnerability Exploits Against IEEE 1588",
+      "pdf_url": "https://arxiv.org/pdf/2510.06421v1",
+      "summary": "The Precision Time Protocol (PTP), standardized as IEEE 1588, provides sub-microsecond synchronization across distributed systems and underpins critical infrastructure in telecommunications, finance, power systems, and industrial automation. While prior work has extensively analyzed PTP's vulnerability to network-based attacks, prompting the development of cryptographic protections and anomaly detectors, these defenses presume an uncompromised host. In this paper, we identify and exploit a critical blind spot in current threat models: kernel-level adversaries operating from within the host running the PTP stack. We present the first systematic study of kernel-rooted attacks on PTP, demonstrating how privileged attackers can manipulate system time by corrupting key interfaces without altering PTP network traffic. We implement three attack primitives, constant offset, progressive skew, and random jitter, using in-kernel payloads, and evaluate their impact on the widely used ptp4l and phc2sys daemons. Our experiments reveal that these attacks can silently destabilize clock synchronization, bypassing existing PTP security extensions. These findings highlight the urgent need to reconsider host-level trust assumptions and integrate kernel integrity into the design of secure time synchronization systems.",
+      "published": "2025-10-07T20:00:42Z",
+      "comment": "Published in IEEE ISPCS 2025",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Muhammad Abdullah Soomro",
+        "Fatima Muhammad Anwar"
+      ]
+    },
+    {
+      "id": "1806.04586v2",
+      "title": "Nanoseconds Timing System Based on IEEE 1588 FPGA Implementation",
+      "pdf_url": "https://arxiv.org/pdf/1806.04586v2",
+      "summary": "Clock synchronization procedures are mandatory in most physical experiments where event fragments are readout by spatially dislocated sensors and must be glued together to reconstruct key parameters (e.g. energy, interaction vertex etc.) of the process under investigation. These distributed data readout topologies rely on an accurate time information available at the frontend, where raw data are acquired and tagged with a precise timestamp prior to data buffering and central data collecting. This makes the network complexity and latency, between frontend and backend electronics, negligible within upper bounds imposed by the frontend data buffer capability. The proposed research work describes an FPGA implementation of IEEE 1588 Precision Time Protocol (PTP) that exploits the CERN Timing, Trigger and Control (TTC) system as a multicast messaging physical and data link layer. The hardware implementation extends the clock synchronization to the nanoseconds range, overcoming the typical accuracy limitations inferred by computers Ethernet based Local Area Network (LAN). Establishing a reliable communication between master and timing receiver nodes is essential in a message-based synchronization system. In the backend electronics, the serial data streams synchronization with the global clock domain is guaranteed by an hardware-based finite state machine that scans the bit period using a variable delay chain and finds the optimal sampling point. The validity of the proposed timing system has been proved in point-to-point data links as well as in star topology configurations over standard CAT-5e cables. The results achieved together with weaknesses and possible improvements are hereby detailed.",
+      "published": "2018-06-04T17:02:56Z",
+      "comment": "8 pages, 14 figures, proceedings of 21st IEEE Real Time Conference Colonial Williamsburg 9-15 June 2018",
+      "primary_category": "cs.NI",
+      "doi": "10.1109/TNS.2019.2906045",
+      "authors": [
+        "D. Pedretti",
+        "M. Bellato",
+        "R. Isocrate",
+        "A. Bergnoli",
+        "R. Brugnera",
+        "D. Corti",
+        "F. Dal Corso",
+        "G. Galet",
+        "A. Garfagnini",
+        "A. Giaz",
+        "I. Lippi",
+        "F. Marini",
+        "G. Andronico",
+        "V. Antonelli",
+        "M. Baldoncini",
+        "E. Bernieri",
+        "A. Brigatti",
+        "A. Budano",
+        "M. Buscemi",
+        "S. Bussino",
+        "R. Caruso",
+        "D. Chiesa",
+        "C. Clementi",
+        "X. F. Ding",
+        "S. Dusini",
+        "A. Fabbri",
+        "R. Ford",
+        "A. Formozov",
+        "M. Giammarchi",
+        "M. Grassi",
+        "A. Insolia",
+        "P. Lombardi",
+        "F. Mantovani",
+        "S. M. Mari",
+        "C. Martellini",
+        "A. Martini",
+        "E. Meroni",
+        "L. Miramonti",
+        "S. Monforte",
+        "P. Montini",
+        "M. Montuschi",
+        "M. Nastasi",
+        "F. Ortica",
+        "A. Paoloni",
+        "E. Previtali",
+        "G. Ranucci",
+        "A. C. Re",
+        "B. Ricci",
+        "A. Romani",
+        "G. Salamanna",
+        "F. H. Sawy",
+        "G. Settanta",
+        "M. Sisti",
+        "C. Sirignano",
+        "L. Stanco",
+        "V. Strati",
+        "G. Verde"
+      ]
+    },
+    {
+      "id": "1611.05117v1",
+      "title": "Estimation Theory Based Robust Phase Offset Estimation in the Presence of Delay Attacks",
+      "pdf_url": "https://arxiv.org/pdf/1611.05117v1",
+      "summary": "This paper addresses the problem of robust clock phase offset estimation for the IEEE 1588 precision time protocol (PTP) in the presence of delay attacks. Delay attacks are one of the most effective cyber attacks in PTP, as they cannot be mitigated using typical security measures. In this paper, we consider the case where the slave node can exchange synchronization messages with multiple master nodes synchronized to the same clock. We first provide lower bounds on the best achievable performance for any phase offset estimation scheme in the presence of delay attacks. We then present a novel phase offset estimation scheme that employs the Expectation-Maximization algorithm for detecting which of the master-slave communication links have been subject to delay attacks. After discarding information from the links identified as attacked, which we show to be optimal, the optimal vector location parameter estimator is employed to estimate the phase offset of the slave node. Simulation results are presented to show that the proposed phase offset estimation scheme exhibits performance close to the lower bounds in a wide variety of scenarios.",
+      "published": "2016-11-16T02:13:07Z",
+      "comment": "30 pages, 4 figures, Journal paper",
+      "primary_category": "stat.AP",
+      "authors": [
+        "Anantha K. Karthik",
+        "Rick S. Blum"
+      ]
+    },
+    {
+      "id": "2002.10858v1",
+      "title": "Robust Clock Skew and Offset Estimation for IEEE 1588 in the Presence of Unexpected Deterministic Path Delay Asymmetries",
+      "pdf_url": "https://arxiv.org/pdf/2002.10858v1",
+      "summary": "IEEE 1588, built on the classical two-way message exchange scheme, is a popular clock synchronization protocol for packet-switched networks. Due to the presence of random queuing delays in a packet-switched network, the joint recovery of the clock skew and offset from the timestamps of the exchanged synchronization packets can be treated as a statistical estimation problem. In this paper, we address the problem of clock skew and offset estimation for IEEE 1588 in the presence of possible unknown asymmetries between the {\\color{black} deterministic path delays} of the forward master-to-slave path and reverse slave-to-master path, which can result from incorrect modeling or cyber-attacks. First, we develop lower bounds on the mean square estimation error for a clock skew and offset estimation scheme for IEEE 1588 assuming the availability of multiple master-slave communication paths and complete knowledge of the probability density functions (pdf) describing the random queuing delays. Approximating the pdf of the random queuing delays by a mixture of Gaussian random variables, we then present a robust iterative clock skew and offset estimation scheme that employs the space alternating generalized expectation-maximization (SAGE) algorithm for learning all the unknown parameters. Numerical results indicate that the developed robust scheme exhibits a mean square estimation error close to the lower bounds.",
+      "published": "2020-02-25T13:58:43Z",
+      "comment": "6 Figures",
+      "primary_category": "eess.SP",
+      "authors": [
+        "Anantha K. Karthik",
+        "Rick S. Blum"
+      ]
+    },
+    {
+      "id": "2010.15259v1",
+      "title": "White Rabbit Time Synchronization for Radiation Detector Readout Electronics",
+      "pdf_url": "https://arxiv.org/pdf/2010.15259v1",
+      "summary": "As radiation detector arrays in nuclear physics applications become larger and physically more separated, the time synchronization and trigger distribution between many channels of detector readout electronics become more challenging. Clocks and triggers are traditionally distributed through dedicated cabling, but newer methods such as the IEEE 1588 Precision Time Protocol and White Rabbit allow clock synchronization through the exchange of timing messages over Ethernet. Consequently, we report here the use of White Rabbit in a new detector readout module, the Pixie-Net XL. The White Rabbit core, data capture from multiple digitizing channels, and subsequent pulse processing for pulse height and constant fraction timing are implemented in a Kintex 7 FPGA. The detector data records include White Rabbit time stamps and are transmitted to storage through the White Rabbit core's gigabit Ethernet data path or a slower diagnostic/control link using an embedded Zynq processor. The performance is characterized by time-of-flight style measurements and by time correlation of high energy background events from cosmic showers in detectors separated by longer distances. Software for the Zynq processor can implement \"software triggering\", for example to limit recording of data to events where a minimum number of channels from multiple modules detect radiation at the same time.",
+      "published": "2020-10-28T22:19:53Z",
+      "primary_category": "physics.ins-det",
+      "doi": "10.1109/TNS.2021.3085242",
+      "authors": [
+        "Wolfgang Hennig",
+        "Shawn Hoover"
+      ]
+    },
+    {
+      "id": "1503.00080v1",
+      "title": "Minimax Optimum Estimators for Phase Synchronization in IEEE 1588",
+      "pdf_url": "https://arxiv.org/pdf/1503.00080v1",
+      "summary": "The IEEE 1588 protocol has received recent interest as a means of delivering sub-microsecond level clock phase synchronization over packet-switched mobile backhaul networks. Due to the randomness of the end-to-end delays in packet networks, the recovery of clock phase from packet timestamps in IEEE 1588 must be treated as a statistical estimation problem. A number of estimators for this problem have been suggested in the literature, but little is known about the best achievable performance. In this paper, we describe new minimax estimators for this problem, that are optimum in terms of minimizing the maximum mean squared error over all possible values of the unknown parameters. Minimax estimators that utilize information from past timestamps to improve accuracy are also introduced. Simulation results indicate that significant performance gains over conventional estimators can be obtained via such optimum processing techniques. These minimax estimators also provide fundamental limits on the performance of phase offset estimation schemes.",
+      "published": "2015-02-28T06:44:06Z",
+      "comment": "11 pages, 19 figures",
+      "primary_category": "stat.AP",
+      "authors": [
+        "Anand Guruswamy",
+        "Rick S. Blum",
+        "Shalinee Kishore",
+        "Mark Bordogna"
+      ]
+    },
+    {
+      "id": "1905.00620v1",
+      "title": "Timing and Synchronization of the DUNE Neutrino Detector",
+      "pdf_url": "https://arxiv.org/pdf/1905.00620v1",
+      "summary": "The DUNE neutrino experiment far detector has a fiducial mass of 40 kt. The O(1 M) readout channels are distributed over the 4 x 10kt modules and need to be synchronized to O( 10 ns ) with a reliable, simple, affordable system. For the majority of channels a simple DC-balanced protocol is used, with clock and synchronization information encoded on the same fibre. The remaining channels use \"White Rabbit\" (IEEE-1588). Small scale tests show a timing jitter of <100 ps. The DUNE timing system has been successfully prototyped at the ProtoDUNE-SP detector at CERN.",
+      "published": "2019-05-02T08:53:11Z",
+      "primary_category": "physics.ins-det",
+      "doi": "10.1016/j.nima.2019.04.097",
+      "authors": [
+        "David Cussans"
+      ]
+    },
+    {
+      "id": "2401.10664v2",
+      "title": "PTPsec: Securing the Precision Time Protocol Against Time Delay Attacks Using Cyclic Path Asymmetry Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2401.10664v2",
+      "summary": "High-precision time synchronization is a vital prerequisite for many modern applications and technologies, including Smart Grids, Time-Sensitive Networking (TSN), and 5G networks. Although the Precision Time Protocol (PTP) can accomplish this requirement in trusted environments, it becomes unreliable in the presence of specific cyber attacks. Mainly, time delay attacks pose the highest threat to the protocol, enabling attackers to diverge targeted clocks undetected. With the increasing danger of cyber attacks, especially against critical infrastructure, there is a great demand for effective countermeasures to secure both time synchronization and the applications that depend on it. However, current solutions are not sufficiently capable of mitigating sophisticated delay attacks. For example, they lack proper integration into the PTP protocol, scalability, or sound evaluation with the required microsecond-level accuracy. This work proposes an approach to detect and counteract delay attacks against PTP based on cyclic path asymmetry measurements over redundant paths. For that, we provide a method to find redundant paths in arbitrary networks and show how this redundancy can be exploited to reveal and mitigate undesirable asymmetries on the synchronization path that cause the malicious clock divergence. Furthermore, we propose PTPsec, a secure PTP protocol and its implementation based on the latest IEEE 1588-2019 standard. With PTPsec, we advance the conventional PTP to support reliable delay attack detection and mitigation. We validate our approach on a hardware testbed, which includes an attacker capable of performing static and incremental delay attacks at a microsecond precision. Our experimental results show that all attack scenarios can be reliably detected and mitigated with minimal detection time.",
+      "published": "2024-01-19T12:35:00Z",
+      "comment": "Accepted at INFOCOM24",
+      "primary_category": "cs.CR",
+      "authors": [
+        "Andreas Finkenzeller",
+        "Oliver Butowski",
+        "Emanuel Regnath",
+        "Mohammad Hamad",
+        "Sebastian Steinhorst"
+      ]
+    },
+    {
+      "id": "1304.7001v1",
+      "title": "Network Control Systems RTAI framework A Review",
+      "pdf_url": "https://arxiv.org/pdf/1304.7001v1",
+      "summary": "With the advancement in the automation industry, to perform complex remote operations is required. Advancements in the networking technology has led to the development of different architectures to implement control from a large distance. In various control applications of the modern industry, the agents, such as sensors, actuators, and controllers are basically geographically distributed. For efficient working of a control application, all of the agents have to exchange information through a communication media. At present, an increasing number of distributed control systems are based on platforms made up of conventional PCs running open-source real-time operating systems. Often, these systems needed to have networked devices supporting synchronized operations with respect to each node. A framework is studied that relies on standard software and protocol as RTAI, EtherCAT, RTnet and IEEE 1588. RTAI and its various protocols are studied in network control systems environment.",
+      "published": "2013-04-25T11:10:38Z",
+      "comment": "Pages: 4 Figures : 1",
+      "primary_category": "cs.OS",
+      "journal_ref": "International Journal of Computer Science and Information Technologies (IJCSIT),Vol. 2(5) , 2011, 2380-2383",
+      "authors": [
+        "Deepika Bhatia",
+        "Urmila Shrawankar"
+      ]
+    },
+    {
+      "id": "2512.20224v1",
+      "title": "UrbanV2X: A Multisensory Vehicle-Infrastructure Dataset for Cooperative Navigation in Urban Areas",
+      "pdf_url": "https://arxiv.org/pdf/2512.20224v1",
+      "summary": "Due to the limitations of a single autonomous vehicle, Cellular Vehicle-to-Everything (C-V2X) technology opens a new window for achieving fully autonomous driving through sensor information sharing. However, real-world datasets supporting vehicle-infrastructure cooperative navigation in complex urban environments remain rare. To address this gap, we present UrbanV2X, a comprehensive multisensory dataset collected from vehicles and roadside infrastructure in the Hong Kong C-V2X testbed, designed to support research on smart mobility applications in dense urban areas. Our onboard platform provides synchronized data from multiple industrial cameras, LiDARs, 4D radar, ultra-wideband (UWB), IMU, and high-precision GNSS-RTK/INS navigation systems. Meanwhile, our roadside infrastructure provides LiDAR, GNSS, and UWB measurements. The entire vehicle-infrastructure platform is synchronized using the Precision Time Protocol (PTP), with sensor calibration data provided. We also benchmark various navigation algorithms to evaluate the collected cooperative data. The dataset is publicly available at https://polyu-taslab.github.io/UrbanV2X/.",
+      "published": "2025-12-23T10:31:18Z",
+      "comment": "8 pages, 9 figures, IEEE ITSC 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Qijun Qin",
+        "Ziqi Zhang",
+        "Yihan Zhong",
+        "Feng Huang",
+        "Xikun Liu",
+        "Runzhi Hu",
+        "Hang Chen",
+        "Wei Hu",
+        "Dongzhe Su",
+        "Jun Zhang",
+        "Hoi-Fung Ng",
+        "Weisong Wen"
+      ]
+    },
+    {
+      "id": "1404.1311v3",
+      "title": "Comments on \"IEEE 1588 Clock Synchronization using Dual Slave Clocks in a Slave\"",
+      "pdf_url": "https://arxiv.org/pdf/1404.1311v3",
+      "summary": "In the above letter, Chin and Chen proposed an IEEE 1588 clock synchronization method based on dual slave clocks, where they claim that multiple unknown parameters --- i.e., clock offset, clock skew, and master-to-slave delay --- can be estimated with only one-way time transfers using more equations than usual. This comment investigates Chin and Chen's dual clock scheme with detailed models for a master and dual slave clocks and shows that the formulation of multi-parameter estimation is invalid, which affirms that it is impossible to distinguish the effect of delay from that of clock offset at a slave even with dual slave clocks.",
+      "published": "2014-03-25T21:54:56Z",
+      "comment": "2 pages, 1 figure",
+      "primary_category": "cs.AR",
+      "journal_ref": "IEEE Communications Letters, vol. 18, no. 6, pp. 981-982, Jun. 2014",
+      "doi": "10.1109/LCOMM.2014.2317738",
+      "authors": [
+        "Kyeong Soo Kim"
+      ]
+    },
+    {
+      "id": "2212.07145v1",
+      "title": "Implementation and Evaluation of the RBIS Protocol in 5G",
+      "pdf_url": "https://arxiv.org/pdf/2212.07145v1",
+      "summary": "5G and 6G wireless communications allow for novel and disruptive applications. While 5G was strongly focused on improvements on QoS and QoS guarantees that are necessary for industrial deployments, 6G will have a disruptive impact on possible use cases. Here, nearly each use case requires time synchronization of the involved systems. While PTP in its variations, e.g. IEEE 1588 v2.1 or IEEE 802.1AS, has established as standard for wireline systems, time synchronization of wireless or hybrid systems is still subject to research. Thus, the so-called RBIS protocol, which was originally developed and investigated for Wi-Fi, is mapped to 5G. This is possible, because both systems are infrastructure based and a suitable broadcast that fits to the requirements of RBIS protocol can be found in the control layer of 5G NR. Even if the 1 microsecond requirement that is required by some applications is not yet cracked, the accuracy of 1.3 microseconds and precision of <4.3 microseconds for non-invasive extension of existing 5G deployments is highly promising.",
+      "published": "2022-12-14T10:35:50Z",
+      "primary_category": "cs.NI",
+      "authors": [
+        "Michael Gundall",
+        "Julius Raphael Stegmann",
+        "Christopher Huber",
+        "R\u00fcdiger Halfmann",
+        "Hans Dieter Schotten"
+      ]
+    },
+    {
+      "id": "1806.10036v1",
+      "title": "The application of precision time protocol on EAST timing system",
+      "pdf_url": "https://arxiv.org/pdf/1806.10036v1",
+      "summary": "The timing system focuses on synchronizing and coordinating each subsystem according to the trigger signals. A new prototype timing slave node based on precision time protocol has been developed by using ARM STM32 platform. The proposed slave timing module is tested and results show that the synchronization accuracy between slave nodes is in sub-microsecond range.",
+      "published": "2018-06-24T22:24:37Z",
+      "comment": "4 pages, 6 figures, 21st IEEE Real Time Conference",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Z. Zhang",
+        "B. Xiao",
+        "Z. Ji",
+        "Y. Wang",
+        "P. Wang"
+      ]
+    }
+  ]
+}

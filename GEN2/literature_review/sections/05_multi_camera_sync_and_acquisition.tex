@@ -1,0 +1,84 @@
+\section{Multi-Camera Synchronization, Shutter Physics, and High-Speed Sensing}
+\label{sec:sync}
+
+\begin{shiftbox}[Paradigm Shift --- From Unsynchronized Rolling-Shutter Pi Cameras to Hardware-Triggered Global Shutter \& Event Sensing]
+GEN\,1 captured indoor volleyball using unsynchronized rolling-shutter Raspberry Pi HQ and IMX219 cameras at 20--30\,FPS. At spike velocities of $30$\,m/s, a 16\,ms inter-camera temporal skew displaces the ball by \textbf{48\,cm} between two views---producing phantom 3D triangulation errors larger than two ball diameters even with perfect calibration! GEN\,2 eliminates both artifacts via \textbf{global-shutter CMOS sensors}, \textbf{hardware XVS/XTR or IEEE\,1588 PTP synchronization}, \textbf{epipolar/deep temporal alignment}, and optional \textbf{neuromorphic event cameras}.
+\end{shiftbox}
+
+\subsection{Rolling-Shutter Distortion vs.\ Global-Shutter Capture}
+
+Consider a $v = 30$\,m/s volleyball spike crossing the image sensor of a rolling-shutter camera whose full-frame readout time is $T_{\text{ro}} \approx 16$--$33$\,ms. Even with a short exposure time, row $y_1$ and row $y_2$ are sampled at different instants $\Delta t = T_{\text{ro}} \cdot |y_2 - y_1| / H$. Over a 10\% vertical image traversal, a spike smears into an asymmetric oval skewed by $\sim$3--10\,cm in world space, violating the pinhole circularity assumption used in both apparent-radius sizing and centroid triangulation.
+
+Two complementary strategies address shutter distortion:
+\begin{enumerate}
+    \item \textbf{Hardware Global Shutter (Recommended):} Sensors such as the Sony IMX296 used in the official Raspberry Pi Global Shutter Camera~\cite{raspberrypi2024gscam} expose all pixels simultaneously, freezing fast-moving volleyballs cleanly at short exposures ($1$--$2$\,ms under indoor LED lighting, bounded by gymnasium flicker).
+    \item \textbf{Computational Rolling-Shutter Rectification:} Where legacy rolling-shutter sensors must be reused, multi-view geometry can invert rolling-shutter distortion jointly using two cameras with opposed readout directions~\cite{albl2020two}, while neural global-shutter restoration recovers clean global-reset video from rolling-shutter inputs~\cite{wang2022global}.
+\end{enumerate}
+
+\subsection{Hardware Synchronization: XVS/XTR Triggering and IEEE\,1588 PTP}
+
+Triangulating a $30$\,m/s spike to within $3$\,cm requires inter-camera shutter skew below \textbf{$\Delta t < 1.0$\,ms} (ideally $<100\,\mu$s). Figure~\ref{fig:sync_topology} illustrates the three dominant synchronization tiers in modern multi-camera systems:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm and 1.1cm,
+    master/.style={rectangle, rounded corners=3pt, draw=sunnavy, fill=sunnavy!10, line width=0.9pt, text width=3.1cm, align=center, inner sep=5pt, font=\scriptsize\bfseries},
+    cam/.style={rectangle, rounded corners=2pt, draw=sunblue, fill=sunlight, line width=0.7pt, text width=2.45cm, align=center, inner sep=4.5pt, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=sunamber},
+    darr/.style={-{Stealth[length=2mm]}, semithick, dashed, color=sungreen!80!black}
+]
+    \node[master] (clk) {Sync Master\\(Pi Pico / MCU Pulse Gen\\or IEEE\,1588 Grandmaster)};
+
+    \node[cam, below left=0.85cm and 1.6cm of clk] (c1) {\textbf{Cam 1 (IMX296)}\\Corner NW\\$XTR/XVS$ Sink};
+    \node[cam, below=0.85cm of clk] (c2) {\textbf{Cam 2 (IMX296)}\\Sideline High\\$XTR/XVS$ Sink};
+    \node[cam, below right=0.85cm and 1.6cm of clk] (c3) {\textbf{Cam 3/4 (IMX296)}\\Corner SE / Net\\$XTR/XVS$ Sink};
+
+    \draw[arr] (clk.west) -| (c1.north) node[pos=0.25, above, font=\tiny\color{sunamber}] {60--120\,Hz Pulse / PTP};
+    \draw[arr] (clk.south) -- (c2.north);
+    \draw[arr] (clk.east) -| (c3.north);
+
+    \node[master, below=1.0cm of c2, fill=sungreen!8, draw=sungreen!80!black, text width=4.6cm] (hub) {Edge Compute Hub / Switch (PoE GbE)\\Frame Pair Matching + Triangulation ($\Delta t < 100\,\mu$s)};
+    \draw[darr] (c1.south) |- (hub.west);
+    \draw[darr] (c2.south) -- (hub.north);
+    \draw[darr] (c3.south) |- (hub.east);
+\end{tikzpicture}
+\caption{Recommended GEN\,2 hardware synchronization topology pairing a centralized trigger/PTP master with global-shutter cameras for sub-millisecond multi-view coherence.}
+\label{fig:sync_topology}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Direct Wired Triggering (\code{XVS/XHS} and \code{XTR}):} The Raspberry Pi Global Shutter Camera documentation specifies two native hardware modes~\cite{raspberrypi2024gscam}: (i)~wiring \code{XVS}, \code{XHS}, and \code{GND} pads across cameras with the \code{MAS} jumper bridged on slave/sink units for source--sink frame lock, or (ii)~driving the \code{XTR} external trigger pad from a microcontroller (e.g., Raspberry Pi Pico) where pulse frequency dictates exact FPS and low pulse width $+ 14.26\,\mu$s sets exposure. This delivers microsecond-class lock at under \$5 in wiring cost.
+    \item \textbf{IEEE\,1588 Precision Time Protocol (PTP):} For distributed PoE/GigE camera arrays spanning an 18\,m court without long coaxial trigger lines, IEEE\,1588 PTP synchronizes node clocks over standard Ethernet. Hardware-timestamped FPGA and SmartNIC PTP offloads achieve sub-microsecond to nanosecond alignment across heterogeneous nodes~\cite{pedretti2018nanosecond,ghosh2026ptp}. Algorithmic research addresses dual-slave modeling nuances~\cite{kim2014comments}, minimax optimum phase, clock-skew, and offset estimators~\cite{guruswamy2015minimax,karthik2018minimax}, robustness against deterministic network path-delay asymmetries~\cite{karthik2020robust}, and security against time-delay attacks (\code{PTPsec})~\cite{finkenzeller2024ptpsec}. For battery-powered wireless auxiliary nodes, energy-efficient clock-sync protocols illustrate the duty-cycle/drift trade-off~\cite{albu2010energy}.
+\end{itemize}
+
+\subsection{Software Synchronization, Self-Calibration, and Multimodal Fusion}
+
+When deploying portable cameras without physical cabling (e.g., coaches bringing off-the-shelf tripods), software synchronization and self-calibration provide graceful fallbacks. Deep single-frame view synchronization predicts temporal offsets across unsynchronized surveillance feeds~\cite{zhang2020frame}, while modern multi-camera sports toolkits combine reproducible synchronized acquisition with automated 3D pose reconstruction~\cite{romero2026reproducib}. Recent multi-camera self-calibration eliminates checkerboard sessions altogether by exploiting moving human athletes and rigid stick/sport-equipment poses as geometric anchors~\cite{yang2026camera}, and online sparse-query trackers maintain consistent global IDs across synchronized multi-camera views~\cite{shrestha2026online}. Beyond RGB cameras alone, \code{BasketLiDAR}~\cite{hayashi2025basketlida} demonstrates how multimodal LiDAR--camera arrays resolve severe player crowd occlusions in professional indoor basketball---a direct indicator of future hybrid-sensor ceilings for volleyball analytics.
+
+\subsection{Event-Based (Neuromorphic) Cameras for Extreme Ball Speed and Spin}
+
+Conventional frame-based cameras suffer an irreducible trade-off between exposure brightness, frame rate, and motion blur inside dim indoor sports halls. \textbf{Event cameras} (Dynamic Vision Sensors) asynchronously emit per-pixel logarithmic brightness-change events with microsecond temporal resolution, virtually zero motion blur, and $>120$\,dB dynamic range:
+\begin{itemize}
+    \item \textbf{Ball Spin \& Impact Mechanics:} Gossard et al.~\cite{gossard2024table} measure table-tennis ball spin directly from asynchronous event streams, while Kase et al.~\cite{kase2025locating} pinpoint exact racket--ball impact locations in real time. Hu et al.~\cite{hu2026event} add event-based active gaze control for real-time spin estimation in professional ball games, directly motivating future float-serve vs.\ topspin classification in volleyball.
+    \item \textbf{Large-Scale Datasets \& Fast Processing:} The \emph{1000 Rallies} dataset~\cite{kreiser20261000} introduces real-time learned ball-state estimation from event streams for robotic table tennis. Low-latency processing frameworks such as \code{EvConv}~\cite{durvasula2023evconv} accelerate sparse CNN inference on event inputs, asynchronous noise filtering handles high-frequency structural vibration~\cite{bian2025asynchrono}, \code{EvMAPPER}~\cite{cladera2024evmapper} illustrates event-based geometric mapping, and high-frequency neuromorphic 3D human pose estimation tracks rapid dancing/athletic motion without blur~\cite{zhang2023neuromorph}. Hybrid architectures pairing event sensors with SPAD photon detectors overcome low-light shot noise while preserving ultra-low bandwidth~\cite{muglikar2024event}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sync / Sensor Tier} & \textbf{Skew Accuracy} & \textbf{Ball Blur @ 30\,m/s} & \textbf{Added Cost} & \textbf{Best GEN\,2 Fit} \\
+\midrule
+GEN\,1 Unsynced Pi HQ & 10--33\,ms & Severe (rolling) & \$0 & Retired (48\,cm skew error) \\
+IMX296 + \code{XVS/XTR} GPIO & $<10\,\mu$s & Minimal (global) & $\sim$\$55/cam & \textbf{Recommended Topology A}~\cite{raspberrypi2024gscam} \\
+GigE PoE + IEEE\,1588 PTP & $<1$--$10\,\mu$s & Minimal (global) & \$180--\$400/cam & Permanent gym installations~\cite{ghosh2026ptp,pedretti2018nanosecond} \\
+Software / Factor-Graph Sync & 2--10\,ms & Sensor-dep. & \$0 & Ad-hoc mobile/tripod fallback~\cite{zhang2020frame,xiao2024camera} \\
+Event Camera (DVS / Hybrid) & $\sim 1\,\mu$s & Virtually zero & \$1.5k--\$4k+ & Future spin/impact R\&D~\cite{gossard2024table,kreiser20261000} \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of camera shutter physics and multi-camera synchronization tiers for indoor volleyball.}
+\label{tab:sync_compare}
+\end{table}

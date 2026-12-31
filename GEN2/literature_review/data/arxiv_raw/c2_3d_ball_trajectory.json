@@ -1,0 +1,223 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2612.32768v1",
+      "title": "PhysLift: Monocular 3D Tennis Trajectory Reconstruction with Event-Conditioned Physical Constraints",
+      "pdf_url": "https://arxiv.org/pdf/2612.32768v1",
+      "summary": "Reconstructing the 3D tennis ball trajectory from monocular broadcast video can support coaching, analytics, and assistive officiating. However, monocular reconstruction is fundamentally challenged by depth ambiguity along the camera's viewing direction: the same 2D trajectory may correspond to substantially different 3D trajectories. Bounce and racket-hit events provide physical anchors that help constrain this ambiguity. Building on this insight, we propose PhysLift, which integrates constraints from bounce and racket-hit events with ball-flight physics to refine the 3D trajectory predicted by the 2D-to-3D lifting network. Progress on this task, however, is further limited by the lack of 3D ground truth: existing tennis ball datasets provide only 2D annotations and thus do not support direct evaluation of 3D reconstruction accuracy. To address this limitation, we collect the first public tennis dataset with per-frame 3D ball ground truth: 156 real ball tracks triangulated by a multi-camera motion-capture system. We further construct a simulated dataset of 30,000 rallies from the physical parameters of these real ball tracks. PhysLift attains mean 3D position errors of 0.641 m on real and 0.137 m on synthetic rallies, achieving state-of-the-art accuracy among existing methods.",
+      "published": "2026-12-17T09:54:14Z",
+      "comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 19 pages, 6 figures, 15 tables. Includes technical appendices A-G",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hongkang Cui",
+        "Kaiyan Zhang",
+        "Jianwei Liu"
+      ]
+    },
+    {
+      "id": "2504.10106v1",
+      "title": "SoccerNet-v3D: Leveraging Sports Broadcast Replays for 3D Scene Understanding",
+      "pdf_url": "https://arxiv.org/pdf/2504.10106v1",
+      "summary": "Sports video analysis is a key domain in computer vision, enabling detailed spatial understanding through multi-view correspondences. In this work, we introduce SoccerNet-v3D and ISSIA-3D, two enhanced and scalable datasets designed for 3D scene understanding in soccer broadcast analysis. These datasets extend SoccerNet-v3 and ISSIA by incorporating field-line-based camera calibration and multi-view synchronization, enabling 3D object localization through triangulation. We propose a monocular 3D ball localization task built upon the triangulation of ground-truth 2D ball annotations, along with several calibration and reprojection metrics to assess annotation quality on demand. Additionally, we present a single-image 3D ball localization method as a baseline, leveraging camera calibration and ball size priors to estimate the ball's position from a monocular viewpoint. To further refine 2D annotations, we introduce a bounding box optimization technique that ensures alignment with the 3D scene representation. Our proposed datasets establish new benchmarks for 3D soccer scene understanding, enhancing both spatial and temporal analysis in sports analytics. Finally, we provide code to facilitate access to our annotations and the generation pipelines for the datasets.",
+      "published": "2025-04-14T11:15:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Marc Guti\u00e9rrez-P\u00e9rez",
+        "Antonio Agudo"
+      ]
+    },
+    {
+      "id": "2605.01234v3",
+      "title": "TT4D: A Pipeline and Dataset for Table Tennis 4D Reconstruction From Monocular Videos",
+      "pdf_url": "https://arxiv.org/pdf/2605.01234v3",
+      "summary": "We present TT4D, a large-scale, high-fidelity table tennis dataset. It provides $140+$ hours of reconstructed singles and doubles gameplay from monocular broadcast videos, featuring multimodal annotations like high-quality camera calibrations, precise 3D ball positions, ball spin, time segmentation, and 3D human meshes over time. This rich data provides a new foundation for virtual replay, in-depth player analysis, and robot learning. The dataset's combination of scale and precision is achieved through a novel reconstruction pipeline. Prior methods first partition a game sequence into individual shot segments based on the 2D ball track, and only then attempt reconstruction. However, 2D-based time segmentation collapses under occlusion and varied camera viewpoints, preventing reliable reconstruction. We invert this paradigm by first lifting the entire unsegmented 2D ball track to 3D through a learned lifting network. This 3D trajectory then allows us to reliably perform time segmentation. The learned lifting network also infers the ball's spin, handles unreliable ball detections, and successfully reconstructs the ball trajectory in cases of high occlusion. This lift-first design is necessary, as our pipeline is the only method capable of reconstructing table tennis gameplay from general-view broadcast monocular videos. We demonstrate the dataset's fidelity through two downstream tasks: estimating the racket's pose \\& velocity at impact, and training a generative model of competitive rallies.",
+      "published": "2026-05-02T04:14:40Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nima Rahmanian",
+        "Daniel Kienzle",
+        "Thomas Gossard",
+        "Dvij Kalaria",
+        "Rainer Lienhart",
+        "Shankar Sastry"
+      ]
+    },
+    {
+      "id": "2610.38358v1",
+      "title": "Volley3D: Unified 3D Full-Sequence Reconstruction from Monocular Broadcasts",
+      "pdf_url": "https://arxiv.org/pdf/2610.38358v1",
+      "summary": "3D reconstruction from single-view sports broadcast is a pivotal capability for automated analytics and immersive AR/VR replays, yet notoriously ill-posed due to difficult-to-calibrate moving cameras and depth ambiguity. Unlike widely studied racket sports, team sports such as volleyball feature unpredictable multi-contact sequences and high altitude jumps. These dynamics categorically invalidate the standard planar projection assumptions relied upon by existing methods. To resolve these limitations without 3D training supervision, we propose a complete, physics-grounded pipeline tailored to monocular broadcast volleyball. First, we include a correction module to the perspective drift induced by ground-plane projection by coupling temporal jump spotting with Newtonian interpolation for 3D player placement. Second, for 3D ball trajectory estimation, we design a dedicated sub-trajectory segmentation architecture alongside a collision-matching algorithm. By anchoring physical equations to reconstructed 3D hand vertices, we lift noisy ball 2D detections into a spatiotemporally coherent 3D scene. Evaluations on multi-camera benchmarks demonstrate our approach significantly reduces 3D spatial drift compared to 2D-reprojection baselines.",
+      "published": "2026-10-28T06:56:55Z",
+      "comment": "8 pages + 10 pages of supplementary. Videos available on the project webpage: noambsf.github.io/Volley3D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "No\u00e2m Boussouf",
+        "Adrien Maglo",
+        "Mohamed Chaouch",
+        "Hideo Saito"
+      ]
+    },
+    {
+      "id": "2612.25695v1",
+      "title": "CourtNet: From Basketball Broadcast to Tactic Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2612.25695v1",
+      "summary": "Reconstructing player and ball trajectories from broadcast video provides a spatial representation of basketball games for motion analysis and tactical reasoning. Yet camera changes and occlusions leave incomplete observations of play. In this work, we study two tasks, basketball game state reconstruction (GSR) and tactic recognition, and introduce CourtBench to support their evaluation. Its GSR part pairs broadcast clips with player-ball trajectories across 98 games, while its tactical part assesses recognition of tactics from game states. We propose CourtNet to recover these states and analyze tactical interactions. CourtNet-GSR combines visual reconstruction and trajectory completion to estimate identity-consistent 2D player positions and 3D ball positions, while CourtNet-Tactic uses the recovered trajectories for tactic recognition. For the GSR task, CourtNet-GSR achieves 66.1 GS-HOTA compared with 50.9 for previous baseline. On reconstructed trajectories, CourtNet-Tactic achieves micro-F1 scores of 61.9 for tactical event recognition. Taken together, this work establishes a task-driven foundation for basketball tactical analysis from broadcast video and provides it with strong automatic pipelines.",
+      "published": "2026-12-16T00:43:36Z",
+      "comment": "20 pages, 3 figures, 29 tables, including supplementary material",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yirong Hu",
+        "Jiayuan Rao",
+        "Yu Zhang",
+        "Zhenhua Zhao",
+        "Jihao Long",
+        "Wei Hu"
+      ]
+    },
+    {
+      "id": "2204.00003v3",
+      "title": "Ball 3D Localization From A Single Calibrated Image",
+      "pdf_url": "https://arxiv.org/pdf/2204.00003v3",
+      "summary": "Ball 3D localization in team sports has various applications including automatic offside detection in soccer, or shot release localization in basketball. Today, this task is either resolved by using expensive multi-views setups, or by restricting the analysis to ballistic trajectories. In this work, we propose to address the task on a single image from a calibrated monocular camera by estimating ball diameter in pixels and use the knowledge of real ball diameter in meters. This approach is suitable for any game situation where the ball is (even partly) visible. To achieve this, we use a small neural network trained on image patches around candidates generated by a conventional ball detector. Besides predicting ball diameter, our network outputs the confidence of having a ball in the image patch. Validations on 3 basketball datasets reveals that our model gives remarkable predictions on ball 3D localization. In addition, through its confidence output, our model improves the detection rate by filtering the candidates produced by the detector. The contributions of this work are (i) the first model to address 3D ball localization on a single image, (ii) an effective method for ball 3D annotation from single calibrated images, (iii) a high quality 3D ball evaluation dataset annotated from a single viewpoint. In addition, the code to reproduce this research is be made freely available at https://github.com/gabriel-vanzandycke/deepsport.",
+      "published": "2022-03-30T19:38:14Z",
+      "comment": "9 pages, CVSports2022",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/CVPRW56347.2022.00391",
+      "authors": [
+        "Gabriel Van Zandycke",
+        "Christophe De Vleeschouwer"
+      ]
+    },
+    {
+      "id": "2504.10035v2",
+      "title": "TT3D: Table Tennis 3D Reconstruction",
+      "pdf_url": "https://arxiv.org/pdf/2504.10035v2",
+      "summary": "Sports analysis requires processing large amounts of data, which is time-consuming and costly. Advancements in neural networks have significantly alleviated this burden, enabling highly accurate ball tracking in sports broadcasts. However, relying solely on 2D ball tracking is limiting, as it depends on the camera's viewpoint and falls short of supporting comprehensive game analysis. To address this limitation, we propose a novel approach for reconstructing precise 3D ball trajectories from online table tennis match recordings. Our method leverages the underlying physics of the ball's motion to identify the bounce state that minimizes the reprojection error of the ball's flying trajectory, hence ensuring an accurate and reliable 3D reconstruction. A key advantage of our approach is its ability to infer ball spin without relying on human pose estimation or racket tracking, which are often unreliable or unavailable in broadcast footage. We developed an automated camera calibration method capable of reliably tracking camera movements. Additionally, we adapted an existing 3D pose estimation model, which lacks depth motion capture, to accurately track player movements. Together, these contributions enable the full 3D reconstruction of a table tennis rally.",
+      "published": "2025-04-14T09:37:47Z",
+      "comment": "Accepted to CVSport 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Andreas Ziegler",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2506.07981v1",
+      "title": "Real-time Localization of a Soccer Ball from a Single Camera",
+      "pdf_url": "https://arxiv.org/pdf/2506.07981v1",
+      "summary": "We propose a computationally efficient method for real-time three-dimensional football trajectory reconstruction from a single broadcast camera. In contrast to previous work, our approach introduces a multi-mode state model with $W$ discrete modes to significantly accelerate optimization while preserving centimeter-level accuracy -- even in cases of severe occlusion, motion blur, and complex backgrounds. The system operates on standard CPUs and achieves low latency suitable for live broadcast settings. Extensive evaluation on a proprietary dataset of 6K-resolution Russian Premier League matches demonstrates performance comparable to multi-camera systems, without the need for specialized or costly infrastructure. This work provides a practical method for accessible and accurate 3D ball tracking in professional football environments.",
+      "published": "2025-06-09T17:52:07Z",
+      "comment": "13 pages, 4 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Dmitrii Vorobev",
+        "Artem Prosvetov",
+        "Karim Elhadji Daou"
+      ]
+    },
+    {
+      "id": "2011.04526v1",
+      "title": "Computational methods and fast hybrid stochastic simulations for triangulation sensing and identifying principles of cell navigation in the brain",
+      "pdf_url": "https://arxiv.org/pdf/2011.04526v1",
+      "summary": "Brownian simulations can be used to generate statistics relevant for studying molecular interactions or trafficking. However, the concurrent simulation of many Brownian trajectories at can become computationally intractable. Replacing detailed Brownian simulations by a rate model was the basis of Gillespie's algorithm, but requires one to disregard spatial information. However, this information is crucial in molecular and cellular biology. Alternatively one can use a hybrid approach, generating Brownian paths only in a small region where the spatial organization is relevant and avoiding it in the remainder of the domain. Here we review the recent progress of hybrid methods and simulations in the context of cell sensing and guidance via external chemical gradients. Specifically, we highlight the reconstruction of the location of a point source in 2D and 3D from diffusion fluxes arriving at narrow windows located on the cell. We discuss cases in which these windows are located on the boundary of the 2D or 3D half-space, on a disk in free space, inside a 2D corridor, or a 3D ball. The hybrid method in question performs Brownian simulations only inside a region of interest. It uses the Neumann-Green's function for the mentioned geometries to generate exact mappings exit and entry points when the trajectory leaves the region, thus avoiding the explicit computation of Brownian paths in an infinite domain. Matched asymptotics is used to compute the probability fluxes to small windows and we review how such an approach can be used to reconstruct the location of a point source and estimating the uncertainty in the source reconstruction due to an additive perturbation present in the fluxes. We also review the influence of various window configurations on the source position recovery. Finally, we discuss potential applications in developmental cell biology and possible computational principles.",
+      "published": "2020-11-09T16:06:44Z",
+      "comment": "52 pages, 26 figures",
+      "primary_category": "cond-mat.stat-mech",
+      "authors": [
+        "Ulrich Dobramysl",
+        "David Holcman"
+      ]
+    },
+    {
+      "id": "2506.05763v1",
+      "title": "Where Is The Ball: 3D Ball Trajectory Estimation From 2D Monocular Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2506.05763v1",
+      "summary": "We present a method for 3D ball trajectory estimation from a 2D tracking sequence. To overcome the ambiguity in 3D from 2D estimation, we design an LSTM-based pipeline that utilizes a novel canonical 3D representation that is independent of the camera's location to handle arbitrary views and a series of intermediate representations that encourage crucial invariance and reprojection consistency. We evaluated our method on four synthetic and three real datasets and conducted extensive ablation studies on our design choices. Despite training solely on simulated data, our method achieves state-of-the-art performance and can generalize to real-world scenarios with multiple trajectories, opening up a range of applications in sport analysis and virtual replay. Please visit our page: https://where-is-the-ball.github.io.",
+      "published": "2025-06-06T05:42:05Z",
+      "comment": "11th International Workshop on Computer Vision in Sports (CVsports) at CVPR 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Puntawat Ponglertnapakorn",
+        "Supasorn Suwajanakorn"
+      ]
+    },
+    {
+      "id": "2610.37619v1",
+      "title": "Perceiving and Predicting Dynamic Sports: Spatiotemporal Intelligence in Vision Models for Egocentric Tennis Video",
+      "pdf_url": "https://arxiv.org/pdf/2610.37619v1",
+      "summary": "Agile robots require spatiotemporal intelligence to interpret scenes, reason about interactions, and anticipate future events. Yet it remains unclear how well foundation vision models support these capabilities, particularly from a moving egocentric camera, which is a natural view for robots. To investigate this, we collect an annotated tennis dataset and train a suite of vision models on spatiotemporal tasks. Our dataset contains egocentric video synchronized with five allocentric videos, estimated global positions, labeled contact times, and annotated stroke types. We then evaluate seven prediction tasks from egocentric images: 2D ego player and 3D ball localization, future player and ball trajectories, forehand or backhand stroke anticipation, time to the next ego player ball contact, and 3D ball position at that contact. We compare image encoders, video encoders, and vision-language models with jointly trained prediction heads. The best performing models achieve mean current-frame localization errors of 0.14 m for the ego player and 0.54 m for the ball, future forecasting errors of 0.34 m for the ego player and 0.91 m for the ball over 1.1 s, and a mean contact-time prediction error of 0.14 s. Auxiliary depth information substantially improves 3D ball localization, suggesting that inferring metric depth remains a challenge. Longer image histories do not improve ball forecasting, indicating that representations exploit scene context rather than rely solely on inter-frame motion. Finally, we propose a conditional diffusion model to generate whole-body kinematic tennis motion from vision encoder predictions on egocentric video at real-time rates, adapting movements as predictions are refined. These results move towards a deeper understanding of how foundation vision models can support real-time dynamic robots using egocentric video.",
+      "published": "2026-10-27T17:47:14Z",
+      "comment": "8 pages, 5 figures. Project page: https://tennis-vision.csail.mit.edu/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tudor Braicu",
+        "Joseph DelPreto",
+        "Jared Boyer",
+        "M\u00f3nika Farsang",
+        "Maximilian St\u00f6lzle",
+        "Tim Niklas Seyde",
+        "Daniela Rus"
+      ]
+    },
+    {
+      "id": "2606.11120v1",
+      "title": "Monte Carlo Pass Search: Using Trajectory Generation for 3D Counterfactual Pass Evaluation in Football",
+      "pdf_url": "https://arxiv.org/pdf/2606.11120v1",
+      "summary": "We recast pass evaluation in football (soccer) as a Monte Carlo Tree Search (MCTS)-like evaluation problem whose components mostly exist in the literature under different names: a value model (possession value), a world model (multi-agent trajectories with ball interactions), and a policy over counterfactual actions (sampling pass variants with noise). Building on the first public high-fidelity tracking dataset with 3D ball trajectories from the Bundesliga, we introduce Monte Carlo Pass Search (MCPS), which infers kick parameters for each observed pass, samples execution variants and option variants, rolls each candidate forward with a ball-conditioned world model until the next ball interaction, and scores outcomes with a learned value model to obtain a distribution over gained value. This distribution enables distribution-aware attribution with two complementary execution-surplus scores used for analysis and ranking: mean-based and percentile-based scores. To make the world model sample-efficient under limited public data, we adapt a discrete-token, autoregressive trajectory generator from autonomous driving (SMART) and show it yields strong best-of-20 forecasting accuracy compared to baselines, while supporting fully hypothetical rollouts for downstream evaluation. We have released model checkpoints and code.",
+      "published": "2026-06-09T17:16:30Z",
+      "comment": "CVPR 2026, CVSports Workshop",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Andrew Kang",
+        "Priya Narasimhan"
+      ]
+    },
+    {
+      "id": "2612.08939v1",
+      "title": "Learning What Rewards Cannot Teach: A Ball-Conditioned Motion Prior for Humanoid Racket Sports",
+      "pdf_url": "https://arxiv.org/pdf/2612.08939v1",
+      "summary": "Humanoid robots commonly learn motor skills from human motion data and adapt them to specific tasks through reinforcement learning (RL). In racket sports, robots must decide which stroke to use, when to swing, and where to position themselves based on the incoming ball. However, a motion prior that takes only the body state as input cannot use ball information to guide motion selection. Rewards for successful returns do not fully determine stroke execution, so a policy can succeed with a limited repertoire of motions that depart from human demonstrations. We therefore propose $\\textbf{Ball-Conditioned Motion Prior (BaMP)}$, which learns ball-dependent stroke patterns from match videos. We reconstruct 3D ball trajectories and align them with retargeted human motion. Conditioned on both body and ball states, the prior learns to select strokes and adjust swing timing in response to the incoming ball. When this prior guides downstream RL, a central question is which learned motion patterns persist and which are reshaped by task rewards. We develop a theoretical account of this interaction that explains how the prior guides motion choices left underdetermined by rewards and when task optimization drives changes in these patterns. Finally, we build a simulation benchmark covering tennis, table tennis, badminton, and pickleball, with evaluation stratified by difficulty. BaMP achieves the highest task score among the evaluated methods in all four sports and switches between forehand and backhand strokes in response to the incoming ball, without hand-crafted rules or rewards that prescribe stroke selection.",
+      "published": "2026-12-05T14:38:11Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Kaiyan Zhang",
+        "Yumin Guo",
+        "Jinrui Han",
+        "Kai Han"
+      ]
+    },
+    {
+      "id": "2309.03640v1",
+      "title": "Context-Aware 3D Object Localization from Single Calibrated Images: A Study of Basketballs",
+      "pdf_url": "https://arxiv.org/pdf/2309.03640v1",
+      "summary": "Accurately localizing objects in three dimensions (3D) is crucial for various computer vision applications, such as robotics, autonomous driving, and augmented reality. This task finds another important application in sports analytics and, in this work, we present a novel method for 3D basketball localization from a single calibrated image. Our approach predicts the object's height in pixels in image space by estimating its projection onto the ground plane within the image, leveraging the image itself and the object's location as inputs. The 3D coordinates of the ball are then reconstructed by exploiting the known projection matrix. Extensive experiments on the public DeepSport dataset, which provides ground truth annotations for 3D ball location alongside camera calibration information for each image, demonstrate the effectiveness of our method, offering substantial accuracy improvements compared to recent work. Our work opens up new possibilities for enhanced ball tracking and understanding, advancing computer vision in diverse domains. The source code of this work is made publicly available at \\url{https://github.com/gabriel-vanzandycke/deepsport}.",
+      "published": "2023-09-07T11:14:02Z",
+      "comment": "5 pages, 4 figures, MMSports'23, in proceedings of the 6th International Workshop on Multimedia Content Analysis in Sports (MMSports '23), October 29, 2023, Ottawa, ON, Canada",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3606038.3616173",
+      "authors": [
+        "Marcello Davide Caio",
+        "Gabriel Van Zandycke",
+        "Christophe De Vleeschouwer"
+      ]
+    },
+    {
+      "id": "2610.08286v1",
+      "title": "Event Detection in Table Tennis Videos using 2D Keypoints",
+      "pdf_url": "https://arxiv.org/pdf/2610.08286v1",
+      "summary": "This paper addresses the challenge of automatic, frame-accurate event detection in table tennis videos. Current methods for estimating 3d ball trajectories and ball spin typically require that key events, such as ball-racket contacts, have already been identified in advance. This requirement makes it difficult to apply these methods to longer, unedited video recordings. To overcome this limitation, we propose EventNet, a two-stage pipeline to detect key events: (1) 2d keypoints are extracted of the upper-body poses for both players, table corners and ball center. A small keypoint transformer combines them into a compact representation that is robust to changes in viewpoint, lighting, and background clutter. (2) The temporal sequences of these frame-based representations are processed by a transformer encoder that predicts two time-to-event values for each frame, indicating how close the current frame is to the next and previous ball-racket contact. One novelty is a new, temporal cosine-like target signal. Furthermore, we introduce viewpoint augmentation via 3D reprojection and frame-rate augmentation to improve robustness and generalization. Our extensive ablation study gives deeper insights into the importance of various architectural and training aspects. Experimental results show that the proposed approach achieves an F1 score of 91.16% and a mean frame deviation between ground truth and predicted frame of 0.42 on the Latte-MV dataset and 73.08% / 1.16 on the challenging TTHQ dataset. Overall, our work demonstrates that 2d keypoint-based temporal modeling with our EventNet architecture is a promising and practical approach for automatic event detection in table tennis videos.",
+      "published": "2026-10-06T12:55:58Z",
+      "comment": "Accepted at the 9th International ACM Workshop on Multimedia Content Analysis in Sports",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rainer Lienhart",
+        "Daniel Kienzle",
+        "Shin'ichi Satoh",
+        "Anastasiia Bilinska"
+      ]
+    }
+  ]
+}

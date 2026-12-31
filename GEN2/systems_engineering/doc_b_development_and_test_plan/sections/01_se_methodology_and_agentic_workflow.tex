@@ -1,0 +1,63 @@
+\section{Systems Engineering Methodology for a Small Team with Agentic AI}
+\label{sec:se_method}
+
+Large multi-camera computer-vision projects rarely fail because an individual algorithm is impossible to code; they fail during integration when mismatched coordinate frames, undocumented packet formats, silent clock drift, and premature hardware purchases create un-debuggable loops. When the core engineering team consists of one to two humans supported by agentic AI coding tools, the development process itself must be engineered for clarity, small verifiable steps, and zero-cost offline testing.
+
+\subsection{Four Foundational Engineering Principles}
+
+\begin{enumerate}
+    \item Contract-first decoupling: Before writing perception, fusion, scoring, or UI logic, all six boundary schemas (\textbf{ICD-01} through \textbf{ICD-06}, Chapter~\ref{sec:icds}) are frozen as machine-validated FlatBuffers definitions, JSON schemas, and Foxglove MCAP channel specifications~\cite{foxglove2024mcap}. Once frozen, two developers (or multiple parallel agentic AI sessions) can implement separate subsystems simultaneously with deterministic mocked fixtures.
+    \item Offline replay before live hardware: No software engineer should need four powered cameras standing inside a gymnasium to debug a 3D triangulation equation, a FIVB scoring rule, or a WebGPU heatmap shader. Every pipeline component accepts a \code{--source} flag reading either a live Zenoh bus or a recorded/synthetic \code{.mcap} replay file.
+    \item Budget-gated capital spend: Starting on a constrained budget means hardware is purchased strictly in tranches tied to proven software milestones. If a model fails to compile cleanly to Hailo-8 HEF in \textbf{TC-02}, only one board is affected—never four.
+    \item Quantitative exit gates: No phase is declared complete by visual impression. Every Work Package ends with a deterministic CLI verification command, and every phase gate cites exact numerical pass/fail metrics drawn from Chapter~\ref{sec:test_cases}.
+\end{enumerate}
+
+\subsection{Agentic AI Task-Scoping Protocol}
+
+Modern agentic AI coding tools accelerate implementation dramatically when handed crisp, bounded, self-verifiable tasks, and drift rapidly when handed open-ended goals such as "build the volleyball tracker." Every Work Package in Chapters~\ref{sec:wbs_01}--\ref{sec:wbs_4} follows five execution rules:
+\begin{itemize}
+    \item Bounded code footprint: Decompose implementation pulls into focused units of 150--400 lines of source code touching a single module directory. Keep business logic pure (inputs $\to$ outputs with explicit structs) separated from I/O adapters (camera drivers, network sockets, GPU handles).
+    \item Single-source-of-truth schema context: Pass only the relevant FlatBuffers/ICD file, coordinate convention block (FIVB right-handed Z-up meters), and module README into the agent context—never dump unrelated legacy GEN~1 files.
+    \item Mandatory automated oracle: Every task prompt specifies a concrete CLI test command (e.g., \code{pytest tests/test\_dlt\_ekf.py} or \code{cargo test --package fivb\_fsm}) returning exit code 0 alongside numerical tolerances. The agent iterates until the oracle passes without modifying test thresholds.
+    \item Rerun.io visual checkpointing: For geometry, pose, calibration, and 4DGS tasks, agents emit compact diagnostic artifacts loadable directly in Rerun.io~\cite{rerun2025docs} so the human engineer can spot flipped Z axes, inverted camera matrices, or misaligned timestamps in seconds rather than reading matrix dumps.
+    \item Human review at physical boundaries: Human engineers always own physical safety (overhead rigging, battery charging, Li-ion transport), hardware soldering (\code{XTR} pads, PoE power-ORing), optical focus, and final pull-request approval against \textbf{ICD-01}--\textbf{ICD-06}.
+\end{itemize}
+
+\subsection{Repository Monorepo Layout}
+
+To keep linear and parallel workflows clean while supporting automatic FlatBuffers code generation across Python, Rust/C++, and TypeScript, GEN~2 code should organize into one monorepo alongside \code{GEN1/} and \code{GEN2/}:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Directory} & \textbf{Language} & \textbf{Responsibility \& Owner Track} \\
+\midrule
+\code{schemas/} & FlatBuffers / JSON & Frozen \textbf{ICD-01}--\textbf{ICD-06} definitions + codegen scripts (shared). \\
+\code{sim/volley\_ray\_sim/} & Python / NumPy & Synthetic 3D-to-2D multi-camera rally generator (Track Beta). \\
+\code{ml/dataset\_factory/} & Python / PyTorch & Autodistill (Grounding DINO + SAM~2 + ViTPose) + QAT export (Track Beta). \\
+\code{firmware/sync\_mcu/} & C / Pico SDK & RP2040 RF \code{XTR} trigger + PTP PLL holdover firmware (Track Alpha). \\
+\code{pod/edge\_runtime/} & C++ / Rust / Py & IMX296 DMA-BUF capture, HailoRT/TRT runner, shard writer (Track Alpha). \\
+\code{hub/fusion\_engine/} & Rust or C++20 & Zenoh ingest, iceoryx2 IPC, DLT, aero EKF, ByteTrack, FIVB FSM (Shared). \\
+\code{hub/audio\_dsp/} & Rust / ONNX & Court boundary mic capture + whistle spectrogram detector (Track Alpha). \\
+\code{hub/archive\_tool/} & Rust / Python & Post-match \code{.sunspot} shard collector, PTS audit, SHA-256 sealer (Track Alpha). \\
+\code{studio/replay\_pipeline/} & Python / CUDA & Pass~1 VoxelPose+SMPL and Pass~2 4C4D/HumanGS+SPZ runner (Track Beta). \\
+\code{web/sunspot\_viewer/} & TS / Three.js & Unified WebGPU live tablet dashboard + free-viewpoint replay UI (Track Beta). \\
+\code{tests/fixtures/} & MCAP / JSON & Small deterministic replay clips ($\le 50$\,MB) for CI and agent verification. \\
+\bottomrule
+\end{tabularx}
+\caption{Recommended SUNSPOT GEN 2 monorepo layout aligning cleanly to Track Alpha and Track Beta swimlanes.}
+\label{tab:monorepo_layout}
+\end{table}
+
+\subsection{Continuous Integration and Regression Protection}
+
+Before merging any branch (human or AI-authored), an automated local/GitHub CI runner verifies four lightweight checks completing in under 3 minutes without requiring GPU or camera hardware:
+\begin{enumerate}
+    \item Schema compilation check: Regenerates FlatBuffers bindings for Rust/C++, Python, and TypeScript and ensures zero un-committed drift.
+    \item Unit and geometry suite (\textbf{TC-01}): Runs synthetic DLT triangulation, aerodynamic RK4 ODE integration, and FIVB state-machine edge-case tests.
+    \item Fixture replay determinism: Replays one 30-second recorded \code{.mcap} clip through \code{hub/fusion\_engine/} and confirms identical final score, player point ledger, and RMSE within $\pm 0.1$\,mm.
+    \item WebGPU TypeScript build check: Compiles \code{web/sunspot\_viewer/} cleanly with zero type errors and validates sample FlatBuffers deserialization.
+\end{enumerate}

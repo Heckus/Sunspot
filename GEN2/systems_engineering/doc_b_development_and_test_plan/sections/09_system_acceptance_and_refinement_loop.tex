@@ -1,0 +1,79 @@
+\section{Full-Match Acceptance, Field SOP, and Continuous Refinement Loop}
+\label{sec:acceptance_loop}
+
+Before declaring SUNSPOT GEN~2 ready for public club pilots, QUT tournament demonstrations, or commercial deployment, every system requirement defined in Document~A must close cleanly against recorded verification evidence inside the Requirements Verification Matrix below.
+
+\subsection{Requirements Verification Matrix (Document A to Document B)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Req ID} & \textbf{Short Description} & \textbf{Primary WP(s)} & \textbf{Test Case(s)} & \textbf{Pass Threshold Summary} \\
+\midrule
+\textbf{SYS-REQ-01} & 3D ball accuracy & WP-2.4, WP-3.2 & \textbf{TC-01}, \textbf{TC-07}, \textbf{TC-13} & $\le 3.5$\,cm (4-pod); $\le 5.0$\,cm (2-pod) \\
+\textbf{SYS-REQ-02} & Occlusion continuity & WP-0.4, WP-3.2 & \textbf{TC-02}, \textbf{TC-13} & $\ge 92\%$ visible; $\le 250$\,ms re-acq. \\
+\textbf{SYS-REQ-03} & Shutter synchronization & WP-2.2, WP-3.1 & \textbf{TC-05}, \textbf{TC-06} & $<50\,\mu$s RF; $<10\,\mu$s PoE PTP \\
+\textbf{SYS-REQ-04} & Player MOT \& jersey OCR & WP-2.5 & \textbf{TC-10} & $\le 10$\,cm floor; IDF1 $\ge 0.85$; jersey $\ge 85\%$ \\
+\textbf{SYS-REQ-05} & Live glass-to-WebGPU lat. & WP-1.3, WP-2.7 & \textbf{TC-09} & $\le 35$\,ms P95 live render \\
+\textbf{SYS-REQ-06} & Wi-Fi congestion immunity & WP-2.3 & \textbf{TC-08} & $\le 250$\,kbps; zero stall at 15\% loss \\
+\textbf{SYS-REQ-07} & FIVB rally \& serve FSM & WP-2.6 & \textbf{TC-01}, \textbf{TC-12} & $\ge 95\%$ boundary F1; deterministic \\
+\textbf{SYS-REQ-08} & Points-per-player stats & WP-2.6 & \textbf{TC-12} & $\ge 85\%$ auto; auditable ledger \\
+\textbf{SYS-REQ-09} & 1-tap coach override & WP-2.6, WP-2.7 & \textbf{TC-12} & $<200$\,ms sync; non-destructive \\
+\textbf{SYS-REQ-10} & Acoustic whistle spotting & WP-2.6 & \textbf{TC-11} & $\ge 92\%$ recall in 80\,dBA gym \\
+\textbf{SYS-REQ-11} & KDE landing heatmap & WP-2.7 & \textbf{TC-13} & Sub-ball-radius line margin \\
+\textbf{SYS-REQ-12} & Zero-cube PnLCalib & WP-1.5 & \textbf{TC-04} & $\le 1.5$\,px median residual \\
+\textbf{SYS-REQ-13} & Battery match endurance & WP-2.1, WP-3.4 & \textbf{TC-14} & $\ge 3.5$\,hr continuous + hot-swap \\
+\textbf{SYS-REQ-14} & Setup time & WP-3.5 & \textbf{TC-18} & $\le 12$\,min (4-pod); $\le 6$\,min (2-pod) \\
+\textbf{SYS-REQ-15} & \code{.sunspot} archive integrity & WP-1.4, WP-3.3 & \textbf{TC-15} & Zero drops; SHA-256 verified \\
+\textbf{SYS-REQ-16} & Pass 1 SMPL turnaround & WP-4.2 & \textbf{TC-16} & $\le 12$\,min/match on RTX 4090 \\
+\textbf{SYS-REQ-17} & Pass 2 4DGS quality/size & WP-4.5, WP-4.6 & \textbf{TC-17} & $\ge 28$\,dB PSNR; 60\,FPS SPZ/SOG \\
+\textbf{SYS-REQ-18} & Permissive license audit & WP-0.1, WP-0.4 & CI license check & Zero AGPL runtime artifacts \\
+\bottomrule
+\end{tabularx}
+\caption{Complete end-to-end Requirements Verification Matrix closing Document~A back to Document~B test procedures.}
+\label{tab:rvm}
+\end{table}
+
+\subsection{Full 5-Set Live Acceptance Match Protocol}
+
+Final system acceptance takes place during one real competitive five-set indoor match (or simulated tournament double-header) at a QUT or partner club gymnasium:
+\begin{enumerate}
+    \item Pre-match: Execute the 12-minute setup SOP below and log the exact elapsed time (\textbf{TC-18}).
+    \item Live match: Record independent human official scoresheet totals (set scores, aces, kills, blocks, errors) alongside the live SUNSPOT tablet stream. Have the bench assistant log any manual 1-tap overrides needed (counting override rate as a key KPI for post-match refinement).
+    \item Post-match: Seal the \code{.sunspot} archive courtside (recording Wi-Fi 6E transfer duration), transport the removable NVMe to the RTX workstation, execute Pass~1 (verify $\le 12$\,min), queue Pass~2 on top 10 starred rallies, and review free-viewpoint replays with the team coach.
+    \item Acceptance sign-off: Target $\ge 90\%$ agreement on team scores prior to override, $\ge 85\%$ automated points-per-player agreement, zero unrecovered crashes, zero dropped archival video frames, and positive qualitative coaching utility rating.
+\end{enumerate}
+
+\subsection{12-Minute Courtside Single-Operator Deployment SOP}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Elapsed} & \textbf{Step} & \textbf{Operator Action \& Verification Indicator} \\
+\midrule
+0:00--2:00 & Place Hub \& Power & Open Pelican case at scorer's bench; connect Hub battery/AC power and boundary mic aimed at net/ref stand; verify Wi-Fi 6E AP green LED. \\
+2:00--7:00 & Mount 4 Smart Pods & Raise 4 corner stands (2.8--3.5\,m) or clamp wall rails with steel safety tethers; clip 65\,W PD battery sleds (or run optional Cat6 PoE cables). \\
+7:00--9:00 & Aim \& Check Preview & Open tablet Setup tab; enable MediaMTX 480p preview; verify all 4 corner views cover near half, net, and opposite attack zone cleanly; check green sync rings ($<50\,\mu$s RF / $<10\,\mu$s PTP). \\
+9:00--11:00 & Auto-Calibrate Court & Tap Run PnLCalib; confirm projected FIVB court wireframe aligns cleanly with painted lines ($\le 1.5$\,px) across all pods; preview shuts off automatically. \\
+11:00--12:00 & Roster \& Start Match & Enter team names + match jersey list (optional for auto-OCR); confirm SSD free space ($>150$\,GB); tap Match Active. \\
+\bottomrule
+\end{tabularx}
+\caption{Standard Operating Procedure for single-operator deployment in an unfamiliar indoor gymnasium.}
+\label{tab:deployment_sop}
+\end{table}
+
+\subsection{Closed-Loop Continuous Refinement Flywheel}
+
+Every completed match strengthens future system accuracy automatically rather than requiring manual labeling sprints:
+\begin{enumerate}
+    \item Hard-frame mining: After Pass~1 finishes on the home workstation, an automated script scans \code{telemetry.mcap} for frames exhibiting high DLT reprojection residuals ($>3.0$\,px), single-camera disagreement during occlusions, or low PARSeq posterior confidence.
+    \item Auto-distillation refresh: Up to 250 hard frames per match feed back into \code{ml/dataset\_factory/} (Autodistill Grounding DINO + SAM~2 + ViTPose teacher~\cite{roboflow2024autodistill,ravi2024sam}) with Pass~1 triangulated 3D positions serving as cross-view geometric ground truth to verify 2D ball labels automatically.
+    \item Quarterly student release: Re-train RF-DETR-Nano, WASB/TOTNet, and RTMPose-s on the expanded Dataset v3.x, gate strictly against the regression suite (\textbf{TC-01}, \textbf{TC-02}, and archived \textbf{TC-13} benchmarks), and flash updated signed HEF/ONNX artifacts across all pods via a single Hub OTA update command.
+    \item Override telemetry feedback: Every \code{CoachOverrideEvent} logged live (e.g., repeated false whistle triggers inside a reverberant hall or missed net-touch blocks) prioritizes the exact physics threshold or acoustic CNN augmentation needed for the next sprint.
+\end{enumerate}

@@ -1,0 +1,55 @@
+\section{Edge AI Hardware, Inference Compilers, and Model Optimization}
+\label{sec:edge_ai}
+
+\begin{shiftbox}[Paradigm Shift --- From Bare Raspberry Pi\,5 CPU ($\sim$20\,FPS) to Dedicated TOPS-Class Edge Accelerators]
+GEN\,1 ran unoptimized PyTorch \code{.pt} YOLOv8 weights on a bare Raspberry Pi\,5 CPU, hitting a ceiling of $\sim$20\,FPS at $640 \times 640$ for a single camera and single ball detector. Running \emph{both} player detection, TrackNet/WASB ball tracking, RTMPose, and MOT across 2--4 cameras at 60+\,FPS requires a \textbf{10--50$\times$ compute jump}---now readily achievable below \$250 per node using modern NPUs, Ampere Tensor Cores, and quantized compiled engines.
+\end{shiftbox}
+
+\subsection{Landscape of Modern Edge AI Accelerators}
+
+Contemporary edge AI platforms span a rich Pareto frontier of INT8 TOPS, memory bandwidth, video decode/encode ASICs, power envelope, and software maturity~\cite{sander2025accelerati,m2026edge,fernandez2026benchmarki}:
+\begin{itemize}
+    \item \textbf{Raspberry Pi\,5 + Hailo-8L / Hailo-8 (AI HAT+):} Connecting via PCIe Gen\,3, the official Raspberry Pi AI HAT+ delivers \textbf{13\,INT8 TOPS (Hailo-8L)} or \textbf{26\,INT8 TOPS (Hailo-8)} with native \code{Picamera2} and \code{rpicam-apps} integration~\cite{raspberrypi2024aihatplus}. Hailo's dataflow architecture achieves exceptional FPS/Watt without external DRAM; recent work even deploys 4D-radar 3D object detection directly on-chip on Hailo-8L~\cite{byun2025chip}. However, strictly INT8 execution and lack of onboard CUDA/NVENC limit dynamic multi-camera GPU fusion and modern transformer ops.
+    \item \textbf{NVIDIA Jetson Orin Nano Super (67\,TOPS) \& Orin NX/AGX:} Announced in late 2024 at \$249 MSRP, the Jetson Orin Nano Super unlocks \textbf{67\,INT8 TOPS (sparse)}, 1{,}024 Ampere CUDA cores, 32 Tensor cores, and 8\,GB LPDDR5 at 102\,GB/s (7--25\,W TDP) via JetPack~6.1~\cite{nvidia2024jetsonorinnanosuper}. Unlike NPU-only HATs, Jetson executes arbitrary PyTorch, TensorRT, CUDA triangulation, DeepStream batching, and OpenCV GPU kernels on unified memory—demonstrated by accuracy-preserving ports such as \code{Jetson-ORB-SLAM3}~\cite{roy2026jetson}.
+    \item \textbf{Rockchip RK3588 (6\,TOPS Integrated NPU):} Budget SBCs (e.g., Orange Pi\,5) pack a triple-core 6\,TOPS NPU, hardware 8K video codecs, and 8-core ARM CPU into a \$100--\$180 envelope. Ultralytics supports direct INT8 export to \code{.rknn} via \code{RKNN-Toolkit2}, reaching 40--70+\,FPS for YOLOv8n/11n at $640^2$~\cite{ultralytics2025rknn}, though unsupported custom transformer operators fall back to CPU.
+    \item \textbf{Specialized FPGA, Time-Multiplexed \& Neuromorphic Silicon:} Beyond commercial off-the-shelf SoCs, FPGA-based CNN pipelines achieve deterministic sub-millisecond latency for autonomous tracking~\cite{sali2025fpga}, \code{TREA} explores low-precision time-multiplexed edge accelerators~\cite{sharma2026trea}, and spiking neural networks (SNNs) target ultra-low-power frame/event hybrid object detection on neuromorphic hardware~\cite{gamage2026frame}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} c c c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Edge Platform} & \textbf{Peak INT8} & \textbf{TDP} & \textbf{Est. Cost} & \textbf{Runtime} & \textbf{GEN\,2 Strengths / Caveats} \\
+\midrule
+Pi\,5 CPU (GEN\,1) & $<1$\,TOPS & 8--12\,W & $\sim$\$80 & PyTorch/ORT & $\sim$20\,FPS YOLOv8n; no NPU/GPU \\
+Pi\,5 + Hailo-8L HAT+ & 13\,TOPS & 10--15\,W & $\sim$\$150 & HailoRT (HEF) & Native \code{Picamera2}; INT8-only~\cite{raspberrypi2024aihatplus} \\
+Pi\,5 + Hailo-8 HAT+ & 26\,TOPS & 12--18\,W & $\sim$\$190 & HailoRT (HEF) & High FPS/W for YOLO per-cam~\cite{raspberrypi2024aihatplus} \\
+Rockchip RK3588 & 6\,TOPS & 6--15\,W & \$100--180 & RKNN-Toolkit2 & Built-in HW codecs; op limits~\cite{ultralytics2025rknn} \\
+Jetson Orin Nano Super & 67\,TOPS* & 7--25\,W & $\sim$\$249 & TensorRT/CUDA & \textbf{Best all-round hub}; note SW enc.~\cite{nvidia2024jetsonorinnanosuper} \\
+Jetson Orin NX 16GB & 100\,TOPS* & 10--25\,W & $\sim$\$599 & TensorRT/NVENC & Multi-cam 1080p60 + DETR + Pose \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of edge AI compute platforms for Project Sunspot GEN\,2 (*NVIDIA sparse INT8 TOPS).}
+\label{tab:edge_hw}
+\end{table}
+
+\subsection{System-Level Deployment, Runtime Engines, and Python GIL Mitigation}
+
+Selecting silicon is only half the battle: M et al.~\cite{m2026edge} emphasize a \emph{BSP-aware systems framework} showing that thermal throttling, DMA driver limits, and PCIe lane speed (e.g., Gen\,2 vs.\ Gen\,3 on Pi\,5) often dominate real-world FPS more than theoretical TOPS. Likewise, industrial machine-vision benchmarks highlight dramatic latency gaps between naive PyTorch eager execution, ONNX Runtime, OpenVINO, and TensorRT~\cite{fernandez2026benchmarki,somtochukwu2026industrial}. Critically for Python-heavy pipelines like GEN\,1's \code{Sunspot\_V2.0} and ROS\,2 nodes, Mandal et al.~\cite{mandal2026mitigating} quantify how Python's Global Interpreter Lock (GIL) starves multi-camera pre/post-processing threads---reinforcing why GEN\,2's hot path should execute in C++/Rust, DeepStream, or multi-process IPC rather than a single Python process.
+
+\subsection{Quantization, Pruning, Knowledge Distillation, and Efficient Backbones}
+
+To pack high-resolution ($1280 \times 720$+) ball and player models into edge memory and compute budgets without destroying small-ball recall, modern compression techniques combine four orthogonal levers:
+\begin{itemize}
+    \item \textbf{Quantization (PTQ \& QAT):} Ahn et al.~\cite{ahn2023performanc} characterize latency/accuracy trade-offs of INT8 post-training quantization (PTQ) across edge devices, showing that sensitive regression heads (such as bounding-box coordinates and tiny Gaussian ball heatmaps) benefit from mixed-precision FP16/INT8 or quantization-aware training (QAT)~\cite{sharif2026decoder}. Hardware-aware compression adapts bit-widths and pruning ratios to actual deployment hardware variance~\cite{zhang2025hardware}.
+    \item \textbf{Structured Pruning:} Channel- and layer-wise pruning informed by feature attribution removes redundant convolutional filters while keeping dense SIMD tensor utilization~\cite{shukla2026explainabi}, exemplified by YOLOv8 aerial compression pipelines reaching real-time edge speeds~\cite{sabaghian2025compressio}.
+    \item \textbf{Knowledge Distillation (KD) to Compact Students:} Heavy foundation or transformer teachers can train featherweight courtside students: \code{YOLOF-MLD} applies multi-level feature distillation~\cite{wu2026yolof}, automotive VRU pipelines distill compact edge detectors~\cite{karjol2026edge}, geometry-aware distillation transfers unreliable depth cues into RGB-only detectors~\cite{wang2026when}, and DETR/ViT-specific distillation (\code{EdgeCrafter}~\cite{liu2026edgecrafte} and teacher-prediction refinement~\cite{xing2026enhanced}) compresses transformer accuracy into edge budgets.
+    \item \textbf{Lightweight Transformer, Mamba \& Multi-Task Architectures:} Surveys of edge-ready transformers~\cite{samson2026lightweigh} pair with emerging linear-complexity backbones such as \code{EdgeNavMamba}~\cite{aalishah2025edgenavmam}, event-denoising \code{WD-DETR}~\cite{cui2025wd}, and unified multi-task perception backbones like \code{AurigaNet}~\cite{ghasemzadeh2026auriganet} that share one backbone across detection and segmentation to cut FLOPs.
+\end{itemize}
+
+\subsection{Edge-Cloud Split Inference and Dynamic Scheduling}
+
+When courtside hardware cannot run foundation models (e.g., SAM\,2, VGGT, or heavy 3DGS updates) at live rates, \textbf{split edge--cloud architectures} partition workloads dynamically. \code{Croesus}~\cite{gazzaz2021croesus} manages transactional multi-stage video analytics across edge and cloud tiers, \code{SAMEdge}~\cite{lu2024samedge} offloads expensive SAM prompts intelligently while retaining tight edge latency, \code{CSRAP}~\cite{sakib2025csrap} schedules canvas-attention crops dynamically to focus compute on high-motion regions (ideal for cropping around the volleyball!), and \code{ECORE}~\cite{alqahtani2025ecore} routes frames across heterogeneous model tiers under energy and latency budgets.

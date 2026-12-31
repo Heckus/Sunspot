@@ -1,0 +1,58 @@
+\section{Sports Multi-Object Tracking, Pose Estimation, and Action Analytics}
+\label{sec:sports_mot}
+
+\begin{shiftbox}[Paradigm Shift --- From Ball-Only Perception to Full-Court Game State Reconstruction]
+GEN\,1 tracked only a single entity (the volleyball) alongside an isolated 5-conv-layer 100-class jersey OCR prototype and a single-frame 7-class YOLOv8 action classifier. Objectives \textbf{O2--O4} of GEN\,2 require continuous identity-preserving localization of all 12 athletes, team/libero attribution, jersey recognition under motion blur, 2D/3D pose estimation for contact detection, and temporal rally/serve/score state modeling.
+\end{shiftbox}
+
+\subsection{Multi-Object Tracking (MOT) for Crowded, High-Velocity Team Sports}
+
+Tracking athletes on an indoor volleyball court creates severe identity-switch hazards: teammates wear identical jerseys, players cross rapidly during defensive switches and triple blocks, and the net intermittently bisects upper-body silhouettes. Classical Kalman + high-threshold IoU trackers discard valid low-confidence detections during occlusion. Modern tracking-by-detection paradigms resolve this directly:
+\begin{itemize}
+    \item \textbf{Two-Stage Association (ByteTrack Family):} ByteTrack~\cite{zhang2021bytetrack} demonstrated that associating \emph{every} detection box---using high-score boxes to anchor tracklets and low-score boxes to recover occluded targets---drastically cuts missed tracks without expensive Re-ID computation. Recent enhancements refine adaptive confidence thresholding~\cite{ma2023adaptive,wheller2026bytetrax} and enable ultra-low-power multi-resolution embedded deployment via MR2-ByteTrack~\cite{bompani2024resolution,bompani2026mr2}.
+    \item \textbf{Motion Compensation, Observation-Centricity \& Re-ID:} BoT-SORT~\cite{aharon2022bot} combines Kalman-filter state refinements, camera motion compensation (CMC), and optional appearance Re-ID—proven highly effective in challenging aerial/fast-motion baselines~\cite{chen2025strong}. StrongSORT~\cite{du2022strongsort} upgrades DeepSORT with appearance-free linking and Gaussian-smoothed interpolation. Deep OC-SORT~\cite{maggiolino2023oc} injects dynamic adaptive Re-ID weighting atop observation-centric motion modeling to handle nonlinear athlete accelerations, while BoostTrack++~\cite{stanojevi2024boosttrack} uses tracklet cues to boost true-positive detection recovery during crowded overlaps.
+    \item \textbf{Open-Source Clean-Room Toolkits:} For rapid GEN\,2 prototyping free of AGPL constraints, \code{roboflow/trackers} paired with \code{Supervision}~\cite{roboflow2025trackers} ships clean-room Apache~2.0 implementations of ByteTrack, BoT-SORT, and OC-SORT that plug directly into RF-DETR, RT-DETR, or YOLO outputs.
+\end{itemize}
+
+\subsection{Sports Benchmarks, Game State Reconstruction, and Jersey OCR}
+
+The open sports-vision community has standardized multi-entity match understanding around large public benchmarks directly analogous to GEN\,2 objectives:
+\begin{itemize}
+    \item \textbf{SportsMOT \& SoccerNet-Tracking:} SportsMOT~\cite{cui2023sportsmot} explicitly benchmarks MOT across volleyball, basketball, and football scenes characterized by fast, non-linear athletic motion and uniform clothing—making it the single most relevant MOT evaluation suite for Project Sunspot. SoccerNet-Tracking~\cite{cioppa2022soccernet} and its top challenge solutions (e.g., Cascade-matching and MOT4MOT architectures~\cite{yang2022second,shitrit2023soccernet}) similarly highlight the interplay between tracklet stitching and ball association.
+    \item \textbf{End-to-End Game State Reconstruction (GSR):} SoccerNet-v2~\cite{ge2020soccernet} and camera-calibrated player localization~\cite{cioppa2021camera} evolved through the annual SoccerNet 2022--2026 Challenges~\cite{giancola2022soccernet,cioppa2023soccernet,cioppa2024soccernet,giancola2025soccernet,cioppa2026soccernet} into \emph{Game State Reconstruction}~\cite{somers2024soccernet,golovkin2025broadcast}: projecting every athlete onto a top-down metric court minimap with team role, jersey ID, and trajectory history---precisely mirroring GEN\,2's \textbf{O2} and \textbf{O6}.
+    \item \textbf{Modern Jersey Number OCR:} GEN\,1's custom 5-conv-layer 100-class CNN over fixed $224 \times 224$ crops struggles with foreshortened, wrinkled, or occluded jerseys. Contemporary pipelines leverage attention-based Scene Text Recognition, notably \textbf{PARSeq} (Permuted Autoregressive Sequence Models)~\cite{bautista2022scene}, which unifies context-aware iterative refinement with parallel decoding and achieves state-of-the-art accuracy on rotated/blurred digits. Super-resolution plus voting ensembles pairing PARSeq with vision-language recognizers (e.g., CLIP4STR) demonstrate further gains on extreme low-resolution text in the wild~\cite{krishnan2026hat}.
+\end{itemize}
+
+\subsection{Real-Time 2D and Multi-View 3D Human Pose Estimation}
+
+In indoor volleyball, 2D bounding boxes cannot reliably distinguish a jump-set from an attack, identify the exact frame of ball--hand contact, or confirm net touches. Skeleton pose estimation solves this:
+\begin{itemize}
+    \item \textbf{Real-Time 2D Pose:} ViTPose~\cite{xu2022vitpose} proved that plain Vision Transformers scale effortlessly to top-tier pose accuracy and transfer across sports domains (ideal for offline pseudo-labeling). For live edge deployment, RTMPose~\cite{jiang2023rtmpose} (MMPose) combines SimCC coordinate classification with lightweight CSPNeXt backbones to surpass 90+ FPS on GPU and real-time speeds on ARM/NPU hardware---enabling per-player wrist, elbow, ankle, and hip tracking across all 12 athletes.
+    \item \textbf{Direct Multi-View 3D Pose (Topology A):} Rather than fragile frame-by-frame 2D-to-2D epipolar keypoint matching across occluded players, VoxelPose~\cite{tu2020voxelpose} projects 2D heatmaps from calibrated cameras directly into a shared 3D volumetric grid to detect and localize multiple people robustly under heavy occlusion. Faster VoxelPose~\cite{ye2022faster} replaces expensive 3D convolutions with orthographic 2D projections, bringing multi-person multi-view 3D pose firmly into real-time operational budgets.
+\end{itemize}
+
+\subsection{Action Spotting, Rally Segmentation, and Volleyball-Specific Intelligence}
+
+GEN\,1 achieved 99.0\% mAP@50 on single-frame \emph{cropped} volleyball action detection (\code{modeln\_volleyball\-actions1}), yet single-frame classifiers lack temporal context to detect serve initiation, rally termination, or score progression (\textbf{O3--O4}):
+\begin{itemize}
+    \item \textbf{Temporal Ball-Action Spotting \& Anticipation:} SoccerNet ball-action spotting research demonstrates that boosted temporal ensembles~\cite{wang2023boosted}, player-centric attention with agreement-based ensembling~\cite{altawijri2026soccernet}, and track-aware post-processing~\cite{rawat2026soccernet} pinpoint \emph{who} performs \emph{which} touch and at \emph{what exact frame}. Action anticipation architectures~\cite{dalal2025action} and multimodal audio/commentary signals (SoccerNet-Echoes~\cite{gautam2024soccernet}, transferable to referee whistle and ball-impact acoustics) further anchor rally start/stop boundaries.
+    \item \textbf{Volleyball-Specific Temporal \& Multi-Agent Research:} Multi-Stage Temporal Convolutional Networks (MS-TCN) classify volleyball jump mechanics (serve, block, spike, set) over time rather than isolated frames~\cite{shang2023stage}---highlighting how temporal windows eliminate frame-level action flicker. Meanwhile, VolleyBots~\cite{xu2025volleybots} codifies indoor volleyball geometry, rules, bounce/flight dynamics, and strategic multi-agent rally state transitions in an open simulation testbed valuable for validating GEN\,2's automated scoring state machine.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Capability} & \textbf{GEN\,1 Status} & \textbf{Modern SOTA Open-Source Replacement} & \textbf{GEN\,2 Obj.} \\
+\midrule
+Player Multi-Object Tracking & None (ball-only) & ByteTrack / BoT-SORT / Deep OC-SORT via Apache~2.0 \code{roboflow/trackers}; SportsMOT benchmarks~\cite{zhang2021bytetrack,aharon2022bot,maggiolino2023oc,cui2023sportsmot,roboflow2025trackers} & O2 (Localization) \\
+Jersey Number OCR & 5-layer CNN (100-class) & PARSeq autoregressive STR + multi-frame voting~\cite{bautista2022scene,krishnan2026hat} & O2 (Team/ID) \\
+2D / 3D Human Pose & None & RTMPose (live edge 2D), ViTPose (teacher), Faster VoxelPose (multi-view 3D)~\cite{jiang2023rtmpose,xu2022vitpose,ye2022faster} & O1, O2, O4, O6 \\
+Action, Rally \& Score & Single-frame 7-class YOLO & Temporal action spotting, MS-TCN windows, audio whistle + ball-ground state machine~\cite{rawat2026soccernet,altawijri2026soccernet,shang2023stage,xu2025volleybots} & O3, O4, O5 \\
+\bottomrule
+\end{tabularx}
+\caption{Closing GEN\,1's single-entity analytics gap using modern MOT, pose, STR, and temporal action-spotting stacks.}
+\label{tab:sports_mot_compare}
+\end{table}

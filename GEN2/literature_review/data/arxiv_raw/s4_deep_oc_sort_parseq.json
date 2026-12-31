@@ -1,0 +1,65 @@
+{
+  "status": "success",
+  "results_count": 4,
+  "papers": [
+    {
+      "id": "2207.06966v1",
+      "title": "Scene Text Recognition with Permuted Autoregressive Sequence Models",
+      "pdf_url": "https://arxiv.org/pdf/2207.06966v1",
+      "summary": "Context-aware STR methods typically use internal autoregressive (AR) language models (LM). Inherent limitations of AR models motivated two-stage methods which employ an external LM. The conditional independence of the external LM on the input image may cause it to erroneously rectify correct predictions, leading to significant inefficiencies. Our method, PARSeq, learns an ensemble of internal AR LMs with shared weights using Permutation Language Modeling. It unifies context-free non-AR and context-aware AR inference, and iterative refinement using bidirectional context. Using synthetic training data, PARSeq achieves state-of-the-art (SOTA) results in STR benchmarks (91.9% accuracy) and more challenging datasets. It establishes new SOTA results (96.0% accuracy) when trained on real data. PARSeq is optimal on accuracy vs parameter count, FLOPS, and latency because of its simple, unified structure and parallel token processing. Due to its extensive use of attention, it is robust on arbitrarily-oriented text which is common in real-world images. Code, pretrained weights, and data are available at: https://github.com/baudm/parseq.",
+      "published": "2022-07-14T14:51:50Z",
+      "comment": "Accepted at the 17th European Conference on Computer Vision (ECCV 2022)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Darwin Bautista",
+        "Rowel Atienza"
+      ]
+    },
+    {
+      "id": "2302.11813v1",
+      "title": "Deep OC-SORT: Multi-Pedestrian Tracking by Adaptive Re-Identification",
+      "pdf_url": "https://arxiv.org/pdf/2302.11813v1",
+      "summary": "Motion-based association for Multi-Object Tracking (MOT) has recently re-achieved prominence with the rise of powerful object detectors. Despite this, little work has been done to incorporate appearance cues beyond simple heuristic models that lack robustness to feature degradation. In this paper, we propose a novel way to leverage objects' appearances to adaptively integrate appearance matching into existing high-performance motion-based methods. Building upon the pure motion-based method OC-SORT, we achieve 1st place on MOT20 and 2nd place on MOT17 with 63.9 and 64.9 HOTA, respectively. We also achieve 61.3 HOTA on the challenging DanceTrack benchmark as a new state-of-the-art even compared to more heavily-designed methods. The code and models are available at \\url{https://github.com/GerardMaggiolino/Deep-OC-SORT}.",
+      "published": "2023-02-23T06:51:07Z",
+      "comment": "Ranks 1st among published methods on MOT17, MOT20 and DanceTrack benchmarks; 5 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Gerard Maggiolino",
+        "Adnan Ahmad",
+        "Jinkun Cao",
+        "Kris Kitani"
+      ]
+    },
+    {
+      "id": "2202.13514v2",
+      "title": "StrongSORT: Make DeepSORT Great Again",
+      "pdf_url": "https://arxiv.org/pdf/2202.13514v2",
+      "summary": "Recently, Multi-Object Tracking (MOT) has attracted rising attention, and accordingly, remarkable progresses have been achieved. However, the existing methods tend to use various basic models (e.g, detector and embedding model), and different training or inference tricks, etc. As a result, the construction of a good baseline for a fair comparison is essential. In this paper, a classic tracker, i.e., DeepSORT, is first revisited, and then is significantly improved from multiple perspectives such as object detection, feature embedding, and trajectory association. The proposed tracker, named StrongSORT, contributes a strong and fair baseline for the MOT community. Moreover, two lightweight and plug-and-play algorithms are proposed to address two inherent \"missing\" problems of MOT: missing association and missing detection. Specifically, unlike most methods, which associate short tracklets into complete trajectories at high computation complexity, we propose an appearance-free link model (AFLink) to perform global association without appearance information, and achieve a good balance between speed and accuracy. Furthermore, we propose a Gaussian-smoothed interpolation (GSI) based on Gaussian process regression to relieve the missing detection. AFLink and GSI can be easily plugged into various trackers with a negligible extra computational cost (1.7 ms and 7.1 ms per image, respectively, on MOT17). Finally, by fusing StrongSORT with AFLink and GSI, the final tracker (StrongSORT++) achieves state-of-the-art results on multiple public benchmarks, i.e., MOT17, MOT20, DanceTrack and KITTI. Codes are available at https://github.com/dyhBUPT/StrongSORT and https://github.com/open-mmlab/mmtracking.",
+      "published": "2022-02-28T02:37:19Z",
+      "comment": "Accepted by IEEE Transactions on Multimedia 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunhao Du",
+        "Zhicheng Zhao",
+        "Yang Song",
+        "Yanyun Zhao",
+        "Fei Su",
+        "Tao Gong",
+        "Hongying Meng"
+      ]
+    },
+    {
+      "id": "2607.08896v1",
+      "title": "HAT Super-Resolution and a PARSeq+CLIP4STR Voting Ensemble for Extreme In-the-Wild License Plate Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2607.08896v1",
+      "summary": "We describe our entry to the ICIP 2026 Grand Challenge on Extreme In-the-Wild License Plate Super-Resolution (XLPSR), which scored 9.73 wECR on the public validation leaderboard. The system pairs a Hybrid Attention Transformer super-resolution (HAT) front-end with an ensemble of two scene-text recognisers (PARSeq-S and CLIP4STR-B) and a confidence-weighted character-voting scheme that abstains on uncertain positions. We treat XLPSR as a recognition task gated by image legibility: the SR step exists to lift characters out of sub-pixel territory, and the asymmetric scoring rule (+2 / -1 / 0) is exploited explicitly through abstention. Our pipeline runs in 1.7 s per sequence on RTX 3090 (max 2.7 s, p99 2.4 s), well under the 60 s/sequence Docker budget.",
+      "published": "2026-07-09T19:36:57Z",
+      "comment": "2 pages, 1 figure, 1 table. Accepted at the IEEE ICIP 2026 Grand Challenge on Extreme In-the-Wild License Plate Super-Resolution (XLPSR). Top-8 finalist",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Karthik Sivarama Krishnan",
+        "Koushik Sivarama Krishnan"
+      ]
+    }
+  ]
+}

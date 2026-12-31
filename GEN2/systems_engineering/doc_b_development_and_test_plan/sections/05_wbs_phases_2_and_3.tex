@@ -1,0 +1,58 @@
+\section{Work Breakdown Structure: Phase 2 (2-Pod Live MVP) and Phase 3 (4-Pod Pro Kit)}
+\label{sec:wbs_23}
+
+\subsection{Phase 2 — Two-Pod Synchronized Live MVP (+A\$1,700 / US\$1,103)}
+
+Goal: Deliver a working two-camera cross-court live system providing $\le 5.0$\,cm 3D ball triangulation, live score, serving team, points-per-player tracking, court-mic whistle detection, 1-tap override, and a 60\,Hz WebGPU tablet dashboard. Note that \textbf{WP-2.4} through \textbf{WP-2.7} can be built earlier in Phase~0 against \textbf{WP-0.2} synthetic fixtures when operating with two tracks simultaneously.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{WP ID} & \textbf{Title} & \textbf{Track} & \textbf{Prereq.} & \textbf{Deliverables \& Key Steps} & \textbf{Exit Criterion} \\
+\midrule
+\textbf{WP-2.1} & Pod 2 + Central Hub Assembly & A & Gate G2 & Clone Pod~1; add PoE+ splitters, battery sleds, enclosures; assemble Central Hub (Orin Nano Super, 5-pt PoE+ switch, Wi-Fi 6E AP, 2\,TB NVMe, boundary mic). & Both pods power cleanly on battery and auto-switch to PoE+ without reboot. \\
+\textbf{WP-2.2} & Dual Sync (RF \code{XTR} + PTP) & A & WP-2.1 & Flash RP2040 RF beacon Tx/Rx PLL firmware; configure \code{linuxptp} (\code{ptp4l}/\code{phc2sys}) on isolated VLAN; implement \textbf{ICD-01} auto-failover. & Skew $<50\,\mu$s RF, $<10\,\mu$s PTP; clean unplug holdover (\textbf{TC-05}, \textbf{TC-06}). \\
+\textbf{WP-2.3} & Zenoh Bus \& iceoryx2 Fabric & A & WP-2.1, WP-2.2 & Deploy Eclipse Zenoh peer bus (drop-oldest \code{obs60}) + Hub iceoryx2 zero-copy router + MediaMTX setup-only preview toggle. & Aggregate 2-pod live link $\le 120$\,kbps; zero stall at 15\% loss (\textbf{TC-08}). \\
+\textbf{WP-2.4} & DLT + Aero EKF Fusion Engine & B & WP-0.2, WP-2.3 & Native Rust/C++ Huber-robust DLT triangulator, 9-state drag/Magnus ES-EKF, single-ray occlusion updater, impact reset detector, and MCAP logger. & $\le 5.0$\,cm RMSE on 2-pod laser grid test (\textbf{TC-07}); $<3$\,ms hub CPU time. \\
+\textbf{WP-2.5} & Multi-View MOT + PARSeq OCR & B & WP-2.4 & Floor-plane ByteTrack/BoT-SORT (\code{roboflow/trackers}), Lab/DINOv2 team+libero clustering, and Bayesian PARSeq jersey digit accumulator. & IDF1 $\ge 0.85$ and jersey lock $\ge 85\%$ on scrimmage clip (\textbf{TC-10}). \\
+\textbf{WP-2.6} & FIVB FSM, Whistle \& Override & B/A & WP-2.4, WP-2.5 & Implement 7-state FIVB FSM, points-per-player ledger, event-sourced 1-tap override handler, and Hub USB audio whistle STFT+CNN (\textbf{ICD-03}). & 100\% synthetic edge-case pass (\textbf{TC-12}); whistle recall $\ge 92\%$ (\textbf{TC-11}). \\
+\textbf{WP-2.7} & WebGPU Live UI + KDE Heatmap & B & WP-0.1, WP-2.6 & Build Three.js \code{WebGPURenderer} SPA connected via WebTransport (\textbf{ICD-04}): court, speed ribbons, proxies, scoreboard, player cards, Zones 1--6 KDE, 1-tap bar. & Glass-to-WebGPU P95 $\le 35$\,ms (\textbf{TC-09}); smooth 60\,FPS on tablet. \\
+\bottomrule
+\end{tabularx}
+\caption{Phase 2 Work Packages (\textbf{WP-2.1}--\textbf{WP-2.7}) — 2-pod live MVP (+A\$1,700 / US\$1,103).}
+\label{tab:wbs_p2}
+\end{table}
+
+\begin{gatenote}[Gate G3 Sign-Off Checklist (Authorizes Pods 3--4 + Field Case: +A\$1,640 / US\$1,066)]
+Before expanding to 4 corners, the 2-pod MVP must pass \textbf{TC-05} through \textbf{TC-12} on a live indoor half-court/scrimmage test, proving sync stability, $\le 5.0$\,cm triangulation, $\le 35$\,ms live latency under injected Wi-Fi packet loss, whistle detection in gym noise, and non-destructive 1-tap score overrides.
+\end{gatenote}
+
+\subsection{Phase 3 — Four-Pod Full Array and \code{.sunspot} Field Kit (+A\$1,640 / US\$1,066)}
+
+Goal: Close net and triple-block blind spots across all four court corners, achieve line-call grade $\le 3.5$\,cm accuracy, survive a full 5-set tournament match on battery, and automate verified \code{.sunspot} save generation.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{WP ID} & \textbf{Title} & \textbf{Track} & \textbf{Prereq.} & \textbf{Deliverables \& Key Steps} & \textbf{Exit Criterion} \\
+\midrule
+\textbf{WP-3.1} & Pods 3 \& 4 Build + Optics & A & Gate G3 & Assemble remaining two Smart Pods; flash factory images, Anipose ChArUco intrinsics, RF/PTP IDs (\code{pod\_id=3,4}); verify interchangeable lens calibration storage. & All 4 pods sync $<50\,\mu$s RF / $<10\,\mu$s PTP simultaneously. \\
+\textbf{WP-3.2} & 4-View Occlusion Hardening & B & WP-3.1 & Extend RANSAC DLT + EKF to $N=4$ views; optimize weighting by viewing ray angle and blur streak; stress-test net/triple-block crossings. & $\le 3.5$\,cm RMSE; $\ge 92\%$ continuity across full 6v6 rally (\textbf{TC-13}). \\
+\textbf{WP-3.3} & \code{.sunspot} Shard Collector & A & WP-1.4, WP-3.1 & Build resumable parallel Zenoh/HTTP2 shard collector pulling \code{cam\_01..04.mkv}, validating \code{sync\_seq\_id} alignment, computing SHA-256, and sealing \code{manifest.json} (\textbf{ICD-05}). & 90-min equivalent archive seals in $\le 10$\,min Wi-Fi 6E; 0 dropped frames (\textbf{TC-15}). \\
+\textbf{WP-3.4} & 3.5-Hr Thermal \& Battery Soak & A & WP-3.1, WP-3.3 & Enclose all pods and Hub inside simulated 32$^\circ$C ambient chamber/room; run continuous 60\,Hz tracking + recording + live dashboard load. & $\ge 3.5$\,hr uninterrupted battery life; zero thermal throttle (\textbf{TC-14}). \\
+\textbf{WP-3.5} & Rugged Case \& 12-Min Setup UX & A/B & WP-3.2--3.4 & Cut EVA foam Pelican case; label stands/clamps/tethers; add Hub Setup Wizard UI showing pod LED/green lock checklist and auto-off preview toggle. & Single operator completes deploy-to-live-match in $\le 12$\,min (\textbf{TC-18}). \\
+\bottomrule
+\end{tabularx}
+\caption{Phase 3 Work Packages (\textbf{WP-3.1}--\textbf{WP-3.5}) — full 4-pod kit (+A\$1,640 / US\$1,066).}
+\label{tab:wbs_p3}
+\end{table}
+
+\begin{gatenote}[Gate G4 Sign-Off Checklist (Authorizes Phase 4 Cloud RTX Bridge $\to$ Home Workstation)]
+The complete 4-pod kit must pass \textbf{TC-13} (triple-block occlusion + sideline boundary precision), \textbf{TC-14} (3.5-hour battery/thermal soak), \textbf{TC-15} (verified zero-drop \code{.sunspot} sealed bundle), and \textbf{TC-18} (12-minute single-operator gym deployment drill) during a live 6v6 scrimmage or match.
+\end{gatenote}

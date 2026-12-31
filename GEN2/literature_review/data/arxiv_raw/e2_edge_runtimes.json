@@ -1,0 +1,374 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2609.27249v1",
+      "title": "From PyTorch to the NPU: LLM-Agent-Driven Model Conversion Across Heterogeneous Inference Runtimes",
+      "pdf_url": "https://arxiv.org/pdf/2609.27249v1",
+      "summary": "Edge AI model deployment is a multi-stage engineering process involving model conversion, operator compatibility handling, runtime integration, and precision verification. While prior work has demonstrated agent-based automation for Qualcomm AI Runtime, the broader edge inference runtime ecosystem, including Intel OpenVINO, Rockchip RKNN, NVIDIA TensorRT, and ONNX Runtime, presents distinct toolchains and optimization strategies.   This paper extends AIPC (AI Porting Conversion, an LLM agent-driven methodology for AI model deployment automation previously demonstrated on Qualcomm AI Runtime) to multi-runtime scenarios, proposing an LLM agent-driven approach for automated single-model-to-single-runtime deployment across heterogeneous inference backends, such as Intel OpenVINO, Rockchip RKNN, NVIDIA TensorRT, and ONNX Runtime. We decompose the edge AI deployment into standardized, verifiable stages, and inject runtime-specific domain knowledge into the agent execution flow through agent skills, auxiliary scripts, and staged verification loops.   Using representative vision models, we demonstrate that agent-based deployment can complete the conversion from a PyTorch model to its executable inference, targeting OpenVINO for x86/NPU, RKNN for RK3588, TensorRT for NVIDIA GPU, and ONNX Runtime for Qualcomm NPU with a focus on FP16 precision deployment feasibility verification. The contributions of this paper primarily lie in providing multi-runtime deployment engineering practice experience, toolchain mapping analysis, a layout-adaptation and inference-replacement layer that removes manual transpose insertion from the agent's repair burden, and an empirical characterization of agent deviation behavior under structured knowledge injection, rather than large-scale systematic benchmarking or cross-runtime operator repair strategy comparison.",
+      "published": "2026-09-23T02:34:21Z",
+      "comment": "13 pages with 8 figures and 7 tables. Prepared with ACM conference format",
+      "primary_category": "cs.SE",
+      "authors": [
+        "Jianhao Su",
+        "Zhanwei Wu",
+        "Chia-Heng Tu",
+        "ShengTing Huang"
+      ]
+    },
+    {
+      "id": "2607.11356v1",
+      "title": "Benchmarking Edge Inference Strategies for Deep Learning Models in Industrial Machine Vision",
+      "pdf_url": "https://arxiv.org/pdf/2607.11356v1",
+      "summary": "Edge deployment is often the preferred solution for industrial machine vision systems when low latency, data security, or limited connectivity are critical requirements. Several frameworks are available to optimise inference on edge devices; however, relatively few studies have systematically compared their inference-time performance under industrial deployment conditions.   In this work, we present a comparative study of four widely used approaches for machine vision inference in industrial settings: plain PyTorch, ONNX Runtime, OpenVINO, and TensorRT. The evaluation focuses on inference time, covers several CPU- and GPU-based hardware platforms, and includes both conventional convolutional neural networks and a transformer-based vision model. For the hardware platforms and models evaluated, the results show that OpenVINO achieves the lowest inference time on CPUs, while TensorRT achieves the lowest inference time on GPUs. However, TensorRT does not outperform plain PyTorch for the transformer-based model considered in this study.",
+      "published": "2026-07-13T10:18:29Z",
+      "comment": "6 pages, 6 figures, accepted at IEEE COINS 2026. Preprint version; camera-ready version to appear in the conference proceedings",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Miguel Gomez Fernandez",
+        "David Castro Boga",
+        "Roi Mendez-Rial",
+        "Eric Lopez-Lopez"
+      ]
+    },
+    {
+      "id": "2501.15014v2",
+      "title": "On Accelerating Edge AI: Optimizing Resource-Constrained Environments",
+      "pdf_url": "https://arxiv.org/pdf/2501.15014v2",
+      "summary": "Resource-constrained edge deployments demand AI solutions that balance high performance with stringent compute, memory, and energy limitations. In this survey, we present a comprehensive overview of the primary strategies for accelerating deep learning models under such constraints. First, we examine model compression techniques-pruning, quantization, tensor decomposition, and knowledge distillation-that streamline large models into smaller, faster, and more efficient variants. Next, we explore Neural Architecture Search (NAS), a class of automated methods that discover architectures inherently optimized for particular tasks and hardware budgets. We then discuss compiler and deployment frameworks, such as TVM, TensorRT, and OpenVINO, which provide hardware-tailored optimizations at inference time. By integrating these three pillars into unified pipelines, practitioners can achieve multi-objective goals, including latency reduction, memory savings, and energy efficiency-all while maintaining competitive accuracy. We also highlight emerging frontiers in hierarchical NAS, neurosymbolic approaches, and advanced distillation tailored to large language models, underscoring open challenges like pre-training pruning for massive networks. Our survey offers practical insights, identifies current research gaps, and outlines promising directions for building scalable, platform-independent frameworks to accelerate deep learning models at the edge.",
+      "published": "2025-01-25T01:37:03Z",
+      "comment": "26 pages, 13 Figures",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Jacob Sander",
+        "Achraf Cohen",
+        "Venkat R. Dasari",
+        "Brent Venable",
+        "Brian Jalaian"
+      ]
+    },
+    {
+      "id": "2605.17701v1",
+      "title": "Architecture Dependent Temporal Observability Under Deployment Interference in Edge Inference Systems",
+      "pdf_url": "https://arxiv.org/pdf/2605.17701v1",
+      "summary": "Edge inference systems are typically evaluated with software-reported latency collected under controlled conditions. We argue, and demonstrate empirically, that deployment interference can corrupt not only the inference timing being measured but the timing observability infrastructure that measures it, and that the two failures can occur independently.   We pair software-reported timing with externally observable GPIO intervals captured by a Saleae Logic Pro 8 logic analyzer on an NVIDIA Jetson Orin Nano, running MobileNetV2 under two inference architectures (TensorRT FP16 GPU and ONNX Runtime CPU) across baseline, light memory pressure, and storage writeback stress. Across 35 paired capture runs (3500 samples) plus 3 storage-stress runs where external pairing failed (300 software-only samples), we observe three findings the software-only view does not surface. (1) The two architectures differ not only in mean latency but in distributional structure: TensorRT baseline clusters tightly near 1.23 ms (run-mean SD 15 us) while ORT CPU baseline is multimodal with run-mean SD 31.8 ms. (2) Light memory pressure inflates TensorRT P99 from 1.28 ms to 1.61 ms, while one of five ORT memory-stress runs collapses into a deterministic 198 ms regime rather than uniformly inflating variance. (3) All three TensorRT storage-stress runs produce complete software timing logs (100/100 iterations) alongside externally observable timing failures of three different kinds (full post-marker collapse, ~40% transition loss, and complete acquisition failure) -- while the runtime reports normal completion in every case.   We claim, narrowly, that timing observability is itself an interference-sensitive resource, and that summary statistics from a single timing source can hide failure modes an independent external observer makes visible.",
+      "published": "2026-05-17T23:51:59Z",
+      "comment": "13 pages, 7 figures, 1 table. Workshop preprint",
+      "primary_category": "eess.SY",
+      "authors": [
+        "Akul Swami",
+        "Nikhil Chougule"
+      ]
+    },
+    {
+      "id": "2605.26119v1",
+      "title": "Edge AI Deployment Beyond Models: A BSP-Aware Systems Framework for Industrial Embedded Platforms",
+      "pdf_url": "https://arxiv.org/pdf/2605.26119v1",
+      "summary": "Industrial Edge AI programs often begin with the model and only later confront the platform. That sequencing is attractive because it allows early demonstrations, but it breaks down when the deployment target is an embedded system with long product lifecycles, vendor-specific kernels, heterogeneous accelerators, safety constraints, and nontrivial I/O paths. In that environment, a model is only one component of a larger execution chain that begins at the sensor, traverses the board support package (BSP), and ends in a production service loop. This paper argues that robust Edge AI deployment must be treated as a systems problem rather than a late-stage application packaging exercise. The paper presents a BSP-aware framework for industrial embedded platforms organized around five layers: hardware, BSP/operating-system adaptation, runtime and acceleration, application/inference, and operations/validation. The discussion is grounded in vendor architecture documentation for Android, NXP i.MX, NVIDIA Jetson, ONNX Runtime, and TensorRT, and in systems literature on embedded AI benchmarking, device instability, and heterogeneous edge fleets. The result is a practical framework that connects low-level platform work to measurable deployment outcomes such as reproducibility, diagnosability, sustained throughput, and field reliability.",
+      "published": "2026-04-20T17:52:05Z",
+      "comment": "17 pages, 5 figures, industrial white paper",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Pitchai Muthu M"
+      ]
+    },
+    {
+      "id": "2210.09603v2",
+      "title": "Hidet: Task-Mapping Programming Paradigm for Deep Learning Tensor Programs",
+      "pdf_url": "https://arxiv.org/pdf/2210.09603v2",
+      "summary": "As deep learning models nowadays are widely adopted by both cloud services and edge devices, reducing the latency of deep learning model inferences becomes crucial to provide efficient model serving. However, it is challenging to develop efficient tensor programs for deep learning operators due to the high complexity of modern accelerators and the rapidly growing number of operators. Deep learning compilers, such as Apache TVM, adopt declarative scheduling primitives to lower the bar of developing tensor programs. However, we show that this approach is insufficient to cover state-of-the-art tensor program optimizations. In this paper, we propose to embed the scheduling process into tensor programs and use dedicated mappings, called task mappings, to define the computation assignment and ordering. This new approach greatly enriches the expressible optimizations by allowing developers to manipulate tensor programs at a much finer granularity. We call the proposed method the task-mapping programming paradigm. In addition, we propose a new post-scheduling fusion optimization that allows developers to focus on scheduling every single operator and automates the fusion after scheduling. It greatly reduces the engineering efforts for operator fusion. Our proposed paradigm also constructs an efficient hardware-centric schedule space, which is agnostic to the program input size and greatly reduces the tuning time. With the proposed paradigm, we implement a deep learning compiler Hidet. Extensive experiments on modern convolution and transformer models show that Hidet outperforms state-of-the-art DNN inference framework, ONNX Runtime, and compiler, TVM equipped with scheduler AutoTVM and Ansor, by up to 1.48x (1.22x on average). It also reduces the tuning time by 20x and 11x compared with AutoTVM and Ansor, respectively. We open-sourced hidet at https://www.github.com/hidet-org/hidet.",
+      "published": "2022-10-18T05:32:13Z",
+      "comment": "15 pages, 22 figures, 1 table",
+      "primary_category": "cs.LG",
+      "journal_ref": "ASPLOS 2023: Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2, January 2023, Pages 370-384",
+      "doi": "10.1145/3575693.3575702",
+      "authors": [
+        "Yaoyao Ding",
+        "Cody Hao Yu",
+        "Bojian Zheng",
+        "Yizhi Liu",
+        "Yida Wang",
+        "Gennady Pekhimenko"
+      ]
+    },
+    {
+      "id": "2608.17874v1",
+      "title": "Jetson-ORB-SLAM3: Accuracy-Preserving GPU Implementation for Edge Computing Devices",
+      "pdf_url": "https://arxiv.org/pdf/2608.17874v1",
+      "summary": "Visual-inertial SLAM on low-power edge platforms is constrained by the cost of dense feature extraction and loop closure. Prior GPU ports of ORB-SLAM trade accuracy for speed by approximating the ORB detector, altering the feature set and therefore the estimated trajectory. We present an accuracy-preserving GPU implementation of ORB-SLAM3 for the NVIDIA Jetson Orin Nano, whose GPU ORB front end reproduces the reference CPU detector algorithmically to 94.7% exact keypoint agreement and 99.9% descriptor bit agreement. This work also makes CNN-based loop closure edge-viable through native TensorRT. The visual front end (feature extraction) is offloaded to the GPU while the mapping and optimization back end is kept on the CPU, matching each computation to the hardware it suits. The accuracy is verified by comparing four configurations: the GPU pipeline and the unmodified CPU reference, each run on both the Jetson Orin Nano and a desktop. On EuRoC dataset, all four agree to within 0.10cm in mean absolute trajectory error (SE(3)), so neither the GPU port nor the change of hardware shifts the estimated trajectory. The GPU-versus-CPU comparison is reproducible on TUM-VI and KITTI datasets, so the acceleration is accuracy-preserving rather than approximate. The proposed implementation is competitive with published ORB-SLAM3 on EuRoC, attains sub-centimeter accuracy on five of the six TUM-VI room sequences, and reaches sub-1% relative translation error on nine of eleven KITTI sequences. For loop closure, the generic ONNX-Runtime CUDA/TensorRT execution providers are unusable with our CosPlace ResNet-50 on the embedded platform, whereas a native libnvinfer FP16 engine reduces per-query inference to 2.2ms, a 180x speedup. Learned place recognition therefore runs concurrently with tracking on a 7W device. In monocular-inertial mode the system sustains 32FPS mean over the eleven EuRoC sequences.",
+      "published": "2026-08-18T15:07:37Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Rajat Roy",
+        "Aditya Arun Kumar Yadav",
+        "Hardik Jain"
+      ]
+    },
+    {
+      "id": "2605.02835v1",
+      "title": "Per-Platform GPIO Overhead in Hardware-Validated Edge ML Inference Timing",
+      "pdf_url": "https://arxiv.org/pdf/2605.02835v1",
+      "summary": "Edge machine learning (ML) deployments increasingly rely on per-inference timing measured by software clocks such as Python's perf_counter, but these measurements are not always validated against external hardware references on embedded Linux, and edge ML benchmarking methodologies typically do not isolate platform-dependent instrumentation overhead. This paper reports a preliminary characterization of GPIO call overhead in hardware-validated edge ML inference timing on two embedded platforms running a one-dimensional convolutional neural network (1-D CNN) arrhythmia classifier on electrocardiogram (ECG) data from the MIT-BIH Arrhythmia Database, with five classes per the Association for the Advancement of Medical Instrumentation (AAMI) EC57 standard. Across $n = 10$ trials on each platform at a controlled steady-state baseline, the per-platform constant on the Jetson Orin Nano (TensorRT FP16, Jetson.GPIO) is approximately $-20\\,\u03bc$s, and on the Raspberry Pi 4 (ONNX Runtime CPU, pigpio) approximately $-86\\,\u03bc$s, yielding a cross-platform asymmetry of approximately $66\\,\u03bc$s that is large relative to commonly used uniform validation tolerances. The Jetson constant is well-approximated by direct GPIO call duration (the direct profile accounts for ~88% of the platform constant), while the Pi direct profile over-predicts the platform constant by ~19%, motivating empirical per-platform calibration in the deployed measurement context. The Pi constant is not a single sharp value but exhibits a cross-day range of approximately $6\\,\u03bc$s across the three sessions sampled, while the Jetson constant reproduces to within approximately $0.14\\,\u03bc$s. These preliminary results suggest that cross-platform edge ML timing studies may benefit from platform-aware and potentially session-aware validation gates.",
+      "published": "2026-05-04T17:13:37Z",
+      "comment": "4 pages, 3 tables. Work in Progress. Submitted to IEEE SMC 2026 Work-in-Progress track",
+      "primary_category": "eess.SY",
+      "authors": [
+        "Akul Swami",
+        "Nikhil Chougule"
+      ]
+    },
+    {
+      "id": "2303.05016v1",
+      "title": "Performance Characterization of using Quantization for DNN Inference on Edge Devices: Extended Version",
+      "pdf_url": "https://arxiv.org/pdf/2303.05016v1",
+      "summary": "Quantization is a popular technique used in Deep Neural Networks (DNN) inference to reduce the size of models and improve the overall numerical performance by exploiting native hardware. This paper attempts to conduct an elaborate performance characterization of the benefits of using quantization techniques -- mainly FP16/INT8 variants with static and dynamic schemes -- using the MLPerf Edge Inference benchmarking methodology. The study is conducted on Intel x86 processors and Raspberry Pi device with ARM processor. The paper uses a number of DNN inference frameworks, including OpenVINO (for Intel CPUs only), TensorFlow Lite (TFLite), ONNX, and PyTorch with MobileNetV2, VGG-19, and DenseNet-121. The single-stream, multi-stream, and offline scenarios of the MLPerf Edge Inference benchmarks are used for measuring latency and throughput in our experiments. Our evaluation reveals that OpenVINO and TFLite are the most optimized frameworks for Intel CPUs and Raspberry Pi device, respectively. We observe no loss in accuracy except for the static quantization techniques. We also observed the benefits of using quantization for these optimized frameworks. For example, INT8-based quantized models deliver $3.3\\times$ and $4\\times$ better performance over FP32 using OpenVINO on Intel CPU and TFLite on Raspberry Pi device, respectively, for the MLPerf offline scenario. To the best of our knowledge, this paper is the first one that presents a unique characterization study characterizing the impact of quantization for a range of DNN inference frameworks -- including OpenVINO, TFLite, PyTorch, and ONNX -- on Intel x86 processors and Raspberry Pi device with ARM processor using the MLPerf Edge Inference benchmark methodology.",
+      "published": "2023-03-09T03:34:58Z",
+      "comment": "Extended version of accepted short paper by ICFEC 2023",
+      "primary_category": "cs.PF",
+      "authors": [
+        "Hyunho Ahn",
+        "Tian Chen",
+        "Nawras Alnaasan",
+        "Aamir Shafi",
+        "Mustafa Abduljabbar",
+        "Hari Subramoni",
+        "Dhabaleswar K.",
+        " Panda"
+      ]
+    },
+    {
+      "id": "2606.07659v1",
+      "title": "Real-Time Industrial Defect Detection on Edge Hardware Using Fine-Tuned YOLOv8: A Systematic Benchmark on the NEU Surface Defect Database and MVTec AD with Automotive & Battery Manufacturing Extensions",
+      "pdf_url": "https://arxiv.org/pdf/2606.07659v1",
+      "summary": "Automated surface defect detection is critical for ensuring rigorous quality control in high-speed manufacturing environments. While deep learning models offer remarkable accuracy, deploying them on resource-constrained edge hardware without introducing significant latency remains a persistent challenge. This paper presents Industrial-YOLO, an edge-optimized framework built upon a fine-tuned YOLOv8 architecture specifically engineered for real-time industrial defect detection. We conduct a systematic benchmark utilizing the NEU surface defect database for steel sheets and the MVTec AD dataset, supplemented with custom automotive manufacturing extensions representing real-world structural anomalies (scratches, pits, and inclusions). To bridge the gap between algorithmic complexity and edge hardware constraints, target-specific optimizations are introduced via TensorRT and OpenVINO acceleration engines. Experimental results demonstrate that Industrial-YOLO achieves a high-velocity inference speed exceeding 120 FPS on the NVIDIA Jetson Orin platform while maintaining an exceptional mean Average Precision (mAP) of 98.5%. The proposed framework showcases highly robust, zero-latency performance when deployed directly onto an active automotive assembly line, offering a scalable blueprint for next-generation automated optical inspection (AOI) systems.",
+      "published": "2026-06-03T12:39:16Z",
+      "comment": "11 pages, 4 figures, 7 tables. Includes edge optimization framework (TensorRT/OpenVINO) and industrial hardware benchmark analysis",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Emmanuel Ezeji Somtochukwu",
+        "Nitesh Rijal"
+      ]
+    },
+    {
+      "id": "2006.09791v1",
+      "title": "Optimizing Grouped Convolutions on Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2006.09791v1",
+      "summary": "When deploying a deep neural network on constrained hardware, it is possible to replace the network's standard convolutions with grouped convolutions. This allows for substantial memory savings with minimal loss of accuracy. However, current implementations of grouped convolutions in modern deep learning frameworks are far from performing optimally in terms of speed. In this paper we propose Grouped Spatial Pack Convolutions (GSPC), a new implementation of grouped convolutions that outperforms existing solutions. We implement GSPC in TVM, which provides state-of-the-art performance on edge devices. We analyze a set of networks utilizing different types of grouped convolutions and evaluate their performance in terms of inference time on several edge devices. We observe that our new implementation scales well with the number of groups and provides the best inference times in all settings, improving the existing implementations of grouped convolutions in TVM, PyTorch and TensorFlow Lite by 3.4x, 8x and 4x on average respectively. Code is available at https://github.com/gecLAB/tvm-GSPC/",
+      "published": "2020-06-17T11:48:37Z",
+      "comment": "Camera ready version to be published at ASAP 2020 - The 31st IEEE International Conference on Application-specific Systems, Architectures and Processors. 8 pages, 6 figures",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Perry Gibson",
+        "Jos\u00e9 Cano",
+        "Jack Turner",
+        "Elliot J. Crowley",
+        "Michael O'Boyle",
+        "Amos Storkey"
+      ]
+    },
+    {
+      "id": "2610.09821v1",
+      "title": "Efficient 3D Gaussian Head Avatars for Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2610.09821v1",
+      "summary": "Generative 3D Gaussian head avatars provide high-quality, efficient rendering, but synthesising the Gaussian representation remains computationally expensive, limiting deployment on resource-constrained and edge devices. We introduce an efficient generator architecture for unconditional 3D Gaussian head synthesis, based on a parameter-efficient synthesis block and depth-wise separable convolutions while retaining style-based conditioning. Our architecture reduces generator complexity without requiring model compression or quantisation. Compared with the baseline model, our approach reduces FLOPs by 94%, parameter count by 70%, and model size by 81%, while maintaining competitive generation quality. We further demonstrate practical CPU inference and browser-based execution on mobile devices using ONNX Runtime, enabling 3D Gaussian avatar synthesis without dedicated GPU hardware or application-specific software. In addition to conventional image-quality metrics, we evaluate multi-view consistency, training cost, and deployment performance. Code, trained models, and evaluation tools will be released publicly.",
+      "published": "2026-10-07T10:44:25Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Umar Farooq",
+        "Jean-Yves Guillemaut",
+        "Adrian Hilton",
+        "Marco Volino"
+      ]
+    },
+    {
+      "id": "2601.10582v4",
+      "title": "Mitigating GIL Bottlenecks in Edge AI Systems",
+      "pdf_url": "https://arxiv.org/pdf/2601.10582v4",
+      "summary": "Deploying Python-based AI agents on resource-constrained edge devices presents a critical runtime optimization challenge: high thread counts are needed to mask I/O latency, yet Python's Global Interpreter Lock (GIL) serializes execution. We demonstrate that naive thread pool scaling causes a \"saturation cliff\": a performance degradation of >= 20% at overprovisioned thread counts (N >= 512) on edge representative configurations. We present a lightweight profiling tool and adaptive runtime system that uses a Blocking Ratio metric (beta) to distinguish genuine I/O wait from GIL contention. Our library-based solution achieves 96.5% of optimal performance without manual tuning, outperforming multiprocessing (which is limited by ~8x memory overhead on devices with 512 MB-2 GB RAM) and asyncio (which blocks during CPU bound phases). Evaluation across seven edge AI workload profiles, including real ML inference with ONNX Runtime MobileNetV2, demonstrates 93.9% average efficiency. Comparative experiments with Python 3.13t (free-threading) show that while GIL elimination enables ~4x throughput on multi-core edge devices, the saturation cliff persists on single-core devices due to context switching overhead, validating our beta metric for both GIL and no-GIL environments. This work provides a practical optimization strategy for memory-constrained edge AI systems where traditional solutions fail.",
+      "published": "2026-01-15T16:54:34Z",
+      "comment": "Accepted to DOORS 2026 (6th European Edge Computing Workshop), published in their ACM ICPS, and accepted for non-archival poster presentation at EdgeAI Symposium 2026",
+      "primary_category": "cs.DC",
+      "journal_ref": "Proceedings of the 6th Edge Computing Workshop (DOORS '26), ACM International Conference Proceedings Series, Article 7, pp. 1-13 (2026)",
+      "doi": "10.1145/3858004.3858011",
+      "authors": [
+        "Mridankan Mandal",
+        "Smit Sanjay Shende"
+      ]
+    },
+    {
+      "id": "2610.17321v1",
+      "title": "GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference",
+      "pdf_url": "https://arxiv.org/pdf/2610.17321v1",
+      "summary": "As demand for LLM inference grows and consumer GPUs grow more capable, edge deployment is becoming increasingly attractive. WebGPU is compelling in this setting because it offers cross-platform portability and browser accessibility. However, these same strengths also make high performance difficult to achieve, as an implementation that performs well in one context may not perform well in another. To address this, we present GPU Goldmines, a framework for specifying, executing, and tuning WebGPU kernels. We instantiate GPU Goldmines with kernels for key LLM building blocks: matrix multiplication, matrix-vector multiplication, and flash attention. We characterize performance across diverse devices, shapes, and browsers, and use the resulting database to accelerate subsequent autotuning and configuration selection. On shapes drawn from Llama and Qwen models, our matrix multiplication kernels outperform ONNX Runtime and llama.cpp WebGPU kernels by 7.0x and 1.41x geometric mean, respectively, and deliver end-to-end improvements of 1.48x in the prefill stage of llama.cpp for chat workloads.",
+      "published": "2026-10-12T19:22:19Z",
+      "comment": "11 pages, 5 figures, 5 tables",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Rithik Sharma",
+        "Reese Levine",
+        "Zheyuan Chen",
+        "Ananthajit Srikanth",
+        "Yanwen Xu",
+        "Tyler Sorensen"
+      ]
+    },
+    {
+      "id": "2607.17415v1",
+      "title": "Transition-Aware Backend Dispatch for Edge LLM Inference",
+      "pdf_url": "https://arxiv.org/pdf/2607.17415v1",
+      "summary": "Efficient large language model (LLM) inference on edge platforms is limited not only by model size, but also by shape-dependent performance differences across execution backends. Static backend assignment cannot exploit this variation, while independent per-operator selection can introduce costly device and framework switches. This paper presents a transition-aware backend dispatch approach for edge transformer inference. The approach combines current operator features with the previously selected backend to preserve beneficial shape-specific choices while avoiding unnecessary transitions. Ordered traces are collected from full-model inference runs of seven transformer models, and four common operator classes are benchmarked across PyTorch eager CPU, PyTorch eager CUDA, and ONNX Runtime CPU on an NVIDIA Jetson platform. The dispatch policies are evaluated through measurement-backed trace replay using observed operator costs and transition costs measured from actual backend switches. Supported operators are selected dynamically, while operators outside the dispatch scope retain a static assignment. Across 9,584 ordered operator instances and 278 exact shape groups, transition-aware dispatch reduces replayed latency, energy, and energy-delay product relative to the best static policy by 17.4%, 14.4%, and 28.5% on average, respectively. It also reduces switching relative to operator-local selection. Leave-one-model-out evaluation improves all three objectives for six of seven held-out models and improves energy for all seven. These results demonstrate that incorporating operator shape and backend-transition context can improve selective backend dispatch for edge transformer workloads.",
+      "published": "2026-07-19T21:22:22Z",
+      "primary_category": "cs.AR",
+      "authors": [
+        "Alaaddin Goktug Ayar",
+        "Martin Margala"
+      ]
+    },
+    {
+      "id": "2108.13153v1",
+      "title": "LIGAR: Lightweight General-purpose Action Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2108.13153v1",
+      "summary": "Growing amount of different practical tasks in a video understanding problem has addressed the great challenge aiming to design an universal solution, which should be available for broad masses and suitable for the demanding edge-oriented inference. In this paper we are focused on designing a network architecture and a training pipeline to tackle the mentioned challenges. Our architecture takes the best from the previous ones and brings the ability to be successful not only in appearance-based action recognition tasks but in motion-based problems too. Furthermore, the induced label noise problem is formulated and Adaptive Clip Selection (ACS) framework is proposed to deal with it. Together it makes the LIGAR framework the general-purpose action recognition solution. We also have reported the extensive analysis on the general and gesture datasets to show the excellent trade-off between the performance and the accuracy in comparison to the state-of-the-art solutions. Training code is available at: https://github.com/openvinotoolkit/training_extensions. For the efficient edge-oriented inference all trained models can be exported into the OpenVINO format.",
+      "published": "2021-08-30T12:23:43Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Evgeny Izutov"
+      ]
+    },
+    {
+      "id": "2607.23136v1",
+      "title": "Optimized Embedded Implementation of Hyperspectral-Multispectral Image Fusion on Raspberry Pi",
+      "pdf_url": "https://arxiv.org/pdf/2607.23136v1",
+      "summary": "Remote sensing optical images have become central to a wide range of applications. In particular, hyperspectral images, with their high spectral resolution, enable the extraction of rich information about the objects and materials present in the observed scene. Nevertheless, processing such data comes at the expense of a high computational load due to its large data volume, making real-time processing very difficult to achieve. Recently, we proposed an approach to investigate the feasibility of processing such data on a Raspberry Pi by implementing a hyperspectral super-resolution technique, namely HSB-SV. However, the implementation resulted in high computational time. To overcome this limitation, we apply computational optimization techniques based on migrating the most intensive operations to PyTorch and edge inference frameworks such as ONNX Runtime and ExecuTorch with the XNNPACK backend. The proposed optimized implementation is deployed on a Raspberry Pi 5 platform. Experimental results demonstrate a significant reduction in computational time, achieving a 1.48x overall speedup on the Raspberry Pi 5, the total execution time decreases significantly, from 527.1 ms to 356.7 ms corresponding to a 32.3% dminution, while fully preserving the fusion quality, making the approach more suitable for embedded and edge computing scenarios, particularly for UAV-based hyperspectral remote sensing applications.",
+      "published": "2026-07-25T10:36:14Z",
+      "comment": "paper is accepted for presentation at EDiS'2026: IEEE 5th International Conference on Embedded and Distributed Systems, Oran, Algeria, November 2-5, 2026",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Salah Eddine Brezini",
+        "Okba Bekhelifi",
+        "Oussama Mezouar",
+        "Chams Eddine Choucha",
+        "Sarra Boukhacheba",
+        "Fethi Abdelatif Dali"
+      ]
+    },
+    {
+      "id": "2601.03290v1",
+      "title": "Lightweight Transformer Architectures for Edge Devices in Real-Time Applications",
+      "pdf_url": "https://arxiv.org/pdf/2601.03290v1",
+      "summary": "The deployment of transformer-based models on resource-constrained edge devices represents a critical challenge in enabling real-time artificial intelligence applications. This comprehensive survey examines lightweight transformer architectures specifically designed for edge deployment, analyzing recent advances in model compression, quantization, pruning, and knowledge distillation techniques. We systematically review prominent lightweight variants including MobileBERT, TinyBERT, DistilBERT, EfficientFormer, EdgeFormer, and MobileViT, providing detailed performance benchmarks on standard datasets such as GLUE, SQuAD, ImageNet-1K, and COCO. Our analysis encompasses current industry adoption patterns across major hardware platforms (NVIDIA Jetson, Qualcomm Snapdragon, Apple Neural Engine, ARM architectures), deployment frameworks (TensorFlow Lite, ONNX Runtime, PyTorch Mobile, CoreML), and optimization strategies. Experimental results demonstrate that modern lightweight transformers can achieve 75-96% of full-model accuracy while reducing model size by 4-10x and inference latency by 3-9x, enabling deployment on devices with as little as 2-5W power consumption. We identify sparse attention mechanisms, mixed-precision quantization (INT8/FP16), and hardware-aware neural architecture search as the most effective optimization strategies. Novel findings include memory-bandwidth bottleneck analysis revealing 15-40M parameter models achieve optimal hardware utilization (60-75% efficiency), quantization sweet spots for different model types, and comprehensive energy efficiency profiling across edge platforms. We establish real-time performance boundaries and provide a practical 6-step deployment pipeline achieving 8-12x size reduction with less than 2% accuracy degradation.",
+      "published": "2026-01-05T01:04:25Z",
+      "comment": "8 pages, 7 figures, 4 tables. Comprehensive study of lightweight transformer architectures for edge computing with novel findings on memory-bandwidth tradeoffs, quantization strategies, and hardware-specific optimizations. Includes detailed benchmarks across NLP and vision tasks with practical deployment recommendations",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Hema Hariharan Samson"
+      ]
+    },
+    {
+      "id": "2604.09631v2",
+      "title": "Hardware Utilization and Inference Performance of Edge Object Detection Under Fault Injection",
+      "pdf_url": "https://arxiv.org/pdf/2604.09631v2",
+      "summary": "As deep learning models are deployed on resource constrained edge platforms in autonomous driving systems, reli able knowledge of hardware behavior under resource degradation becomes an essential requirement. Therefore, we introduce a systematic characterization of CPU load, GPU utilization, RAM consumption, power draw, throughput, and thermal behaviour of TensorRT-optimized YOLOv10s, YOLOv11s and YOLO2026n pipelines running on NVIDIA Jetson Nano under a large-scale fault injection campaign targeting both lane-following and ob ject detection tasks. Faults are synthesized using a decoupled framework that leverages large language models (LLMs) and latent diffusion models (LDMs), based on original data from our JetBot platform data collection. Results show that across both tasks and both models the inference engines keep GPU occupancy stable, temperature rise under control, and power consumption within safe limits, while memory usage settles into a consistent release pattern after the initial warm-up phase. Object detection tends to show somewhat more variability in memory and thermal behavior, yet both tasks point to the same conclusion: the TensorRT pipelines hold up well even when the input data is heavily degraded. These findings offer a hardware-level view of model reliability that sits alongside, rather than against, the broader body of work focused on inference performance at the edge.",
+      "published": "2026-03-19T17:55:59Z",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Faezeh Pasandideh",
+        "Mehdi Azarafza",
+        "Achim Rettberg"
+      ]
+    },
+    {
+      "id": "2604.14493v2",
+      "title": "Pushing the Limits of On-Device Streaming ASR: A Compact, High-Accuracy English Model for Low-Latency Inference",
+      "pdf_url": "https://arxiv.org/pdf/2604.14493v2",
+      "summary": "Deploying high-quality automatic speech recognition (ASR) on edge devices requires models that jointly optimize accuracy, latency, and memory footprint while operating entirely on CPU without GPU acceleration. We conduct a systematic empirical study of state-of-the-art ASR architectures, encompassing encoder-decoder, transducer, and LLM-based paradigms, evaluated across batch, chunked, and streaming inference modes. Through a comprehensive benchmark of over 50 configurations spanning OpenAI Whisper, NVIDIA Nemotron, Parakeet TDT, Canary, Conformer Transducer, and Qwen3-ASR, we identify NVIDIA's Nemotron Speech Streaming as the strongest candidate for real-time English streaming on resource-constrained hardware. We then re-implement the complete streaming inference pipeline in ONNX Runtime and conduct a controlled evaluation of multiple post-training quantization strategies, including importance-weighted k-quant, mixed-precision schemes, and round-to-nearest quantization, combined with graph-level operator fusion. These optimizations reduce the model from 2.47 GB to as little as 0.67 GB while maintaining word error rate (WER) within 1% absolute of the full-precision PyTorch baseline. Our recommended configuration, the int4 k-quant variant, achieves 8.20% average streaming WER across eight standard benchmarks, running comfortably faster than real-time on CPU with 0.56 s algorithmic latency, establishing a new quality-efficiency Pareto point for on-device streaming ASR.",
+      "published": "2026-04-16T00:04:32Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Nenad Banfic",
+        "David Fan",
+        "Kunal Vaishnavi",
+        "Sam Kemp",
+        "Sunghoon Choi",
+        "Rui Ren",
+        "Sayan Shaw",
+        "Meng Tang"
+      ]
+    },
+    {
+      "id": "2302.00282v1",
+      "title": "Xenos: Dataflow-Centric Optimization to Accelerate Model Inference on Edge Devices",
+      "pdf_url": "https://arxiv.org/pdf/2302.00282v1",
+      "summary": "Edge computing has been emerging as a popular scenario for model inference. However, the inference performance on edge devices (e.g., Multi-Core DSP, FGPA, etc.) suffers from inefficiency due to the lack of highly optimized inference frameworks. Previous model inference frameworks are mainly developed in an operator-centric way, which provides insufficient acceleration to edge-based inference. Besides, the operator-centric framework incurs significant costs for continuous development and maintenance.   In this paper, we propose Xenos, which can automatically conduct dataflow-centric optimization of the computation graph and accelerate inference in two dimensions. Vertically, Xenos develops operator linking technique to improve data locality by restructuring the inter-operator dataflow. Horizontally, Xenos develops DSP-aware operator split technique to enable higher parallelism across multiple DSP units. Our evaluation proves the effectiveness of vertical and horizontal dataflow optimization, which reduce the inference time by 21.2\\%--84.9\\% and 17.9\\%--96.2\\% , respectively. Besides, Xenos also outperforms the widely-used TVM by 3.22$\\times$--17.92$\\times$. Moreover, we extend Xenos to a distributed solution, which we call d-Xenos. d-Xenos employs multiple edge devices to jointly conduct the inference task and achieves a speedup of 3.68x--3.78x compared with the single device.",
+      "published": "2023-02-01T07:25:08Z",
+      "comment": "The preliminary version is accepted by the 28th International Conference on Database Systems for Advanced Applications (DASFAA-2023)",
+      "primary_category": "cs.DC",
+      "authors": [
+        "Zhang Runhua",
+        "Jiang Hongxu",
+        "Tian Fangzheng",
+        "Geng Jinkun",
+        "Li Xiaobin",
+        "Ma Yuhang",
+        "Zhu Chenhui",
+        "Dong Dong",
+        "Li Xin",
+        "Wang Haojie"
+      ]
+    },
+    {
+      "id": "2507.13742v2",
+      "title": "Search-Optimized Quantization in Biomedical Ontology Alignment",
+      "pdf_url": "https://arxiv.org/pdf/2507.13742v2",
+      "summary": "In the fast-moving world of AI, as organizations and researchers develop more advanced models, they face challenges due to their sheer size and computational demands. Deploying such models on edge devices or in resource-constrained environments adds further challenges related to energy consumption, memory usage and latency. To address these challenges, emerging trends are shaping the future of efficient model optimization techniques. From this premise, by employing supervised state-of-the-art transformer-based models, this research introduces a systematic method for ontology alignment, grounded in cosine-based semantic similarity between a biomedical layman vocabulary and the Unified Medical Language System (UMLS) Metathesaurus. It leverages Microsoft Olive to search for target optimizations among different Execution Providers (EPs) using the ONNX Runtime backend, followed by an assembled process of dynamic quantization employing Intel Neural Compressor and IPEX (Intel Extension for PyTorch). Through our optimization process, we conduct extensive assessments on the two tasks from the DEFT 2020 Evaluation Campaign, achieving a new state-of-the-art in both. We retain performance metrics intact, while attaining an average inference speed-up of 20x and reducing memory usage by approximately 70%.",
+      "published": "2025-07-18T08:42:20Z",
+      "comment": "Accepted for publication in Frontiers in Artificial Intelligence - Medicine and Public Health (Original Research)",
+      "primary_category": "cs.LG",
+      "journal_ref": "Front. Artif. Intell. 8:1662984 (2025)",
+      "doi": "10.3389/frai.2025.1662984",
+      "authors": [
+        "Oussama Bouaggad",
+        "Natalia Grabar"
+      ]
+    },
+    {
+      "id": "2605.22437v1",
+      "title": "Characterizing the Fault Response of the Intel Neural Compute Stick 2 Under Single-Pulse Electromagnetic Fault Injection",
+      "pdf_url": "https://arxiv.org/pdf/2605.22437v1",
+      "summary": "Vision processing units and other commercial neural-network inference accelerators are increasingly deployed in safety-relevant edge applications, but their fault response under transient hardware disturbances remains poorly characterized in the open literature. For the Intel Movidius Myriad X, packaged as the Intel Neural Compute Stick 2 (NCS2), only a single feasibility study has been published. We report a systematic single-pulse electromagnetic fault injection (EMFI) campaign on the NCS2 running three ImageNet-trained convolutional neural networks (ResNet-18, ResNet-50, VGG-11) on the OpenVINO runtime. Across 1,536 spot-test trials at characterized hotspots and approximately 16,000 parameter-search trials, single pulses produce four reproducible outcome classes: no measured accuracy change, minor silent data corruption, major persistent degradation that survives across subsequent inferences until model reload, and device hangs requiring USB power-cycling; these outcomes are respectively interpreted as no-effect, SDC with possible SET-like or small persistent-state mechanisms, SEU-like persistent corruption, and SEFI-like loss of functionality. Two findings are central. First, the major-degradation class can be induced at 18-31% of trials at characterized hotspots, with post-collapse top-1 accuracy below five percent and persistence across all subsequent inferences until explicit model reload - a regime that no inference-API-level mechanism detects. Second, this regime is also inducible by pulses delivered to an idle device with the model already loaded, demonstrating that load-time integrity checks alone are insufficient. We discuss mitigation strategies graded by class, focusing on mechanisms implementable at the application level without modification to the device firmware or the OpenVINO runtime.",
+      "published": "2026-05-21T13:06:26Z",
+      "primary_category": "cs.CR",
+      "authors": [
+        "\u0160tefan Ku\u010der\u00e1k",
+        "Jakub Breier",
+        "Xiaolu Hou"
+      ]
+    },
+    {
+      "id": "2610.14046v1",
+      "title": "An Edge-First Multimodal Asset Management Studio and Retrieval Engine for Heterogeneous AI-Generated Media",
+      "pdf_url": "https://arxiv.org/pdf/2610.14046v1",
+      "summary": "AI-generated image collections combine visual content with heterogeneous provenance such as prompts, model parameters, and workflow graphs. Managing these collections locally requires coordinated metadata extraction, responsive browsing, and retrieval without mandatory remote inference. We present Berry AI Studio, an edge-first asset management system built with Vue, Tauri, Rust, SQLite, and ONNX Runtime. Berry integrates format-specific metadata parsing with raw-payload retention, generation-aware cancellation of queued thumbnail work, a persistent multi-tier thumbnail manifest, cursor pagination, and local image-text retrieval. We evaluate these mechanisms in five independent repetitions on a pinned source revision. With 50,000 catalog records, the median warm first-page database call was 285.3 ms; at offset 40,000, keyset pagination reduced median raw-query latency from 57.9 to 0.46 ms. A controlled browser harness recorded a 0.3 ms median-of-run P95 update time during virtualized scrolling, while cancellation prevented all 1,200 stale speculative decodes in the tested trace. A versioned 10-case corpus produced 53/53 exact metadata-field matches, and controlled retrieval and grouping tests exercised the authentic storage and clustering paths. The implementation, benchmark scripts, raw logs, and checksummed result packages are publicly available.",
+      "published": "2026-10-04T10:24:59Z",
+      "comment": "8 pages, 1 figure, 4 tables. Source code and reproducibility artifacts are available at https://github.com/BerryUIKI/Berry-AI-Studio",
+      "primary_category": "cs.MM",
+      "authors": [
+        "Chaoyu Lin"
+      ]
+    },
+    {
+      "id": "2207.01405v4",
+      "title": "I-ViT: Integer-only Quantization for Efficient Vision Transformer Inference",
+      "pdf_url": "https://arxiv.org/pdf/2207.01405v4",
+      "summary": "Vision Transformers (ViTs) have achieved state-of-the-art performance on various computer vision applications. However, these models have considerable storage and computational overheads, making their deployment and efficient inference on edge devices challenging. Quantization is a promising approach to reducing model complexity, and the dyadic arithmetic pipeline can allow the quantized models to perform efficient integer-only inference. Unfortunately, dyadic arithmetic is based on the homogeneity condition in convolutional neural networks, which is not applicable to the non-linear components in ViTs, making integer-only inference of ViTs an open issue. In this paper, we propose I-ViT, an integer-only quantization scheme for ViTs, to enable ViTs to perform the entire computational graph of inference with integer arithmetic and bit-shifting, and without any floating-point arithmetic. In I-ViT, linear operations (e.g., MatMul and Dense) follow the integer-only pipeline with dyadic arithmetic, and non-linear operations (e.g., Softmax, GELU, and LayerNorm) are approximated by the proposed light-weight integer-only arithmetic methods. More specifically, I-ViT applies the proposed Shiftmax and ShiftGELU, which are designed to use integer bit-shifting to approximate the corresponding floating-point operations. We evaluate I-ViT on various benchmark models and the results show that integer-only INT8 quantization achieves comparable (or even slightly higher) accuracy to the full-precision (FP) baseline. Furthermore, we utilize TVM for practical hardware deployment on the GPU's integer arithmetic units, achieving 3.72$\\sim$4.11$\\times$ inference speedup compared to the FP model. Code of both Pytorch and TVM is released at https://github.com/zkkli/I-ViT.",
+      "published": "2022-07-04T13:37:38Z",
+      "comment": "ICCV 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhikai Li",
+        "Qingyi Gu"
+      ]
+    }
+  ]
+}

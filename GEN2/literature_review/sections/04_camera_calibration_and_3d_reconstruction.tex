@@ -1,0 +1,93 @@
+\section{Camera Calibration, Court Registration, and 3D Reconstruction}
+\label{sec:geometry}
+
+\begin{shiftbox}[Paradigm Shift --- Eliminating the $1$\,m$^3$ Cube and $O(Z^2)$ Apparent-Radius Depth Failure]
+GEN\,1 required manually clicking six corners of a physical $1 \times 1 \times 1$\,m calibration cube (\code{solvePnP}) and computed metric depth from apparent bounding-box radius $Z_c = R_{\text{ball}} f_{\text{avg}} / r_{\text{px}}$. That model exhibits \textbf{quadratic depth error growth} ($4.11$\,m error at 18\,m for a 2\,px jitter), making automated line calls or landing heatmaps (\textbf{O5}) mathematically impossible. GEN\,2 replaces both stages with \textbf{automated court-line registration}, \textbf{multi-view triangulation with bundle adjustment}, \textbf{aerodynamic flight priors}, and \textbf{feed-forward 3D foundation models}.
+\end{shiftbox}
+
+\subsection{Automated Sports Court Registration and Camera Calibration}
+
+Manually placing calibration cubes inside busy gymnasiums is operationally fragile. Because an FIVB indoor volleyball court possesses exact standardized metric dimensions ($18.0 \times 9.0$\,m floor lines, $3.0$\,m attack lines, $2.43$\,m/$2.24$\,m net height, antennas), the court itself serves as an ideal calibration rig:
+\begin{itemize}
+    \item \textbf{Line-and-Keypoint Deep Calibration:} Early learning-based registration refined homographies by optimizing through learned field-line error surfaces~\cite{jiang2019optimizing} and demonstrated real-time sports-field camera pose estimation from moving viewpoints~\cite{citraro2020camera}. TVCalib~\cite{theiner2022tvcalib} eliminated brittle keypoint-only failures by fitting 3D camera parameters directly to segmentations of pitch markings using differentiable projection. \textbf{PnLCalib}~\cite{rez2024pnlcalib} advances this further by jointly optimizing detected \emph{points and lines} (PnL) in closed form with iterative refinement, setting the modern standard for single-frame broadcast and fixed-camera calibration.
+    \item \textbf{Court-Sport Specific Frameworks:} Unlike vast soccer pitches where few lines appear per frame, indoor courts expose dense geometric intersections. KaliCalib~\cite{maglo2022kalicalib} demonstrates automated basketball court registration from sparse keypoint heatmaps, while CourtNet~\cite{hu2026courtnet} couples court registration directly to downstream tactical trajectory reconstruction. Central-view geometric priors~\cite{magera2025can}, universal sports-calibration evaluation protocols~\cite{magera2024universal}, and partial-field monocular 3D pose lifts~\cite{baumgartner2023monocular} further standardize metric evaluation.
+    \item \textbf{Open-Source Multi-Camera ChArUco Calibration:} When full intrinsic + extrinsic distortion modeling is desired during initial venue installation (Topology~A), Anipose~\cite{anipose2021docs} wraps OpenCV's ChArUco detector, automated outlier rejection, and sparse bundle adjustment into a reproducible Python workflow resilient to partial board occlusion.
+\end{itemize}
+
+\subsection{Multi-View Triangulation vs.\ GEN\,1 Apparent-Radius Depth Error}
+
+Given $N \ge 2$ calibrated cameras with projection matrices $P_i = K_i [R_i \mid \mathbf{t}_i] \in \mathbb{R}^{3\times 4}$ and synchronized 2D ball observations $\mathbf{u}_i = (u_i, v_i, 1)^\top$, Direct Linear Transformation (DLT) solves the homogeneous system $\mathbf{u}_i \times (P_i \tilde{\mathbf{X}}_w) = \mathbf{0}$ for the 3D ball point $\mathbf{X}_w \in \mathbb{R}^3$, followed by nonlinear Gauss--Newton / Levenberg--Marquardt minimization of reprojection error:
+\begin{equation}
+    \min_{\mathbf{X}_w} \sum_{i=1}^{N} \rho\!\left( \left\| \pi(P_i, \mathbf{X}_w) - \mathbf{u}_i \right\|_2^2 \right),
+    \label{eq:bundle_triang}
+\end{equation}
+where $\rho(\cdot)$ is a robust Huber or Cauchy loss rejecting false-positive detections. For baseline $B$ between two cameras with focal length $f$ and pixel centroid noise $\sigma_u$ (typically $\sim$0.5--1.0\,px from TrackNet/WASB sub-pixel heatmaps, far tighter than a YOLO bounding-box diameter jitter of $\sim$2\,px), stereo depth uncertainty scales as:
+\begin{equation}
+    \sigma_{Z,\text{stereo}} \approx \frac{Z^2}{f \cdot B}\,\sigma_u
+    \qquad \text{vs.} \qquad
+    \sigma_{Z,\text{GEN\,1}} = \frac{Z^2}{f \cdot R_{\text{ball}}}\,\sigma_r.
+    \label{eq:depth_compare}
+\end{equation}
+Because a practical multi-camera court baseline is $B \in [6, 12]$\,m compared to the volleyball radius $R_{\text{ball}} = 0.105$\,m, triangulation yields a \textbf{$\sim$50--110$\times$ geometric lever-arm advantage} over GEN\,1's apparent-radius formula! Figure~\ref{fig:depth_error_plot} plots Equation~\eqref{eq:depth_compare} directly across the 18\,m court length.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.82\textwidth,
+    height=6.0cm,
+    xlabel={True Camera-to-Ball Distance $Z$ (m)},
+    ylabel={First-Order Depth Error $\Delta Z$ (m) [log scale]},
+    ymode=log,
+    xmin=2, xmax=18,
+    ymin=0.005, ymax=8,
+    grid=both,
+    major grid style={line width=0.3pt, draw=sunborder},
+    minor grid style={line width=0.15pt, draw=sunborder!50},
+    legend pos=north west,
+    legend style={font=\scriptsize, draw=sunborder, fill=white, fill opacity=0.92},
+    tick label style={font=\footnotesize},
+    label style={font=\small\color{sunnavy}},
+    every axis plot/.append style={thick}
+]
+    % GEN 1: R=0.105m, f=1500px, dr=2px -> Z^2 * 2 / (0.105 * 1500)
+    \addplot[sunred, mark=triangle*, mark size=2pt, domain=2:18, samples=17] {x*x * 2.0 / (0.105 * 1500)};
+    \addlegendentry{GEN\,1 Monocular Apparent Radius ($R=0.105$\,m, $\Delta r=2$\,px)}
+
+    % Stereo B=4m, f=1500px, du=1.0px -> Z^2 * 1.0 / (4 * 1500)
+    \addplot[sunamber, mark=square*, mark size=1.8pt, domain=2:18, samples=17] {x*x * 1.0 / (4.0 * 1500)};
+    \addlegendentry{2-Cam Stereo ($B=4$\,m, $\sigma_u=1.0$\,px)}
+
+    % Multi-view B=9m (court width), f=1500px, du=0.7px
+    \addplot[sungreen, mark=*, mark size=1.8pt, domain=2:18, samples=17] {x*x * 0.7 / (9.0 * 1500)};
+    \addlegendentry{Multi-View Cross-Court ($B=9$\,m, $\sigma_u=0.7$\,px)}
+
+    % Reference line at 10.5cm (1 ball radius - minimum for line-call integrity)
+    \draw[dashed, sunnavy, line width=0.6pt] (axis cs:2,0.105) -- (axis cs:18,0.105);
+    \node[font=\tiny\color{sunnavy}, anchor=south west] at (axis cs:2.2,0.112) {Ball radius = 0.105\,m (line-call threshold)};
+\end{axis}
+\end{tikzpicture}
+\caption{Analytical depth-error comparison across an 18\,m indoor volleyball court ($f_{\text{avg}} = 1500$\,px). GEN\,1 exceeds 4.1\,m error at the far endline, whereas cross-court multi-view triangulation maintains sub-ball-radius ($\le$2\,cm) depth precision across the entire court.}
+\label{fig:depth_error_plot}
+\end{figure}
+
+For asynchronous multi-camera deployments lacking hardware triggers, Xiao et al.~\cite{xiao2024camera} show that continuous-time \textbf{factor graphs} coupling asynchronous 2D ball detections with physical trajectory priors and human pose cues recover high-accuracy 3D trajectories even when cameras capture out of phase.
+
+\subsection{Physics-Informed 3D Trajectory Recovery (Essential for Topology B)}
+
+When operating with only a \emph{single} calibrated camera (Topology~B), apparent ball size must be replaced by \textbf{ballistic and aerodynamic flight priors}. Between athlete touches, a volleyball obeys the coupled ODE:
+\begin{equation}
+    \ddot{\mathbf{X}}_w = \mathbf{g}
+    - \frac{\rho_{\text{air}} C_D A}{2m}\,\|\dot{\mathbf{X}}_w\|\,\dot{\mathbf{X}}_w
+    + \frac{\rho_{\text{air}} C_L A}{2m}\,\|\dot{\mathbf{X}}_w\|^2\,\frac{\boldsymbol{\omega} \times \dot{\mathbf{X}}_w}{\|\boldsymbol{\omega} \times \dot{\mathbf{X}}_w\|},
+    \label{eq:aero_ode}
+\end{equation}
+where $\mathbf{g}=[0,0,-9.81]^\top$\,m/s$^2$, $m \approx 0.27$\,kg, $A = \pi R_{\text{ball}}^2$, $C_D$ captures quadratic air drag, and the final term models Magnus lift induced by topspin/float spin vector $\boldsymbol{\omega}$. Because gravity fixes the absolute metric scale of a projected parabola inside a calibrated court frame, Huang et al.~\cite{huang2026monocular} demonstrate that fusing aerodynamic air drag with court geometry enables accurate monocular speed and 3D trajectory estimation in badminton. Complementarily, Ponglertnapako et al.~\cite{ponglertnapako2025where} lift 2D monocular ball tracks into metric 3D trajectories using learned temporal sequence priors, and \textbf{Volley3D}~\cite{boussouf2026volley3d} directly tackles unified 3D full-sequence reconstruction from monocular volleyball broadcasts—explicitly handling multi-contact rallies and high-altitude jumps that break planar-ground assumptions—while SoccerNet-v3D~\cite{rez2025soccernet} establishes large-scale replay datasets linking multi-view 2D detections to 3D sports scene understanding.
+
+\subsection{Feed-Forward 3D Vision Foundation Models (DUSt3R, MASt3R, VGGT)}
+
+Historically, multi-view calibration required brittle SIFT matching and COLMAP incremental SfM. A 2023--2026 wave of \textbf{feed-forward geometric foundation models}---reviewed systematically by Zhang et al.~\cite{zhang2025review} and benchmarked on photogrammetric scenes~\cite{wu2025evaluation}---predicts dense pointmaps, depth, and camera poses directly in a single forward pass:
+\begin{itemize}
+    \item \textbf{DUSt3R \& MASt3R Family:} DUSt3R~\cite{wang2023dust3r} frames pairwise 3D reconstruction as unconstrained pointmap regression without known intrinsics, while Easi3R~\cite{chen2025easi3r} disentangles dynamic foreground motion (players/ball) from static court geometry without retraining. MASt3R~\cite{leroy2024grounding} grounds dense image matching in metric 3D, powering unconstrained SfM (\code{MASt3R-SfM}~\cite{duisterhof2024mast3r}), real-time dense SLAM (\code{MASt3R-SLAM}~\cite{murai2024mast3r}), and accelerated variants (\code{Speedy MASt3R}~\cite{li2025speedy}). For moving hand-held or broadcast cameras, MegaSaM~\cite{li2024megasam} recovers robust structure and motion from casual dynamic videos.
+    \item \textbf{VGGT Ecosystem:} Meta's Visual Geometry Grounded Transformer (\textbf{VGGT})~\cite{wang2025vggt} jointly infers cameras, pointmaps, depth, and 3D tracks across dozens of views simultaneously. Rapid follow-on research addresses scalability, uncertainty, and speed: \code{AVGGT}~\cite{sun2025avggt}, \code{GPA-VGGT}~\cite{sung2026gpa}, diversity-aware view partitioning~\cite{park2026diversity}, \code{VGGT-Long}~\cite{deng2025vggt}, \code{VGGT-SLAM++}~\cite{mandal2026vggt}, \code{VGGT-$\Omega$}~\cite{wang2026vggt}, \code{VGGT-World}~\cite{sun2026vggt}, multimodal place recognition (\code{VGGT-MPR}~\cite{xu2026vggt}), pose-uncertainty calibration~\cite{srinivasan2026does}, and event-camera distillation (\code{SFE-VGGT}~\cite{nguyen2026sfe}). For GEN\,2, these models act as \textbf{zero-setup offline initialization tools}: walking once around a gymnasium with a smartphone can auto-reconstruct the static court shell and seed multi-camera extrinsics in seconds.
+\end{itemize}

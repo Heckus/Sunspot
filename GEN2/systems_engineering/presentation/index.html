@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUNSPOT — GEN 2 Topology A+ | QUT Funding &amp; Partnership Pitch</title>
+  <style>
+    :root {
+      --navy-950: #0b192c;
+      --navy-900: #10243e;
+      --navy-800: #1b365d;
+      --blue-600: #2c5f8a;
+      --blue-100: #e8f0f7;
+      --amber-600: #b85d12;
+      --amber-500: #d97724;
+      --amber-400: #f09c4d;
+      --amber-100: #fdf1e6;
+      --green-600: #1f6a48;
+      --green-100: #e6f4ed;
+      --red-600: #a62b2b;
+      --red-100: #fbeaea;
+      --slate-900: #142030;
+      --slate-700: #3d4d61;
+      --slate-500: #627285;
+      --slate-300: #cbd5e0;
+      --slate-100: #f3f6fa;
+      --surface: #ffffff;
+      --radius: 12px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 44, 0.08);
+      --shadow-md: 0 12px 32px rgba(11, 25, 44, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--navy-950);
+      color: var(--slate-900);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible Focus Ring */
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 2.5px solid var(--amber-400);
+      outline-offset: 2px;
+    }
+
+    /* Deck Viewport */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(44, 95, 138, 0.25), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(217, 119, 36, 0.16), transparent 42%),
+        var(--navy-950);
+      padding: 16px 16px 68px;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 84px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* Individual Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 42px 54px 36px;
+      background: var(--surface);
+      color: var(--slate-900);
+      overflow-y: auto;
+    }
+
+    .slide.is-active {
+      display: flex;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.is-active {
+        animation: slideIn 260ms ease-out both;
+      }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.dark {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 36, 0.18), transparent 42%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #f8fafc;
+    }
+
+    .slide.tint {
+      background: linear-gradient(180deg, #f8fafd 0%, #eff3f9 100%);
+    }
+
+    /* Slide Header Chrome */
+    .slide-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--amber-600);
+      margin-bottom: 8px;
+    }
+
+    .slide.dark .slide-kicker {
+      color: var(--amber-400);
+    }
+
+    .kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.55vw, 2.05rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .slide.dark h2 { color: #ffffff; }
+
+    .slide-sub {
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      line-height: 1.48;
+      color: var(--slate-700);
+      margin: 0 0 20px;
+      max-width: 78ch;
+    }
+
+    .slide.dark .slide-sub { color: #d3dde8; }
+
+    .slide-body {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: safe center;
+      padding-block: 6px 12px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-300);
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      letter-spacing: 0.02em;
+    }
+
+    .slide.dark .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: rgba(226, 232, 240, 0.72);
+    }
+
+    /* Layout Helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .grid-2-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 24px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide.dark .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: none;
+    }
+
+    .card-accent {
+      border-top: 3.5px solid var(--navy-800);
+    }
+
+    .card-amber {
+      border-top: 3.5px solid var(--amber-500);
+    }
+
+    .card-green {
+      border-top: 3.5px solid var(--green-600);
+    }
+
+    .card-red {
+      border-top: 3.5px solid var(--red-600);
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 0.98rem;
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .slide.dark .card h3 { color: #ffffff; }
+
+    .card p, .card li {
+      font-size: 0.86rem;
+      line-height: 1.46;
+      color: var(--slate-700);
+      margin: 0;
+    }
+
+    .slide.dark .card p, .slide.dark .card li { color: #d6e0ec; }
+
+    .card ul {
+      margin: 6px 0 0;
+      padding-left: 17px;
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Big Stat Blocks */
+    .metric {
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .metric.amber { color: var(--amber-600); }
+    .metric.green { color: var(--green-600); }
+    .metric.red { color: var(--red-600); }
+    .slide.dark .metric { color: #ffffff; }
+    .slide.dark .metric.amber { color: var(--amber-400); }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.3;
+    }
+
+    .slide.dark .metric-label { color: #b8c7d9; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-amber { background: var(--amber-100); color: var(--amber-600); }
+    .pill-navy { background: var(--blue-100); color: var(--navy-800); }
+    .pill-green { background: var(--green-100); color: var(--green-600); }
+    .pill-dark { background: rgba(240, 156, 77, 0.2); color: var(--amber-400); border: 1px solid rgba(240, 156, 77, 0.45); }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--slate-100);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--navy-800);
+    }
+
+    /* Data Table */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.clean th {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--navy-800);
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table.clean td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      color: var(--slate-700);
+      vertical-align: top;
+      line-height: 1.38;
+    }
+
+    /* Accessible Tabs (Modern Web Guidance pattern: non-color underline via border pseudo-element, hidden="until-found") */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--slate-300);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tabs-bar button[role="tab"] {
+      position: relative;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 9px 16px 11px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+      transition: color 140ms ease-out, scale 120ms ease-out;
+    }
+
+    .tabs-bar button[role="tab"]:hover {
+      color: var(--navy-900);
+    }
+
+    .tabs-bar button[role="tab"]:active {
+      scale: 0.97;
+    }
+
+    .tabs-bar button[role="tab"][aria-selected="true"] {
+      color: var(--navy-900);
+    }
+
+    .tabs-bar button[role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--amber-500);
+    }
+
+    /* Keep padding/background on inner wrapper, never on [role="tabpanel"] directly */
+    .panel-inner {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .tab-panels {
+      display: grid;
+    }
+
+    .tab-panels > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    /* Funding Bar */
+    .alloc-bar {
+      display: flex;
+      height: 20px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--slate-300);
+      margin: 10px 0 12px;
+    }
+
+    .alloc-seg {
+      height: 100%;
+      transition: width 260ms ease-out;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--slate-700);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Bottom Persistent Control Bar */
+    .deck-controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      z-index: 40;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease-out, box-shadow 140ms ease-out, scale 120ms ease-out;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .ctrl-btn:active { scale: 0.96; }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .progress-track {
+      width: min(260px, 28vw);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 7%;
+      background: var(--amber-400);
+      border-radius: 999px;
+      transition: width 220ms ease-out;
+    }
+
+    /* Overview Modal */
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      background: #08111f;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      padding: 26px 34px;
+      overflow-y: auto;
+    }
+
+    .overview-overlay.is-open { display: flex; }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .thumb-btn {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 140ms ease-out, background 140ms ease-out, scale 120ms ease-out;
+    }
+
+    .thumb-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--amber-400);
+    }
+
+    .thumb-btn:active { scale: 0.97; }
+
+    .thumb-btn.current {
+      border-color: var(--amber-400);
+      background: rgba(217, 119, 36, 0.16);
+    }
+
+    .thumb-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .thumb-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Slide SVG containers */
+    .viz-box {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .viz-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Print / PDF Export (16:9 Landscape) */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        overflow: visible;
+        height: auto;
+      }
+
+      .deck-viewport {
+        padding: 0;
+        display: block;
+        background: #ffffff;
+        width: auto;
+        height: auto;
+      }
+
+      .deck-stage {
+        width: 1280px;
+        aspect-ratio: auto;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .slide {
+        position: relative;
+        display: flex !important;
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .deck-controls, .overview-overlay {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .slide { padding: 24px 24px 20px; }
+      .grid-2, .grid-2-wide, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-viewport" id="viewport" aria-label="SUNSPOT Pitch Presentation">
+    <div class="deck-stage" id="stage">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide dark is-active" data-title="SUNSPOT — Vision &amp; Hook" aria-label="Slide 1: Title">
+        <div class="slide-kicker"><span class="kicker-dot"></span>Queensland University of Technology &middot; Funding &amp; Partnership Briefing</div>
+        <div class="slide-body">
+          <div style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;">
+            <div>
+              <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:14px;">
+                <span class="pill pill-dark">SUNSPOT &middot; GEN 2</span>
+                <span style="font-size:0.84rem; color:#cbd5e1; font-weight:600;">Topology A+ Sports Intelligence</span>
+              </div>
+              <h1>Pro-grade 3D match intelligence and 4D replay for <span style="color:var(--amber-400);">every indoor court.</span></h1>
+              <p class="slide-sub" style="font-size:1.12rem; margin-bottom:26px;">
+                Broadcast-level ball tracking, live points-per-player scoring, and free-viewpoint post-match 4D Gaussian Splatting at less than 10% of the cost of Hawk-Eye systems.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <span class="pill pill-dark">60 Hz Live Tracking (&le; 35 ms)</span>
+                <span class="pill pill-dark">&le; 3.5 cm 3D Ball Accuracy</span>
+                <span class="pill pill-dark">Portable Wireless / PoE Kit</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:20px; border-color:rgba(240,156,77,0.35);">
+              <svg viewBox="0 0 360 270" role="img" aria-label="Isometric illustration of four SUNSPOT camera pods triangulating a volleyball arc over an 18 by 9 meter court">
+                <defs>
+                  <linearGradient id="courtGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2c5f8a"/>
+                    <stop offset="100%" stop-color="#1b365d"/>
+                  </linearGradient>
+                </defs>
+                <!-- Isometric court floor -->
+                <polygon points="180,68 326,138 180,208 34,138" fill="url(#courtGrad)" stroke="#93c5fd" stroke-width="2"/>
+                <!-- Attack lines -->
+                <line x1="131" y1="91" x2="277" y2="161" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="83" y1="115" x2="229" y2="185" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+                <!-- Net plane -->
+                <polygon points="107,103 253,173 253,130 107,60" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="1.5"/>
+                <!-- Camera rays -->
+                <line x1="28" y1="78" x2="178" y2="86" stroke="#f09c4d" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"/>
+                <line x1="332" y1="78" x2="178" y2="86" stroke="#f09c4d" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"/>
+                <line x1="58" y1="226" x2="178" y2="86" stroke="#f09c4d" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                <line x1="302" y1="226" x2="178" y2="86" stroke="#f09c4d" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                <!-- Ball arc -->
+                <path d="M 88 128 Q 178 16 266 154" fill="none" stroke="#f09c4d" stroke-width="3.2"/>
+                <circle cx="178" cy="86" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+                <!-- Landing ring -->
+                <ellipse cx="266" cy="154" rx="12" ry="6" fill="none" stroke="#34d399" stroke-width="2"/>
+                <!-- 4 Pods -->
+                <g fill="#f8fafc" stroke="#f09c4d" stroke-width="2">
+                  <rect x="20" y="70" width="16" height="16" rx="3"/>
+                  <rect x="324" y="70" width="16" height="16" rx="3"/>
+                  <rect x="50" y="218" width="16" height="16" rx="3"/>
+                  <rect x="294" y="218" width="16" height="16" rx="3"/>
+                </g>
+                <text x="180" y="254" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">4x Hybrid Smart Pods &middot; &lt;50 &mu;s Sync &middot; 18 &times; 9 m FIVB Court</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Project SUNSPOT &middot; Indoor Volleyball &amp; Court-Sport AI</span>
+          <span>Slide 1 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROBLEM -->
+      <section class="slide" data-title="The Problem — Broadcast vs. Grassroots" aria-label="Slide 2: Problem">
+        <div class="slide-kicker"><span class="kicker-dot"></span>01 &middot; The Market Gap</div>
+        <h2>Elite teams have Hawk-Eye. Everyone else has a phone tripod and a clipboard.</h2>
+        <p class="slide-sub">Between Olympic arenas and 99.9% of university, club, and development courts sits an enormous price and infrastructure cliff.</p>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card card-red">
+              <div class="metric red">US$100k+</div>
+              <div class="metric-label" style="margin-bottom:10px;">Pro Broadcast Optical Rig</div>
+              <ul>
+                <li>Permanent ceiling trusses and 8&ndash;12 high-speed wired cameras</li>
+                <li>Dedicated on-site operators and calibration technicians</li>
+                <li>Completely out of reach for university teams, state leagues, and clubs</li>
+              </ul>
+            </div>
+            <div class="card card-amber">
+              <div class="metric amber">2&ndash;4 hrs</div>
+              <div class="metric-label" style="margin-bottom:10px;">Manual Post-Match Stat Entry</div>
+              <ul>
+                <li>Volunteer managers hand-tag serves, kills, blocks, and landing zones</li>
+                <li>Zero live tactical feedback during timeouts or between sets</li>
+                <li>No true 3D ball speed, net clearance, or jump-height metrics</li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <div class="metric">Zero</div>
+              <div class="metric-label" style="margin-bottom:10px;">Free-Viewpoint Tactical Replay</div>
+              <ul>
+                <li>Flat 2D broadcast clips hide spacing behind triple blocks and setters</li>
+                <li>Coaches cannot pause a decisive spike and orbit around the net</li>
+                <li>Athletes lack instant, shareable 3D highlight clips for recruitment</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px; background:var(--blue-100); border-color:#b8d0e6; display:flex; align-items:center; justify-content:space-between; gap:18px;">
+            <p style="color:var(--navy-900); font-weight:600; font-size:0.93rem;">
+              Our opportunity: replace six-figure permanent arenas with a portable 12 kg kit one operator sets up in 12 minutes&mdash;delivering live court intelligence plus at-home photorealistic 4D replay.
+            </p>
+            <span class="pill pill-navy" style="flex:none;">Target Kit: &lt; A$4k Field</span>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>SUNSPOT &middot; QUT Funding Briefing</span>
+          <span>Slide 2 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PHYSICS WALL -->
+      <section class="slide tint" data-title="Why Single-Camera AI Fails" aria-label="Slide 3: Physics Wall">
+        <div class="slide-kicker"><span class="kicker-dot"></span>02 &middot; Why Physics Beats Hype</div>
+        <h2>Single-camera AI hits a hard mathematical wall at 18 m court distance.</h2>
+        <p class="slide-sub">Upgrading object detectors alone cannot fix geometry. Apparent-radius monocular depth explodes quadratically with distance—our multi-view lever arm multiplies accuracy by 85&ndash;170&times;.</p>
+        <div class="slide-body">
+          <div class="grid-2-wide">
+            <div class="viz-box">
+              <svg viewBox="0 0 600 320" role="img" aria-label="Log-scale depth error chart comparing GEN 1 monocular apparent radius versus 2-pod and 4-pod SUNSPOT GEN 2 triangulation from 3 to 22 meters">
+                <!-- Background plot area -->
+                <rect x="68" y="22" width="504" height="240" fill="#fbfcfe" stroke="#cbd5e0"/>
+                <!-- Horizontal log grid: 0.01, 0.1, 1.0, 10 m -->
+                <line x1="68" y1="262" x2="572" y2="262" stroke="#e2e8f0"/>
+                <line x1="68" y1="192" x2="572" y2="192" stroke="#e2e8f0"/>
+                <line x1="68" y1="112" x2="572" y2="112" stroke="#e2e8f0"/>
+                <line x1="68" y1="32" x2="572" y2="32" stroke="#e2e8f0"/>
+                <!-- Y labels -->
+                <g font-size="11" fill="#475569" text-anchor="end">
+                  <text x="60" y="266">0.005 m</text>
+                  <text x="60" y="196">0.05 m</text>
+                  <text x="60" y="116">0.5 m</text>
+                  <text x="60" y="36">5.0 m</text>
+                </g>
+                <!-- X labels (3m to 22m) -->
+                <g font-size="11" fill="#475569" text-anchor="middle">
+                  <text x="68" y="280">3 m</text>
+                  <text x="194" y="280">8 m</text>
+                  <text x="320" y="280">13 m</text>
+                  <text x="446" y="280">18 m (Far End)</text>
+                  <text x="572" y="280">22 m</text>
+                </g>
+                <text x="320" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#1b365d">Camera-to-Ball Distance Z (meters)</text>
+                <text x="18" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#1b365d" transform="rotate(-90 18 142)">Depth Error (log scale)</text>
+
+                <!-- Threshold lines -->
+                <line x1="68" y1="205" x2="572" y2="205" stroke="#1b365d" stroke-width="1.4" stroke-dasharray="6 4"/>
+                <text x="74" y="199" font-size="10.5" font-weight="700" fill="#1b365d">SYS-REQ-01 Target: 3.5 cm (0.035 m)</text>
+
+                <line x1="68" y1="168" x2="572" y2="168" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2 3"/>
+                <text x="566" y="162" text-anchor="end" font-size="10" fill="#475569">1 Ball Radius: 10.5 cm (line-call floor)</text>
+
+                <!-- GEN 1 Red curve (explodes to 4.1m at 18m, >6m at 22m) -->
+                <polyline fill="none" stroke="#b91c1c" stroke-width="3.2" points="68,162 144,126 220,99 320,73 446,45 572,26"/>
+                <circle cx="446" cy="45" r="5" fill="#b91c1c"/>
+                <text x="446" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">4.1 m error</text>
+
+                <!-- 2-Pod Amber curve -->
+                <polyline fill="none" stroke="#d97724" stroke-width="2.8" points="68,261 194,250 320,231 446,214 572,202"/>
+
+                <!-- 4-Pod Green curve -->
+                <polyline fill="none" stroke="#1f6a48" stroke-width="3.2" points="68,262 194,258 320,247 446,232 572,222"/>
+                <circle cx="446" cy="232" r="5" fill="#1f6a48"/>
+                <text x="446" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#1f6a48">&le; 2.2 cm ideal</text>
+
+                <!-- Legend placed cleanly in empty upper-left space -->
+                <g transform="translate(80,28)" font-size="10.5" fill="#1e293b">
+                  <rect x="0" y="0" width="228" height="58" rx="6" fill="#ffffff" stroke="#cbd5e0"/>
+                  <line x1="10" y1="14" x2="28" y2="14" stroke="#b91c1c" stroke-width="3"/>
+                  <text x="34" y="18">GEN 1 Monocular (R = 0.105 m)</text>
+                  <line x1="10" y1="31" x2="28" y2="31" stroke="#d97724" stroke-width="3"/>
+                  <text x="34" y="35">GEN 2 Two-Pod Diagonal (B = 11 m)</text>
+                  <line x1="10" y1="48" x2="28" y2="48" stroke="#1f6a48" stroke-width="3"/>
+                  <text x="34" y="52">GEN 2 Four-Pod Array (B = 15 m)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card card-red">
+                <h3>35 m/s Spikes + Rolling Shutter</h3>
+                <p>A 16 ms skew between unsynchronized cameras shifts a spike <strong>48 cm</strong> between views—wider than two volleyballs—making 3D reconstruction impossible without hardware shutter sync.</p>
+              </div>
+              <div class="card card-green">
+                <h3>85&ndash;170&times; Geometric Lever Arm</h3>
+                <p>Cross-court baselines (11&ndash;15 m) paired with global-shutter sensors locked to <strong>&lt;50 &mu;s</strong> cut far-endline depth error by two orders of magnitude—unlocking true line-call precision.</p>
+              </div>
+              <div class="card card-accent">
+                <h3>Single-Camera Graceful Fallback</h3>
+                <p>If only one pod is deployed, aerodynamic drag ODE fitting replaces apparent-radius guesses so the kit still delivers portable coaching stats anywhere.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Analytical model: Doc A Eq. (2), IMX296 4.0 mm lens (f = 1159 px)</span>
+          <span>Slide 3 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PROVEN EXECUTION -->
+      <section class="slide" data-title="Proven Execution — GEN 1 &amp; Research" aria-label="Slide 4: Proven Execution">
+        <div class="slide-kicker"><span class="kicker-dot"></span>03 &middot; Execution Track Record</div>
+        <h2>We don&rsquo;t pitch slides from scratch—we already shipped GEN 1 and architected GEN 2.</h2>
+        <p class="slide-sub">Fourteen months of hands-on hardware, computer vision, and systems engineering turned a blank concept into working prototypes and a fully costed build blueprint.</p>
+        <div class="slide-body">
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card card-accent">
+              <div class="metric">389</div>
+              <div class="metric-label">Git commits across embedded hardware, CV, ROS 2 &amp; web UI (GEN 1)</div>
+            </div>
+            <div class="card card-amber">
+              <div class="metric amber">95.2%</div>
+              <div class="metric-label">Custom volleyball ball detection mAP@50 (99.0% on 7-class actions)</div>
+            </div>
+            <div class="card card-green">
+              <div class="metric green">243</div>
+              <div class="metric-label">Peer-reviewed papers &amp; open-source stacks synthesized (2019&ndash;2026)</div>
+            </div>
+            <div class="card card-accent">
+              <div class="metric">55 pp</div>
+              <div class="metric-label">Full technical spec (Doc A) &amp; gated test manual (Doc B) completed</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>What GEN 1 Already Proved</h3>
+              <ul>
+                <li>Self-contained embedded camera appliances with headless Wi-Fi control and focus assist</li>
+                <li>Live 3D ball tracking inside a calibrated 1 &times; 1 &times; 1 m cube rendered in Three.js</li>
+                <li>Containerized ROS 2 pipeline benchmarked directly on Raspberry Pi 5 hardware</li>
+                <li>Clear empirical discovery of every bottleneck (rolling shutter, DDS, 1.3 Hz polling)</li>
+              </ul>
+            </div>
+            <div class="card" style="background:var(--amber-100); border-color:#ecc6a2;">
+              <h3>Why This Matters for Funders</h3>
+              <ul>
+                <li>Zero naive discovery risk: we already know exactly what fails on real court hardware</li>
+                <li>Contract-first design separates A$0 simulation validation from hardware spending</li>
+                <li>Lean 1&ndash;2 builder velocity supercharged by modern AI coding workflows</li>
+                <li>Every dollar requested buys specific, pre-benchmarked bill-of-materials hardware</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Source: GEN1_Summary_Report.tex &amp; GEN2_Literature_Review.tex</span>
+          <span>Slide 4 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PRODUCT OVERVIEW (INTERACTIVE TABS) -->
+      <section class="slide tint" data-title="SUNSPOT GEN 2 — Interactive Architecture" aria-label="Slide 5: Product Overview">
+        <div class="slide-kicker"><span class="kicker-dot"></span>04 &middot; The Product</div>
+        <h2>One kit, two engines: live courtside coaching plus at-home 4D replay.</h2>
+        <p class="slide-sub">Switch below to see how SUNSPOT cleanly separates low-latency live match analytics from heavy photorealistic 3D/4D reconstruction via the <span class="mono">.sunspot</span> court save.</p>
+        <div class="slide-body">
+          <div class="tabs-widget" data-tabs="arch">
+            <div class="tabs-bar" role="tablist" aria-label="SUNSPOT GEN 2 operating modes">
+              <button type="button" role="tab" id="arch-tab-live" aria-selected="true" tabindex="0">Courtside Live Mode (60 Hz)</button>
+              <button type="button" role="tab" id="arch-tab-home" aria-selected="false" tabindex="-1">At-Home 4D Replay Studio (RTX)</button>
+            </div>
+            <div class="tab-panels">
+              <div role="tabpanel" aria-labelledby="arch-tab-live" tabindex="0">
+                <div class="panel-inner">
+                  <div class="grid-3">
+                    <div class="card">
+                      <h3>1. Hybrid Smart Camera Pods</h3>
+                      <ul>
+                        <li>2&ndash;4 compact global-shutter pods (IMX296 + 4.0 mm lens + Hailo-8 26 TOPS)</li>
+                        <li><strong>Wireless mode:</strong> 65 W PD battery (4.3+ hr), RF pulse sync (&lt;50 &mu;s), Wi-Fi 6E</li>
+                        <li><strong>Wired mode:</strong> Single Cat6 PoE+ cable, IEEE 1588 PTP (&lt;10 &mu;s)</li>
+                      </ul>
+                    </div>
+                    <div class="card">
+                      <h3>2. Central Portable Edge Hub</h3>
+                      <ul>
+                        <li>Jetson Orin Nano Super + 5-pt PoE+ switch + Wi-Fi 6E AP + 2 TB NVMe</li>
+                        <li>Fuses tiny 50 kbps/pod telemetry into 3D trajectories at 60 Hz</li>
+                        <li>Court boundary mic spots referee whistles in 80 dBA gyms</li>
+                      </ul>
+                    </div>
+                    <div class="card card-amber">
+                      <h3>3. Live Coach WebGPU Tablet</h3>
+                      <ul>
+                        <li>Browser-native 3D court, speed ribbons &amp; Zones 1&ndash;6 landing heatmap</li>
+                        <li>Live scoreboard, serving team &amp; <strong>points-per-player</strong> stats</li>
+                        <li><strong>1-tap override</strong> for non-visual faults (carry, double, foot)</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="arch-tab-home" hidden="until-found">
+                <div class="panel-inner">
+                  <div class="grid-3">
+                    <div class="card">
+                      <h3>1. The <span class="mono">.sunspot</span> Court Save</h3>
+                      <ul>
+                        <li>Auto-pulls PTS-aligned H.265 video shards from pods post-match</li>
+                        <li>Pairs with immutable <span class="mono">telemetry.mcap</span>, audio &amp; coach overrides</li>
+                        <li>SHA-256 verified archive (~68&ndash;108 GB per 90-min 4-cam match)</li>
+                      </ul>
+                    </div>
+                    <div class="card card-accent">
+                      <h3>2. Pass 1: Fast 3D Twin (~10 min)</h3>
+                      <ul>
+                        <li>Global bundle adjustment tightens calibration below 0.5 px</li>
+                        <li>Faster VoxelPose + smooth SMPL 3D player avatars for every rally</li>
+                        <li>Bidirectional aerodynamic smoother refines ball RMSE &lt; 2 cm</li>
+                      </ul>
+                    </div>
+                    <div class="card card-green">
+                      <h3>3. Pass 2: 4D Gaussian Splatting</h3>
+                      <ul>
+                        <li>Auto-prunes ~70% dead-ball downtime; starred highlights run first</li>
+                        <li>4C4D / Instant4D + HumanGS over one static gym 3DGS shell</li>
+                        <li>SPZ/SOG shrinks splats 90&ndash;95% for smooth 60 FPS browser orbit</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+            <span class="pill pill-green">Live Wi-Fi Load: 0.20 Mbps total (4 pods)</span>
+            <span class="pill pill-navy">Live Glass-to-UI: 26 ms typ. (&le; 35 ms P95)</span>
+            <span class="pill pill-amber">Dead-Ball Prune: 3&times; faster GPU replay</span>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Use Left/Right arrow keys on tabs to toggle Live vs. At-Home Studio</span>
+          <span>Slide 5 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: COURTSIDE LIVE -->
+      <section class="slide" data-title="Courtside Live — Built for Crowded Gyms" aria-label="Slide 6: Courtside Live">
+        <div class="slide-kicker"><span class="kicker-dot"></span>05 &middot; Courtside Intelligence</div>
+        <h2>Gym-proof wireless telemetry: coaches see every point, player, and zone live.</h2>
+        <p class="slide-sub">Unlike systems that choke crowded tournament Wi-Fi by streaming 80 Mbps of live HD video, SUNSPOT processes AI on each pod and broadcasts compact 3D vectors.</p>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div style="display:grid; gap:14px;">
+              <div class="card card-accent">
+                <h3>Points-per-Player &amp; FIVB Scoreboard</h3>
+                <p>Combines 3D wrist-ball contact spotting, net crossing checks, and Bayesian PARSeq jersey voting to auto-attribute service aces, attack kills, block stuffs, and errors directly to each jersey number.</p>
+              </div>
+              <div class="card card-amber">
+                <h3>Autonomous Vision + Whistle + 1-Tap Override</h3>
+                <p>A court boundary mic catches referee whistles in loud arenas. For non-visual calls (carries, double contacts, foot faults), one tap on the tablet updates the scoreboard and player stats in &lt;200 ms without altering raw match logs.</p>
+              </div>
+              <div class="card card-green">
+                <h3>Instant Setup — Zero Cubes or Operators</h3>
+                <p>Automated PnLCalib court-line registration locks onto standard 18 &times; 9 m painted markings in seconds. A single operator goes from closed Pelican case to Match Active in under 12 minutes.</p>
+              </div>
+            </div>
+
+            <div class="viz-box" style="background:#0f2342; border-color:#26456d;">
+              <svg viewBox="0 0 420 290" role="img" aria-label="Mockup of SUNSPOT live tablet dashboard showing court heatmap, scoreboard, and player point leaders">
+                <!-- Header bar -->
+                <rect x="12" y="12" width="396" height="40" rx="8" fill="#183257"/>
+                <text x="26" y="37" fill="#f8fafc" font-size="13" font-weight="700">QUT BLUE  21</text>
+                <text x="150" y="37" fill="#f09c4d" font-size="12" font-weight="700">SET 2 &middot; SERVE</text>
+                <text x="394" y="37" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="end">18  VISITOR</text>
+                <!-- Court + KDE Heatmap -->
+                <rect x="20" y="68" width="235" height="145" rx="6" fill="#1b365d" stroke="#7ea8d1" stroke-width="2"/>
+                <line x1="137" y1="68" x2="137" y2="213" stroke="#e2e8f0" stroke-width="2.5"/>
+                <line x1="98" y1="68" x2="98" y2="213" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <line x1="176" y1="68" x2="176" y2="213" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <!-- Heatmap blobs -->
+                <circle cx="222" cy="108" r="24" fill="#ef4444" opacity="0.45"/>
+                <circle cx="222" cy="108" r="12" fill="#fbbf24" opacity="0.72"/>
+                <circle cx="204" cy="176" r="20" fill="#f97316" opacity="0.48"/>
+                <circle cx="158" cy="140" r="14" fill="#34d399" opacity="0.45"/>
+                <!-- Live arc -->
+                <path d="M 48 164 Q 137 78 222 108" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                <circle cx="222" cy="108" r="5" fill="#fff"/>
+                <text x="20" y="232" fill="#cbd5e1" font-size="10.5">Zone 4 Kill: 108 km/h &middot; Latency: 26 ms &middot; Sync: 18 &mu;s</text>
+
+                <!-- Player points card -->
+                <rect x="268" y="68" width="140" height="145" rx="6" fill="#183257"/>
+                <text x="280" y="88" fill="#f09c4d" font-size="10.5" font-weight="700">POINTS PER PLAYER</text>
+                <g font-size="11" fill="#e2e8f0">
+                  <text x="280" y="114">#07  11 pts</text><text x="396" y="114" text-anchor="end" fill="#94a3b8" font-size="9.5">8K 2A 1B</text>
+                  <text x="280" y="138">#12   8 pts</text><text x="396" y="138" text-anchor="end" fill="#94a3b8" font-size="9.5">6K 0A 2B</text>
+                  <text x="280" y="162">#04   6 pts</text><text x="396" y="162" text-anchor="end" fill="#94a3b8" font-size="9.5">3K 3A 0B</text>
+                  <text x="280" y="186">#19   5 pts</text><text x="396" y="186" text-anchor="end" fill="#94a3b8" font-size="9.5">4K 0A 1B</text>
+                </g>
+
+                <!-- 1-Tap Override Bar -->
+                <g font-size="9.5" font-weight="700" text-anchor="middle">
+                  <rect x="16" y="248" width="70" height="28" rx="6" fill="#334155"/><text x="51" y="266" fill="#fff">UNDO</text>
+                  <rect x="94" y="248" width="74" height="28" rx="6" fill="#2c5f8a"/><text x="131" y="266" fill="#fff">+A / +B</text>
+                  <rect x="176" y="248" width="72" height="28" rx="6" fill="#9a3412"/><text x="212" y="266" fill="#fff">CARRY</text>
+                  <rect x="256" y="248" width="70" height="28" rx="6" fill="#9a3412"/><text x="291" y="266" fill="#fff">NET/DBL</text>
+                  <rect x="334" y="248" width="74" height="28" rx="6" fill="#b45309"/><text x="371" y="266" fill="#fff">&#9733; 4D CLIP</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Browser-native Three.js WebGPU dashboard &middot; zero app install</span>
+          <span>Slide 6 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: POST-MATCH 4DGS STUDIO -->
+      <section class="slide tint" data-title="The .sunspot Save &amp; 4D Replay Studio" aria-label="Slide 7: Post-Match 4D Replay">
+        <div class="slide-kicker"><span class="kicker-dot"></span>06 &middot; The Post-Match Differentiator</div>
+        <h2>Turn one <span class="mono">.sunspot</span> court save into free-viewpoint 4D &ldquo;bullet-time&rdquo; replay.</h2>
+        <p class="slide-sub">Volleyball matches are 70% dead-ball downtime. Our layered studio pipeline trims waste automatically so coaches review full-match 3D tactics in 10 minutes and photorealistic 4D highlights shortly after.</p>
+        <div class="slide-body">
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card card-accent">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--blue-600); margin-bottom:4px;">STEP 1 &middot; COURTSIDE</div>
+              <h3>Seal <span class="mono">.sunspot</span></h3>
+              <p>Post-match pull collects 4&times; H.265 shards + MCAP telemetry + audio + override log with SHA-256 verification in 6&ndash;10 min.</p>
+            </div>
+            <div class="card card-accent">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--blue-600); margin-bottom:4px;">STEP 2 &middot; ~10 MIN</div>
+              <h3>Pass 1 Tactical Twin</h3>
+              <p>Global BA (&lt;0.5 px) + Faster VoxelPose &amp; SMPL 3D avatars + smoothed ball arcs across 100% of rallies.</p>
+            </div>
+            <div class="card card-amber">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--amber-600); margin-bottom:4px;">STEP 3 &middot; PRIORITY</div>
+              <h3>Pass 2 4DGS Studio</h3>
+              <p>Static gym 3DGS baked once; starred highlights run first using sparse 4-view 4C4D / Instant4D + HumanGS priors.</p>
+            </div>
+            <div class="card card-green">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--green-600); margin-bottom:4px;">STEP 4 &middot; BROWSER</div>
+              <h3>60 FPS SPZ/SOG Replay</h3>
+              <p>90&ndash;95% compressed splat chunks orbit freely inside the exact same WebGPU dashboard—zero giant downloads.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Why Early Phases Stay Capital-Light</h3>
+              <p>The entire RTX studio runs inside one pinned Docker container. Before spending A$5,200 on an owned RTX 4090 workstation, we execute full Pass 1 + Pass 2 validation on rented cloud RTX 4090 GPUs at ~A$1.10/hour—testing real QUT match saves for under A$30 total.</p>
+            </div>
+            <div class="card card-green">
+              <h3>Ball Physics Never Blur or Vanish</h3>
+              <p>Even during 120 km/h spikes where pure neural splatting struggles, Pass 2 composites the exact analytically smoothed Pass 1 3D volleyball sphere and speed ribbon cleanly into the photorealistic scene.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Target quality: &ge; 28 dB PSNR &middot; 90&ndash;95% SPZ/SOG compression &middot; 60 FPS WebGPU scrub</span>
+          <span>Slide 7 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: TECHNICAL MOAT -->
+      <section class="slide" data-title="Defensible Technical Moat" aria-label="Slide 8: Technical Moat">
+        <div class="slide-kicker"><span class="kicker-dot"></span>07 &middot; Why SUNSPOT Wins</div>
+        <h2>A commercial-safe, defensible stack engineered from first principles.</h2>
+        <p class="slide-sub">Every core runtime dependency uses permissive Apache 2.0, MIT, or BSD licenses—eliminating copyleft barriers for future licensing, SaaS, or university spin-out.</p>
+        <div class="slide-body">
+          <table class="clean">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Legacy / Generic Tools</th>
+                <th>SUNSPOT GEN 2 (Topology A+)</th>
+                <th>Commercial / Technical Edge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3D Geometry &amp; Sync</strong></td>
+                <td>Monocular radius guesses / unsynced cams</td>
+                <td>4-pod cross-court DLT + &lt;50 &mu;s RF / &lt;10 &mu;s PTP</td>
+                <td>85&ndash;170&times; tighter depth accuracy; zero cube setup</td>
+              </tr>
+              <tr>
+                <td><strong>Dataset Engine</strong></td>
+                <td>Hundreds of hours of manual box clicking</td>
+                <td>Autodistill (Grounding DINO + SAM 2 + ViTPose)</td>
+                <td>10&times; faster sport &amp; venue adaptation flywheel</td>
+              </tr>
+              <tr>
+                <td><strong>Live Runtime Stack</strong></td>
+                <td>AGPL YOLO + heavy ROS 2 DDS / MJPEG</td>
+                <td>Apache 2.0 RF-DETR, WASB, RTMPose, Zenoh, WebGPU</td>
+                <td>Commercial-safe IP; 30&times; lower latency (&le;35 ms)</td>
+              </tr>
+              <tr>
+                <td><strong>Gyms &amp; Bandwidth</strong></td>
+                <td>Streams 48&ndash;80 Mbps raw/H.265 over Wi-Fi</td>
+                <td>On-pod NPU inference &rarr; 0.20 Mbps live vectors</td>
+                <td>Zero stalls in crowded tournament Wi-Fi halls</td>
+              </tr>
+              <tr>
+                <td><strong>Post-Match Replay</strong></td>
+                <td>Flat 2D MP4 clips</td>
+                <td>Dual-mode SMPL Twin + 4DGS (SPZ/SOG web)</td>
+                <td>Unique coaching &amp; athlete highlight moat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="slide-footer">
+          <span>Active-learning moat: every completed .sunspot match auto-mines hard frames into Dataset v3.x</span>
+          <span>Slide 8 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: MARKET & QLD RUNWAY -->
+      <section class="slide tint" data-title="Market &amp; Brisbane 2032 Runway" aria-label="Slide 9: Market Opportunity">
+        <div class="slide-kicker"><span class="kicker-dot"></span>08 &middot; Market &amp; Ecosystem Fit</div>
+        <h2>Start in indoor volleyball. Expand effortlessly across every bounded court sport.</h2>
+        <p class="slide-sub">Volleyball is the hardest indoor court tracking benchmark (fast aerial spikes, net occlusion, 12 dense players). Cracking it first unlocks a modular platform across Queensland&rsquo;s sports-tech runway toward Brisbane 2032.</p>
+        <div class="slide-body">
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="card card-amber">
+              <div class="metric amber">Phase 1 Beachhead</div>
+              <h3>Indoor Volleyball</h3>
+              <ul>
+                <li>University competitions, state leagues &amp; national development academies</li>
+                <li>High-school sports excellence programs &amp; regional clubs</li>
+                <li>Direct QUT court access for live scrimmage validation</li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <div class="metric">Shared Engine</div>
+              <h3>Adjacent Court Sports</h3>
+              <ul>
+                <li><strong>Basketball &amp; Netball:</strong> court homography + player MOT + shot arcs</li>
+                <li><strong>Badminton &amp; Table Tennis:</strong> ultra-fast temporal heatmap ball tracking</li>
+                <li><strong>Tennis &amp; Pickleball:</strong> sub-ball-radius line calls &amp; heatmaps</li>
+              </ul>
+            </div>
+            <div class="card card-green">
+              <div class="metric green">2032 Horizon</div>
+              <h3>Queensland Advantage</h3>
+              <ul>
+                <li>Strong sports-science, engineering, and startup ecosystem around QUT</li>
+                <li>Rising demand for affordable home-grown Olympic-grade analytics</li>
+                <li>Showcases applied edge AI + 4D computer graphics locally</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="background:#ffffff; border-left:4px solid var(--navy-800);">
+            <p style="font-size:0.9rem; color:var(--navy-900); font-weight:600;">
+              Switching sports requires only swapping the court CAD JSON dimensions, FIVB rules state machine, and fine-tuning the Autodistill detector on 1&ndash;2 recorded matches&mdash;100% of the camera pod, sync, transport, calibration, and 4DGS studio hardware stays identical.
+            </p>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Platform extensibility across 6+ high-participation indoor &amp; court sports</span>
+          <span>Slide 9 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: BUSINESS MODEL -->
+      <section class="slide" data-title="Scalable Deployment &amp; Business Model" aria-label="Slide 10: Business Model">
+        <div class="slide-kicker"><span class="kicker-dot"></span>09 &middot; Commercial Pathways</div>
+        <h2>Modular hardware entry plus high-margin recurring 4D processing.</h2>
+        <p class="slide-sub">The exact same software binary runs across three price tiers, lowering adoption friction for small clubs while creating recurring revenue from cloud 4D replay and multi-season analytics.</p>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card">
+              <span class="pill pill-navy" style="margin-bottom:10px;">Entry Portable</span>
+              <h3>1-Pod Starter (Topo B)</h3>
+              <div class="metric" style="margin-top:6px;">~A$550 BOM</div>
+              <p class="metric-label" style="margin-bottom:10px;">Schools, travel teams &amp; solo coaches</p>
+              <ul>
+                <li>Single tripod setup in under 5 min</li>
+                <li>Auto court calibration &amp; tactical zone map</li>
+                <li>Seamless upgrade path—add pods anytime</li>
+              </ul>
+            </div>
+            <div class="card card-amber">
+              <span class="pill pill-amber" style="margin-bottom:10px;">Flagship Club Kit</span>
+              <h3>2&ndash;4 Pod Live Array</h3>
+              <div class="metric amber" style="margin-top:6px;">A$2.3k&ndash;3.9k BOM</div>
+              <p class="metric-label" style="margin-bottom:10px;">Universities, clubs &amp; tournament halls</p>
+              <ul>
+                <li>Full 60 Hz live scoring &amp; points-per-player</li>
+                <li>Line-call grade &le;3.5 cm ball tracking</li>
+                <li>Generates sealed <span class="mono">.sunspot</span> court saves</li>
+              </ul>
+            </div>
+            <div class="card card-green">
+              <span class="pill pill-green" style="margin-bottom:10px;">Recurring SaaS / Studio</span>
+              <h3>4D Replay &amp; Analytics</h3>
+              <div class="metric green" style="margin-top:6px;">~A$1.10/hr GPU</div>
+              <p class="metric-label" style="margin-bottom:10px;">Cloud credit or Pro Venue license</p>
+              <ul>
+                <li>Per-match cloud 4DGS highlight rendering</li>
+                <li>Season-wide player dashboards &amp; heatmaps</li>
+                <li>Shareable athlete recruiting 4D links</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px; background:var(--slate-100); display:flex; justify-content:space-around; flex-wrap:wrap; gap:14px; text-align:center;">
+            <div><strong>Open Core IP</strong><br><span style="font-size:0.8rem; color:var(--slate-500);">Apache 2.0 / MIT runtime stack</span></div>
+            <div><strong>Zero Lock-In</strong><br><span style="font-size:0.8rem; color:var(--slate-500);">Runs offline in any gym</span></div>
+            <div><strong>Multiple Funding Fits</strong><br><span style="font-size:0.8rem; color:var(--slate-500);">Grants &middot; Pilots &middot; Clubs &middot; Spin-out</span></div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Indicative hardware BOM at 1 USD = 1.54 AUD (excludes shipping/commercial enclosure tooling)</span>
+          <span>Slide 10 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ROADMAP -->
+      <section class="slide tint" data-title="De-Risked 4-Gate Roadmap" aria-label="Slide 11: Roadmap">
+        <div class="slide-kicker"><span class="kicker-dot"></span>10 &middot; Systems Engineering Roadmap</div>
+        <h2>Capital only unlocks after each stage proves itself quantitatively.</h2>
+        <p class="slide-sub">Document B structures 30 bounded Work Packages across 1&ndash;2 builders plus agentic AI tools—eliminating speculative bulk hardware purchases.</p>
+        <div class="slide-body">
+          <div class="viz-box" style="margin-bottom:18px;">
+            <svg viewBox="0 0 920 185" role="img" aria-label="Five-phase budget-gated roadmap from Phase 0 at A$0 through Gate G1, G2, G3, and G4 to Phase 4 4DGS Studio">
+              <!-- Timeline connector -->
+              <line x1="88" y1="88" x2="832" y2="88" stroke="#cbd5e0" stroke-width="5"/>
+              <!-- Phase nodes -->
+              <g font-family="system-ui, sans-serif">
+                <!-- P0 -->
+                <rect x="10" y="24" width="148" height="128" rx="10" fill="#f8fafc" stroke="#1b365d" stroke-width="2"/>
+                <text x="84" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#1b365d">PHASE 0 &middot; A$0</text>
+                <text x="84" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Sim &amp; Dataset v3</text>
+                <text x="84" y="88" text-anchor="middle" font-size="10" fill="#64748b">Frozen ICD-01..06</text>
+                <text x="84" y="104" text-anchor="middle" font-size="10" fill="#64748b">Autodistill + QAT</text>
+                <rect x="34" y="118" width="100" height="22" rx="11" fill="#fdf1e6"/>
+                <text x="84" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b85d12">GATE G1: TC-01/02</text>
+
+                <!-- P1 -->
+                <rect x="196" y="24" width="148" height="128" rx="10" fill="#f8fafc" stroke="#2c5f8a" stroke-width="2"/>
+                <text x="270" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#2c5f8a">PHASE 1 &middot; +A$550</text>
+                <text x="270" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Pod 1 Bring-Up</text>
+                <text x="270" y="88" text-anchor="middle" font-size="10" fill="#64748b">DMA-BUF 60 Hz</text>
+                <text x="270" y="104" text-anchor="middle" font-size="10" fill="#64748b">PnLCalib + Shard</text>
+                <rect x="220" y="118" width="100" height="22" rx="11" fill="#fdf1e6"/>
+                <text x="270" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b85d12">GATE G2: TC-03/04</text>
+
+                <!-- P2 -->
+                <rect x="382" y="24" width="154" height="128" rx="10" fill="#fdf1e6" stroke="#d97724" stroke-width="2.4"/>
+                <text x="459" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#b85d12">PHASE 2 &middot; +A$1.7k</text>
+                <text x="459" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">2-Pod Live MVP</text>
+                <text x="459" y="88" text-anchor="middle" font-size="10" fill="#475569">RF/PTP + Hub + UI</text>
+                <text x="459" y="104" text-anchor="middle" font-size="10" fill="#475569">Score &amp; Player Pts</text>
+                <rect x="404" y="118" width="110" height="22" rx="11" fill="#d97724"/>
+                <text x="459" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">GATE G3: TC-05..12</text>
+
+                <!-- P3 -->
+                <rect x="574" y="24" width="150" height="128" rx="10" fill="#f8fafc" stroke="#1f6a48" stroke-width="2"/>
+                <text x="649" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#1f6a48">PHASE 3 &middot; +A$1.64k</text>
+                <text x="649" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">4-Pod Pro Array</text>
+                <text x="649" y="88" text-anchor="middle" font-size="10" fill="#64748b">Occlusion closure</text>
+                <text x="649" y="104" text-anchor="middle" font-size="10" fill="#64748b">.sunspot archive</text>
+                <rect x="596" y="118" width="106" height="22" rx="11" fill="#e6f4ed"/>
+                <text x="649" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6a48">GATE G4: TC-13..18</text>
+
+                <!-- P4 -->
+                <rect x="762" y="24" width="148" height="128" rx="10" fill="#10243e" stroke="#10243e" stroke-width="2"/>
+                <text x="836" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#f09c4d">PHASE 4 &middot; STUDIO</text>
+                <text x="836" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4DGS Replay</text>
+                <text x="836" y="88" text-anchor="middle" font-size="10" fill="#cbd5e1">Cloud RTX bridge</text>
+                <text x="836" y="104" text-anchor="middle" font-size="10" fill="#cbd5e1">then Home RTX</text>
+                <rect x="786" y="118" width="100" height="22" rx="11" fill="rgba(240,156,77,0.22)"/>
+                <text x="836" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f09c4d">TC-16 &amp; TC-17</text>
+
+                <!-- Arrows -->
+                <polygon points="164,88 188,88 182,82 190,88 182,94 188,88" fill="#1b365d"/>
+                <polygon points="350,88 374,88 368,82 376,88 368,94 374,88" fill="#d97724"/>
+                <polygon points="542,88 566,88 560,82 568,88 560,94 566,88" fill="#1f6a48"/>
+                <polygon points="730,88 754,88 748,82 756,88 748,94 754,88" fill="#10243e"/>
+              </g>
+            </svg>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Single-Engineer or Parallel Speed</h3>
+              <p>Estimated <strong>~15 weeks</strong> in two concurrent tracks (Hardware/Sync/Edge || CV/3D/UI/4DGS) or <strong>~24 weeks</strong> linear solo—accelerated by bounded 150&ndash;400 LOC AI-agent work packages.</p>
+            </div>
+            <div class="card">
+              <h3>No Hardware Lock-Up on Model Risk</h3>
+              <p>If Hailo-8 HEF compilation flags any RF-DETR attention op during Gate G1, only software changes before ordering multiple pods.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>6-stage HIL ladder: Synthetic SIL &rarr; MCAP &rarr; Bench Strobe &rarr; Half-Court &rarr; 6v6 &rarr; 4DGS</span>
+          <span>Slide 11 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: FUNDING ASK (INTERACTIVE TRANCHES) -->
+      <section class="slide" data-title="Tiered Funding Ask (AUD / USD)" aria-label="Slide 12: Funding Ask">
+        <div class="slide-kicker"><span class="kicker-dot"></span>11 &middot; Modular Funding Ask</div>
+        <h2>De-risked tranches sized for grants, accelerators, or club sponsors.</h2>
+        <p class="slide-sub">Select a funding stage below to inspect exact cumulative investment (AUD / USD), allocation breakdown, and guaranteed engineering deliverables.</p>
+        <div class="slide-body">
+          <div class="tabs-widget" data-tabs="funding">
+            <div class="tabs-bar" role="tablist" aria-label="Funding tranche options">
+              <button type="button" role="tab" id="fund-tab-1" aria-selected="true" tabindex="0">Stage 1 &middot; A$2,250 Live MVP</button>
+              <button type="button" role="tab" id="fund-tab-2" aria-selected="false" tabindex="-1">Stage 2 &middot; A$4,200 Full 4-Pod Kit</button>
+              <button type="button" role="tab" id="fund-tab-3" aria-selected="false" tabindex="-1">Stage 3 &middot; A$9,500&ndash;12k Studio &amp; Pilot</button>
+            </div>
+
+            <div class="tab-panels">
+              <div role="tabpanel" aria-labelledby="fund-tab-1" tabindex="0">
+                <div class="panel-inner">
+                  <div class="grid-2-wide">
+                    <div>
+                      <div class="metric amber">A$2,250 <span style="font-size:1.15rem; color:var(--slate-500); font-weight:600;">(~US$1,460)</span></div>
+                      <p style="font-size:0.88rem; color:var(--slate-700); margin:4px 0 12px;"><strong>2-Pod Live MVP &amp; QUT Court Demonstration</strong> — ideal for micro-grants, student entrepreneurship awards, or seed prototyping funds.</p>
+                      <div class="alloc-bar" aria-label="Stage 1 budget allocation">
+                        <div class="alloc-seg" style="width:52%; background:#1b365d;" title="2x Smart Pods"></div>
+                        <div class="alloc-seg" style="width:41%; background:#d97724;" title="Central Hub &amp; Sync"></div>
+                        <div class="alloc-seg" style="width:7%; background:#1f6a48;" title="Stands &amp; Cables"></div>
+                      </div>
+                      <div class="legend-row">
+                        <span class="legend-item"><span class="swatch" style="background:#1b365d;"></span>2&times; Smart Pods (52%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#d97724;"></span>Central Hub + Sync (41%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#1f6a48;"></span>Stands + Spares (7%)</span>
+                      </div>
+                    </div>
+                    <div class="card">
+                      <h3>Unlocked Proof</h3>
+                      <ul>
+                        <li>Live 60 Hz 2-pod cross-court triangulation (&le;5 cm RMSE)</li>
+                        <li>Real-time scoreboard, points-per-player &amp; 1-tap override</li>
+                        <li>Live WebGPU demo on a QUT indoor court</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="fund-tab-2" hidden="until-found">
+                <div class="panel-inner">
+                  <div class="grid-2-wide">
+                    <div>
+                      <div class="metric amber">A$4,200 <span style="font-size:1.15rem; color:var(--slate-500); font-weight:600;">(~US$2,730 cumulative)</span></div>
+                      <p style="font-size:0.88rem; color:var(--slate-700); margin:4px 0 12px;"><strong>Full 4-Pod Pro Field Kit &amp; Cloud 4DGS Validation</strong> — delivers complete occlusion-proof tracking plus verified 4DGS highlights.</p>
+                      <div class="alloc-bar" aria-label="Stage 2 budget allocation">
+                        <div class="alloc-seg" style="width:62%; background:#1b365d;"></div>
+                        <div class="alloc-seg" style="width:24%; background:#d97724;"></div>
+                        <div class="alloc-seg" style="width:14%; background:#1f6a48;"></div>
+                      </div>
+                      <div class="legend-row">
+                        <span class="legend-item"><span class="swatch" style="background:#1b365d;"></span>4&times; Smart Pods (62%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#d97724;"></span>Hub + Pelican Case (24%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#1f6a48;"></span>Test Rig + Cloud RTX (14%)</span>
+                      </div>
+                    </div>
+                    <div class="card">
+                      <h3>Unlocked Proof</h3>
+                      <ul>
+                        <li>Full 4-corner &le;3.5 cm accuracy through triple blocks</li>
+                        <li>3.5-hr 5-set battery/thermal soak + verified <span class="mono">.sunspot</span> save</li>
+                        <li>Cloud-rendered 4DGS highlight reels from QUT matches</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="fund-tab-3" hidden="until-found">
+                <div class="panel-inner">
+                  <div class="grid-2-wide">
+                    <div>
+                      <div class="metric amber">A$9,500&ndash;12,000 <span style="font-size:1.15rem; color:var(--slate-500); font-weight:600;">(~US$6.2k&ndash;7.8k)</span></div>
+                      <p style="font-size:0.88rem; color:var(--slate-700); margin:4px 0 12px;"><strong>Owned RTX 4DGS Studio &amp; Multi-Club Pilot</strong> — eliminates cloud GPU costs and readies a polished pilot kit for partner clubs.</p>
+                      <div class="alloc-bar" aria-label="Stage 3 budget allocation">
+                        <div class="alloc-seg" style="width:36%; background:#1b365d;"></div>
+                        <div class="alloc-seg" style="width:45%; background:#d97724;"></div>
+                        <div class="alloc-seg" style="width:19%; background:#1f6a48;"></div>
+                      </div>
+                      <div class="legend-row">
+                        <span class="legend-item"><span class="swatch" style="background:#1b365d;"></span>4-Pod Field Kit (36%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#d97724;"></span>RTX 4090 Studio (45%)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#1f6a48;"></span>CNC Enclosures &amp; Pilot (19%)</span>
+                      </div>
+                    </div>
+                    <div class="card">
+                      <h3>Unlocked Proof</h3>
+                      <ul>
+                        <li>Full-match overnight Pass 1 + Pass 2 4DGS processing in-house</li>
+                        <li>Production-grade aluminum pods &amp; multi-venue safety rigging</li>
+                        <li>3+ partner university/club pilot deployments &amp; case studies</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--slate-500); margin-top:12px;">Conversion reference: 1 USD = 1.54 AUD. In-kind support (indoor court access, lab bench space, GPU workstation access, or industry mentoring) directly offsets cash required.</p>
+        </div>
+        <div class="slide-footer">
+          <span>Every stage is independently valuable—even Stage 1 delivers a live court demo</span>
+          <span>Slide 12 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: KPIS & VALIDATION -->
+      <section class="slide tint" data-title="Measurable KPIs &amp; Acceptance Tests" aria-label="Slide 13: KPIs">
+        <div class="slide-kicker"><span class="kicker-dot"></span>12 &middot; Accountability &amp; Rigor</div>
+        <h2>Every dollar funded maps to objective, pass/fail engineering verification.</h2>
+        <p class="slide-sub">No subjective demos. Document B defines 18 executable test cases—built with low-cost lab rigs (laser meter, LED strobe chaser, 240 FPS phone)—that prove readiness before scaling spend.</p>
+        <div class="slide-body">
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card card-accent">
+              <div class="metric">&le; 3.5 cm</div>
+              <div class="metric-label">3D ball RMSE on 9-point laser-measured grid (<strong>TC-07, TC-13</strong>)</div>
+            </div>
+            <div class="card card-amber">
+              <div class="metric amber">&lt; 50 &mu;s</div>
+              <div class="metric-label">RF shutter lock (&lt;10 &mu;s PoE) verified via LED strobe / scope (<strong>TC-05</strong>)</div>
+            </div>
+            <div class="card card-green">
+              <div class="metric green">&le; 35 ms</div>
+              <div class="metric-label">P95 glass-to-WebGPU latency under 15% packet loss (<strong>TC-08, TC-09</strong>)</div>
+            </div>
+            <div class="card card-accent">
+              <div class="metric">&ge; 3.5 hr</div>
+              <div class="metric-label">Continuous 5-set battery &amp; 32&deg;C thermal soak (<strong>TC-14</strong>)</div>
+            </div>
+            <div class="card card-amber">
+              <div class="metric amber">&le; 12 min</div>
+              <div class="metric-label">Single-operator gym setup to Match Active (<strong>TC-18</strong>)</div>
+            </div>
+            <div class="card card-green">
+              <div class="metric green">&ge; 28 dB</div>
+              <div class="metric-label">Pass 2 4DGS PSNR at 90&ndash;95% SPZ/SOG compression (<strong>TC-17</strong>)</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <p style="font-size:0.88rem;"><strong>Final Capstone Acceptance:</strong> One full competitive 5-set indoor match scored live alongside official human scoresheets—targeting &ge;90% raw team-score agreement and &ge;85% automated player-point attribution before overrides.</p>
+            <span class="pill pill-navy">18 / 18 Tests Specified</span>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Full verification matrix: Document B Chapter 9 (SYS-REQ-01 through SYS-REQ-18)</span>
+          <span>Slide 13 / 14</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: CLOSING / CALL TO ACTION -->
+      <section class="slide dark" data-title="Partner with SUNSPOT at QUT" aria-label="Slide 14: Call to Action">
+        <div class="slide-kicker"><span class="kicker-dot"></span>13 &middot; Join the Build</div>
+        <div class="slide-body">
+          <div style="max-width:860px;">
+            <span class="pill pill-dark" style="margin-bottom:16px;">SUNSPOT &middot; Ready for Gate G1</span>
+            <h1>Help us bring broadcast-grade 3D &amp; 4D sports intelligence to <span style="color:var(--amber-400);">every court at QUT&mdash;and beyond.</span></h1>
+            <p class="slide-sub" style="font-size:1.08rem; margin-bottom:26px;">
+              Whether through a student innovation grant, accelerator program, research facility partnership, or pilot sponsorship, your support turns a rigorously engineered blueprint into live match demonstrations within months.
+            </p>
+            <div class="grid-3" style="margin-bottom:26px;">
+              <div class="card">
+                <h3>Funding Support</h3>
+                <p>Back Stage 1 (A$2,250 Live MVP), Stage 2 (A$4,200 4-Pod Array), or Stage 3 (Studio &amp; Multi-Club Pilot).</p>
+              </div>
+              <div class="card">
+                <h3>Facility Access</h3>
+                <p>QUT indoor volleyball court bookings for calibration, scrimmage testing, and live match showcases.</p>
+              </div>
+              <div class="card">
+                <h3>Compute &amp; Mentoring</h3>
+                <p>RTX GPU workstation access for 4DGS studio benchmarks and commercialization/IP guidance.</p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:0.9rem; color:#dbe5f0;">
+              <span class="pill pill-dark">Deliverables Ready: Spec (Doc A) &middot; Test Manual (Doc B) &middot; Lit Review (243 refs)</span>
+              <span>Contact: Project SUNSPOT Team &middot; QUT</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Press <strong style="color:#f8fafc;">O</strong> for slide overview &middot; <strong style="color:#f8fafc;">P</strong> to export 16:9 PDF deck</span>
+          <span>Slide 14 / 14</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Persistent Controls -->
+  <nav class="deck-controls" aria-label="Presentation controls">
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous slide">&larr; Prev</button>
+      <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next slide">Next &rarr;</button>
+      <span id="slideCounter" aria-live="polite" style="margin-left:6px; font-weight:600; min-width:58px;">1 / 14</span>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="btnOverview" aria-label="Open slide overview">Overview (O)</button>
+      <button type="button" class="ctrl-btn" id="btnFullscreen" aria-label="Toggle fullscreen">Fullscreen (F)</button>
+      <button type="button" class="ctrl-btn" id="btnPrint" aria-label="Print or export PDF">Export PDF (P)</button>
+    </div>
+  </nav>
+
+  <!-- Slide Overview Grid -->
+  <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="Slide overview">
+    <div class="overview-head">
+      <h2 style="color:#fff; margin:0; font-size:1.3rem;">SUNSPOT Slide Overview (14 Slides)</h2>
+      <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const counter = document.getElementById('slideCounter');
+      const progress = document.getElementById('progressFill');
+      const overview = document.getElementById('overviewOverlay');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      // Build overview thumbnails
+      const thumbs = slides.map((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb-btn';
+        b.innerHTML = `<div class="thumb-num">Slide ${idx + 1}</div><div class="thumb-title">${s.dataset.title || ('Slide ' + (idx + 1))}</div>`;
+        b.addEventListener('click', () => {
+          goTo(idx);
+          closeOverview();
+        });
+        overviewGrid.appendChild(b);
+        return b;
+      });
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(total - 1, idx));
+        slides.forEach((s, i) => {
+          s.classList.toggle('is-active', i === current);
+          s.scrollTop = 0;
+        });
+        thumbs.forEach((t, i) => t.classList.toggle('current', i === current));
+        counter.textContent = `${current + 1} / ${total}`;
+        progress.style.width = `${((current + 1) / total) * 100}%`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (history.replaceState) {
+          history.replaceState(null, '', `#slide-${current + 1}`);
+        }
+      }
+
+      function openOverview() {
+        overview.classList.add('is-open');
+        thumbs[current].focus();
+      }
+
+      function closeOverview() {
+        overview.classList.remove('is-open');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnOverview.addEventListener('click', () => overview.classList.contains('is-open') ? closeOverview() : openOverview());
+      btnCloseOverview.addEventListener('click', closeOverview);
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+
+      // Accessible Tabs widgets (Modern Web Guidance pattern: selection follows focus + beforematch sync)
+      document.querySelectorAll('.tabs-widget').forEach(widget => {
+        const tabs = Array.from(widget.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(widget.querySelectorAll('[role="tabpanel"]'));
+
+        function selectTab(selected, moveFocus = false) {
+          tabs.forEach((tab, idx) => {
+            const active = tab === selected;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            const panel = panels[idx];
+            if (active) {
+              panel.hidden = false;
+              panel.tabIndex = 0;
+            } else {
+              panel.hidden = 'until-found';
+              panel.removeAttribute('tabindex');
+            }
+          });
+          selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (moveFocus) selected.focus();
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('keydown', (e) => {
+            let nextIdx = null;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+            if (nextIdx !== null) {
+              e.preventDefault();
+              e.stopPropagation();
+              selectTab(tabs[nextIdx], true);
+            }
+          });
+        });
+
+        panels.forEach((panel, idx) => {
+          panel.addEventListener('beforematch', () => selectTab(tabs[idx]));
+        });
+      });
+
+      // Global Keyboard Navigation
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target.tagName;
+        const inTab = e.target.getAttribute && e.target.getAttribute('role') === 'tab';
+
+        if (e.key === 'Escape' && overview.classList.contains('is-open')) {
+          closeOverview();
+          return;
+        }
+        if (overview.classList.contains('is-open')) return;
+        if (inTab && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End')) return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          if (tag === 'BUTTON' && e.key === ' ') return;
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'o' || e.key === 'O') {
+          e.preventDefault();
+          openOverview();
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key === 'p' || e.key === 'P') {
+          e.preventDefault();
+          window.print();
+        }
+      });
+
+      // Touch swipe navigation
+      let startX = null;
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].screenX - startX;
+        startX = null;
+        if (Math.abs(dx) > 55) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      // Deep-link hash support (#slide-5)
+      const match = /^#slide-(\d+)$/.exec(location.hash);
+      if (match) {
+        goTo(parseInt(match[1], 10) - 1);
+      } else {
+        goTo(0);
+      }
+    })();
+  </script>
+</body>
+</html>

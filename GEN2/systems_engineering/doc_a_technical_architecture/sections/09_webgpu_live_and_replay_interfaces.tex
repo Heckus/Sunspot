@@ -1,0 +1,37 @@
+\section{Live WebGPU Dashboard, Heatmaps, and Free-Viewpoint Replay UI}
+\label{sec:webgpu_ui}
+
+Both courtside live coaching and at-home photorealistic 4DGS review share a single browser-native frontend built on Three.js \code{WebGPURenderer}~\cite{threejs2025webgpu}. Shipping one progressive web application avoids maintaining separate native iOS, Android, and desktop clients while ensuring every platform taps GPU compute shaders directly.
+
+\subsection{Live Telemetry Protocol (WebTransport + FlatBuffers)}
+
+GEN~1 refreshed a static Three.js sphere over 750\,ms HTTP JSON polling ($\sim$1.3\,Hz), causing stutter and garbage-collection pauses. SUNSPOT GEN~2 replaces polling with W3C WebTransport (HTTP/3 QUIC)~\cite{w3c2025webtransport} carrying compact binary FlatBuffers frames:
+\begin{itemize}
+    \item Unreliable QUIC datagrams (60\,Hz, Hub $\to$ Tablet): Carry the continuous world state—ball $(X, Y, Z, \dot{X}, \dot{Y}, \dot{Z})$, spin flag, up to 12 player root positions + compact 17-joint quantized deltas + team/jersey ID, and active FIVB state enum. Because QUIC datagrams do not retransmit stale coordinates, a momentarily lost Wi-Fi frame is seamlessly bridged by client-side ballistic interpolation rather than stalling rendering. Total packet payload sits around 680 bytes/frame ($\sim$326\,kbps at 60\,Hz).
+    \item Reliable bidirectional QUIC streams (event-driven): Carry low-frequency authoritative data that must never drop—\code{MatchEvent} transitions, updated set/game scoreboards, per-player point ledgers, cumulative landing-zone coordinates, calibration health alerts, and upstream \code{CoachOverrideEvent} taps from the tablet back to the Hub.
+    \item Graceful fallback: On older browsers lacking WebTransport support (e.g., legacy Safari builds), the client automatically downgrades to binary WebSocket transport on the same FlatBuffers schema with minimal latency penalty ($\sim$5--8\,ms extra jitter).
+\end{itemize}
+
+\subsection{Courtside Live Mode Features}
+
+The courtside dashboard prioritizes rapid readability from an arm's-length tablet or laptop under bright indoor glare:
+\begin{enumerate}
+    \item Simplified 3D court viewport: Clean high-contrast FIVB court geometry, translucent net mesh with vertical antenna posts, speed-coded 3D ball trajectory ribbon (blue for serve/set/dig, amber for medium float/tip, crimson for $>95$\,km/h spikes), and low-poly articulated player proxies colored by team jersey plus distinct libero shading and floating jersey badges. Preset camera buttons switch instantly between Broadcast Side, Overhead Tactical, Behind Server, and Net Plane views.
+    \item Live scoreboard and serving banner: Displays current set score, match sets won, active serving team indicator, current rally touch count, and subtle amber indicator whenever an acoustic whistle fires without an obvious floor landing.
+    \item Points-per-player card strip: Live collapsible table sorting both rosters by total points contributed (\code{ACE} + \code{KILL} + \code{BLK\_PT}), with instant breakdown of errors and touch counts per jersey number.
+    \item Scored-point ground KDE heatmap (O5): Projects continuous 2D Gaussian kernel density estimates (adjustable filter: All Points, Serves, Attacks, Opponent Errors, or single player jersey) directly onto the 3D court floor mesh alongside percentage callouts inside FIVB tactical Zones 1--6.
+    \item One-tap override and star bar: Persistent bottom edge buttons sized for thumb operation on tablets—Undo Last, Award A / Award B, Close Call Review, Fault Tags (Carry, Double, Net, Foot), and Star Rally (flags the current/previous rally for priority Pass~2 4DGS processing at home).
+\end{enumerate}
+
+\subsection{At-Home Free-Viewpoint Replay Mode}
+
+When pointed at a local or home-hosted \code{.sunspot} directory, the exact same Three.js WebGPU application switches seamlessly into Studio Replay Mode:
+\begin{itemize}
+    \item Rally timeline scrubber: Lists every rally sequentially with score delta, outcome badge (e.g., \code{\#14 KILL 108 km/h}), net clearance height, jump apex, and Pass~1 / Pass~2 readiness badges (instant SMPL ready vs.\ photorealistic 4DGS ready).
+    \item Seamless dual-layer hot-swap: Selecting any rally opens Pass~1 SMPL kinematic avatars immediately. For rallies whose Pass~2 \code{SPZ}/\code{SOG} splat chunk has completed, toggling Photoreal 4DGS swaps the GPU compute splat buffer directly inside the court coordinate frame—allowing coaches to orbit freely to behind-the-setter, net-level, or overhead angles, pause mid-spike for "bullet-time" inspection, and overlay exact metric trajectory ribbons and speed vectors.
+    \item GPU-sorted splat rendering: WebGPU compute radix-sorting handles 1M+ Gaussian primitives (static gym shell + active player splats) natively at 60\,FPS without blocking the browser main thread~\cite{threejs2025webgpu,playcanvas2025sog}.
+\end{itemize}
+
+\subsection{Engineering Diagnostics (Rerun.io)}
+
+Separate from the coach-facing WebGPU UI, developers inspect multi-camera calibration residuals, 2D detection overlays, raw audio spectrograms, sync-skew timelines, and 3D reprojection rays directly inside Rerun.io~\cite{rerun2025docs}. Both live Zenoh streams and offline \code{telemetry.mcap} files load natively into Rerun viewers, completely retiring GEN~1's brittle RViz2 + Collada URDF setup.

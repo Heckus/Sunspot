@@ -1,0 +1,313 @@
+{
+  "status": "success",
+  "results_count": 20,
+  "papers": [
+    {
+      "id": "2606.31760v2",
+      "title": "Estimating Velocity and Spin of Spherical Objects from Rolling-Shutter Image(s)",
+      "pdf_url": "https://arxiv.org/pdf/2606.31760v2",
+      "summary": "Rolling-shutter cameras introduce characteristic distortions when imaging fast moving objects, and these effects are typically treated as artifacts to be corrected. In this work, we instead leverage rolling-shutter distortions as a valuable source of temporal information to estimate the 3D translational and angular velocities of rapidly moving spherical objects from a single rolling-shutter frame. We design a robust and easily detectable spherical pattern and propose a correspondence-free formulation that recovers motion by enforcing geometric consistency in a back-projection framework. By exploiting the geometry of the sphere, translational and rotational motions are decoupled and estimated through a two-stage optimization process, enabling reliable velocity recovery even for textureless objects. Extensive experiments on both synthetic and real datasets demonstrate accurate and robust estimation of motion parameters under challenging high-speed conditions.",
+      "published": "2026-06-30T14:49:26Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wenjie Xue",
+        "Jun Yang",
+        "Jingmin Wang",
+        "Limin Shang"
+      ]
+    },
+    {
+      "id": "2004.14052v1",
+      "title": "Minimal Rolling Shutter Absolute Pose with Unknown Focal Length and Radial Distortion",
+      "pdf_url": "https://arxiv.org/pdf/2004.14052v1",
+      "summary": "The internal geometry of most modern consumer cameras is not adequately described by the perspective projection. Almost all cameras exhibit some radial lens distortion and are equipped with an electronic rolling shutter that induces distortions when the camera moves during the image capture. When focal length has not been calibrated offline, the parameters that describe the radial and rolling shutter distortions are usually unknown. While for global shutter cameras, minimal solvers for the absolute camera pose and unknown focal length and radial distortion are available, solvers for the rolling shutter were missing. We present the first minimal solutions for the absolute pose of a rolling shutter camera with unknown rolling shutter parameters, focal length, and radial distortion. Our new minimal solvers combine iterative schemes designed for calibrated rolling shutter cameras with fast generalized eigenvalue and Groebner basis solvers. In a series of experiments, with both synthetic and real data, we show that our new solvers provide accurate estimates of the camera pose, rolling shutter parameters, focal length, and radial distortion parameters.",
+      "published": "2020-04-29T10:03:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zuzana Kukelova",
+        "Cenek Albl",
+        "Akihiro Sugimoto",
+        "Konrad Schindler",
+        "Tomas Pajdla"
+      ]
+    },
+    {
+      "id": "2011.03106v2",
+      "title": "IMU-Assisted Learning of Single-View Rolling Shutter Correction",
+      "pdf_url": "https://arxiv.org/pdf/2011.03106v2",
+      "summary": "Rolling shutter distortion is highly undesirable for photography and computer vision algorithms (e.g., visual SLAM) because pixels can be potentially captured at different times and poses. In this paper, we propose a deep neural network to predict depth and row-wise pose from a single image for rolling shutter correction. Our contribution in this work is to incorporate inertial measurement unit (IMU) data into the pose refinement process, which, compared to the state-of-the-art, greatly enhances the pose prediction. The improved accuracy and robustness make it possible for numerous vision algorithms to use imagery captured by rolling shutter cameras and produce highly accurate results. We also extend a dataset to have real rolling shutter images, IMU data, depth maps, camera poses, and corresponding global shutter images for rolling shutter correction training. We demonstrate the efficacy of the proposed method by evaluating the performance of Direct Sparse Odometry (DSO) algorithm on rolling shutter imagery corrected using the proposed approach. Results show marked improvements of the DSO algorithm over using uncorrected imagery, validating the proposed approach.",
+      "published": "2020-11-05T21:33:25Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jiawei Mo",
+        "Md Jahidul Islam",
+        "Junaed Sattar"
+      ]
+    },
+    {
+      "id": "2006.01964v1",
+      "title": "From two rolling shutters to one global shutter",
+      "pdf_url": "https://arxiv.org/pdf/2006.01964v1",
+      "summary": "Most consumer cameras are equipped with electronic rolling shutter, leading to image distortions when the camera moves during image capture. We explore a surprisingly simple camera configuration that makes it possible to undo the rolling shutter distortion: two cameras mounted to have different rolling shutter directions. Such a setup is easy and cheap to build and it possesses the geometric constraints needed to correct rolling shutter distortion using only a sparse set of point correspondences between the two images. We derive equations that describe the underlying geometry for general and special motions and present an efficient method for finding their solutions. Our synthetic and real experiments demonstrate that our approach is able to remove large rolling shutter distortions of all types without relying on any specific scene structure.",
+      "published": "2020-06-02T22:18:43Z",
+      "comment": "CVPR 2020",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Cenek Albl",
+        "Zuzana Kukelova",
+        "Viktor Larsson",
+        "Tomas Pajdla",
+        "Konrad Schindler"
+      ]
+    },
+    {
+      "id": "1911.01015v1",
+      "title": "Rolling-Shutter Modelling for Direct Visual-Inertial Odometry",
+      "pdf_url": "https://arxiv.org/pdf/1911.01015v1",
+      "summary": "We present a direct visual-inertial odometry (VIO) method which estimates the motion of the sensor setup and sparse 3D geometry of the environment based on measurements from a rolling-shutter camera and an inertial measurement unit (IMU).   The visual part of the system performs a photometric bundle adjustment on a sparse set of points. This direct approach does not extract feature points and is able to track not only corners, but any pixels with sufficient gradient magnitude. Neglecting rolling-shutter effects in the visual part severely degrades accuracy and robustness of the system. In this paper, we incorporate a rolling-shutter model into the photometric bundle adjustment that estimates a set of recent keyframe poses and the inverse depth of a sparse set of points.   IMU information is accumulated between several frames using measurement preintegration, and is inserted into the optimization as an additional constraint between selected keyframes. For every keyframe we estimate not only the pose but also velocity and biases to correct the IMU measurements. Unlike systems with global-shutter cameras, we use both IMU measurements and rolling-shutter effects of the camera to estimate velocity and biases for every state.   Last, we evaluate our system on a novel dataset that contains global-shutter and rolling-shutter images, IMU data and ground-truth poses for ten different sequences, which we make publicly available. Evaluation shows that the proposed method outperforms a system where rolling shutter is not modelled and achieves similar accuracy to the global-shutter method on global-shutter data.",
+      "published": "2019-11-04T02:54:15Z",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/IROS40897.2019.8968539",
+      "authors": [
+        "David Schubert",
+        "Nikolaus Demmel",
+        "Lukas von Stumberg",
+        "Vladyslav Usenko",
+        "Daniel Cremers"
+      ]
+    },
+    {
+      "id": "2108.04775v1",
+      "title": "SUNet: Symmetric Undistortion Network for Rolling Shutter Correction",
+      "pdf_url": "https://arxiv.org/pdf/2108.04775v1",
+      "summary": "The vast majority of modern consumer-grade cameras employ a rolling shutter mechanism, leading to image distortions if the camera moves during image acquisition. In this paper, we present a novel deep network to solve the generic rolling shutter correction problem with two consecutive frames. Our pipeline is symmetrically designed to predict the global shutter image corresponding to the intermediate time of these two frames, which is difficult for existing methods because it corresponds to a camera pose that differs most from the two frames. First, two time-symmetric dense undistortion flows are estimated by using well-established principles: pyramidal construction, warping, and cost volume processing. Then, both rolling shutter images are warped into a common global shutter one in the feature space, respectively. Finally, a symmetric consistency constraint is constructed in the image decoder to effectively aggregate the contextual cues of two rolling shutter images, thereby recovering the high-quality global shutter image. Extensive experiments with both synthetic and real data from public benchmarks demonstrate the superiority of our proposed approach over the state-of-the-art methods.",
+      "published": "2021-08-10T16:43:13Z",
+      "comment": "Accepted by IEEE International Conference on Computer Vision (ICCV) 2021",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Bin Fan",
+        "Yuchao Dai",
+        "Mingyi He"
+      ]
+    },
+    {
+      "id": "2506.04444v1",
+      "title": "Photoreal Scene Reconstruction from an Egocentric Device",
+      "pdf_url": "https://arxiv.org/pdf/2506.04444v1",
+      "summary": "In this paper, we investigate the challenges associated with using egocentric devices to photorealistic reconstruct the scene in high dynamic range. Existing methodologies typically assume using frame-rate 6DoF pose estimated from the device's visual-inertial odometry system, which may neglect crucial details necessary for pixel-accurate reconstruction. This study presents two significant findings. Firstly, in contrast to mainstream work treating RGB camera as global shutter frame-rate camera, we emphasize the importance of employing visual-inertial bundle adjustment (VIBA) to calibrate the precise timestamps and movement of the rolling shutter RGB sensing camera in a high frequency trajectory format, which ensures an accurate calibration of the physical properties of the rolling-shutter camera. Secondly, we incorporate a physical image formation model based into Gaussian Splatting, which effectively addresses the sensor characteristics, including the rolling-shutter effect of RGB cameras and the dynamic ranges measured by sensors. Our proposed formulation is applicable to the widely-used variants of Gaussian Splats representation. We conduct a comprehensive evaluation of our pipeline using the open-source Project Aria device under diverse indoor and outdoor lighting conditions, and further validate it on a Meta Quest3 device. Across all experiments, we observe a consistent visual enhancement of +1 dB in PSNR by incorporating VIBA, with an additional +1 dB achieved through our proposed image formation model. Our complete implementation, evaluation datasets, and recording profile are available at http://www.projectaria.com/photoreal-reconstruction/",
+      "published": "2025-06-04T20:53:43Z",
+      "comment": "Paper accepted to SIGGRAPH Conference Paper 2025",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhaoyang Lv",
+        "Maurizio Monge",
+        "Ka Chen",
+        "Yufeng Zhu",
+        "Michael Goesele",
+        "Jakob Engel",
+        "Zhao Dong",
+        "Richard Newcombe"
+      ]
+    },
+    {
+      "id": "2310.02687v3",
+      "title": "USB-NeRF: Unrolling Shutter Bundle Adjusted Neural Radiance Fields",
+      "pdf_url": "https://arxiv.org/pdf/2310.02687v3",
+      "summary": "Neural Radiance Fields (NeRF) has received much attention recently due to its impressive capability to represent 3D scene and synthesize novel view images. Existing works usually assume that the input images are captured by a global shutter camera. Thus, rolling shutter (RS) images cannot be trivially applied to an off-the-shelf NeRF algorithm for novel view synthesis. Rolling shutter effect would also affect the accuracy of the camera pose estimation (e.g. via COLMAP), which further prevents the success of NeRF algorithm with RS images. In this paper, we propose Unrolling Shutter Bundle Adjusted Neural Radiance Fields (USB-NeRF). USB-NeRF is able to correct rolling shutter distortions and recover accurate camera motion trajectory simultaneously under the framework of NeRF, by modeling the physical image formation process of a RS camera. Experimental results demonstrate that USB-NeRF achieves better performance compared to prior works, in terms of RS effect removal, novel view image synthesis as well as camera motion estimation. Furthermore, our algorithm can also be used to recover high-fidelity high frame-rate global shutter video from a sequence of RS images.",
+      "published": "2023-10-04T09:51:58Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Moyang Li",
+        "Peng Wang",
+        "Lingzhe Zhao",
+        "Bangyan Liao",
+        "Peidong Liu"
+      ]
+    },
+    {
+      "id": "2303.18125v3",
+      "title": "Towards Nonlinear-Motion-Aware and Occlusion-Robust Rolling Shutter Correction",
+      "pdf_url": "https://arxiv.org/pdf/2303.18125v3",
+      "summary": "This paper addresses the problem of rolling shutter correction in complex nonlinear and dynamic scenes with extreme occlusion. Existing methods suffer from two main drawbacks. Firstly, they face challenges in estimating the accurate correction field due to the uniform velocity assumption, leading to significant image correction errors under complex motion. Secondly, the drastic occlusion in dynamic scenes prevents current solutions from achieving better image quality because of the inherent difficulties in aligning and aggregating multiple frames. To tackle these challenges, we model the curvilinear trajectory of pixels analytically and propose a geometry-based Quadratic Rolling Shutter (QRS) motion solver, which precisely estimates the high-order correction field of individual pixels. Besides, to reconstruct high-quality occlusion frames in dynamic scenes, we present a 3D video architecture that effectively Aligns and Aggregates multi-frame context, namely, RSA2-Net. We evaluate our method across a broad range of cameras and video sequences, demonstrating its significant superiority. Specifically, our method surpasses the state-of-the-art by +4.98, +0.77, and +4.33 of PSNR on Carla-RS, Fastec-RS, and BS-RSC datasets, respectively. Code is available at https://github.com/DelinQu/qrsc.",
+      "published": "2023-03-31T15:09:18Z",
+      "comment": "accepted at ICCV 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Delin Qu",
+        "Yizhen Lao",
+        "Zhigang Wang",
+        "Dong Wang",
+        "Bin Zhao",
+        "Xuelong Li"
+      ]
+    },
+    {
+      "id": "2204.13886v1",
+      "title": "Learning Adaptive Warping for Real-World Rolling Shutter Correction",
+      "pdf_url": "https://arxiv.org/pdf/2204.13886v1",
+      "summary": "This paper proposes the first real-world rolling shutter (RS) correction dataset, BS-RSC, and a corresponding model to correct the RS frames in a distorted video. Mobile devices in the consumer market with CMOS-based sensors for video capture often result in rolling shutter effects when relative movements occur during the video acquisition process, calling for RS effect removal techniques. However, current state-of-the-art RS correction methods often fail to remove RS effects in real scenarios since the motions are various and hard to model. To address this issue, we propose a real-world RS correction dataset BS-RSC. Real distorted videos with corresponding ground truth are recorded simultaneously via a well-designed beam-splitter-based acquisition system. BS-RSC contains various motions of both camera and objects in dynamic scenes. Further, an RS correction model with adaptive warping is proposed. Our model can warp the learned RS features into global shutter counterparts adaptively with predicted multiple displacement fields. These warped features are aggregated and then reconstructed into high-quality global shutter frames in a coarse-to-fine strategy. Experimental results demonstrate the effectiveness of the proposed method, and our dataset can improve the model's ability to remove the RS effects in the real world.",
+      "published": "2022-04-29T05:13:50Z",
+      "comment": "To appear in CVPR2022",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mingdeng Cao",
+        "Zhihang Zhong",
+        "Jiahao Wang",
+        "Yinqiang Zheng",
+        "Yujiu Yang"
+      ]
+    },
+    {
+      "id": "2104.01601v1",
+      "title": "Towards Rolling Shutter Correction and Deblurring in Dynamic Scenes",
+      "pdf_url": "https://arxiv.org/pdf/2104.01601v1",
+      "summary": "Joint rolling shutter correction and deblurring (RSCD) techniques are critical for the prevalent CMOS cameras. However, current approaches are still based on conventional energy optimization and are developed for static scenes. To enable learning-based approaches to address real-world RSCD problem, we contribute the first dataset, BS-RSCD, which includes both ego-motion and object-motion in dynamic scenes. Real distorted and blurry videos with corresponding ground truth are recorded simultaneously via a beam-splitter-based acquisition system.   Since direct application of existing individual rolling shutter correction (RSC) or global shutter deblurring (GSD) methods on RSCD leads to undesirable results due to inherent flaws in the network architecture, we further present the first learning-based model (JCD) for RSCD. The key idea is that we adopt bi-directional warping streams for displacement compensation, while also preserving the non-warped deblurring stream for details restoration. The experimental results demonstrate that JCD achieves state-of-the-art performance on the realistic RSCD dataset (BS-RSCD) and the synthetic RSC dataset (Fastec-RS). The dataset and code are available at https://github.com/zzh-tech/RSCD.",
+      "published": "2021-04-04T12:36:48Z",
+      "comment": "To be published in CVPR 2021",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhihang Zhong",
+        "Yinqiang Zheng",
+        "Imari Sato"
+      ]
+    },
+    {
+      "id": "2308.05303v4",
+      "title": "Multi-Visual-Inertial System: Analysis, Calibration and Estimation",
+      "pdf_url": "https://arxiv.org/pdf/2308.05303v4",
+      "summary": "In this paper, we study state estimation of multi-visual-inertial systems (MVIS) and develop sensor fusion algorithms to optimally fuse an arbitrary number of asynchronous inertial measurement units (IMUs) or gyroscopes and global and(or) rolling shutter cameras. We are especially interested in the full calibration of the associated visual-inertial sensors, including the IMU or camera intrinsics and the IMU-IMU(or camera) spatiotemporal extrinsics as well as the image readout time of rolling-shutter cameras (if used). To this end, we develop a new analytic combined IMU integration with intrinsics-termed ACI3-to preintegrate IMU measurements, which is leveraged to fuse auxiliary IMUs and(or) gyroscopes alongside a base IMU. We model the multi-inertial measurements to include all the necessary inertial intrinsic and IMU-IMU spatiotemporal extrinsic parameters, while leveraging IMU-IMU rigid-body constraints to eliminate the necessity of auxiliary inertial poses and thus reducing computational complexity. By performing observability analysis of MVIS, we prove that the standard four unobservable directions remain - no matter how many inertial sensors are used, and also identify, for the first time, degenerate motions for IMU-IMU spatiotemporal extrinsics and auxiliary inertial intrinsics. In addition to the extensive simulations that validate our analysis and algorithms, we have built our own MVIS sensor rig and collected over 25 real-world datasets to experimentally verify the proposed calibration against the state-of-the-art calibration method such as Kalibr. We show that the proposed MVIS calibration is able to achieve competing accuracy with improved convergence and repeatability, which is open sourced to better benefit the community.",
+      "published": "2023-08-10T02:47:36Z",
+      "primary_category": "cs.RO",
+      "journal_ref": "(International Journal of Robotics Research 2024)",
+      "authors": [
+        "Yulin Yang",
+        "Patrick Geneva",
+        "Guoquan Huang"
+      ]
+    },
+    {
+      "id": "2403.10119v2",
+      "title": "URS-NeRF: Unordered Rolling Shutter Bundle Adjustment for Neural Radiance Fields",
+      "pdf_url": "https://arxiv.org/pdf/2403.10119v2",
+      "summary": "We propose a novel rolling shutter bundle adjustment method for neural radiance fields (NeRF), which utilizes the unordered rolling shutter (RS) images to obtain the implicit 3D representation. Existing NeRF methods suffer from low-quality images and inaccurate initial camera poses due to the RS effect in the image, whereas, the previous method that incorporates the RS into NeRF requires strict sequential data input, limiting its widespread applicability. In constant, our method recovers the physical formation of RS images by estimating camera poses and velocities, thereby removing the input constraints on sequential data. Moreover, we adopt a coarse-to-fine training strategy, in which the RS epipolar constraints of the pairwise frames in the scene graph are used to detect the camera poses that fall into local minima. The poses detected as outliers are corrected by the interpolation method with neighboring poses. The experimental results validate the effectiveness of our method over state-of-the-art works and demonstrate that the reconstruction of 3D representations is not constrained by the requirement of video sequence input.",
+      "published": "2024-03-15T09:08:27Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Bo Xu",
+        "Ziao Liu",
+        "Mengqi Guo",
+        "Jiancheng Li",
+        "Gim Hee Lee"
+      ]
+    },
+    {
+      "id": "2608.01509v2",
+      "title": "Rolling Shutter Camera Self-Calibration",
+      "pdf_url": "https://arxiv.org/pdf/2608.01509v2",
+      "summary": "Rolling shutter (RS) cameras are widely used in consumer devices, but their row-wise exposure causes distortions under motion, making geometric 3D vision problems dependent on both camera intrinsics and readout time ratio. Existing RS calibration methods rely on calibration targets or specialised hardware, limiting their use in unconstrained settings. We present the first self-calibration method for RS cameras that directly estimates camera intrinsics and the readout time ratio from image sequences, without requiring calibration targets. The method is implemented as a self-calibrating bundle adjustment (BA), which critically depends on the RS imaging model. We combine two known complementary models. The first formulates RS imaging as continuous-time trajectory estimation under a row-wise pose representation. The second interprets RS images as temporally distorted global shutter (GS) images and requires to estimate correction fields. The combination is non-trivial and results in a unified dual-projection model, in which each 3D point is simultaneously constrained at both row-dependent and reference timestamps along a shared continuous trajectory, enforcing stronger geometric and temporal consistency. Extensive simulations analyse the applicability of several implementations under varying conditions, and real data experiments demonstrate the accuracy, robustness, and practical effectiveness of the proposed approach.",
+      "published": "2026-08-02T21:43:46Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yongcong Zhang",
+        "Navid Rabbani",
+        "Bangyan Liao",
+        "Chengbo Wang",
+        "Yizhen Lao",
+        "Adrien Bartoli"
+      ]
+    },
+    {
+      "id": "2204.00974v2",
+      "title": "Neural Global Shutter: Learn to Restore Video from a Rolling Shutter Camera with Global Reset Feature",
+      "pdf_url": "https://arxiv.org/pdf/2204.00974v2",
+      "summary": "Most computer vision systems assume distortion-free images as inputs. The widely used rolling-shutter (RS) image sensors, however, suffer from geometric distortion when the camera and object undergo motion during capture. Extensive researches have been conducted on correcting RS distortions. However, most of the existing work relies heavily on the prior assumptions of scenes or motions. Besides, the motion estimation steps are either oversimplified or computationally inefficient due to the heavy flow warping, limiting their applicability. In this paper, we investigate using rolling shutter with a global reset feature (RSGR) to restore clean global shutter (GS) videos. This feature enables us to turn the rectification problem into a deblur-like one, getting rid of inaccurate and costly explicit motion estimation. First, we build an optic system that captures paired RSGR/GS videos. Second, we develop a novel algorithm incorporating spatial and temporal designs to correct the spatial-varying RSGR distortion. Third, we demonstrate that existing image-to-image translation algorithms can recover clean GS videos from distorted RSGR inputs, yet our algorithm achieves the best performance with the specific designs. Our rendered results are not only visually appealing but also beneficial to downstream tasks. Compared to the state-of-the-art RS solution, our RSGR solution is superior in both effectiveness and efficiency. Considering it is easy to realize without changing the hardware, we believe our RSGR solution can potentially replace the RS solution in taking distortion-free videos with low noise and low budget.",
+      "published": "2022-04-03T02:49:28Z",
+      "comment": "CVPR2022, https://github.com/lightChaserX/neural-global-shutter",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zhixiang Wang",
+        "Xiang Ji",
+        "Jia-Bin Huang",
+        "Shin'ichi Satoh",
+        "Xiao Zhou",
+        "Yinqiang Zheng"
+      ]
+    },
+    {
+      "id": "2409.18120v1",
+      "title": "EvMAPPER: High Altitude Orthomapping with Event Cameras",
+      "pdf_url": "https://arxiv.org/pdf/2409.18120v1",
+      "summary": "Traditionally, unmanned aerial vehicles (UAVs) rely on CMOS-based cameras to collect images about the world below. One of the most successful applications of UAVs is to generate orthomosaics or orthomaps, in which a series of images are integrated together to develop a larger map. However, the use of CMOS-based cameras with global or rolling shutters mean that orthomaps are vulnerable to challenging light conditions, motion blur, and high-speed motion of independently moving objects under the camera. Event cameras are less sensitive to these issues, as their pixels are able to trigger asynchronously on brightness changes. This work introduces the first orthomosaic approach using event cameras. In contrast to existing methods relying only on CMOS cameras, our approach enables map generation even in challenging light conditions, including direct sunlight and after sunset.",
+      "published": "2024-09-26T17:57:15Z",
+      "comment": "7 pages, 7 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Fernando Cladera",
+        "Kenneth Chaney",
+        "M. Ani Hsieh",
+        "Camillo J. Taylor",
+        "Vijay Kumar"
+      ]
+    },
+    {
+      "id": "2504.11031v1",
+      "title": "Acquisition of high-quality images for camera calibration in robotics applications via speech prompts",
+      "pdf_url": "https://arxiv.org/pdf/2504.11031v1",
+      "summary": "Accurate intrinsic and extrinsic camera calibration can be an important prerequisite for robotic applications that rely on vision as input. While there is ongoing research on enabling camera calibration using natural images, many systems in practice still rely on using designated calibration targets with e.g. checkerboard patterns or April tag grids. Once calibration images from different perspectives have been acquired and feature descriptors detected, those are typically used in an optimization process to minimize the geometric reprojection error. For this optimization to converge, input images need to be of sufficient quality and particularly sharpness; they should neither contain motion blur nor rolling-shutter artifacts that can arise when the calibration board was not static during image capture. In this work, we present a novel calibration image acquisition technique controlled via voice commands recorded with a clip-on microphone, that can be more robust and user-friendly than e.g. triggering capture with a remote control, or filtering out blurry frames from a video sequence in postprocessing. To achieve this, we use a state-of-the-art speech-to-text transcription model with accurate per-word timestamping to capture trigger words with precise temporal alignment. Our experiments show that the proposed method improves user experience by being fast and efficient, allowing us to successfully calibrate complex multi-camera setups.",
+      "published": "2025-04-15T09:54:43Z",
+      "comment": "8 pages, 6 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Timm Linder",
+        "Kadir Yilmaz",
+        "David B. Adrian",
+        "Bastian Leibe"
+      ]
+    },
+    {
+      "id": "2608.17314v1",
+      "title": "Scanline-Aware Animatable Gaussian Avatars from Rolling-Shutter Videos",
+      "pdf_url": "https://arxiv.org/pdf/2608.17314v1",
+      "summary": "Animatable human avatars are routinely reconstructed from multi-view video under a silent assumption: that every pixel of a frame observes the same instant of the body's motion. Rolling-shutter (RS) sensors expose image rows sequentially, so within one frame the head and the feet of a moving person are separated by tens of milliseconds of articulated motion, and every scanline sees a different pose. Feeding such video to a state-of-the-art avatar bakes the distortion into the canonical representation, where it survives as shear and wobble under novel views and novel poses. Worse, every camera in a rig follows its own readout schedule, so the multi-view consistency that drives the reconstruction is violated even when the geometry is correct. We present RS-Avatar, which reconstructs a sharp, undistorted, animatable 3D Gaussian avatar directly from RS video. The formulation is minimal: a motion-aware avatar already renders the body at several sub-frame instants, and where a blur model averages those renderings, a rolling-shutter model composites them scanline by scanline. Changing that operator is the only modification required. On RS-ZJU, a benchmark we build from ZJU-MoCap, this improves novel-view synthesis over training as if the frames were instantaneous, on every subject. A motion-aware blur model built on the same sub-frame machinery does not transfer, and in fact falls below the shutter-oblivious baseline: the machinery is reusable, the operator is not.",
+      "published": "2026-08-18T03:08:33Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Youxiang Wang"
+      ]
+    },
+    {
+      "id": "2408.11411v2",
+      "title": "SelfDRSC++: Self-Supervised Dual Reversed Rolling Shutter Correction via Video Interpolation",
+      "pdf_url": "https://arxiv.org/pdf/2408.11411v2",
+      "summary": "Modern consumer cameras often use rolling shutter, capturing scenes row-by-row and causing distortion in dynamic scenes. Existing correction methods rely on supervised learning with high-frame-rate global shutter images as ground truth. We propose SelfDRSC++, a self-supervised framework for RS distortion correction {from simultaneously captured top-to-bottom and bottom-to-top RS images}. A lightweight network with a bidirectional correlation matching block jointly optimizes optical flows and corrected RS features, improving performance with fewer parameters. A self-supervised strategy enforces {a physically constrained RS--GS--RS cycle} between input and reconstructed dual reversed RS images. RS reconstruction is formulated as a specialized video frame interpolation task, enabling feasible one-stage training. Extensive experiments on synthetic and real-world data show that SelfDRSC++ achieves competitive quantitative performance, improves perceptual quality, and produces high-frame-rate GS sequences with better temporal consistency.",
+      "published": "2024-08-21T08:17:22Z",
+      "comment": "Accepted by Pattern Recognition 2026 and the code is available at \\url{https://github.com/shangwei5/SelfDRSC_plusplus}",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Wei Shang",
+        "Dongwei Ren",
+        "Wanying Zhang",
+        "Qilong Wang",
+        "Pengfei Zhu",
+        "Wangmeng Zuo"
+      ]
+    },
+    {
+      "id": "2612.19001v1",
+      "title": "Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing",
+      "pdf_url": "https://arxiv.org/pdf/2612.19001v1",
+      "summary": "Autonomous drone racing requires traversing a known sequence of gates at high speed while localizing onboard without GPS, where small errors rapidly lead to failure. Visual-inertial odometry (VIO), the standard solution, accumulates drift and degrades under motion blur in aggressive flight. Gates at known positions can remove this drift, as each detection provides an absolute, drift-free geometric constraint. Several recent systems still keep VIO alongside the gates, with its cost and blur sensitivity, while gate-only pipelines are limited by how precisely gates are detected and how fully their geometry is used. We present a gate-only real-time system using just a monocular rolling-shutter camera and an inertial measurement unit, with three contributions. First, we introduce a gate-corner detector trained predominantly on synthetic imagery, with domain adaptation to bridge the sim-to-real gap and a keypoint loss for geometric precision. Second, we propose a multi-gate global Perspective-n-Point formulation that fuses the corners of all visible gates into a single, well-conditioned pose. Third, we develop a dual-state Kalman filter that compensates for perception latency and shields the flight controller from the abrupt corrections of sparse updates. On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals.",
+      "published": "2026-12-11T18:50:37Z",
+      "comment": "32 pages, 7 figures, 8 tables. Submitted to the Journal of Intelligent & Robotic Systems",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Rodrigo Da-Silva-Gomez",
+        "Javier Melero-Deza",
+        "Rafael Perez-Segui",
+        "Miguel Fernandez-Cortizas",
+        "Mart\u00edn Molina",
+        "Pascual Campoy"
+      ]
+    }
+  ]
+}

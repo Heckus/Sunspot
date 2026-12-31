@@ -1,0 +1,36 @@
+{
+  "status": "success",
+  "results_count": 2,
+  "papers": [
+    {
+      "id": "2311.05237v2",
+      "title": "Widely Applicable Strong Baseline for Sports Ball Detection and Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2311.05237v2",
+      "summary": "In this work, we present a novel Sports Ball Detection and Tracking (SBDT) method that can be applied to various sports categories. Our approach is composed of (1) high-resolution feature extraction, (2) position-aware model training, and (3) inference considering temporal consistency, all of which are put together as a new SBDT baseline. Besides, to validate the wide-applicability of our approach, we compare our baseline with 6 state-of-the-art SBDT methods on 5 datasets from different sports categories. We achieve this by newly introducing two SBDT datasets, providing new ball annotations for two datasets, and re-implementing all the methods to ease extensive comparison. Experimental results demonstrate that our approach is substantially superior to existing methods on all the sports categories covered by the datasets. We believe our proposed method can play as a Widely Applicable Strong Baseline (WASB) of SBDT, and our datasets and codebase will promote future SBDT research. Datasets and codes are available at https://github.com/nttcom/WASB-SBDT .",
+      "published": "2023-11-09T09:39:12Z",
+      "comment": "BMVC2023. Code & dataset : https://github.com/nttcom/WASB-SBDT",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shuhei Tarashima",
+        "Muhammad Abdul Haq",
+        "Yushan Wang",
+        "Norio Tagawa"
+      ]
+    },
+    {
+      "id": "1907.03698v1",
+      "title": "TrackNet: A Deep Learning Network for Tracking High-speed and Tiny Objects in Sports Applications",
+      "pdf_url": "https://arxiv.org/pdf/1907.03698v1",
+      "summary": "Ball trajectory data are one of the most fundamental and useful information in the evaluation of players' performance and analysis of game strategies. Although vision-based object tracking techniques have been developed to analyze sport competition videos, it is still challenging to recognize and position a high-speed and tiny ball accurately. In this paper, we develop a deep learning network, called TrackNet, to track the tennis ball from broadcast videos in which the ball images are small, blurry, and sometimes with afterimage tracks or even invisible. The proposed heatmap-based deep learning network is trained to not only recognize the ball image from a single frame but also learn flying patterns from consecutive frames. TrackNet takes images with a size of $640\\times360$ to generate a detection heatmap from either a single frame or several consecutive frames to position the ball and can achieve high precision even on public domain videos. The network is evaluated on the video of the men's singles final at the 2017 Summer Universiade, which is available on YouTube. The precision, recall, and F1-measure of TrackNet reach $99.7\\%$, $97.3\\%$, and $98.5\\%$, respectively. To prevent overfitting, 9 additional videos are partially labeled together with a subset from the previous dataset to implement 10-fold cross-validation, and the precision, recall, and F1-measure are $95.3\\%$, $75.7\\%$, and $84.3\\%$, respectively. A conventional image processing algorithm is also implemented to compare with TrackNet. Our experiments indicate that TrackNet outperforms conventional method by a big margin and achieves exceptional ball tracking performance. The dataset and demo video are available at https://nol.cs.nctu.edu.tw/ndo3je6av9/.",
+      "published": "2019-07-08T16:08:43Z",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Yu-Chuan Huang",
+        "I-No Liao",
+        "Ching-Hsuan Chen",
+        "Ts\u00ec-U\u00ed \u0130k",
+        "Wen-Chih Peng"
+      ]
+    }
+  ]
+}

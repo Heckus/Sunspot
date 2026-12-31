@@ -1,0 +1,421 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2506.08327v1",
+      "title": "Locating Tennis Ball Impact on the Racket in Real Time Using an Event Camera",
+      "pdf_url": "https://arxiv.org/pdf/2506.08327v1",
+      "summary": "In racket sports, such as tennis, locating the ball's position at impact is important in clarifying player and equipment characteristics, thereby aiding in personalized equipment design. High-speed cameras are used to measure the impact location; however, their excessive memory consumption limits prolonged scene capture, and manual digitization for position detection is time-consuming and prone to human error. These limitations make it difficult to effectively capture the entire playing scene, hindering the ability to analyze the player's performance. We propose a method for locating the tennis ball impact on the racket in real time using an event camera. Event cameras efficiently measure brightness changes (called `events') with microsecond accuracy under high-speed motion while using lower memory consumption. These cameras enable users to continuously monitor their performance over extended periods. Our method consists of three identification steps: time range of swing, timing at impact, and contours of ball and racket. Conventional computer vision techniques are utilized along with an original event-based processing to detect the timing at impact (PATS: the amount of polarity asymmetry in time symmetry). The results of the experiments were within the permissible range for measuring tennis players' performance. Moreover, the computation time was sufficiently short for real-time applications.",
+      "published": "2025-06-10T01:29:32Z",
+      "comment": "17 pages, 10 figures, 3 tables",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yuto Kase",
+        "Kai Ishibe",
+        "Ryoma Yasuda",
+        "Yudai Washida",
+        "Sakiko Hashimoto"
+      ]
+    },
+    {
+      "id": "2606.26780v2",
+      "title": "Event-based Gaze Control System for Accurate Real-time Spin Estimation in Professional Ball Games",
+      "pdf_url": "https://arxiv.org/pdf/2606.26780v2",
+      "summary": "Spin plays a crucial role in many ball sports due to its effect on the trajectory of the ball. Vision-based estimation of the ball's spin during a game with conventional cameras is challenging due to the ball's small size, high speed, and fast rotation. To address these challenges, we propose an event-based active vision system that can track unmodified balls and measure their spin in real time. The system consists of an event camera for its high temporal resolution and minimal motion blur, high-speed pan/tilt galvanometer mirrors to keep the ball in the field of view, and a low-latency focus-tunable telephoto lens to increase the spatial resolution on the ball and keep it in focus. To track the ball, we use a hybrid approach that combines 2D event-based detection for centering and 3D positions from a ball localization system for re-initialization. For high-accuracy spin estimation, we propose an offline method that performs contrast maximization on the sphere (s-CMax). This method achieves state-of-the-art accuracy on static balls across multiple sports (table tennis, baseball, tennis, and golf), with mean magnitude and axis errors of 1.2% and 1.5 degrees, respectively. We then develop a low-latency online method for table tennis as a case study in real-time applications. This method uses an uncertainty-aware convolutional neural network trained on pseudo-ground-truth spin labels from the offline approach, combined with a GPU-accelerated batch implementation of contrast maximization for refinement. We demonstrate reliable tracking and spin estimation with a three-view setup during professional table tennis matches, with high accuracy (8.8% magnitude and 6.4 degrees axis mismatch w.r.t. the offline method), 3 ms latency, and 750 Hz throughput.",
+      "published": "2026-06-25T09:14:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunpu Hu",
+        "Fabian Schilling",
+        "Valentina Cavinato",
+        "Asude Aydin",
+        "Agis Politis",
+        "Ricardo Tapiador Morales",
+        "Kirk Y. W. Scheper",
+        "Peter D\u00fcrr",
+        "Naoya Takahashi"
+      ]
+    },
+    {
+      "id": "2303.04670v1",
+      "title": "EvConv: Fast CNN Inference on Event Camera Inputs For High-Speed Robot Perception",
+      "pdf_url": "https://arxiv.org/pdf/2303.04670v1",
+      "summary": "Event cameras capture visual information with a high temporal resolution and a wide dynamic range. This enables capturing visual information at fine time granularities (e.g., microseconds) in rapidly changing environments. This makes event cameras highly useful for high-speed robotics tasks involving rapid motion, such as high-speed perception, object tracking, and control. However, convolutional neural network inference on event camera streams cannot currently perform real-time inference at the high speeds at which event cameras operate - current CNN inference times are typically closer in order of magnitude to the frame rates of regular frame-based cameras. Real-time inference at event camera rates is necessary to fully leverage the high frequency and high temporal resolution that event cameras offer. This paper presents EvConv, a new approach to enable fast inference on CNNs for inputs from event cameras. We observe that consecutive inputs to the CNN from an event camera have only small differences between them. Thus, we propose to perform inference on the difference between consecutive input tensors, or the increment. This enables a significant reduction in the number of floating-point operations required (and thus the inference latency) because increments are very sparse. We design EvConv to leverage the irregular sparsity in increments from event cameras and to retain the sparsity of these increments across all layers of the network. We demonstrate a reduction in the number of floating operations required in the forward pass by up to 98%. We also demonstrate a speedup of up to 1.6X for inference using CNNs for tasks such as depth estimation, object recognition, and optical flow estimation, with almost no loss in accuracy.",
+      "published": "2023-03-08T15:47:13Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Sankeerth Durvasula",
+        "Yushi Guan",
+        "Nandita Vijaykumar"
+      ]
+    },
+    {
+      "id": "2606.25620v1",
+      "title": "1000 Rallies: An Event-Camera Dataset and Real-Time Learned Ball-State Estimation for Robotic Table Tennis",
+      "pdf_url": "https://arxiv.org/pdf/2606.25620v1",
+      "summary": "Robotic table tennis has emerged as a compelling benchmark for real-time robotic perception due to its fast ball dynamics and stringent timing requirements. Accurate, high-frequency, and low-latency ball state estimation is critical for reliable trajectory prediction and timely control. Traditional frame-based cameras face an inherent trade-off: low frame rates leave temporal blind spots that miss fast-moving objects and high frame rates raise data and computational cost. Event cameras instead offer microsecond temporal resolution and, under sufficient illumination, remain largely free of motion blur even at high ball speeds. However, the community lacks large-scale datasets to develop and benchmark event-based perception in realistic sports scenarios. We address this gap by introducing the first large-scale event-camera dataset for table tennis, comprising over 1000 rallies from a diverse group of players ranging from amateurs to elite-level athletes. Each recording captures the event stream alongside 14 synchronized high-speed frame-based cameras at 200 FPS, which we use to produce 1 kHz pseudo ground-truth labels for ball position, velocity, and spin. Building on this dataset, we train a convolutional neural network robust to background player motion that jointly estimates the ball's position and velocity in the image-plane from events. Treating the predicted velocity as an additional measurement in the Kalman filter reduces bounce-point prediction error by 36% relative to a position-only baseline. Finally, we close the perception-action loop by integrating the event-based system with a St\u00e4ubli robotic arm, enabling the first real-time human-robot table tennis rallies driven by event-based perception.",
+      "published": "2026-06-24T09:28:21Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Raphaela Kreiser",
+        "Asude Aydin",
+        "Yin Bi",
+        "Claudio Fanconi",
+        "Peter D\u00fcrr",
+        "Naoya Takahashi"
+      ]
+    },
+    {
+      "id": "2404.09870v1",
+      "title": "Table tennis ball spin estimation with an event camera",
+      "pdf_url": "https://arxiv.org/pdf/2404.09870v1",
+      "summary": "Spin plays a pivotal role in ball-based sports. Estimating spin becomes a key skill due to its impact on the ball's trajectory and bouncing behavior. Spin cannot be observed directly, making it inherently challenging to estimate. In table tennis, the combination of high velocity and spin renders traditional low frame rate cameras inadequate for quickly and accurately observing the ball's logo to estimate the spin due to the motion blur. Event cameras do not suffer as much from motion blur, thanks to their high temporal resolution. Moreover, the sparse nature of the event stream solves communication bandwidth limitations many frame cameras face. To the best of our knowledge, we present the first method for table tennis spin estimation using an event camera. We use ordinal time surfaces to track the ball and then isolate the events generated by the logo on the ball. Optical flow is then estimated from the extracted events to infer the ball's spin. We achieved a spin magnitude mean error of $10.7 \\pm 17.3$ rps and a spin axis mean error of $32.9 \\pm 38.2\u00b0$ in real time for a flying ball.",
+      "published": "2024-04-15T15:36:38Z",
+      "comment": "Accepted to CVsport (CVPRW 2024)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Julian Krismer",
+        "Andreas Ziegler",
+        "Jonas Tebbe",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2002.05583v1",
+      "title": "Asynchronous Tracking-by-Detection on Adaptive Time Surfaces for Event-based Object Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2002.05583v1",
+      "summary": "Event cameras, which are asynchronous bio-inspired vision sensors, have shown great potential in a variety of situations, such as fast motion and low illumination scenes. However, most of the event-based object tracking methods are designed for scenarios with untextured objects and uncluttered backgrounds. There are few event-based object tracking methods that support bounding box-based object tracking. The main idea behind this work is to propose an asynchronous Event-based Tracking-by-Detection (ETD) method for generic bounding box-based object tracking. To achieve this goal, we present an Adaptive Time-Surface with Linear Time Decay (ATSLTD) event-to-frame conversion algorithm, which asynchronously and effectively warps the spatio-temporal information of asynchronous retinal events to a sequence of ATSLTD frames with clear object contours. We feed the sequence of ATSLTD frames to the proposed ETD method to perform accurate and efficient object tracking, which leverages the high temporal resolution property of event cameras. We compare the proposed ETD method with seven popular object tracking methods, that are based on conventional cameras or event cameras, and two variants of ETD. The experimental results show the superiority of the proposed ETD method in handling various challenging environments.",
+      "published": "2020-02-13T15:58:31Z",
+      "comment": "9 pages, 5 figures",
+      "primary_category": "cs.CV",
+      "journal_ref": "Proceedings of the 27th ACM International Conference on Multimedia (MM '19). 2019, Nice, France. ACM, New York, NY, USA",
+      "doi": "10.1145/3343031.3350975",
+      "authors": [
+        "Haosheng Chen",
+        "Qiangqiang Wu",
+        "Yanjie Liang",
+        "Xinbo Gao",
+        "Hanzi Wang"
+      ]
+    },
+    {
+      "id": "2512.14595v2",
+      "title": "TUMTraf EMOT: Event-Based Multi-Object Tracking Dataset and Baseline for Traffic Scenarios",
+      "pdf_url": "https://arxiv.org/pdf/2512.14595v2",
+      "summary": "In Intelligent Transportation Systems (ITS), multi-object tracking is primarily based on frame-based cameras. However, these cameras tend to perform poorly under dim lighting and high-speed motion conditions. Event cameras, characterized by low latency, high dynamic range and high temporal resolution, have considerable potential to mitigate these issues. Compared to frame-based vision, there are far fewer studies on event-based vision. To address this research gap, we introduce an initial pilot dataset tailored for event-based ITS, covering vehicle and pedestrian detection and tracking. We establish a tracking-by-detection benchmark with a specialized feature extractor based on this dataset, achieving excellent performance.",
+      "published": "2025-12-16T17:05:39Z",
+      "comment": "10 pages, 9 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mengyu Li",
+        "Xingcheng Zhou",
+        "Guang Chen",
+        "Alois Knoll",
+        "Hu Cao"
+      ]
+    },
+    {
+      "id": "2212.07754v1",
+      "title": "Event-based Visual Tracking in Dynamic Environments",
+      "pdf_url": "https://arxiv.org/pdf/2212.07754v1",
+      "summary": "Visual object tracking under challenging conditions of motion and light can be hindered by the capabilities of conventional cameras, prone to producing images with motion blur. Event cameras are novel sensors suited to robustly perform vision tasks under these conditions. However, due to the nature of their output, applying them to object detection and tracking is non-trivial. In this work, we propose a framework to take advantage of both event cameras and off-the-shelf deep learning for object tracking. We show that reconstructing event data into intensity frames improves the tracking performance in conditions under which conventional cameras fail to provide acceptable results.",
+      "published": "2022-12-15T12:18:13Z",
+      "comment": "This preprint has not undergone peer review or any post-submission improvements or corrections. The Version of Record of this contribution is published in ROBOT2022: Fifth Iberian Robotics Conference",
+      "primary_category": "cs.CV",
+      "journal_ref": "In ROBOT2022: Fifth Iberian Robotics Conference. Lecture Notes in Networks and Systems, vol 589. Springer, Cham (2023)",
+      "doi": "10.1007/978-3-031-21065-5_15",
+      "authors": [
+        "Irene Perez-Salesa",
+        "Rodrigo Aldana-Lopez",
+        "Carlos Sagues"
+      ]
+    },
+    {
+      "id": "2002.05911v1",
+      "title": "End-to-end Learning of Object Motion Estimation from Retinal Events for Event-based Object Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2002.05911v1",
+      "summary": "Event cameras, which are asynchronous bio-inspired vision sensors, have shown great potential in computer vision and artificial intelligence. However, the application of event cameras to object-level motion estimation or tracking is still in its infancy. The main idea behind this work is to propose a novel deep neural network to learn and regress a parametric object-level motion/transform model for event-based object tracking. To achieve this goal, we propose a synchronous Time-Surface with Linear Time Decay (TSLTD) representation, which effectively encodes the spatio-temporal information of asynchronous retinal events into TSLTD frames with clear motion patterns. We feed the sequence of TSLTD frames to a novel Retinal Motion Regression Network (RMRNet) to perform an end-to-end 5-DoF object motion regression. Our method is compared with state-of-the-art object tracking methods, that are based on conventional cameras or event cameras. The experimental results show the superiority of our method in handling various challenging environments such as fast motion and low illumination conditions.",
+      "published": "2020-02-14T08:19:50Z",
+      "comment": "9 pages, 3 figures",
+      "primary_category": "cs.CV",
+      "journal_ref": "Proceedings of the Thirty-Fourth AAAI Conference on Artificial Intelligence (AAAI '20). 2020, New York, USA. AAAI, New York, NY, USA",
+      "doi": "10.1609/aaai.v34i07.6625",
+      "authors": [
+        "Haosheng Chen",
+        "David Suter",
+        "Qiangqiang Wu",
+        "Hanzi Wang"
+      ]
+    },
+    {
+      "id": "2303.17479v2",
+      "title": "Event-based Agile Object Catching with a Quadrupedal Robot",
+      "pdf_url": "https://arxiv.org/pdf/2303.17479v2",
+      "summary": "Quadrupedal robots are conquering various indoor and outdoor applications due to their ability to navigate challenging uneven terrains. Exteroceptive information greatly enhances this capability since perceiving their surroundings allows them to adapt their controller and thus achieve higher levels of robustness. However, sensors such as LiDARs and RGB cameras do not provide sufficient information to quickly and precisely react in a highly dynamic environment since they suffer from a bandwidth-latency tradeoff. They require significant bandwidth at high frame rates while featuring significant perceptual latency at lower frame rates, thereby limiting their versatility on resource-constrained platforms. In this work, we tackle this problem by equipping our quadruped with an event camera, which does not suffer from this tradeoff due to its asynchronous and sparse operation. In leveraging the low latency of the events, we push the limits of quadruped agility and demonstrate high-speed ball catching for the first time. We show that our quadruped equipped with an event camera can catch objects with speeds up to 15 m/s from 4 meters, with a success rate of 83%. Using a VGA event camera, our method runs at 100 Hz on an NVIDIA Jetson Orin.",
+      "published": "2023-03-30T15:53:30Z",
+      "primary_category": "cs.RO",
+      "journal_ref": "IEEE International Conference on Robotics and Automation (ICRA) 2023, London",
+      "authors": [
+        "Benedek Forrai",
+        "Takahiro Miki",
+        "Daniel Gehrig",
+        "Marco Hutter",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2609.21354v1",
+      "title": "Field Tracking of Insects Using a Stereoscopic Event-Based Camera Setup",
+      "pdf_url": "https://arxiv.org/pdf/2609.21354v1",
+      "summary": "High-speed tracking of small, fast-moving organisms in their natural environments is important to better understand their behavior and ecology. Traditional frame-based imaging suffers from motion blur due to low temporal resolution, and data storage limitations, propelling a search for more adaptive solutions. Event cameras, which capture changes in brightness at pixel level instead of entire frames, have emerged as a promising solution by increasing temporal resolution and data efficiency. Here, we demonstrate the use of event-based imaging with standard video-based processing methods by converting the asynchronous events into conventional video formats, allowing us to leverage the event camera's enhanced temporal detail to capture intricate insect flight movements and apply established image analysis techniques. Coupling this conversion process with a stereoscopic configuration provides continuous, low-latency, three-dimensional tracking of fast-moving subjects in field conditions. As a result, we substantially mitigate motion artifacts and achieve more accurate representations of animal movements. By making event-based imaging more readily applicable in natural field settings, our method support broader applications across animal behavior and ecological research, agricultural management, and other fields requiring high-fidelity object tracking in the wild.",
+      "published": "2026-09-18T06:10:28Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Pratham G. Shenwai",
+        "Martin J. Lankheet",
+        "John T. Hrynuk",
+        "Mandiyam Y. Mahadeeswara",
+        "Mandyam V. Srinivasan",
+        "Sridhar Ravi"
+      ]
+    },
+    {
+      "id": "2510.19560v1",
+      "title": "HAD: Hierarchical Asymmetric Distillation to Bridge Spatio-Temporal Gaps in Event-Based Object Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2510.19560v1",
+      "summary": "RGB cameras excel at capturing rich texture details with high spatial resolution, whereas event cameras offer exceptional temporal resolution and a high dynamic range (HDR). Leveraging their complementary strengths can substantially enhance object tracking under challenging conditions, such as high-speed motion, HDR environments, and dynamic background interference. However, a significant spatio-temporal asymmetry exists between these two modalities due to their fundamentally different imaging mechanisms, hindering effective multi-modal integration. To address this issue, we propose {Hierarchical Asymmetric Distillation} (HAD), a multi-modal knowledge distillation framework that explicitly models and mitigates spatio-temporal asymmetries. Specifically, HAD proposes a hierarchical alignment strategy that minimizes information loss while maintaining the student network's computational efficiency and parameter compactness. Extensive experiments demonstrate that HAD consistently outperforms state-of-the-art methods, and comprehensive ablation studies further validate the effectiveness and necessity of each designed component. The code will be released soon.",
+      "published": "2025-10-22T13:15:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yao Deng",
+        "Xian Zhong",
+        "Wenxuan Liu",
+        "Zhaofei Yu",
+        "Jingling Yuan",
+        "Tiejun Huang"
+      ]
+    },
+    {
+      "id": "1607.03468v2",
+      "title": "Event-based, 6-DOF Camera Tracking from Photometric Depth Maps",
+      "pdf_url": "https://arxiv.org/pdf/1607.03468v2",
+      "summary": "Event cameras are bio-inspired vision sensors that output pixel-level brightness changes instead of standard intensity frames. These cameras do not suffer from motion blur and have a very high dynamic range, which enables them to provide reliable visual information during high-speed motions or in scenes characterized by high dynamic range. These features, along with a very low power consumption, make event cameras an ideal complement to standard cameras for VR/AR and video game applications. With these applications in mind, this paper tackles the problem of accurate, low-latency tracking of an event camera from an existing photometric depth map (i.e., intensity plus depth information) built via classic dense reconstruction pipelines. Our approach tracks the 6-DOF pose of the event camera upon the arrival of each event, thus virtually eliminating latency. We successfully evaluate the method in both indoor and outdoor scenes and show that---because of the technological advantages of the event camera---our pipeline works in scenes characterized by high-speed motion, which are still unaccessible to standard cameras.",
+      "published": "2016-07-12T19:08:24Z",
+      "comment": "12 pages, 13 figures. 2 tables. (in press)",
+      "primary_category": "cs.CV",
+      "journal_ref": "IEEE Transactions on Pattern Analysis and Machine Intelligence, Vol. 40, No. 2, pp. 2402-2412, Oct. 2018",
+      "doi": "10.1109/TPAMI.2017.2769655",
+      "authors": [
+        "Guillermo Gallego",
+        "Jon E. A. Lund",
+        "Elias Mueggler",
+        "Henri Rebecq",
+        "Tobi Delbruck",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2512.15055v1",
+      "title": "Asynchronous Event Stream Noise Filtering for High-frequency Structure Deformation Measurement",
+      "pdf_url": "https://arxiv.org/pdf/2512.15055v1",
+      "summary": "Large-scale structures suffer high-frequency deformations due to complex loads. However, harsh lighting conditions and high equipment costs limit measurement methods based on traditional high-speed cameras. This paper proposes a method to measure high-frequency deformations by exploiting an event camera and LED markers. Firstly, observation noise is filtered based on the characteristics of the event stream generated by LED markers blinking and spatiotemporal correlation. Then, LED markers are extracted from the event stream after differentiating between motion-induced events and events from LED blinking, which enables the extraction of high-speed moving LED markers. Ultimately, high-frequency planar deformations are measured by a monocular event camera. Experimental results confirm the accuracy of our method in measuring high-frequency planar deformations.",
+      "published": "2025-12-17T03:38:12Z",
+      "comment": "13 pages, 12 figures",
+      "primary_category": "cs.CV",
+      "journal_ref": "Applied Optics, 2024, Vol.63(35): 8936-8943",
+      "authors": [
+        "Yifei Bian",
+        "Banglei Guan",
+        "Zibin Liu",
+        "Ang Su",
+        "Shiyao Zhu",
+        "Yang Shang",
+        "Qifeng Yu"
+      ]
+    },
+    {
+      "id": "2111.15510v1",
+      "title": "ESL: Event-based Structured Light",
+      "pdf_url": "https://arxiv.org/pdf/2111.15510v1",
+      "summary": "Event cameras are bio-inspired sensors providing significant advantages over standard cameras such as low latency, high temporal resolution, and high dynamic range. We propose a novel structured-light system using an event camera to tackle the problem of accurate and high-speed depth sensing. Our setup consists of an event camera and a laser-point projector that uniformly illuminates the scene in a raster scanning pattern during 16 ms. Previous methods match events independently of each other, and so they deliver noisy depth estimates at high scanning speeds in the presence of signal latency and jitter. In contrast, we optimize an energy function designed to exploit event correlations, called spatio-temporal consistency. The resulting method is robust to event jitter and therefore performs better at higher scanning speeds. Experiments demonstrate that our method can deal with high-speed motion and outperform state-of-the-art 3D reconstruction methods based on event cameras, reducing the RMSE by 83% on average, for the same acquisition time.",
+      "published": "2021-11-30T15:47:39Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "IEEE International Conference on 3D Vision (3DV), 2021",
+      "doi": "10.1109/3DV53792.2021.00124",
+      "authors": [
+        "Manasi Muglikar",
+        "Guillermo Gallego",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2108.05015v4",
+      "title": "VisEvent: Reliable Object Tracking via Collaboration of Frame and Event Flows",
+      "pdf_url": "https://arxiv.org/pdf/2108.05015v4",
+      "summary": "Different from visible cameras which record intensity images frame by frame, the biologically inspired event camera produces a stream of asynchronous and sparse events with much lower latency. In practice, visible cameras can better perceive texture details and slow motion, while event cameras can be free from motion blurs and have a larger dynamic range which enables them to work well under fast motion and low illumination. Therefore, the two sensors can cooperate with each other to achieve more reliable object tracking. In this work, we propose a large-scale Visible-Event benchmark (termed VisEvent) due to the lack of a realistic and scaled dataset for this task. Our dataset consists of 820 video pairs captured under low illumination, high speed, and background clutter scenarios, and it is divided into a training and a testing subset, each of which contains 500 and 320 videos, respectively. Based on VisEvent, we transform the event flows into event images and construct more than 30 baseline methods by extending current single-modality trackers into dual-modality versions. More importantly, we further build a simple but effective tracking algorithm by proposing a cross-modality transformer, to achieve more effective feature fusion between visible and event data. Extensive experiments on the proposed VisEvent dataset, FE108, COESOT, and two simulated datasets (i.e., OTB-DVS and VOT-DVS), validated the effectiveness of our model. The dataset and source code have been released on: \\url{https://github.com/wangxiao5791509/VisEvent_SOT_Benchmark}.",
+      "published": "2021-08-11T03:55:12Z",
+      "comment": "Accepted by IEEE Transactions on Cybernetics",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Xiao Wang",
+        "Jianing Li",
+        "Lin Zhu",
+        "Zhipeng Zhang",
+        "Zhe Chen",
+        "Xin Li",
+        "Yaowei Wang",
+        "Yonghong Tian",
+        "Feng Wu"
+      ]
+    },
+    {
+      "id": "2203.13859v1",
+      "title": "TimeReplayer: Unlocking the Potential of Event Cameras for Video Interpolation",
+      "pdf_url": "https://arxiv.org/pdf/2203.13859v1",
+      "summary": "Recording fast motion in a high FPS (frame-per-second) requires expensive high-speed cameras. As an alternative, interpolating low-FPS videos from commodity cameras has attracted significant attention. If only low-FPS videos are available, motion assumptions (linear or quadratic) are necessary to infer intermediate frames, which fail to model complex motions. Event camera, a new camera with pixels producing events of brightness change at the temporal resolution of $\u03bcs$ $(10^{-6}$ second $)$, is a game-changing device to enable video interpolation at the presence of arbitrarily complex motion. Since event camera is a novel sensor, its potential has not been fulfilled due to the lack of processing algorithms. The pioneering work Time Lens introduced event cameras to video interpolation by designing optical devices to collect a large amount of paired training data of high-speed frames and events, which is too costly to scale. To fully unlock the potential of event cameras, this paper proposes a novel TimeReplayer algorithm to interpolate videos captured by commodity cameras with events. It is trained in an unsupervised cycle-consistent style, canceling the necessity of high-speed training data and bringing the additional ability of video extrapolation. Its state-of-the-art results and demo videos in supplementary reveal the promising future of event-based vision.",
+      "published": "2022-03-25T18:57:42Z",
+      "comment": "Accepted to CVPR 2022, project page https://sites.google.com/view/timereplayer/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Weihua He",
+        "Kaichao You",
+        "Zhendong Qiao",
+        "Xu Jia",
+        "Ziyang Zhang",
+        "Wenhui Wang",
+        "Huchuan Lu",
+        "Yaoyuan Wang",
+        "Jianxing Liao"
+      ]
+    },
+    {
+      "id": "2203.14672v1",
+      "title": "Are High-Resolution Event Cameras Really Needed?",
+      "pdf_url": "https://arxiv.org/pdf/2203.14672v1",
+      "summary": "Due to their outstanding properties in challenging conditions, event cameras have become indispensable in a wide range of applications, ranging from automotive, computational photography, and SLAM. However, as further improvements are made to the sensor design, modern event cameras are trending toward higher and higher sensor resolutions, which result in higher bandwidth and computational requirements on downstream tasks. Despite this trend, the benefits of using high-resolution event cameras to solve standard computer vision tasks are still not clear. In this work, we report the surprising discovery that, in low-illumination conditions and at high speeds, low-resolution cameras can outperform high-resolution ones, while requiring a significantly lower bandwidth. We provide both empirical and theoretical evidence for this claim, which indicates that high-resolution event cameras exhibit higher per-pixel event rates, leading to higher temporal noise in low-illumination conditions and at high speeds. As a result, in most cases, high-resolution event cameras show a lower task performance, compared to lower resolution sensors in these conditions. We empirically validate our findings across several tasks, namely image reconstruction, optical flow estimation, and camera pose tracking, both on synthetic and real data. We believe that these findings will provide important guidelines for future trends in event camera development.",
+      "published": "2022-03-28T12:06:20Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Daniel Gehrig",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2412.06191v1",
+      "title": "Event fields: Capturing light fields at high speed, resolution, and dynamic range",
+      "pdf_url": "https://arxiv.org/pdf/2412.06191v1",
+      "summary": "Event cameras, which feature pixels that independently respond to changes in brightness, are becoming increasingly popular in high-speed applications due to their lower latency, reduced bandwidth requirements, and enhanced dynamic range compared to traditional frame-based cameras. Numerous imaging and vision techniques have leveraged event cameras for high-speed scene understanding by capturing high-framerate, high-dynamic range videos, primarily utilizing the temporal advantages inherent to event cameras. Additionally, imaging and vision techniques have utilized the light field-a complementary dimension to temporal information-for enhanced scene understanding. In this work, we propose \"Event Fields\", a new approach that utilizes innovative optical designs for event cameras to capture light fields at high speed. We develop the underlying mathematical framework for Event Fields and introduce two foundational frameworks to capture them practically: spatial multiplexing to capture temporal derivatives and temporal multiplexing to capture angular derivatives. To realize these, we design two complementary optical setups one using a kaleidoscope for spatial multiplexing and another using a galvanometer for temporal multiplexing. We evaluate the performance of both designs using a custom-built simulator and real hardware prototypes, showcasing their distinct benefits. Our event fields unlock the full advantages of typical light fields-like post-capture refocusing and depth estimation-now supercharged for high-speed and high-dynamic range scenes. This novel light-sensing paradigm opens doors to new applications in photography, robotics, and AR/VR, and presents fresh challenges in rendering and machine learning.",
+      "published": "2024-12-09T04:02:49Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ziyuan Qu",
+        "Zihao Zou",
+        "Vivek Boominathan",
+        "Praneeth Chakravarthula",
+        "Adithya Pediredla"
+      ]
+    },
+    {
+      "id": "2602.02768v1",
+      "title": "Rate-Distortion Analysis of Optically Passive Vision Compression",
+      "pdf_url": "https://arxiv.org/pdf/2602.02768v1",
+      "summary": "The use of remote vision sensors for autonomous decision-making poses the challenge of transmitting high-volume visual data over resource-constrained channels in real-time. In robotics and control applications, many systems can quickly destabilize, which can exacerbate the issue by necessitating higher sampling frequencies. This work proposes a novel sensing paradigm in which an event camera observes the optically generated cosine transform of a visual scene, enabling high-speed, computation-free video compression inspired by modern video codecs. In this study, we simulate this optically passive vision compression (OPVC) scheme and compare its rate-distortion performance to that of a standalone event camera (SAEC). We find that the rate-distortion performance of the OPVC scheme surpasses that of the SAEC and that this performance gap increases as the spatial resolution of the event camera increases.",
+      "published": "2026-02-02T20:23:03Z",
+      "primary_category": "cs.IT",
+      "authors": [
+        "Ronald Ogden",
+        "David Fridovich-Keil",
+        "Takashi Tanaka"
+      ]
+    },
+    {
+      "id": "2606.14094v1",
+      "title": "FEMOT: Multi-Object Tracking using Frame and Event Cameras",
+      "pdf_url": "https://arxiv.org/pdf/2606.14094v1",
+      "summary": "Conventional RGB cameras have been widely used in multi-object tracking due to their ability to capture rich appearance and semantic information. However, their performance is often degraded under complex real-world challenges, such as motion blur, low illumination, and overexposure. Bio-inspired event cameras offer high temporal resolution and high dynamic range, providing complementary cues under extreme scenarios. Nevertheless, RGB-event multi-object tracking remains underexplored due to the lack of large-scale and well-annotated datasets. To address this issue, we propose FEMOT, a large-scale RGB-event multi-object tracking dataset that covers diverse real-world scenarios and 14 challenging attributes. With both RGB and event data as well as high-quality annotations, FEMOT provides a reliable platform for systematically evaluating RGB-event multi-object tracking methods. Based on FEMOT, we retrain and evaluate over ten strong trackers, thereby establishing a comprehensive benchmark for future research. Furthermore, we propose FEMOTR, a multimodal tracking framework that decouples RGB and event features and fuses them in the frequency domain, thereby effectively exploiting their complementary characteristics for robust object localization and identity association. Extensive experiments on FEMOT and DSEC-MOT datasets demonstrate the effectiveness of the proposed method. The source code and benchmark dataset have been released on https://github.com/Event-AHU/FEMOT.",
+      "published": "2026-06-12T04:17:41Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shiao Wang",
+        "Xiao Wang",
+        "Chao Wang",
+        "Yitao Li",
+        "Menghao Liu",
+        "Bo Jiang",
+        "Yaowei Wang",
+        "Yonghong Tian",
+        "Jin Tang"
+      ]
+    },
+    {
+      "id": "2404.11511v2",
+      "title": "Event Cameras Meet SPADs for High-Speed, Low-Bandwidth Imaging",
+      "pdf_url": "https://arxiv.org/pdf/2404.11511v2",
+      "summary": "Traditional cameras face a trade-off between low-light performance and high-speed imaging: longer exposure times to capture sufficient light results in motion blur, whereas shorter exposures result in Poisson-corrupted noisy images. While burst photography techniques help mitigate this tradeoff, conventional cameras are fundamentally limited in their sensor noise characteristics. Event cameras and single-photon avalanche diode (SPAD) sensors have emerged as promising alternatives to conventional cameras due to their desirable properties. SPADs are capable of single-photon sensitivity with microsecond temporal resolution, and event cameras can measure brightness changes up to 1 MHz with low bandwidth requirements. We show that these properties are complementary, and can help achieve low-light, high-speed image reconstruction with low bandwidth requirements. We introduce a sensor fusion framework to combine SPADs with event cameras to improves the reconstruction of high-speed, low-light scenes while reducing the high bandwidth cost associated with using every SPAD frame. Our evaluation, on both synthetic and real sensor data, demonstrates significant enhancements ( > 5 dB PSNR) in reconstructing low-light scenes at high temporal resolution (100 kHz) compared to conventional cameras. Event-SPAD fusion shows great promise for real-world applications, such as robotics or medical imaging.",
+      "published": "2024-04-17T16:06:29Z",
+      "comment": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 2025",
+      "primary_category": "eess.IV",
+      "authors": [
+        "Manasi Muglikar",
+        "Siddharth Somasundaram",
+        "Akshat Dave",
+        "Edoardo Charbon",
+        "Ramesh Raskar",
+        "Davide Scaramuzza"
+      ]
+    },
+    {
+      "id": "2003.06696v3",
+      "title": "Spike-FlowNet: Event-based Optical Flow Estimation with Energy-Efficient Hybrid Neural Networks",
+      "pdf_url": "https://arxiv.org/pdf/2003.06696v3",
+      "summary": "Event-based cameras display great potential for a variety of tasks such as high-speed motion detection and navigation in low-light environments where conventional frame-based cameras suffer critically. This is attributed to their high temporal resolution, high dynamic range, and low-power consumption. However, conventional computer vision methods as well as deep Analog Neural Networks (ANNs) are not suited to work well with the asynchronous and discrete nature of event camera outputs. Spiking Neural Networks (SNNs) serve as ideal paradigms to handle event camera outputs, but deep SNNs suffer in terms of performance due to the spike vanishing phenomenon. To overcome these issues, we present Spike-FlowNet, a deep hybrid neural network architecture integrating SNNs and ANNs for efficiently estimating optical flow from sparse event camera outputs without sacrificing the performance. The network is end-to-end trained with self-supervised learning on Multi-Vehicle Stereo Event Camera (MVSEC) dataset. Spike-FlowNet outperforms its corresponding ANN-based method in terms of the optical flow prediction capability while providing significant computational efficiency.",
+      "published": "2020-03-14T20:37:21Z",
+      "comment": "European Conference on Computer Vision (ECCV) 2020",
+      "primary_category": "cs.NE",
+      "authors": [
+        "Chankyu Lee",
+        "Adarsh Kumar Kosta",
+        "Alex Zihao Zhu",
+        "Kenneth Chaney",
+        "Kostas Daniilidis",
+        "Kaushik Roy"
+      ]
+    },
+    {
+      "id": "2301.06648v2",
+      "title": "Neuromorphic High-Frequency 3D Dancing Pose Estimation in Dynamic Environment",
+      "pdf_url": "https://arxiv.org/pdf/2301.06648v2",
+      "summary": "As a beloved sport worldwide, dancing is getting integrated into traditional and virtual reality-based gaming platforms nowadays. It opens up new opportunities in the technology-mediated dancing space. These platforms primarily rely on passive and continuous human pose estimation as an input capture mechanism. Existing solutions are mainly based on RGB or RGB-Depth cameras for dance games. The former suffers in low-lighting conditions due to the motion blur and low sensitivity, while the latter is too power-hungry, has a low frame rate, and has limited working distance. With ultra-low latency, energy efficiency, and wide dynamic range characteristics, the event camera is a promising solution to overcome these shortcomings. We propose YeLan, an event camera-based 3-dimensional high-frequency human pose estimation(HPE) system that survives low-lighting conditions and dynamic backgrounds. We collected the world's first event camera dance dataset and developed a fully customizable motion-to-event physics-aware simulator. YeLan outperforms the baseline models in these challenging conditions and demonstrated robustness against different types of clothing, background motion, viewing angle, occlusion, and lighting fluctuations.",
+      "published": "2023-01-17T00:55:12Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "Neurocomputing, Volume 547, 2023, 126388",
+      "doi": "10.1016/j.neucom.2023.126388",
+      "authors": [
+        "Zhongyang Zhang",
+        "Kaidong Chai",
+        "Haowen Yu",
+        "Ramzi Majaj",
+        "Francesca Walsh",
+        "Edward Wang",
+        "Upal Mahbub",
+        "Hava Siegelmann",
+        "Donghyun Kim",
+        "Tauhidur Rahman"
+      ]
+    },
+    {
+      "id": "2207.10720v1",
+      "title": "Fusing Frame and Event Vision for High-speed Optical Flow for Edge Application",
+      "pdf_url": "https://arxiv.org/pdf/2207.10720v1",
+      "summary": "Optical flow computation with frame-based cameras provides high accuracy but the speed is limited either by the model size of the algorithm or by the frame rate of the camera. This makes it inadequate for high-speed applications. Event cameras provide continuous asynchronous event streams overcoming the frame-rate limitation. However, the algorithms for processing the data either borrow frame like setup limiting the speed or suffer from lower accuracy. We fuse the complementary accuracy and speed advantages of the frame and event-based pipelines to provide high-speed optical flow while maintaining a low error rate. Our bio-mimetic network is validated with the MVSEC dataset showing 19% error degradation at 4x speed up. We then demonstrate the system with a high-speed drone flight scenario where a high-speed event camera computes the flow even before the optical camera sees the drone making it suited for applications like tracking and segmentation. This work shows the fundamental trade-offs in frame-based processing may be overcome by fusing data from other modalities.",
+      "published": "2022-07-21T19:15:05Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ashwin Sanjay Lele",
+        "Arijit Raychowdhury"
+      ]
+    }
+  ]
+}

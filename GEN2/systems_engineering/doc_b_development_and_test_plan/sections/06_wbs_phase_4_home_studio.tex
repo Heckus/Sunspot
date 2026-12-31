@@ -1,0 +1,38 @@
+\section{Work Breakdown Structure: Phase 4 (At-Home Dual-Mode 3D/4D Studio)}
+\label{sec:wbs_4}
+
+Goal: Process sealed \code{.sunspot} court save bundles offline inside a reproducible Dockerized GPU pipeline—starting on rented cloud RTX 4090 instances ($\sim$A\$1.10/hr) immediately after Gate~G4, then migrating verbatim to a dedicated home RTX 4090/5090 workstation once validated.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{WP ID} & \textbf{Title} & \textbf{Track} & \textbf{Prereq.} & \textbf{Deliverables \& Key Steps} & \textbf{Exit Criterion} \\
+\midrule
+\textbf{WP-4.1} & \code{.sunspot} Ingest \& Global BA & B & Gate G4 & Validate SHA-256 digests and \code{SEALED} status; sample 40 multi-view keyframes; run global sparse bundle adjustment seeded by PnLCalib + optional VGGT~\cite{wang2025vggt} sanity check; write refined $P_i$. & Median global reprojection error $\le 0.5$\,px across all 4 views. \\
+\textbf{WP-4.2} & Pass 1: Faster VoxelPose + SMPL & B & WP-4.1 & Decode synchronized shard frames via NVDEC; execute Faster VoxelPose~\cite{ye2022faster} volumetric 3D lifting; fit temporally smoothed SMPL meshes + bidirectional RTS aerodynamic ball spline; write \code{pass1\_tactical/}. & Full 90-min match completes in $\le 12$\,min on RTX 4090 (\textbf{TC-16}). \\
+\textbf{WP-4.3} & Static Venue 3DGS Shell Baker & B & WP-4.1 & Generate dynamic-player foreground masks via SAM~2~\cite{ravi2024sam} over 60 frames; train one crisp static 3DGS court/gym shell~\cite{kerbl20233d}; compress to \code{venue\_static.sog}. & Static bake finishes in $\le 4$\,min; $\ge 30$\,dB PSNR on held-out view. \\
+\textbf{WP-4.4} & Rally Trimmer \& Priority Queue & B & WP-4.1 & Parse \code{telemetry.mcap} for \code{RALLY\_IN\_PLAY} spans (discards $\sim$70\% dead-ball downtime); build resumable job queue sorting \code{STARRED} and close-call rallies first with live ETA updates. & Accurate extraction of 100\% of rallies $\pm 0.5$\,s padding; crash-resumable. \\
+\textbf{WP-4.5} & Pass 2: 4C4D / HumanGS Runner & B & WP-4.2--4.4 & Package sparse 4-view 4C4D~\cite{zhou20264c4d} / Instant4D~\cite{luo2025instant4d} + HumanGS~\cite{chatterjee2026human} container; mask static bg + composite crisp Pass~1 analytic ball sphere; compress each rally into SPZ/SOG~\cite{niantic2024spz,playcanvas2025sog}. & $\ge 28$\,dB PSNR, $\ge 90\%$ compression vs.\ PLY, 45--90\,s/rally (\textbf{TC-17}). \\
+\textbf{WP-4.6} & Free-Viewpoint Replay Player & B & WP-2.7, WP-4.2, WP-4.5 & Extend \code{web/sunspot\_viewer/} with Replay Mode: rally timeline scrubber, instant Pass~1 SMPL playback, hot-swap Pass~2 \code{SPZ}/\code{SOG} splat loader, bullet-time pause/orbit, and \code{replay\_index.json} (\textbf{ICD-06}). & Smooth 60\,FPS GPU-sorted WebGPU playback and $<1.5$\,s rally switch. \\
+\bottomrule
+\end{tabularx}
+\caption{Phase 4 Work Packages (\textbf{WP-4.1}--\textbf{WP-4.6}) — Cloud RTX bridge to dedicated home workstation.}
+\label{tab:wbs_p4}
+\end{table}
+
+\subsection{Representative Agentic AI Work-Package Prompt Template}
+
+To illustrate how 1--2 engineers invoke agentic AI coding tools consistently without drift across all 30 work packages, every PR session follows a tight four-block prompt structure:
+\begin{enumerate}
+    \item Context scope: Exact module directory, relevant ICD schema file(s), and coordinate frame reminder (FIVB right-handed Z-up meters).
+    \item Bounded task specification: Single concrete function/module objective (150--400 lines), required public API signature, and explicit dependency list (Apache~2.0 / MIT only).
+    \item Verification oracle: Exact CLI command and numeric tolerance (e.g., "run \code{cargo test --test tc01\_dlt} and confirm 3D RMSE $\le 1.5$\,cm on \code{tests/fixtures/rally\_07.mcap}").
+    \item Forbidden shortcuts: Do not alter test fixtures, thresholds, or ICD field names; do not introduce AGPL libraries; emit a Rerun \code{.rrd} debug artifact if spatial geometry changes.
+\end{enumerate}
+
+\subsection{Cloud-to-Home Workstation Migration Strategy}
+
+Because Phase~4 runs inside a pinned CUDA Docker image mounted at \code{/data/match.sunspot}, transitioning from a rented A\$1.10/hr cloud RTX 4090 instance to a permanent home RTX 4090/5090 workstation requires zero code changes—only pointing the CLI at the local NVMe volume. Early funding tranches can validate full 4DGS output quality across three to five QUT scrimmages for under A\$30 in cloud GPU compute before deciding whether to purchase the A\$5,200 workstation outright.

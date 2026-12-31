@@ -1,0 +1,187 @@
+{
+  "status": "success",
+  "results_count": 12,
+  "papers": [
+    {
+      "id": "2206.14651v2",
+      "title": "BoT-SORT: Robust Associations Multi-Pedestrian Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2206.14651v2",
+      "summary": "The goal of multi-object tracking (MOT) is detecting and tracking all the objects in a scene, while keeping a unique identifier for each object. In this paper, we present a new robust state-of-the-art tracker, which can combine the advantages of motion and appearance information, along with camera-motion compensation, and a more accurate Kalman filter state vector. Our new trackers BoT-SORT, and BoT-SORT-ReID rank first in the datasets of MOTChallenge [29, 11] on both MOT17 and MOT20 test sets, in terms of all the main MOT metrics: MOTA, IDF1, and HOTA. For MOT17: 80.5 MOTA, 80.2 IDF1, and 65.0 HOTA are achieved. The source code and the pre-trained models are available at https://github.com/NirAharon/BOT-SORT",
+      "published": "2022-06-29T13:45:03Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nir Aharon",
+        "Roy Orfaig",
+        "Ben-Zion Bobrovsky"
+      ]
+    },
+    {
+      "id": "2302.11813v1",
+      "title": "Deep OC-SORT: Multi-Pedestrian Tracking by Adaptive Re-Identification",
+      "pdf_url": "https://arxiv.org/pdf/2302.11813v1",
+      "summary": "Motion-based association for Multi-Object Tracking (MOT) has recently re-achieved prominence with the rise of powerful object detectors. Despite this, little work has been done to incorporate appearance cues beyond simple heuristic models that lack robustness to feature degradation. In this paper, we propose a novel way to leverage objects' appearances to adaptively integrate appearance matching into existing high-performance motion-based methods. Building upon the pure motion-based method OC-SORT, we achieve 1st place on MOT20 and 2nd place on MOT17 with 63.9 and 64.9 HOTA, respectively. We also achieve 61.3 HOTA on the challenging DanceTrack benchmark as a new state-of-the-art even compared to more heavily-designed methods. The code and models are available at \\url{https://github.com/GerardMaggiolino/Deep-OC-SORT}.",
+      "published": "2023-02-23T06:51:07Z",
+      "comment": "Ranks 1st among published methods on MOT17, MOT20 and DanceTrack benchmarks; 5 pages",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Gerard Maggiolino",
+        "Adnan Ahmad",
+        "Jinkun Cao",
+        "Kris Kitani"
+      ]
+    },
+    {
+      "id": "2503.17237v2",
+      "title": "Strong Baseline: Multi-UAV Tracking via YOLOv12 with BoT-SORT-ReID",
+      "pdf_url": "https://arxiv.org/pdf/2503.17237v2",
+      "summary": "Detecting and tracking multiple unmanned aerial vehicles (UAVs) in thermal infrared video is inherently challenging due to low contrast, environmental noise, and small target sizes. This paper provides a straightforward approach to address multi-UAV tracking in thermal infrared video, leveraging recent advances in detection and tracking. Instead of relying on the well-established YOLOv5 with DeepSORT combination, we present a tracking framework built on YOLOv12 and BoT-SORT, enhanced with tailored training and inference strategies. We evaluate our approach following the 4th Anti-UAV Challenge metrics and reach competitive performance. Notably, we achieved strong results without using contrast enhancement or temporal information fusion to enrich UAV features, highlighting our approach as a \"Strong Baseline\" for multi-UAV tracking tasks. We provide implementation details, in-depth experimental analysis, and a discussion of potential improvements. The code is available at https://github.com/wish44165/YOLOv12-BoT-SORT-ReID .",
+      "published": "2025-03-21T15:40:18Z",
+      "comment": "10 pages, 5 figures, 5 tables",
+      "primary_category": "cs.CV",
+      "journal_ref": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR) Workshops, 2025, pp. 6573-6582",
+      "authors": [
+        "Yu-Hsi Chen"
+      ]
+    },
+    {
+      "id": "2202.13514v2",
+      "title": "StrongSORT: Make DeepSORT Great Again",
+      "pdf_url": "https://arxiv.org/pdf/2202.13514v2",
+      "summary": "Recently, Multi-Object Tracking (MOT) has attracted rising attention, and accordingly, remarkable progresses have been achieved. However, the existing methods tend to use various basic models (e.g, detector and embedding model), and different training or inference tricks, etc. As a result, the construction of a good baseline for a fair comparison is essential. In this paper, a classic tracker, i.e., DeepSORT, is first revisited, and then is significantly improved from multiple perspectives such as object detection, feature embedding, and trajectory association. The proposed tracker, named StrongSORT, contributes a strong and fair baseline for the MOT community. Moreover, two lightweight and plug-and-play algorithms are proposed to address two inherent \"missing\" problems of MOT: missing association and missing detection. Specifically, unlike most methods, which associate short tracklets into complete trajectories at high computation complexity, we propose an appearance-free link model (AFLink) to perform global association without appearance information, and achieve a good balance between speed and accuracy. Furthermore, we propose a Gaussian-smoothed interpolation (GSI) based on Gaussian process regression to relieve the missing detection. AFLink and GSI can be easily plugged into various trackers with a negligible extra computational cost (1.7 ms and 7.1 ms per image, respectively, on MOT17). Finally, by fusing StrongSORT with AFLink and GSI, the final tracker (StrongSORT++) achieves state-of-the-art results on multiple public benchmarks, i.e., MOT17, MOT20, DanceTrack and KITTI. Codes are available at https://github.com/dyhBUPT/StrongSORT and https://github.com/open-mmlab/mmtracking.",
+      "published": "2022-02-28T02:37:19Z",
+      "comment": "Accepted by IEEE Transactions on Multimedia 2023",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunhao Du",
+        "Zhicheng Zhao",
+        "Yang Song",
+        "Yanyun Zhao",
+        "Fei Su",
+        "Tao Gong",
+        "Hongying Meng"
+      ]
+    },
+    {
+      "id": "2312.01650v2",
+      "title": "Adaptive Confidence Threshold for ByteTrack in Multi-Object Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2312.01650v2",
+      "summary": "We investigate the application of ByteTrack in the realm of multiple object tracking. ByteTrack, a simple tracking algorithm, enables the simultaneous tracking of multiple objects by strategically incorporating detections with a low confidence threshold. Conventionally, objects are initially associated with high confidence threshold detections. When the association between objects and detections becomes ambiguous, ByteTrack extends the association to lower confidence threshold detections. One notable drawback of the existing ByteTrack approach is its reliance on a fixed threshold to differentiate between high and low-confidence detections. In response to this limitation, we introduce a novel and adaptive approach. Our proposed method entails a dynamic adjustment of the confidence threshold, leveraging insights derived from overall detections. Through experimentation, we demonstrate the effectiveness of our adaptive confidence threshold technique while maintaining running time compared to ByteTrack.",
+      "published": "2023-12-04T06:01:46Z",
+      "comment": "The 12th International Conference on Control, Automation and Information Sciences (ICCAIS 2023), November 27th to 29th, 2023 in Hanoi",
+      "primary_category": "cs.CV",
+      "journal_ref": "The 12th International Conference on Control, Automation and Information Sciences (ICCAIS 2023)",
+      "authors": [
+        "Linh Van Ma",
+        "Muhammad Ishfaq Hussain",
+        "JongHyun Park",
+        "Jeongbae Kim",
+        "Moongu Jeon"
+      ]
+    },
+    {
+      "id": "2609.37801v2",
+      "title": "ByteTraX: Enhancing the ByteTrack Architecture with Optimised Thresholding",
+      "pdf_url": "https://arxiv.org/pdf/2609.37801v2",
+      "summary": "The ByteTrack algorithm is a widely used and computationally efficient multi-object tracking architecture. Its core innovation lies in the combination of lenient bounding box associations with tracklet similarity matching to robustly deal with object occlusions. However, this strategy is nevertheless vulnerable to erroneous track reclassification and identity switching, as detection confidence scores dictate association priority. To address this, I present a simple enhancement of the ByteTrack architecture--named ByteTraX--that optimises track continuity via a single unified matching threshold, while penalising identity switches through stringent track initiation criteria. This approach achieves consistently improved performance across a range of diverse benchmarks including GMOT-40, LC-MOT, SportsMOT, TeamTrack, DAMUNT, and DeepSea-MOT, while simultaneously increasing processing speed by >10%. Specifically, results demonstrate a >40% reduction in identity switches, accompanied by mean increases in HOTA of 3.6, IDF1 of 5.6, and FPS of 6.3. As such, adoption of the ByteTraX algorithm has the potential to substantially enhance tracking performance over the ByteTrack baseline, while retaining the efficiency needed for real-time deployment. To facilitate usage, I provide the source code, integration functionality for the YOLO family of object detection models, and deployment instructions via an open source repository.",
+      "published": "2026-09-29T15:23:06Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas A. O'Shea-Wheller"
+      ]
+    },
+    {
+      "id": "2110.06864v3",
+      "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+      "pdf_url": "https://arxiv.org/pdf/2110.06864v3",
+      "summary": "Multi-object tracking (MOT) aims at estimating bounding boxes and identities of objects in videos. Most methods obtain identities by associating detection boxes whose scores are higher than a threshold. The objects with low detection scores, e.g. occluded objects, are simply thrown away, which brings non-negligible true object missing and fragmented trajectories. To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones. For the low score detection boxes, we utilize their similarities with tracklets to recover true objects and filter out the background detections. When applied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points. To put forwards the state-of-the-art performance of MOT, we design a simple and strong tracker, named ByteTrack. For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU. ByteTrack also achieves state-of-the-art performance on MOT20, HiEve and BDD100K tracking benchmarks. The source code, pre-trained models with deploy versions and tutorials of applying to other trackers are released at https://github.com/ifzhang/ByteTrack.",
+      "published": "2021-10-13T17:01:26Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yifu Zhang",
+        "Peize Sun",
+        "Yi Jiang",
+        "Dongdong Yu",
+        "Fucheng Weng",
+        "Zehuan Yuan",
+        "Ping Luo",
+        "Wenyu Liu",
+        "Xinggang Wang"
+      ]
+    },
+    {
+      "id": "2608.23213v2",
+      "title": "Bee Detection and Tracking at Hive Entrance using YOLO11 and ByteTrack",
+      "pdf_url": "https://arxiv.org/pdf/2608.23213v2",
+      "summary": "This work presents an automatic bee entrance monitoring system based on YOLO11 transfer learning and the ByteTrack tracking algorithm. The study investigates the influence of data augmentation, backbone freezing, and tracker parameter optimization on the detection and counting of small, fast-moving bees. The detector with progressive backbone unfreezing strategy achieved about 97.0% precision and 98.7% mAP50, while providing more stable convergence than full fine-tuning. Experiments also showed that light augmentation outperformed heavy augmentation. For tracking, ByteTrack parameters were optimized to improve trajectory continuity under low-confidence detections. On an independent 25 FPS side-view video, the optimized YOLO11-ByteTrack system correctly counted 43 of 47 incoming bees (91.5%) and 7 of 30 outgoing bees (23.3%). Error analysis showed that most counting errors were caused by missed detections due to rapid bee motion and motion blur, while tracking failures became less frequent after parameter optimization. Overall, the results indicate that moderate augmentation, progressive backbone unfreezing, and ByteTrack tuning improve the reliability of automatic bee entrance monitoring under realistic recording conditions.",
+      "published": "2026-08-24T13:05:50Z",
+      "comment": "17 pages, 13 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thi Thu Thao Nguyen",
+        "Johannes Reschke"
+      ]
+    },
+    {
+      "id": "2304.05170v2",
+      "title": "SportsMOT: A Large Multi-Object Tracking Dataset in Multiple Sports Scenes",
+      "pdf_url": "https://arxiv.org/pdf/2304.05170v2",
+      "summary": "Multi-object tracking in sports scenes plays a critical role in gathering players statistics, supporting further analysis, such as automatic tactical analysis. Yet existing MOT benchmarks cast little attention on the domain, limiting its development. In this work, we present a new large-scale multi-object tracking dataset in diverse sports scenes, coined as \\emph{SportsMOT}, where all players on the court are supposed to be tracked. It consists of 240 video sequences, over 150K frames (almost 15\\times MOT17) and over 1.6M bounding boxes (3\\times MOT17) collected from 3 sports categories, including basketball, volleyball and football. Our dataset is characterized with two key properties: 1) fast and variable-speed motion and 2) similar yet distinguishable appearance. We expect SportsMOT to encourage the MOT trackers to promote in both motion-based association and appearance-based association. We benchmark several state-of-the-art trackers and reveal the key challenge of SportsMOT lies in object association. To alleviate the issue, we further propose a new multi-object tracking framework, termed as \\emph{MixSort}, introducing a MixFormer-like structure as an auxiliary association model to prevailing tracking-by-detection trackers. By integrating the customized appearance-based association with the original motion-based association, MixSort achieves state-of-the-art performance on SportsMOT and MOT17. Based on MixSort, we give an in-depth analysis and provide some profound insights into SportsMOT. The dataset and code will be available at https://deeperaction.github.io/datasets/sportsmot.html.",
+      "published": "2023-04-11T12:07:31Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yutao Cui",
+        "Chenkai Zeng",
+        "Xiaoyu Zhao",
+        "Yichun Yang",
+        "Gangshan Wu",
+        "Limin Wang"
+      ]
+    },
+    {
+      "id": "2408.13003v2",
+      "title": "BoostTrack++: using tracklet information to detect more objects in multiple object tracking",
+      "pdf_url": "https://arxiv.org/pdf/2408.13003v2",
+      "summary": "Multiple object tracking (MOT) depends heavily on selection of true positive detected bounding boxes. However, this aspect of the problem is mostly overlooked or mitigated by employing two-stage association and utilizing low confidence detections in the second stage. Recently proposed BoostTrack attempts to avoid the drawbacks of multiple stage association approach and use low-confidence detections by applying detection confidence boosting. In this paper, we identify the limitations of the confidence boost used in BoostTrack and propose a method to improve its performance. To construct a richer similarity measure and enable a better selection of true positive detections, we propose to use a combination of shape, Mahalanobis distance and novel soft BIoU similarity. We propose a soft detection confidence boost technique which calculates new confidence scores based on the similarity measure and the previous confidence scores, and we introduce varying similarity threshold to account for lower similarity measure between detections and tracklets which are not regularly updated. The proposed additions are mutually independent and can be used in any MOT algorithm.   Combined with the BoostTrack+ baseline, our method achieves near state of the art results on the MOT17 dataset and new state of the art HOTA and IDF1 scores on the MOT20 dataset.   The source code is available at: https://github.com/vukasin-stanojevic/BoostTrack .",
+      "published": "2024-08-23T11:44:21Z",
+      "comment": "To be published in Filomat, Vol 39, No 16 (2025)",
+      "primary_category": "cs.CV",
+      "journal_ref": "https://www.pmf.ni.ac.rs/filomat-content/2025/39-16/39-16-21-25196.pdf",
+      "doi": "10.2298/FIL2516685S",
+      "authors": [
+        "Vuka\u0161in Stanojevi\u0107",
+        "Branimir Todorovi\u0107"
+      ]
+    },
+    {
+      "id": "2404.11488v1",
+      "title": "Multi-resolution Rescored ByteTrack for Video Object Detection on Ultra-low-power Embedded Systems",
+      "pdf_url": "https://arxiv.org/pdf/2404.11488v1",
+      "summary": "This paper introduces Multi-Resolution Rescored Byte-Track (MR2-ByteTrack), a novel video object detection framework for ultra-low-power embedded processors. This method reduces the average compute load of an off-the-shelf Deep Neural Network (DNN) based object detector by up to 2.25$\\times$ by alternating the processing of high-resolution images (320$\\times$320 pixels) with multiple down-sized frames (192$\\times$192 pixels). To tackle the accuracy degradation due to the reduced image input size, MR2-ByteTrack correlates the output detections over time using the ByteTrack tracker and corrects potential misclassification using a novel probabilistic Rescore algorithm. By interleaving two down-sized images for every high-resolution one as the input of different state-of-the-art DNN object detectors with our MR2-ByteTrack, we demonstrate an average accuracy increase of 2.16% and a latency reduction of 43% on the GAP9 microcontroller compared to a baseline frame-by-frame inference scheme using exclusively full-resolution images. Code available at: https://github.com/Bomps4/Multi_Resolution_Rescored_ByteTrack",
+      "published": "2024-04-17T15:45:49Z",
+      "comment": "9 pages, 3 figures Accepted for publication at the Embedded Vision Workshop of the Computer Vision and Pattern Recognition conference, Seattle, 2024",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Luca Bompani",
+        "Manuele Rusci",
+        "Daniele Palossi",
+        "Francesco Conti",
+        "Luca Benini"
+      ]
+    },
+    {
+      "id": "2605.15423v1",
+      "title": "MR2-ByteTrack: CNN and Transformer-based Video Object Detection for AI-augmented Embedded Vision Sensor Nodes",
+      "pdf_url": "https://arxiv.org/pdf/2605.15423v1",
+      "summary": "Modern smart vision sensors need on-device intelligence to process video streams, as cloud computing is often impractical due to bandwidth, latency, and privacy constraints. However, these sensory systems typically rely on ultra-low-power microcontrollers (MCUs) with limited memory and compute, making conventional video object detection methods, which require feature storage or multi-frame buffering, unfeasible. To address this challenge, we introduce Multi-Resolution Rescored ByteTrack (MR2-ByteTrack), a Video Object Detection (VOD) method tailored for MCU-based embedded vision nodes. MR2-ByteTrack reduces computational cost by alternating between full- and low-resolution inference, while linking detections across frames via ByteTrack and correcting misclassifications through the Rescore algorithm, which applies probability union rules to aggregate detection confidence scores across frames. We apply our approach to both a CNN-based detector and a Transformer-based model, demonstrating its generality across architectures with fundamentally different spatial processing. Experiments on ImageNetVID demonstrate that MR2-ByteTrack maintains accuracy, achieving mAP scores of up to 49.0 for the CNN-based models and 48.7 for the Transformer, while reducing multiply-accumulate operations by as much as 53\\% for the CNNs and 32\\% for the Transformer. When deployed on GAP9, an ultra-low-power RISC-V multicore MCU, our method yields up to 55\\% energy savings compared to processing only full-resolution images, enabling the first real-time Transformer-based VOD on an MCU-class embedded vision node. Code available at https://github.com/Bomps4/Multi_Resolution_Rescored_ByteTrack/tree/IEEE_Access",
+      "published": "2026-05-14T21:13:56Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Luca Bompani",
+        "Manuele Rusci",
+        "Luca Benini",
+        "Daniele Palossi",
+        "Francesco Conti"
+      ]
+    }
+  ]
+}

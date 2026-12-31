@@ -1,0 +1,59 @@
+\section{Component and Phase Verification Test Procedures (TC-01 to TC-18)}
+\label{sec:test_cases}
+
+This chapter supplies 18 executable verification procedures engineered to run with affordable, accessible lab and gymnasium equipment—no \$50{,}000 optical motion-capture studio required. Every test case links directly to system requirements in Document~A and spend gates in Chapter~\ref{sec:flowcharts_gates}.
+
+\subsection{Phase 0 and Phase 1 Test Cases (Software, Model, Single Pod)}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\caption{Executable component and phase verification procedures (\textbf{TC-01}--\textbf{TC-18}).} \label{tab:test_procedures} \\
+\toprule
+\textbf{TC ID} & \textbf{Test Name \& Gate} & \textbf{Apparatus} & \textbf{Step-by-Step Procedure} & \textbf{Pass / Fail Criterion} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{TC ID} & \textbf{Test Name \& Gate} & \textbf{Apparatus} & \textbf{Step-by-Step Procedure} & \textbf{Pass / Fail Criterion} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{TC-01} & Synthetic Ray Sim \& Logic Unit Suite (G1) & Dev workstation, \code{pytest} / \code{cargo test} & Execute 20 simulated rallies from \textbf{WP-0.2} with injected 0.5--1.0\,px noise, 10\% random dropouts, and 200\,ms net occlusions through DLT+EKF and FIVB FSM. & 100\% unit tests \textbf{PASS}; 3D RMSE $\le 1.5$\,cm; 20/20 exact final scores. \\
+\addlinespace[3pt]
+\textbf{TC-02} & Model Accuracy \& Edge Compiler Bench (G1) & Dataset v3 val split; Hailo DFC / TRT & Evaluate RF-DETR-Nano, WASB/TOTNet, and RTMPose-s post-QAT on 500 held-out real court frames; compile target HEF/engine and measure per-frame latency. & Ball recall $\ge 92\%$, player AP@50 $\ge 95\%$, combined pod latency $\le 12.0$\,ms P95. \\
+\addlinespace[3pt]
+\textbf{TC-03} & Pod 1 Capture, Encode \& Flicker Soak (G2) & Pod~1, indoor LED lighting, Lux meter & Run 60\,Hz DMA-BUF capture + on-pod inference + local SSD shard write continuously for 60\,min under indoor 100\,Hz LEDs; check mean frame luma variance and \code{vcgencmd} temps. & 60.00\,FPS sustained; $<0.5\%$ frame drops; luma flicker $<5\%$; CPU/NPU $<72^\circ$C. \\
+\addlinespace[3pt]
+\textbf{TC-04} & Automated PnLCalib Court Reg. (G2) & Pod~1 on tripod, regulation gym court & Mount Pod~1 at 3 arbitrary corner elevations (2.5--3.8\,m) with zero manual clicks; run PnLCalib on 30 frames; also nudge tripod $2^\circ$ to verify bump alarm. & Median line reproj.\ $\le 1.5$\,px on all 3 mounts; bump alarm fires within 10 checks. \\
+\addlinespace[3pt]
+\textbf{TC-05} & Shutter Sync Precision Test (G3) & Dual-pod rig, Pico LED chaser (100\,$\mu$s ticks) or oscilloscope & Aim both pods at a 10-LED rotating binary chaser clocking every 50\,$\mu$s (or probe \code{XTR} pins on a dual-channel oscilloscope); capture 1{,}000 synchronized pairs at 15\,m separation in both RF and PoE modes. & Inter-pod skew $<50\,\mu$s (RF \code{XTR}) and $<10\,\mu$s (PoE PTP) across 99.9\% of pairs. \\
+\addlinespace[3pt]
+\textbf{TC-06} & Dual-Sync Auto-Failover Drill (G3) & 2 pods + PoE switch + battery sleds & Start match recording in wired PoE PTP mode. Physically yank Cat6 cable from Pod~1 mid-capture while keeping battery sled clipped; observe status LED, \code{sync\_seq\_id}, and phase error over next 60\,s. & Zero reboot; continuous \code{sync\_seq\_id}; RF lock restored within 200\,ms; max drift $<150\,\mu$s during holdover. \\
+\addlinespace[3pt]
+\textbf{TC-07} & Laser-Grid \& Drop-Rig 3D Accuracy (G3) & Laser distance meter, tape grid, 3\,m ball drop & Mark 9 known 3D test points across court corners, net center ($Z=2.43$\,m), and attack lines measured to $\pm 3$\,mm via laser meter. Hold/drop volleyball through points and compare triangulated 3D XYZ against ground truth. & 2-pod RMSE $\le 5.0$\,cm across all 9 stations; gravity acceleration fitted from drop matches $9.81 \pm 0.25$\,m/s$^2$. \\
+\addlinespace[3pt]
+\textbf{TC-08} & Congested Gym Wi-Fi Chaos Test (G3) & Hub AP, Linux \code{tc netem} injector & Inject 15\% random packet loss, 40\,ms base delay, and 80\,ms jitter spikes onto pod Wi-Fi interfaces while pushing a synthetic 4\,Mbps background UDP noise stream on adjacent channel. & Live 60\,Hz telemetry $\le 250$\,kbps; zero browser stalls; recovery $<1$\,frame post-burst. \\
+\addlinespace[3pt]
+\textbf{TC-09} & Glass-to-WebGPU Live Latency (G3) & Pod LED flash, Hub, tablet, 240\,FPS phone cam & Film both a physical LED flash in front of Pod~1 and the live WebGPU tablet screen inside a single 240\,FPS smartphone video (4.17\,ms/frame). Measure frame delta between LED onset and 3D marker update across 50 flashes. & Median latency $\le 28$\,ms; P95 latency $\le 35$\,ms (\textbf{SYS-REQ-05}). \\
+\addlinespace[3pt]
+\textbf{TC-10} & Player MOT \& PARSeq Jersey Test (G3) & 10-min 6v6 scrimmage clip, ground-truth sheet & Run multi-view ByteTrack + team/libero clustering + Bayesian PARSeq voting over scrimmage with fast defensive switches; score IDF1 and final locked jersey digits against manual tally. & Floor RMSE $\le 10$\,cm; IDF1 $\ge 0.85$; team accuracy $\ge 98\%$; locked jersey $\ge 85\%$. \\
+\addlinespace[3pt]
+\textbf{TC-11} & Acoustic Whistle Noise Test (G3) & Boundary mic, speaker playing 80\,dBA crowd & Play recorded gym cheering + PA buzzer loop at 80\,dBA measured by SPL meter; blow regulation referee whistle 30 times at varied court positions (far baseline, net, corner). & Recall $\ge 92\%$ ($\ge 28/30$); false positives $\le 1$ per 10\,min of crowd loop. \\
+\addlinespace[3pt]
+\textbf{TC-12} & FIVB Edge-Case \& 1-Tap Override (G3) & Replay suite (25 scripted rallies), tablet UI & Replay tricky sequences: let-serves, block touches (not counted as hit 1), 4-hit faults, antenna outs, close-line landings, double whistles. Exercise Undo, Award Swap, Fault Tag, and Star Rally taps live. & 25/25 FSM states match rulebook; override updates all tablets in $<200$\,ms; original \code{telemetry.mcap} untouched. \\
+\addlinespace[3pt]
+\textbf{TC-13} & 4-Pod Block Occlusion \& Line Call (G4) & Full 4-pod array, chalk/tape line drop & Stage 20 simulated triple-block spikes and 30 sideline/endline landings at exact offsets ($-10, -5, 0, +5, +10$\,cm relative to tape outer edge); verify 4-pod 3D accuracy and continuity. & 4-pod RMSE $\le 3.5$\,cm; $\ge 92\%$ frame continuity; zero false in/out flips beyond $\pm 10.5$\,cm. \\
+\addlinespace[3pt]
+\textbf{TC-14} & 3.5-Hr Battery \& Thermal Soak (G4) & 4 pods + Hub, warm room ($\ge 30^\circ$C) & Run all 4 pods on battery sleds continuously recording shards + streaming 60\,Hz Zenoh + running Hub fusion/UI for 210 minutes straight. Log battery voltage curves and SoC temperatures. & All 4 pods survive $\ge 3.5$\,hr with $\ge 10\%$ charge margin; zero thermal throttling or shutdowns. \\
+\addlinespace[3pt]
+\textbf{TC-15} & \code{.sunspot} Zero-Drop Archive Audit (G4) & 4-pod kit after 90-min equivalent run & Trigger Finish Match over Wi-Fi 6E; interrupt transfer mid-pull once to verify resume; run \code{archive\_verify} auditing \code{SEALED} status, SHA-256 digests, and \code{pts.csv} sequence continuity across all 4 \code{.mkv} shards. & Pull finishes $\le 10$\,min Wi-Fi 6E; 100\% SHA-256 match; 0 dropped sequence IDs across 4 views. \\
+\addlinespace[3pt]
+\textbf{TC-16} & Home Pass 1 Runtime \& Pose Test (Ph~4) & Sealed \code{.sunspot} + RTX 4090 (cloud/home) & Execute full Pass~1 Docker pipeline (Global BA + Faster VoxelPose + SMPL + RTS ball smoother); record wall-clock duration and reprojection error of fitted 3D skeletons back into all 4 views. & Total runtime $\le 12$\,min; BA reproj.\ $\le 0.5$\,px; RTS ball RMSE $\le 2.0$\,cm (synth/drop ref). \\
+\addlinespace[3pt]
+\textbf{TC-17} & Home Pass 2 4DGS \& WebGPU Scrub (Ph~4) & Same \code{.sunspot} + RTX 4090 + browser & Bake static venue 3DGS; run Pass~2 4C4D/HumanGS on 5 starred rallies (hold out 1 camera angle for PSNR check if testing 3-vs-4 view, or evaluate leave-frames-out); compress to SPZ/SOG and load in WebGPU viewer. & $\ge 28$\,dB PSNR; $\ge 90\%$ compression vs.\ PLY; $\le 90$\,s/rally train; 60\,FPS WebGPU orbit. \\
+\addlinespace[3pt]
+\textbf{TC-18} & 12-Min Single-Operator Setup Drill (G4) & Packed Pelican case + stand bag, new gym & Start stopwatch when case latches open beside an un-instrumented indoor court. One operator mounts 4 pods, powers Hub, verifies green sync LEDs, confirms PnLCalib, opens tablet UI, and begins Match Active. & Complete setup $\le 12{:}00$\,min (2-pod kit $\le 6{:}00$\,min) with zero manual laptop CLI edits. \\
+\end{longtable}
+
+\subsection{Test Data Hygiene and Regression Archiving}
+
+Every time a hardware milestone executes \textbf{TC-07}, \textbf{TC-13}, or \textbf{TC-15}, archive one compact test report Markdown sheet alongside the corresponding small \code{.mcap} sample inside \code{tests/reports/YYYY-MM-DD\_gateGX/}. Future software updates (e.g., upgrading RF-DETR or tuning EKF drag coefficients) must never regress any previously passed gate metric without explicit engineering sign-off.

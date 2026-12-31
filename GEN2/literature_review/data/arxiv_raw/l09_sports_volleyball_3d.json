@@ -1,0 +1,185 @@
+{
+  "status": "success",
+  "results_count": 11,
+  "papers": [
+    {
+      "id": "2402.01083v1",
+      "title": "Estimating individual contributions to team success in women's college volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2402.01083v1",
+      "summary": "The progression of a single point in volleyball starts with a serve and then alternates between teams, each team allowed up to three contacts with the ball. Using charted data from the 2022 NCAA Division I women's volleyball season (4,147 matches, 600,000+ points, more than 5 million recorded contacts), we model the progression of a point as a Markov chain with the state space defined by the sequence of contacts in the current volley. We estimate the probability of each team winning the point, which changes on each contact. We attribute changes in point probability to the player(s) responsible for each contact, facilitating measurement of performance on the point scale for different skills. Traditional volleyball statistics do not allow apples-to-apples comparisons across skills, and they do not measure the impact of the performances on team success. For adversarial contacts (serve/receive and attack/block/dig), we estimate a hierarchical linear model for the outcome, with random effects for the players involved; and we adjust performance for strength of schedule not only on the conference/team level but on the individual player level. We can use the results to answer practical questions for volleyball coaches.",
+      "published": "2024-02-02T00:50:00Z",
+      "comment": "23 pages, 10 figures, 2023 NESSIS",
+      "primary_category": "stat.AP",
+      "journal_ref": "Journal of Quantitative Analysis 21 (2025) 117-135",
+      "doi": "10.1515/jqas-2024-0038",
+      "authors": [
+        "Scott Powers",
+        "Luke Stancil",
+        "Naomi Consiglio"
+      ]
+    },
+    {
+      "id": "2310.13097v1",
+      "title": "A Multi-Stage Temporal Convolutional Network for Volleyball Jumps Classification Using a Waist-Mounted IMU",
+      "pdf_url": "https://arxiv.org/pdf/2310.13097v1",
+      "summary": "Monitoring the number of jumps for volleyball players during training or a match can be crucial to prevent injuries, yet the measurement requires considerable workload and cost using traditional methods such as video analysis. Also, existing methods do not provide accurate differentiation between different types of jumps. In this study, an unobtrusive system with a single inertial measurement unit (IMU) on the waist was proposed to recognize the types of volleyball jumps. A Multi-Layer Temporal Convolutional Network (MS-TCN) was applied for sample-wise classification. The model was evaluated on ten volleyball players and twenty-six volleyball players, during a lab session with a fixed protocol of jumping and landing tasks, and during four volleyball training sessions, respectively. The MS-TCN model achieved better performance than a state-of-the-art deep learning model but with lower computational cost. In the lab sessions, most jump counts showed small differences between the predicted jumps and video-annotated jumps, with an overall count showing a Limit of Agreement (LoA) of 0.1+-3.40 (r=0.884). For comparison, the proposed algorithm showed slightly worse results than VERT (a commercial jumping assessment device) with a LoA of 0.1+-2.08 (r=0.955) but the differences were still within a comparable range. In the training sessions, the recognition of three types of jumps exhibited a mean difference from observation of less than 10 jumps: block, smash, and overhead serve. These results showed the potential of using a single IMU to recognize the types of volleyball jumps. The sample-wise architecture provided high resolution of recognition and the MS-TCN required fewer parameters to train compared with state-of-the-art models.",
+      "published": "2023-10-19T18:55:10Z",
+      "comment": "NA",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Meng Shang",
+        "Camilla De Bleecker",
+        "Jos Vanrenterghem",
+        "Roel De Ridder",
+        "Sabine Verschueren",
+        "Carolina Varon",
+        "Walter De Raedt",
+        "Bart Vanrumste"
+      ]
+    },
+    {
+      "id": "2610.38358v1",
+      "title": "Volley3D: Unified 3D Full-Sequence Reconstruction from Monocular Broadcasts",
+      "pdf_url": "https://arxiv.org/pdf/2610.38358v1",
+      "summary": "3D reconstruction from single-view sports broadcast is a pivotal capability for automated analytics and immersive AR/VR replays, yet notoriously ill-posed due to difficult-to-calibrate moving cameras and depth ambiguity. Unlike widely studied racket sports, team sports such as volleyball feature unpredictable multi-contact sequences and high altitude jumps. These dynamics categorically invalidate the standard planar projection assumptions relied upon by existing methods. To resolve these limitations without 3D training supervision, we propose a complete, physics-grounded pipeline tailored to monocular broadcast volleyball. First, we include a correction module to the perspective drift induced by ground-plane projection by coupling temporal jump spotting with Newtonian interpolation for 3D player placement. Second, for 3D ball trajectory estimation, we design a dedicated sub-trajectory segmentation architecture alongside a collision-matching algorithm. By anchoring physical equations to reconstructed 3D hand vertices, we lift noisy ball 2D detections into a spatiotemporally coherent 3D scene. Evaluations on multi-camera benchmarks demonstrate our approach significantly reduces 3D spatial drift compared to 2D-reprojection baselines.",
+      "published": "2026-10-28T06:56:55Z",
+      "comment": "8 pages + 10 pages of supplementary. Videos available on the project webpage: noambsf.github.io/Volley3D",
+      "primary_category": "cs.CV",
+      "authors": [
+        "No\u00e2m Boussouf",
+        "Adrien Maglo",
+        "Mohamed Chaouch",
+        "Hideo Saito"
+      ]
+    },
+    {
+      "id": "2202.13765v4",
+      "title": "Simple mechanism rules the dynamics of volleyball",
+      "pdf_url": "https://arxiv.org/pdf/2202.13765v4",
+      "summary": "In volleyball games, we define a rally as the succession of events observed since the ball is served until one of the two teams on the court scores the point. In this process, athletes evolve in response to physical and information constraints, spanning several spatiotemporal scales and interplaying co-adaptively with the environment. Aiming to study the emergence of complexity in this system, we carried out a study focused on three steps: data collection, data analysis, and modeling. First, we collected data from 20 high-level professional volleyball games. Then we conducted a data-driven analysis from where we identified fundamental insights that we used to define a parsimonious stochastic model for the dynamics of the game. On these bases, we show that it is possible to give a closed-form expression for the probability that the players perform n hits in a rally using only two stochastic variables. Our results fully agree with the empirical observations and represent a new advance in the comprehension of team-sports competition complexity and dynamics.",
+      "published": "2022-02-18T00:10:04Z",
+      "primary_category": "physics.soc-ph",
+      "authors": [
+        "A. Chacoma",
+        "O. V. Billoni"
+      ]
+    },
+    {
+      "id": "2209.13154v1",
+      "title": "Observation Centric and Central Distance Recovery on Sports Player Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2209.13154v1",
+      "summary": "Multi-Object Tracking over humans has improved rapidly with the development of object detection and re-identification. However, multi-actor tracking over humans with similar appearance and nonlinear movement can still be very challenging even for the state-of-the-art tracking algorithm. Current motion-based tracking algorithms often use Kalman Filter to predict the motion of an object, however, its linear movement assumption can cause failure in tracking when the target is not moving linearly. And for multi-players tracking over the sports field, because the players in the same team are usually wearing the same color of jersey, making re-identification even harder both in the short term and long term in the tracking process. In this work, we proposed a motionbased tracking algorithm and three post-processing pipelines for three sports including basketball, football, and volleyball, we successfully handle the tracking of the non-linear movement of players on the sports fields. Experiments result on the testing set of ECCV DeeperAction Challenge SportsMOT Dataset demonstrate the effectiveness of our method, which achieves a HOTA of 73.968, ranking 3rd place on the 2022 Sportsmot workshop final leaderboard.",
+      "published": "2022-09-27T04:48:11Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hsiang-Wei Huang",
+        "Cheng-Yen Yang",
+        "Jenq-Neng Hwang",
+        "Pyong-Kun Kim",
+        "Kwangju Kim",
+        "Kyoungoh Lee"
+      ]
+    },
+    {
+      "id": "1808.06922v1",
+      "title": "Catch-Up: A Rule that Makes Service Sports More Competitive",
+      "pdf_url": "https://arxiv.org/pdf/1808.06922v1",
+      "summary": "Service sports include two-player contests such as volleyball, badminton, and squash. We analyze four rules, including the Standard Rule (SR), in which a player continues to serve until he or she loses. The Catch-Up Rule (CR) gives the serve to the player who has lost the previous point - as opposed to the player who won the previous point, as under SR. We also consider two Trailing Rules that make the server the player who trails in total score. Surprisingly, compared with SR, only CR gives the players the same probability of winning a game while increasing its expected length, thereby making it more competitive and exciting to watch. Unlike one of the Trailing Rules, CR is strategy-proof. By contrast, the rules of tennis fix who serves and when; its tiebreaker, however, keeps play competitive by being fair - not favoring either the player who serves first or who serves second.",
+      "published": "2018-08-17T16:33:08Z",
+      "comment": "31 pages. Forthcoming in The American Mathematical Monthly, 2018",
+      "primary_category": "math.HO",
+      "authors": [
+        "Steven J. Brams",
+        "Mehmet S. Ismail",
+        "D. Marc Kilgour",
+        "Walter Stromquist"
+      ]
+    },
+    {
+      "id": "2511.12606v3",
+      "title": "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
+      "pdf_url": "https://arxiv.org/pdf/2511.12606v3",
+      "summary": "Group Activity Recognition (GAR) is well studied on the video modality for surveillance and indoor team sports (e.g., volleyball, basketball). Yet, other modalities such as agent positions and trajectories over time, i.e. tracking, remain comparatively under-explored despite being compact, agent-centric signals that explicitly encode spatial interactions. Understanding whether pixel (video) or position (tracking) modalities leads to better group activity recognition is therefore important to drive further research on the topic. However, no standardized benchmark currently exists that aligns broadcast video and tracking data for the same group activities, leading to a lack of apples-to-apples comparison between these modalities for GAR. In this work, we introduce SoccerNet-GAR, a multimodal dataset built from the $64$ matches of the football World Cup 2022. Specifically, the broadcast videos and player tracking modalities for $87{,}939$ group activities are synchronized and annotated with $10$ categories. Furthermore, we define a unified evaluation protocol to benchmark two strong unimodal approaches: (i) competitive video-based classifiers and (ii) tracking-based classifiers leveraging graph neural networks. In particular, our novel role-aware graph architecture for tracking-based GAR directly encodes tactical structure through positional edges connecting players by their on-pitch roles. Our tracking model achieves $77.8\\%$ balanced accuracy compared to $60.9\\%$ for the best video baseline, while training with $7 \\times$ less GPU hours and $479 \\times$ fewer parameters ($180K$ vs. $86.3M$). This study provides new insights into the relative strengths of pixels and positions for group activity recognition in sports.",
+      "published": "2025-11-16T14:04:12Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Drishya Karki",
+        "Merey Ramazanova",
+        "Anthony Cioppa",
+        "Silvio Giancola",
+        "Bernard Ghanem"
+      ]
+    },
+    {
+      "id": "2305.16487v2",
+      "title": "EgoHumans: An Egocentric 3D Multi-Human Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2305.16487v2",
+      "summary": "We present EgoHumans, a new multi-view multi-human video benchmark to advance the state-of-the-art of egocentric human 3D pose estimation and tracking. Existing egocentric benchmarks either capture single subject or indoor-only scenarios, which limit the generalization of computer vision algorithms for real-world applications. We propose a novel 3D capture setup to construct a comprehensive egocentric multi-human benchmark in the wild with annotations to support diverse tasks such as human detection, tracking, 2D/3D pose estimation, and mesh recovery. We leverage consumer-grade wearable camera-equipped glasses for the egocentric view, which enables us to capture dynamic activities like playing tennis, fencing, volleyball, etc. Furthermore, our multi-view setup generates accurate 3D ground truth even under severe or complete occlusion. The dataset consists of more than 125k egocentric images, spanning diverse scenes with a particular focus on challenging and unchoreographed multi-human activities and fast-moving egocentric views. We rigorously evaluate existing state-of-the-art methods and highlight their limitations in the egocentric scenario, specifically on multi-human tracking. To address such limitations, we propose EgoFormer, a novel approach with a multi-stream transformer architecture and explicit 3D spatial reasoning to estimate and track the human pose. EgoFormer significantly outperforms prior art by 13.6% IDF1 on the EgoHumans dataset.",
+      "published": "2023-05-25T21:37:36Z",
+      "comment": "Accepted to ICCV 2023 (Oral)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Rawal Khirodkar",
+        "Aayush Bansal",
+        "Lingni Ma",
+        "Richard Newcombe",
+        "Minh Vo",
+        "Kris Kitani"
+      ]
+    },
+    {
+      "id": "1903.11785v2",
+      "title": "A Fast Free-viewpoint Video Synthesis Algorithm for Sports Scenes",
+      "pdf_url": "https://arxiv.org/pdf/1903.11785v2",
+      "summary": "In this paper, we report on a parallel freeviewpoint video synthesis algorithm that can efficiently reconstruct a high-quality 3D scene representation of sports scenes. The proposed method focuses on a scene that is captured by multiple synchronized cameras featuring wide-baselines. The following strategies are introduced to accelerate the production of a free-viewpoint video taking the improvement of visual quality into account: (1) a sparse point cloud is reconstructed using a volumetric visual hull approach, and an exact 3D ROI is found for each object using an efficient connected components labeling algorithm. Next, the reconstruction of a dense point cloud is accelerated by implementing visual hull only in the ROIs; (2) an accurate polyhedral surface mesh is built by estimating the exact intersections between grid cells and the visual hull; (3) the appearance of the reconstructed presentation is reproduced in a view-dependent manner that respectively renders the non-occluded and occluded region with the nearest camera and its neighboring cameras. The production for volleyball and judo sequences demonstrates the effectiveness of our method in terms of both execution time and visual quality.",
+      "published": "2019-03-28T05:02:30Z",
+      "comment": "7 pages, 11 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jun Chen",
+        "Ryosuke Watanabe",
+        "Keisuke Nonaka",
+        "Tomoaki Konno",
+        "Hiroshi Sankoh",
+        "Sei Naito"
+      ]
+    },
+    {
+      "id": "2611.03702v2",
+      "title": "Beyond the Federer paradox in tennis",
+      "pdf_url": "https://arxiv.org/pdf/2611.03702v2",
+      "summary": "Roger Federer won about 80% of his professional matches with only 54% of the points. Hierarchical scoring amplifies small advantages on points into large advantages on matches, but also allows a player to win with fewer points than the opponent. Using Monte Carlo simulations and exact Markov chain calculations, we show that in tennis, badminton, volleyball and table tennis this amplification is set almost entirely by the number of points per match. We then let a player win ordinary points with probability p1 and crucial points, those closing a game, set or match, with probability p2. In every sport a narrow region of the (p1, p2) plane exists where a player wins most matches with fewer than half of the points, because crucial points carry more influence than their share of points. Of ATP matches played in 1991-2025, 4.7% were won with fewer points, 16% more than independent points predict (5% including the serve), a constant excess. Pressure performance measured in other seasons predicts match outcomes beyond the points won, and Fabio Fognini won 51% of his matches with 49% of the points, in what we call the Fognini paradox.",
+      "published": "2026-10-29T21:13:00Z",
+      "comment": "25 pages, 7 figures",
+      "primary_category": "physics.soc-ph",
+      "authors": [
+        "Andr\u00e9s Mart\u00edn",
+        "Johann H. Mart\u00ednez",
+        "Javier M. Buld\u00fa"
+      ]
+    },
+    {
+      "id": "2502.01932v6",
+      "title": "VolleyBots: A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic Play",
+      "pdf_url": "https://arxiv.org/pdf/2502.01932v6",
+      "summary": "Robot sports, characterized by well-defined objectives, explicit rules, and dynamic interactions, present ideal scenarios for demonstrating embodied intelligence. In this paper, we present VolleyBots, a novel robot sports testbed where multiple drones cooperate and compete in the sport of volleyball under physical dynamics. VolleyBots integrates three features within a unified platform: competitive and cooperative gameplay, turn-based interaction structure, and agile 3D maneuvering. These intertwined features yield a complex problem combining motion control and strategic play, with no available expert demonstrations. We provide a comprehensive suite of tasks ranging from single-drone drills to multi-drone cooperative and competitive tasks, accompanied by baseline evaluations of representative reinforcement learning (RL), multi-agent reinforcement learning (MARL) and game-theoretic algorithms. Simulation results show that on-policy RL methods outperform off-policy methods in single-agent tasks, but both approaches struggle in complex tasks that combine motion control and strategic play. We additionally design a hierarchical policy which achieves 69.5% win rate against the strongest baseline in the 3 vs 3 task, demonstrating its potential for tackling the complex interplay between low-level control and high-level strategy. To highlight VolleyBots' sim-to-real potential, we further demonstrate the zero-shot deployment of a policy trained entirely in simulation on real-world drones.",
+      "published": "2025-02-04T02:07:23Z",
+      "comment": "Accepted by NeurIPS 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zelai Xu",
+        "Ruize Zhang",
+        "Chao Yu",
+        "Huining Yuan",
+        "Xiangmin Yi",
+        "Shilong Ji",
+        "Chuqi Wang",
+        "Wenhao Tang",
+        "Feng Gao",
+        "Wenbo Ding",
+        "Xinlei Chen",
+        "Yu Wang"
+      ]
+    }
+  ]
+}

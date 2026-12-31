@@ -1,0 +1,111 @@
+{
+  "status": "success",
+  "results_count": 7,
+  "papers": [
+    {
+      "id": "2509.18387v3",
+      "title": "BlurBall: Joint Ball and Motion Blur Estimation for Table Tennis Ball Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2509.18387v3",
+      "summary": "Motion blur reduces the clarity of fast-moving objects, posing challenges for detection systems, especially in racket sports, where balls often appear as streaks rather than distinct points. Existing labeling conventions mark the ball at the leading edge of the blur, introducing asymmetry and ignoring valuable motion cues correlated with velocity. This paper introduces a new labeling strategy that places the ball at the center of the blur streak and explicitly annotates blur attributes. Using this convention, we release a new table tennis ball detection dataset. We demonstrate that this labeling approach consistently enhances detection performance across various models. Furthermore, we introduce BlurBall, a model that jointly estimates ball position and motion blur attributes. By incorporating attention mechanisms such as Squeeze-and-Excitation over multi-frame inputs, we achieve state-of-the-art results in ball detection. Leveraging blur not only improves detection accuracy but also enables more reliable trajectory prediction, benefiting real-time sports analytics.",
+      "published": "2025-09-22T20:16:50Z",
+      "comment": "Accepted to CVPRW 2026 (CVsports)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Thomas Gossard",
+        "Filip Radovic",
+        "Andreas Ziegler",
+        "Andreas Zell"
+      ]
+    },
+    {
+      "id": "2508.09650v1",
+      "title": "TOTNet: Occlusion-Aware Temporal Tracking for Robust Ball Detection in Sports Videos",
+      "pdf_url": "https://arxiv.org/pdf/2508.09650v1",
+      "summary": "Robust ball tracking under occlusion remains a key challenge in sports video analysis, affecting tasks like event detection and officiating. We present TOTNet, a Temporal Occlusion Tracking Network that leverages 3D convolutions, visibility-weighted loss, and occlusion augmentation to improve performance under partial and full occlusions. Developed in collaboration with Paralympics Australia, TOTNet is designed for real-world sports analytics. We introduce TTA, a new occlusion-rich table tennis dataset collected from professional-level Paralympic matches, comprising 9,159 samples with 1,996 occlusion cases. Evaluated on four datasets across tennis, badminton, and table tennis, TOTNet significantly outperforms prior state-of-the-art methods, reducing RMSE from 37.30 to 7.19 and improving accuracy on fully occluded frames from 0.63 to 0.80. These results demonstrate TOTNets effectiveness for offline sports analytics in fast-paced scenarios. Code and data access:\\href{https://github.com/AugustRushG/TOTNet}{AugustRushG/TOTNet}.",
+      "published": "2025-08-13T09:33:23Z",
+      "comment": "8 pages, 6 figures,",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Hao Xu",
+        "Arbind Agrahari Baniya",
+        "Sam Wells",
+        "Mohamed Reda Bouadjenek",
+        "Richard Dazely",
+        "Sunil Aryal"
+      ]
+    },
+    {
+      "id": "2205.13857v1",
+      "title": "TrackNet: A Triplet metric-based method for Multi-Target Multi-Camera Vehicle Tracking",
+      "pdf_url": "https://arxiv.org/pdf/2205.13857v1",
+      "summary": "We present TrackNet, a method for Multi-Target Multi-Camera (MTMC) vehicle tracking from traffic video sequences. Cross-camera vehicle tracking has proved to be a challenging task due to perspective, scale and speed variance, as well occlusions and noise conditions. Our method is based on a modular approach that first detects vehicles frame-by-frame using Faster R-CNN, then tracks detections through single camera using Kalman filter, and finally matches tracks by a triplet metric learning strategy. We conduct experiments on TrackNet within the AI City Challenge framework, and present competitive IDF1 results of 0.4733.",
+      "published": "2022-05-27T09:40:00Z",
+      "comment": "4 pages, 2 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "David Serrano",
+        "Francesc Net",
+        "Juan Antonio Rodr\u00edguez",
+        "Igor Ugarte"
+      ]
+    },
+    {
+      "id": "2204.01899v2",
+      "title": "MonoTrack: Shuttle trajectory reconstruction from monocular badminton video",
+      "pdf_url": "https://arxiv.org/pdf/2204.01899v2",
+      "summary": "Trajectory estimation is a fundamental component of racket sport analytics, as the trajectory contains information not only about the winning and losing of each point, but also how it was won or lost. In sports such as badminton, players benefit from knowing the full 3D trajectory, as the height of shuttlecock or ball provides valuable tactical information. Unfortunately, 3D reconstruction is a notoriously hard problem, and standard trajectory estimators can only track 2D pixel coordinates. In this work, we present the first complete end-to-end system for the extraction and segmentation of 3D shuttle trajectories from monocular badminton videos. Our system integrates badminton domain knowledge such as court dimension, shot placement, physical laws of motion, along with vision-based features such as player poses and shuttle tracking. We find that significant engineering efforts and model improvements are needed to make the overall system robust, and as a by-product of our work, improve state-of-the-art results on court recognition, 2D trajectory estimation, and hit recognition.",
+      "published": "2022-04-04T23:57:57Z",
+      "comment": "To appear in CVSports@CVPR 2022",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Paul Liu",
+        "Jui-Hsien Wang"
+      ]
+    },
+    {
+      "id": "2007.13866v1",
+      "title": "se(3)-TrackNet: Data-driven 6D Pose Tracking by Calibrating Image Residuals in Synthetic Domains",
+      "pdf_url": "https://arxiv.org/pdf/2007.13866v1",
+      "summary": "Tracking the 6D pose of objects in video sequences is important for robot manipulation. This task, however, introduces multiple challenges: (i) robot manipulation involves significant occlusions; (ii) data and annotations are troublesome and difficult to collect for 6D poses, which complicates machine learning solutions, and (iii) incremental error drift often accumulates in long term tracking to necessitate re-initialization of the object's pose. This work proposes a data-driven optimization approach for long-term, 6D pose tracking. It aims to identify the optimal relative pose given the current RGB-D observation and a synthetic image conditioned on the previous best estimate and the object's model. The key contribution in this context is a novel neural network architecture, which appropriately disentangles the feature encoding to help reduce domain shift, and an effective 3D orientation representation via Lie Algebra. Consequently, even when the network is trained only with synthetic data can work effectively over real images. Comprehensive experiments over benchmarks - existing ones as well as a new dataset with significant occlusions related to object manipulation - show that the proposed approach achieves consistently robust estimates and outperforms alternatives, even though they have been trained with real images. The approach is also the most computationally efficient among the alternatives and achieves a tracking frequency of 90.9Hz.",
+      "published": "2020-07-27T21:09:36Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "International Conference on Intelligent Robots and Systems (IROS) 2020",
+      "doi": "10.1109/IROS45743.2020.9341314",
+      "authors": [
+        "Bowen Wen",
+        "Chaitanya Mitash",
+        "Baozhang Ren",
+        "Kostas E. Bekris"
+      ]
+    },
+    {
+      "id": "1907.03698v1",
+      "title": "TrackNet: A Deep Learning Network for Tracking High-speed and Tiny Objects in Sports Applications",
+      "pdf_url": "https://arxiv.org/pdf/1907.03698v1",
+      "summary": "Ball trajectory data are one of the most fundamental and useful information in the evaluation of players' performance and analysis of game strategies. Although vision-based object tracking techniques have been developed to analyze sport competition videos, it is still challenging to recognize and position a high-speed and tiny ball accurately. In this paper, we develop a deep learning network, called TrackNet, to track the tennis ball from broadcast videos in which the ball images are small, blurry, and sometimes with afterimage tracks or even invisible. The proposed heatmap-based deep learning network is trained to not only recognize the ball image from a single frame but also learn flying patterns from consecutive frames. TrackNet takes images with a size of $640\\times360$ to generate a detection heatmap from either a single frame or several consecutive frames to position the ball and can achieve high precision even on public domain videos. The network is evaluated on the video of the men's singles final at the 2017 Summer Universiade, which is available on YouTube. The precision, recall, and F1-measure of TrackNet reach $99.7\\%$, $97.3\\%$, and $98.5\\%$, respectively. To prevent overfitting, 9 additional videos are partially labeled together with a subset from the previous dataset to implement 10-fold cross-validation, and the precision, recall, and F1-measure are $95.3\\%$, $75.7\\%$, and $84.3\\%$, respectively. A conventional image processing algorithm is also implemented to compare with TrackNet. Our experiments indicate that TrackNet outperforms conventional method by a big margin and achieves exceptional ball tracking performance. The dataset and demo video are available at https://nol.cs.nctu.edu.tw/ndo3je6av9/.",
+      "published": "2019-07-08T16:08:43Z",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Yu-Chuan Huang",
+        "I-No Liao",
+        "Ching-Hsuan Chen",
+        "Ts\u00ec-U\u00ed \u0130k",
+        "Wen-Chih Peng"
+      ]
+    },
+    {
+      "id": "1902.01466v1",
+      "title": "TrackNet: Simultaneous Object Detection and Tracking and Its Application in Traffic Video Analysis",
+      "pdf_url": "https://arxiv.org/pdf/1902.01466v1",
+      "summary": "Object detection and object tracking are usually treated as two separate processes. Significant progress has been made for object detection in 2D images using deep learning networks. The usual tracking-by-detection pipeline for object tracking requires that the object is successfully detected in the first frame and all subsequent frames, and tracking is done by associating detection results. Performing object detection and object tracking through a single network remains a challenging open question. We propose a novel network structure named trackNet that can directly detect a 3D tube enclosing a moving object in a video segment by extending the faster R-CNN framework. A Tube Proposal Network (TPN) inside the trackNet is proposed to predict the objectness of each candidate tube and location parameters specifying the bounding tube. The proposed framework is applicable for detecting and tracking any object and in this paper, we focus on its application for traffic video analysis. The proposed model is trained and tested on UA-DETRAC, a large traffic video dataset available for multi-vehicle detection and tracking, and obtained very promising results.",
+      "published": "2019-02-04T21:39:17Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Chenge Li",
+        "Gregory Dobler",
+        "Xin Feng",
+        "Yao Wang"
+      ]
+    }
+  ]
+}

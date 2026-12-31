@@ -1,0 +1,372 @@
+{
+  "status": "success",
+  "results_count": 25,
+  "papers": [
+    {
+      "id": "2203.02281v2",
+      "title": "A Comprehensive Review of Computer Vision in Sports: Open Issues, Future Trends and Research Directions",
+      "pdf_url": "https://arxiv.org/pdf/2203.02281v2",
+      "summary": "Recent developments in video analysis of sports and computer vision techniques have achieved significant improvements to enable a variety of critical operations. To provide enhanced information, such as detailed complex analysis in sports like soccer, basketball, cricket, badminton, etc., studies have focused mainly on computer vision techniques employed to carry out different tasks. This paper presents a comprehensive review of sports video analysis for various applications high-level analysis such as detection and classification of players, tracking player or ball in sports and predicting the trajectories of player or ball, recognizing the teams strategies, classifying various events in sports. The paper further discusses published works in a variety of application-specific tasks related to sports and the present researchers views regarding them. Since there is a wide research scope in sports for deploying computer vision techniques in various sports, some of the publicly available datasets related to a particular sport have been provided. This work reviews a detailed discussion on some of the artificial intelligence(AI)applications in sports vision, GPU-based work stations, and embedded platforms. Finally, this review identifies the research directions, probable challenges, and future trends in the area of visual recognition in sports.",
+      "published": "2022-03-03T07:49:21Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "applsci-1674306/2022",
+      "doi": "10.3390/app12094429",
+      "authors": [
+        "Banoth Thulasya Naik",
+        "Mohammad Farukh Hashmi",
+        "Neeraj Dhanraj Bokde"
+      ]
+    },
+    {
+      "id": "2301.07583v1",
+      "title": "A Survey of Advanced Computer Vision Techniques for Sports",
+      "pdf_url": "https://arxiv.org/pdf/2301.07583v1",
+      "summary": "Computer Vision developments are enabling significant advances in many fields, including sports. Many applications built on top of Computer Vision technologies, such as tracking data, are nowadays essential for every top-level analyst, coach, and even player. In this paper, we survey Computer Vision techniques that can help many sports-related studies gather vast amounts of data, such as Object Detection and Pose Estimation. We provide a use case for such data: building a model for shot speed estimation with pose data obtained using only Computer Vision models. Our model achieves a correlation of 67%. The possibility of estimating shot speeds enables much deeper studies about enabling the creation of new metrics and recommendation systems that will help athletes improve their performance, in any sport. The proposed methodology is easily replicable for many technical movements and is only limited by the availability of video data.",
+      "published": "2023-01-18T15:01:36Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Tiago Mendes-Neves",
+        "Lu\u00eds Meireles",
+        "Jo\u00e3o Mendes-Moreira"
+      ]
+    },
+    {
+      "id": "2404.13868v1",
+      "title": "TeamTrack: A Dataset for Multi-Sport Multi-Object Tracking in Full-pitch Videos",
+      "pdf_url": "https://arxiv.org/pdf/2404.13868v1",
+      "summary": "Multi-object tracking (MOT) is a critical and challenging task in computer vision, particularly in situations involving objects with similar appearances but diverse movements, as seen in team sports. Current methods, largely reliant on object detection and appearance, often fail to track targets in such complex scenarios accurately. This limitation is further exacerbated by the lack of comprehensive and diverse datasets covering the full view of sports pitches. Addressing these issues, we introduce TeamTrack, a pioneering benchmark dataset specifically designed for MOT in sports. TeamTrack is an extensive collection of full-pitch video data from various sports, including soccer, basketball, and handball. Furthermore, we perform a comprehensive analysis and benchmarking effort to underscore TeamTrack's utility and potential impact. Our work signifies a crucial step forward, promising to elevate the precision and effectiveness of MOT in complex, dynamic settings such as team sports. The dataset, project code and competition is released at: https://atomscott.github.io/TeamTrack/.",
+      "published": "2024-04-22T04:33:40Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Atom Scott",
+        "Ikuma Uchida",
+        "Ning Ding",
+        "Rikuhei Umemoto",
+        "Rory Bunker",
+        "Ren Kobayashi",
+        "Takeshi Koyama",
+        "Masaki Onishi",
+        "Yoshinari Kameda",
+        "Keisuke Fujii"
+      ]
+    },
+    {
+      "id": "1404.6413v1",
+      "title": "Indoor Activity Detection and Recognition for Sport Games Analysis",
+      "pdf_url": "https://arxiv.org/pdf/1404.6413v1",
+      "summary": "Activity recognition in sport is an attractive field for computer vision research. Game, player and team analysis are of great interest and research topics within this field emerge with the goal of automated analysis. The very specific underlying rules of sports can be used as prior knowledge for the recognition task and present a constrained environment for evaluation. This paper describes recognition of single player activities in sport with special emphasis on volleyball. Starting from a per-frame player-centered activity recognition, we incorporate geometry and contextual information via an activity context descriptor that collects information about all player's activities over a certain timespan relative to the investigated player. The benefit of this context information on single player activity recognition is evaluated on our new real-life dataset presenting a total amount of almost 36k annotated frames containing 7 activity classes within 6 videos of professional volleyball games. Our incorporation of the contextual information improves the average player-centered classification performance of 77.56% by up to 18.35% on specific classes, proving that spatio-temporal context is an important clue for activity recognition.",
+      "published": "2014-04-25T13:25:09Z",
+      "comment": "Part of the OAGM 2014 proceedings (arXiv:1404.3538)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Georg Waltner",
+        "Thomas Mauthner",
+        "Horst Bischof"
+      ]
+    },
+    {
+      "id": "2206.01038v1",
+      "title": "A Survey on Video Action Recognition in Sports: Datasets, Methods and Applications",
+      "pdf_url": "https://arxiv.org/pdf/2206.01038v1",
+      "summary": "To understand human behaviors, action recognition based on videos is a common approach. Compared with image-based action recognition, videos provide much more information. Reducing the ambiguity of actions and in the last decade, many works focused on datasets, novel models and learning approaches have improved video action recognition to a higher level. However, there are challenges and unsolved problems, in particular in sports analytics where data collection and labeling are more sophisticated, requiring sport professionals to annotate data. In addition, the actions could be extremely fast and it becomes difficult to recognize them. Moreover, in team sports like football and basketball, one action could involve multiple players, and to correctly recognize them, we need to analyse all players, which is relatively complicated. In this paper, we present a survey on video action recognition for sports analytics. We introduce more than ten types of sports, including team sports, such as football, basketball, volleyball, hockey and individual sports, such as figure skating, gymnastics, table tennis, tennis, diving and badminton. Then we compare numerous existing frameworks for sports analysis to present status quo of video action recognition in both team sports and individual sports. Finally, we discuss the challenges and unsolved problems in this area and to facilitate sports analytics, we develop a toolbox using PaddlePaddle, which supports football, basketball, table tennis and figure skating action recognition.",
+      "published": "2022-06-02T13:19:36Z",
+      "comment": "26 pages. The toolbox is available at https://github.com/PaddlePaddle/PaddleVideo",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Fei Wu",
+        "Qingzhong Wang",
+        "Jian Bian",
+        "Haoyi Xiong",
+        "Ning Ding",
+        "Feixiang Lu",
+        "Jun Cheng",
+        "Dejing Dou"
+      ]
+    },
+    {
+      "id": "2004.06180v1",
+      "title": "Challenges and Opportunities for Computer Vision in Real-life Soccer Analytics",
+      "pdf_url": "https://arxiv.org/pdf/2004.06180v1",
+      "summary": "In this paper, we explore some of the applications of computer vision to sports analytics. Sport analytics deals with understanding and discovering patterns from a corpus of sports data. Analysing such data provides important performance metrics for the players, for instance in soccer matches, that could be useful for estimating their fitness and strengths. Team level statistics can also be estimated from such analysis. This paper mainly focuses on some the challenges and opportunities presented by sport video analysis in computer vision. Specifically, we use our multi-camera setup as a framework to discuss some of the real-life challenges for machine learning algorithms.",
+      "published": "2020-04-13T20:06:23Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Neha Bhargava",
+        "Fabio Cuzzolin"
+      ]
+    },
+    {
+      "id": "2504.10106v1",
+      "title": "SoccerNet-v3D: Leveraging Sports Broadcast Replays for 3D Scene Understanding",
+      "pdf_url": "https://arxiv.org/pdf/2504.10106v1",
+      "summary": "Sports video analysis is a key domain in computer vision, enabling detailed spatial understanding through multi-view correspondences. In this work, we introduce SoccerNet-v3D and ISSIA-3D, two enhanced and scalable datasets designed for 3D scene understanding in soccer broadcast analysis. These datasets extend SoccerNet-v3 and ISSIA by incorporating field-line-based camera calibration and multi-view synchronization, enabling 3D object localization through triangulation. We propose a monocular 3D ball localization task built upon the triangulation of ground-truth 2D ball annotations, along with several calibration and reprojection metrics to assess annotation quality on demand. Additionally, we present a single-image 3D ball localization method as a baseline, leveraging camera calibration and ball size priors to estimate the ball's position from a monocular viewpoint. To further refine 2D annotations, we introduce a bounding box optimization technique that ensures alignment with the 3D scene representation. Our proposed datasets establish new benchmarks for 3D soccer scene understanding, enhancing both spatial and temporal analysis in sports analytics. Finally, we provide code to facilitate access to our annotations and the generation pipelines for the datasets.",
+      "published": "2025-04-14T11:15:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Marc Guti\u00e9rrez-P\u00e9rez",
+        "Antonio Agudo"
+      ]
+    },
+    {
+      "id": "2609.28049v1",
+      "title": "Prompt, Probe, Train, or Annotate? Single-camera sports video understanding in amateur settings",
+      "pdf_url": "https://arxiv.org/pdf/2609.28049v1",
+      "summary": "Video understanding is usually benchmarked on curated, single-actor, or professionally filmed clips, and a strong score there is routinely read as evidence a model is robust enough for deployment. Amateur team sport is a useful, largely untested place to check that assumption: over eight million students played a school sport in the United States in 2024-25 alone, almost none of it filmed by more than a single fixed camera, with several candidate actors crowded into frame and no operator or second angle to fall back on. Using volleyball as a test case, we ask whether strong performance on general video and world-model benchmarks translates into reliable, per-player attribution once footage is this chaotic, turning footage into statistics through a chain of tasks from finding play boundaries to naming who did what. We evaluate four approaches (prompting and agentic reasoning over frontier vision-language models, classical computer vision with small trained specialists, self-supervised video world models, and manual annotation) at every stage, on 66 amateur matches with 46,648 human-labelled contacts, filmed under conditions no published benchmark uses. No single paradigm wins every stage, and static, single-frame computer vision is not competitive at any stage involving motion or identity. A prompted model segments matches well, yet a far smaller trained model beats it at spotting contacts for a fraction of the cost, and the sport's own rules recover rally outcomes the pixels cannot. Identity is where every automated approach struggles: a jersey number is a static fact temporal reasoning cannot recover if never visible, unlike sporting action, a repeated motor pattern a temporal model can exploit, which is why holistic reasoning improves event detection while identity stays unchanged. We close with where each approach earns its cost, and what transfers beyond volleyball to amateur sport.",
+      "published": "2026-09-23T13:05:24Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Sai Varun Kodathala",
+        "Prashanth Pollishetty",
+        "Jaylen Cargill"
+      ]
+    },
+    {
+      "id": "2511.16183v1",
+      "title": "FOOTPASS: A Multi-Modal Multi-Agent Tactical Context Dataset for Play-by-Play Action Spotting in Soccer Broadcast Videos",
+      "pdf_url": "https://arxiv.org/pdf/2511.16183v1",
+      "summary": "Soccer video understanding has motivated the creation of datasets for tasks such as temporal action localization, spatiotemporal action detection (STAD), or multiobject tracking (MOT). The annotation of structured sequences of events (who does what, when, and where) used for soccer analytics requires a holistic approach that integrates both STAD and MOT. However, current action recognition methods remain insufficient for constructing reliable play-by-play data and are typically used to assist rather than fully automate annotation. Parallel research has advanced tactical modeling, trajectory forecasting, and performance analysis, all grounded in game-state and play-by-play data. This motivates leveraging tactical knowledge as a prior to support computer-vision-based predictions, enabling more automated and reliable extraction of play-by-play data. We introduce Footovision Play-by-Play Action Spotting in Soccer Dataset (FOOTPASS), the first benchmark for play-by-play action spotting over entire soccer matches in a multi-modal, multi-agent tactical context. It enables the development of methods for player-centric action spotting that exploit both outputs from computer-vision tasks (e.g., tracking, identification) and prior knowledge of soccer, including its tactical regularities over long time horizons, to generate reliable play-by-play data streams. These streams form an essential input for data-driven sports analytics.",
+      "published": "2025-11-20T09:42:28Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Jeremie Ochin",
+        "Raphael Chekroun",
+        "Bogdan Stanciulescu",
+        "Sotiris Manitsaris"
+      ]
+    },
+    {
+      "id": "2204.04143v1",
+      "title": "Optical tracking in team sports",
+      "pdf_url": "https://arxiv.org/pdf/2204.04143v1",
+      "summary": "Sports analysis has gained paramount importance for coaches, scouts, and fans. Recently, computer vision researchers have taken on the challenge of collecting the necessary data by proposing several methods of automatic player and ball tracking. Building on the gathered tracking data, data miners are able to perform quantitative analysis on the performance of players and teams. With this survey, our goal is to provide a basic understanding for quantitative data analysts about the process of creating the input data and the characteristics thereof. Thus, we summarize the recent methods of optical tracking by providing a comprehensive taxonomy of conventional and deep learning methods, separately. Moreover, we discuss the preprocessing steps of tracking, the most common challenges in this domain, and the application of tracking data to sports teams. Finally, we compare the methods by their cost and limitations, and conclude the work by highlighting potential future research directions.",
+      "published": "2022-04-08T15:51:35Z",
+      "primary_category": "cs.CV",
+      "journal_ref": "Journal of Quantitative Analysis in Sports 2022",
+      "doi": "10.1515/jqas-2020-0088",
+      "authors": [
+        "Pegah Rahimian",
+        "Laszlo Toka"
+      ]
+    },
+    {
+      "id": "2511.17045v3",
+      "title": "RacketVision: A Multiple Racket Sports Benchmark for Unified Ball and Racket Analysis",
+      "pdf_url": "https://arxiv.org/pdf/2511.17045v3",
+      "summary": "We introduce RacketVision, a novel dataset and benchmark for advancing computer vision in sports analytics, covering table tennis, tennis, and badminton. The dataset is the first to provide large-scale, fine-grained annotations for racket pose alongside traditional ball positions, enabling research into complex human-object interactions. It is designed to tackle three interconnected tasks: fine-grained ball tracking, articulated racket pose estimation, and predictive ball trajectory forecasting. Our evaluation of established baselines reveals a critical insight for multi-modal fusion: while naively concatenating racket pose features degrades performance, a CrossAttention mechanism is essential to unlock their value, leading to trajectory prediction results that surpass strong unimodal baselines. RacketVision provides a versatile resource and a strong starting point for future research in dynamic object tracking, conditional motion forecasting, and multimodal analysis in sports. Project page at https://github.com/OrcustD/RacketVision",
+      "published": "2025-11-21T08:44:33Z",
+      "comment": "Accepted to AAAI 2026 (Oral)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Linfeng Dong",
+        "Yuchen Yang",
+        "Hao Wu",
+        "Wei Wang",
+        "Yuenan Hou",
+        "Zhihang Zhong",
+        "Xiao Sun"
+      ]
+    },
+    {
+      "id": "2407.08200v1",
+      "title": "Deep Understanding of Soccer Match Videos",
+      "pdf_url": "https://arxiv.org/pdf/2407.08200v1",
+      "summary": "Soccer is one of the most popular sport worldwide, with live broadcasts frequently available for major matches. However, extracting detailed, frame-by-frame information on player actions from these videos remains a challenge. Utilizing state-of-the-art computer vision technologies, our system can detect key objects such as soccer balls, players and referees. It also tracks the movements of players and the ball, recognizes player numbers, classifies scenes, and identifies highlights such as goal kicks. By analyzing live TV streams of soccer matches, our system can generate highlight GIFs, tactical illustrations, and diverse summary graphs of ongoing games. Through these visual recognition techniques, we deliver a comprehensive understanding of soccer game videos, enriching the viewer's experience with detailed and insightful analysis.",
+      "published": "2024-07-11T05:54:13Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shikun Xu",
+        "Yandong Zhu",
+        "Gen Li",
+        "Changhu Wang"
+      ]
+    },
+    {
+      "id": "2402.09650v1",
+      "title": "Foul prediction with estimated poses from soccer broadcast video",
+      "pdf_url": "https://arxiv.org/pdf/2402.09650v1",
+      "summary": "Recent advances in computer vision have made significant progress in tracking and pose estimation of sports players. However, there have been fewer studies on behavior prediction with pose estimation in sports, in particular, the prediction of soccer fouls is challenging because of the smaller image size of each player and of difficulty in the usage of e.g., the ball and pose information. In our research, we introduce an innovative deep learning approach for anticipating soccer fouls. This method integrates video data, bounding box positions, image details, and pose information by curating a novel soccer foul dataset. Our model utilizes a combination of convolutional and recurrent neural networks (CNNs and RNNs) to effectively merge information from these four modalities. The experimental results show that our full model outperformed the ablated models, and all of the RNN modules, bounding box position and image, and estimated pose were useful for the foul prediction. Our findings have important implications for a deeper understanding of foul play in soccer and provide a valuable reference for future research and practice in this area.",
+      "published": "2024-02-15T01:25:19Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jiale Fang",
+        "Calvin Yeung",
+        "Keisuke Fujii"
+      ]
+    },
+    {
+      "id": "2411.08216v1",
+      "title": "GTA: Global Tracklet Association for Multi-Object Tracking in Sports",
+      "pdf_url": "https://arxiv.org/pdf/2411.08216v1",
+      "summary": "Multi-object tracking in sports scenarios has become one of the focal points in computer vision, experiencing significant advancements through the integration of deep learning techniques. Despite these breakthroughs, challenges remain, such as accurately re-identifying players upon re-entry into the scene and minimizing ID switches. In this paper, we propose an appearance-based global tracklet association algorithm designed to enhance tracking performance by splitting tracklets containing multiple identities and connecting tracklets seemingly from the same identity. This method can serve as a plug-and-play refinement tool for any multi-object tracker to further boost their performance. The proposed method achieved a new state-of-the-art performance on the SportsMOT dataset with HOTA score of 81.04%. Similarly, on the SoccerNet dataset, our method enhanced multiple trackers' performance, consistently increasing the HOTA score from 79.41% to 83.11%. These significant and consistent improvements across different trackers and datasets underscore our proposed method's potential impact on the application of sports player tracking. We open-source our project codebase at https://github.com/sjc042/gta-link.git.",
+      "published": "2024-11-12T22:16:50Z",
+      "comment": "Accepted by ACCV 2024 MLCSA Workshop",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jiacheng Sun",
+        "Hsiang-Wei Huang",
+        "Cheng-Yen Yang",
+        "Zhongyu Jiang",
+        "Jenq-Neng Hwang"
+      ]
+    },
+    {
+      "id": "2504.06163v1",
+      "title": "Action Valuation in Sports: A Survey",
+      "pdf_url": "https://arxiv.org/pdf/2504.06163v1",
+      "summary": "Action Valuation (AV) has emerged as a key topic in Sports Analytics, offering valuable insights by assigning scores to individual actions based on their contribution to desired outcomes. Despite a few surveys addressing related concepts such as Player Valuation, there is no comprehensive review dedicated to an in-depth analysis of AV across different sports. In this survey, we introduce a taxonomy with nine dimensions related to the AV task, encompassing data, methodological approaches, evaluation techniques, and practical applications. Through this analysis, we aim to identify the essential characteristics of effective AV methods, highlight existing gaps in research, and propose future directions for advancing the field.",
+      "published": "2025-04-08T15:59:19Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Artur Xarles",
+        "Sergio Escalera",
+        "Thomas B. Moeslund",
+        "Albert Clap\u00e9s"
+      ]
+    },
+    {
+      "id": "2104.10916v1",
+      "title": "Automated Tackle Injury Risk Assessment in Contact-Based Sports -- A Rugby Union Example",
+      "pdf_url": "https://arxiv.org/pdf/2104.10916v1",
+      "summary": "Video analysis in tackle-collision based sports is highly subjective and exposed to bias, which is inherent in human observation, especially under time constraints. This limitation of match analysis in tackle-collision based sports can be seen as an opportunity for computer vision applications. Objectively tracking, detecting and recognising an athlete's movements and actions during match play from a distance using video, along with our improved understanding of injury aetiology and skill execution will enhance our understanding how injury occurs, assist match day injury management, reduce referee subjectivity. In this paper, we present a system of objectively evaluating in-game tackle risk in rugby union matches. First, a ball detection model is trained using the You Only Look Once (YOLO) framework, these detections are then tracked by a Kalman Filter (KF). Following this, a separate YOLO model is used to detect persons/players within a tackle segment and then the ball-carrier and tackler are identified. Subsequently, we utilize OpenPose to determine the pose of ball-carrier and tackle, the relative pose of these is then used to evaluate the risk of the tackle. We tested the system on a diverse collection of rugby tackles and achieved an evaluation accuracy of 62.50%. These results will enable referees in tackle-contact based sports to make more subjective decisions, ultimately making these sports safer.",
+      "published": "2021-04-22T07:51:33Z",
+      "comment": "The paper has five figures and is eight pages long (excluding references). The paper has been entered into the 7th IEEE International Workshop on Computer Vision in Sports (CVSports)",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Zubair Martin",
+        "Amir Patel",
+        "Sharief Hendricks"
+      ]
+    },
+    {
+      "id": "2502.21085v4",
+      "title": "BST: Badminton Stroke-type Transformer for Skeleton-based Action Recognition in Racket Sports",
+      "pdf_url": "https://arxiv.org/pdf/2502.21085v4",
+      "summary": "Badminton, known for having the fastest ball speeds among all sports, presents significant challenges to the field of computer vision, including player identification, court line detection, shuttlecock trajectory tracking, and player stroke-type classification. In this paper, we introduce a novel video clipping strategy to extract frames of each player's racket swing in a badminton broadcast match. These clipped frames are then processed by three existing models: one for Human Pose Estimation to obtain human skeletal joints, another for shuttlecock trajectory tracking, and the other for court line detection to determine player positions on the court. Leveraging these data as inputs, we propose Badminton Stroke-type Transformer (BST) to classify player stroke-types in singles. To the best of our knowledge, experimental results demonstrate that our method outperforms the previous state-of-the-art on the largest publicly available badminton video dataset (ShuttleSet), another badminton dataset (BadmintonDB), and a tennis dataset (TenniSet). These results suggest that effectively leveraging ball trajectory is a promising direction for action recognition in racket sports.",
+      "published": "2025-02-28T14:18:39Z",
+      "comment": "Accepted by CVPRW 2026 - 12th CVsports",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Jing-Yuan Chang"
+      ]
+    },
+    {
+      "id": "2204.02573v1",
+      "title": "Detecting key Soccer match events to create highlights using Computer Vision",
+      "pdf_url": "https://arxiv.org/pdf/2204.02573v1",
+      "summary": "The research and data science community has been fascinated with the development of automatic systems for the detection of key events in a video. Special attention in this field is given to sports video analytics which could help in identifying key events during a match and help in preparing a strategy for the games going forward. For this paper, we have chosen Football (soccer) as a sport where we would want to create highlights for a given match video, through a computer vision model that aims to identify important events in a Soccer match to create highlights of the match. We built the models based on Faster RCNN and YoloV5 architectures and noticed that for the amount of data we used for training Faster RCNN did better than YoloV5 in detecting the events in the match though it was much slower. Within Faster RCNN using ResNet50 as a base model gave a better class accuracy of 95.5% as compared to 92% with VGG16 as base model completely outperforming YoloV5 for our training dataset. We tested with an original video of size 23 minutes and our model could reduce it to 4:50 minutes of highlights capturing almost all important events in the match.",
+      "published": "2022-04-06T04:28:27Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Narayana Darapaneni",
+        "Prashant Kumar",
+        "Nikhil Malhotra",
+        "Vigneswaran Sundaramurthy",
+        "Abhaya Thakur",
+        "Shivam Chauhan",
+        "Krishna Chaitanya Thangeda",
+        "Anwesh Reddy Paduri"
+      ]
+    },
+    {
+      "id": "2507.14657v2",
+      "title": "AI-Enhanced Precision in Sport Taekwondo: Increasing Fairness, Speed, and Trust in Competition (FST.ai)",
+      "pdf_url": "https://arxiv.org/pdf/2507.14657v2",
+      "summary": "The integration of Artificial Intelligence (AI) into sports officiating represents a paradigm shift in how decisions are made in competitive environments. Traditional manual systems, even when supported by Instant Video Replay (IVR), often suffer from latency, subjectivity, and inconsistent enforcement, undermining fairness and athlete trust. This paper introduces 'FST.ai' -- which is developed under the 'R3AL.ai' project, which serves as its Principal Investigator: r3al.ai -- a novel AI-powered framework designed to enhance officiating in Sport Taekwondo, particularly focusing on the complex task of real-time head kick detection and scoring. Leveraging computer vision, deep learning, and edge inference, the system automates the identification and classification of key actions, significantly reducing decision time from minutes to seconds while improving consistency and transparency. Importantly, the methodology is not limited to Taekwondo. The underlying framework -- based on pose estimation, motion classification, and impact analysis -- can be adapted to a wide range of sports requiring action detection, such as judo, karate, fencing, or even team sports like football and basketball, where foul recognition or performance tracking is critical. By addressing one of Taekwondo's most challenging scenarios -- head kick scoring -- we demonstrate the robustness, scalability, and sport-agnostic potential of 'FST.ai' to transform officiating standards across multiple disciplines.",
+      "published": "2025-07-19T15:14:45Z",
+      "comment": "24 pages, 9 figures",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Keivan Shariatmadar",
+        "Ahmad Osman"
+      ]
+    },
+    {
+      "id": "2209.04796v2",
+      "title": "In Pursuit of Many: A Review of Modern Multiple Object Tracking Systems",
+      "pdf_url": "https://arxiv.org/pdf/2209.04796v2",
+      "summary": "Multiple Object Tracking (MOT) is a core capability in modern computer vision, essential to autonomous driving, surveillance, sports analytics, robotics, and biomedical imaging. Persistent identity assignment across frames remains challenging in real scenes because of occlusion, dense crowds, appearance ambiguity, scale variation, camera motion, and identity switching. In this survey we synthesize recent progress by organizing methods around the problems they target and the paradigms they adopt. We cover the historical progression from tracking-by-detection to hybrid and end-to-end designs, and we summarize major architectural directions including transformer-based trackers, generative/diffusion formulations, state-space predictors, Siamese and graph-based models, and the growing impact of foundation models for detection and representation. We review benchmark trends that motivate method design, documenting the shift from saturated pedestrian benchmarks to challenge-driven and domain-specific datasets and we analyze evaluation practice by comparing classic and newer motion- and safety-centric metrics. Finally, we connect algorithmic trends to practical deployment constraints and outline emerging directions, foundation-model integration, open-vocabulary and multimodal tracking, unified evaluation, and domain-adaptive methods, that we believe will shape MOT research and real-world adoption.",
+      "published": "2022-09-11T06:12:28Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Mk Bashar",
+        "Samia Islam",
+        "Kashifa Kawaakib Hussain",
+        "Md. Bakhtiar Hasan",
+        "A. B. M. Ashikur Rahman",
+        "Md. Hasanul Kabir"
+      ]
+    },
+    {
+      "id": "2312.09723v1",
+      "title": "Tracking Skiers from the Top to the Bottom",
+      "pdf_url": "https://arxiv.org/pdf/2312.09723v1",
+      "summary": "Skiing is a popular winter sport discipline with a long history of competitive events. In this domain, computer vision has the potential to enhance the understanding of athletes' performance, but its application lags behind other sports due to limited studies and datasets. This paper makes a step forward in filling such gaps. A thorough investigation is performed on the task of skier tracking in a video capturing his/her complete performance. Obtaining continuous and accurate skier localization is preemptive for further higher-level performance analyses. To enable the study, the largest and most annotated dataset for computer vision in skiing, SkiTB, is introduced. Several visual object tracking algorithms, including both established methodologies and a newly introduced skier-optimized baseline algorithm, are tested using the dataset. The results provide valuable insights into the applicability of different tracking methods for vision-based skiing analysis. SkiTB, code, and results are available at https://machinelearning.uniud.it/datasets/skitb.",
+      "published": "2023-12-15T11:53:17Z",
+      "comment": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2024",
+      "primary_category": "cs.CV",
+      "doi": "10.1109/WACV57701.2024.00832",
+      "authors": [
+        "Matteo Dunnhofer",
+        "Luca Sordi",
+        "Niki Martinel",
+        "Christian Micheloni"
+      ]
+    },
+    {
+      "id": "2204.00734v1",
+      "title": "SkeleVision: Towards Adversarial Resiliency of Person Tracking with Multi-Task Learning",
+      "pdf_url": "https://arxiv.org/pdf/2204.00734v1",
+      "summary": "Person tracking using computer vision techniques has wide ranging applications such as autonomous driving, home security and sports analytics. However, the growing threat of adversarial attacks raises serious concerns regarding the security and reliability of such techniques. In this work, we study the impact of multi-task learning (MTL) on the adversarial robustness of the widely used SiamRPN tracker, in the context of person tracking. Specifically, we investigate the effect of jointly learning with semantically analogous tasks of person tracking and human keypoint detection. We conduct extensive experiments with more powerful adversarial attacks that can be physically realizable, demonstrating the practical value of our approach. Our empirical study with simulated as well as real-world datasets reveals that training with MTL consistently makes it harder to attack the SiamRPN tracker, compared to typically training only on the single task of person tracking.",
+      "published": "2022-04-02T01:21:09Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Nilaksh Das",
+        "Sheng-Yun Peng",
+        "Duen Horng Chau"
+      ]
+    },
+    {
+      "id": "2609.39300v1",
+      "title": "BMASH: Ball-Motion-Aware Soccer Header Spotting",
+      "pdf_url": "https://arxiv.org/pdf/2609.39300v1",
+      "summary": "Recent advances in computer vision have made broadcast sports videos increasingly useful for event analysis, performance assessment, and player-safety applications. In soccer, however, header spotting remains a challenging problem due to the subtle and short-lived nature of header events. This paper focuses on soccer header spotting: identifying moments in broadcast videos where the ball contacts a player's head. We first adapt and evaluate Video Swin as a strong action-recognition baseline for this task, and then introduce BMASH, a ball-motion-aware fusion framework that integrates detector-derived ball features. BMASH combines Video Swin action representations with ball-presence and motion features from frame-level soccer-ball detection, integrating player-action context with ball dynamics to distinguish headers from visually similar events. We evaluate BMASH using game-level splits with separate test matches and rotating validation folds, considering both centered-window classification and continuous full-video spotting. Results show that Video Swin provides a strong baseline for header spotting, while BMASH improves clip-level AP and ROC-AUC over the corresponding Video Swin baseline. In continuous full-video spotting, BMASH achieves a comparable event-level F1-performance with a different precision--recall trade-off.",
+      "published": "2026-09-30T08:43:50Z",
+      "comment": "9 pages, 4 figures, MMsports",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Ahmed Endris Hasen",
+        "Muhammad Shahzad Khan",
+        "Nikolaos Passalis",
+        "Jenni Raitoharju"
+      ]
+    },
+    {
+      "id": "2405.12070v1",
+      "title": "AutoSoccerPose: Automated 3D posture Analysis of Soccer Shot Movements",
+      "pdf_url": "https://arxiv.org/pdf/2405.12070v1",
+      "summary": "Image understanding is a foundational task in computer vision, with recent applications emerging in soccer posture analysis. However, existing publicly available datasets lack comprehensive information, notably in the form of posture sequences and 2D pose annotations. Moreover, current analysis models often rely on interpretable linear models (e.g., PCA and regression), limiting their capacity to capture non-linear spatiotemporal relationships in complex and diverse scenarios. To address these gaps, we introduce the 3D Shot Posture (3DSP) dataset in soccer broadcast videos, which represents the most extensive sports image dataset with 2D pose annotations to our knowledge. Additionally, we present the 3DSP-GRAE (Graph Recurrent AutoEncoder) model, a non-linear approach for embedding pose sequences. Furthermore, we propose AutoSoccerPose, a pipeline aimed at semi-automating 2D and 3D pose estimation and posture analysis. While achieving full automation proved challenging, we provide a foundational baseline, extending its utility beyond the scope of annotated data. We validate AutoSoccerPose on SoccerNet and 3DSP datasets, and present posture analysis results based on 3DSP. The dataset, code, and models are available at: https://github.com/calvinyeungck/3D-Shot-Posture-Dataset.",
+      "published": "2024-05-20T14:40:26Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Calvin Yeung",
+        "Kenjiro Ide",
+        "Keisuke Fujii"
+      ]
+    },
+    {
+      "id": "2309.03640v1",
+      "title": "Context-Aware 3D Object Localization from Single Calibrated Images: A Study of Basketballs",
+      "pdf_url": "https://arxiv.org/pdf/2309.03640v1",
+      "summary": "Accurately localizing objects in three dimensions (3D) is crucial for various computer vision applications, such as robotics, autonomous driving, and augmented reality. This task finds another important application in sports analytics and, in this work, we present a novel method for 3D basketball localization from a single calibrated image. Our approach predicts the object's height in pixels in image space by estimating its projection onto the ground plane within the image, leveraging the image itself and the object's location as inputs. The 3D coordinates of the ball are then reconstructed by exploiting the known projection matrix. Extensive experiments on the public DeepSport dataset, which provides ground truth annotations for 3D ball location alongside camera calibration information for each image, demonstrate the effectiveness of our method, offering substantial accuracy improvements compared to recent work. Our work opens up new possibilities for enhanced ball tracking and understanding, advancing computer vision in diverse domains. The source code of this work is made publicly available at \\url{https://github.com/gabriel-vanzandycke/deepsport}.",
+      "published": "2023-09-07T11:14:02Z",
+      "comment": "5 pages, 4 figures, MMSports'23, in proceedings of the 6th International Workshop on Multimedia Content Analysis in Sports (MMSports '23), October 29, 2023, Ottawa, ON, Canada",
+      "primary_category": "cs.CV",
+      "doi": "10.1145/3606038.3616173",
+      "authors": [
+        "Marcello Davide Caio",
+        "Gabriel Van Zandycke",
+        "Christophe De Vleeschouwer"
+      ]
+    }
+  ]
+}
